@@ -14,6 +14,7 @@ const About = lazy(() => import('./components/About').then((m) => ({ default: m.
 const MissionLog = lazy(() =>
   import('./components/MissionLog').then((m) => ({ default: m.MissionLog }))
 )
+const Builds = lazy(() => import('./components/Builds').then((m) => ({ default: m.Builds })))
 const Skills = lazy(() => import('./components/Skills').then((m) => ({ default: m.Skills })))
 const Projects = lazy(() => import('./components/Projects').then((m) => ({ default: m.Projects })))
 const Journey = lazy(() => import('./components/Journey').then((m) => ({ default: m.Journey })))
@@ -124,17 +125,19 @@ export default function App() {
           <About />
           <AsciiDivider index="02" label="MISSION LOG" reverse />
           <MissionLog />
-          <AsciiDivider index="03" label="TOOLKIT" />
+          <AsciiDivider index="03" label="LATEST BUILDS" />
+          <Builds />
+          <AsciiDivider index="04" label="TOOLKIT" reverse />
           <Skills />
-          <AsciiDivider index="04" label="WORK" reverse />
+          <AsciiDivider index="05" label="WORK" />
           <Projects />
-          <AsciiDivider index="05" label="JOURNEY" />
+          <AsciiDivider index="06" label="JOURNEY" reverse />
           <Journey />
-          <AsciiDivider index="06" label="WRITING" reverse />
+          <AsciiDivider index="07" label="WRITING" />
           <Posts />
-          <AsciiDivider index="07" label="CODE" />
+          <AsciiDivider index="08" label="CODE" reverse />
           <Github />
-          <AsciiDivider index="08" label="CONTACT" reverse />
+          <AsciiDivider index="09" label="CONTACT" />
           <Contact />
         </Suspense>
       </main>

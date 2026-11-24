@@ -95,7 +95,7 @@ export function Navbar() {
                 <button
                   onClick={() => go(link.id)}
                   data-active={active === link.id}
-                  className="link-underline relative inline-flex min-h-11 items-center rounded-lg px-3.5 py-2 font-mono text-[12px] uppercase tracking-[0.14em] transition-colors duration-300 hover:text-chalk"
+                  className="link-underline relative inline-flex min-h-11 items-center rounded-lg px-2 py-2 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors duration-300 hover:text-chalk xl:px-3.5 xl:text-[12px] xl:tracking-[0.14em]"
                   style={{
                     color: active === link.id ? '#e8eaf4' : '#8b93b0',
                   }}
@@ -194,7 +194,7 @@ export function Navbar() {
                       className="group flex w-full items-center gap-4 rounded-xl px-4 py-3.5 text-left transition-colors duration-300 hover:bg-white/[0.05]"
                     >
                       <span className="font-mono text-[10px] text-purple-400/60">
-                        0{i + 1}
+                        {String(i + 1).padStart(2, '0')}
                       </span>
                       <span
                         className={`font-display text-lg font-semibold tracking-tight transition-colors ${

@@ -193,9 +193,9 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             className="mt-9 flex flex-wrap items-center gap-3"
           >
             <Magnetic strength={0.28}>
-              <Button href="#work" onClick={() => scrollToSection('work')}>
+              <Button href="#builds" onClick={() => scrollToSection('builds')}>
                 <SparklesIcon className="h-4 w-4" />
-                View my work
+                See latest builds
               </Button>
             </Magnetic>
             <Magnetic strength={0.28}>

@@ -27,7 +27,7 @@ export function Projects() {
   return (
     <Section
       id="work"
-      index="04"
+      index="05"
       eyebrow="Selected work"
       title={
         <>

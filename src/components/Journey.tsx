@@ -29,7 +29,7 @@ export function Journey() {
   return (
     <Section
       id="journey"
-      index="05"
+      index="06"
       eyebrow="Journey"
       title={
         <>

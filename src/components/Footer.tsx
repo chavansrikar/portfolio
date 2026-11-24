@@ -101,6 +101,7 @@ export function Footer() {
             <ul className="grid grid-cols-2 gap-x-6 gap-y-1 sm:block sm:space-y-2.5">
               {[
                 ['About', 'about'],
+                ['Builds', 'builds'],
                 ['Skills', 'skills'],
                 ['Work', 'work'],
                 ['Journey', 'journey'],

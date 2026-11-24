@@ -35,7 +35,7 @@ export function Posts() {
   return (
     <Section
       id="posts"
-      index="06"
+      index="07"
       eyebrow="Writing"
       title={
         <>

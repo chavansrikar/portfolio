@@ -439,6 +439,142 @@ export const projects: Project[] = [
   },
 ]
 
+/* ------------------------------------------------------------------
+   Recent builds — products and sites shipped after the ATLAS award.
+   Only links that were verified live are included here.
+------------------------------------------------------------------ */
+export type Build = {
+  slug: string
+  name: string
+  kind: 'Product' | 'Platform' | 'Studio' | 'SaaS' | 'Client' | 'Profile'
+  status: 'Live' | 'Beta' | 'Building'
+  year: string
+  tagline: string
+  description: string
+  stack: string[]
+  live?: string
+  repo?: string
+  ascii: string
+  accent: string
+  metrics?: { label: string; value: string }[]
+}
+
+export const recentBuilds: Build[] = [
+  {
+    slug: 'sheaf',
+    name: 'sheaf — PDF Nest',
+    kind: 'Product',
+    status: 'Live',
+    year: '2026',
+    tagline: '21 PDF tools. Zero uploads.',
+    description:
+      'A browser-only PDF, image and Word toolkit — merge, split, sign, convert, compress and reorganise documents. pdf-lib and pdf.js do the work inside the tab: no upload endpoint, no account, no watermarks, and every tool free forever.',
+    stack: ['Next.js 16', 'React 19', 'pdf-lib', 'pdf.js', 'TypeScript', 'Vercel'],
+    live: 'https://sheaf.aimldashers.design/',
+    ascii: '▤',
+    accent: 'from-sky-500/25 to-teal-600/10',
+    metrics: [
+      { label: 'Tools', value: '21' },
+      { label: 'Uploads', value: '0' },
+      { label: 'Cost', value: 'Free' },
+    ],
+  },
+  {
+    slug: 'shoplaunch',
+    name: 'ShopLaunch',
+    kind: 'Platform',
+    status: 'Live',
+    year: '2026',
+    tagline: 'One JSON file becomes a bilingual shop website.',
+    description:
+      'A productised website service for local shops, plus a self-serve multi-tenant platform. Owners get a private Content Studio, a catalogue, an order inbox and a storefront on their own subdomain — in English and Telugu.',
+    stack: ['Next.js 16', 'React 19', 'Postgres', 'Vercel', 'Node.js'],
+    live: 'https://shoplaunch-in.vercel.app',
+    ascii: '▣',
+    accent: 'from-emerald-500/25 to-lime-600/10',
+    metrics: [
+      { label: 'Delivery', value: '48h' },
+      { label: 'Languages', value: 'EN / TE' },
+      { label: 'Tenants', value: 'Multi' },
+    ],
+  },
+  {
+    slug: 'aiml-dashers',
+    name: 'AIML Dashers',
+    kind: 'Studio',
+    status: 'Live',
+    year: '2026',
+    tagline: 'A product studio with a free learning community.',
+    description:
+      'The studio’s public home: case studies for PDF Nest and DocNudge, services, process, pricing and a project enquiry path — alongside the community page for courses, hackathon alerts and AI/ML guidance. Twelve routes, no CMS and no client-side tracking.',
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind', 'Vercel'],
+    live: 'https://aimldashers.design',
+    ascii: '◆',
+    accent: 'from-purple-500/25 to-indigo-600/10',
+    metrics: [
+      { label: 'Routes', value: '12' },
+      { label: 'Tracking', value: 'None' },
+      { label: 'CMS', value: 'None' },
+    ],
+  },
+  {
+    slug: 'docnudge',
+    name: 'DocNudge',
+    kind: 'SaaS',
+    status: 'Beta',
+    year: '2026',
+    tagline: 'Stop chasing clients for documents.',
+    description:
+      'A focused SaaS for bookkeepers: one private client link, reusable checklists and automatic reminders until the job is done. Clients never create an account, and files stay in private Blob storage with authenticated downloads.',
+    stack: ['Next.js 16', 'Vercel Blob', 'Resend', 'Tailwind 4', 'jose'],
+    live: 'https://docnudge-beta.vercel.app',
+    ascii: '✉',
+    accent: 'from-amber-500/25 to-orange-600/10',
+    metrics: [
+      { label: 'Max reminders', value: '3' },
+      { label: 'Client signup', value: 'None' },
+      { label: 'Files', value: 'Private' },
+    ],
+  },
+  {
+    slug: 'profile-readme',
+    name: 'GitHub Profile README',
+    kind: 'Profile',
+    status: 'Live',
+    year: '2026',
+    tagline: 'An animated profile that needs no JavaScript.',
+    description:
+      'A self-contained GitHub profile with an animated SVG hero in light/dark and desktop/mobile variants, a complete project index and a deep link into ATLAS Earth’s live globe — all shipped inside the profile repository.',
+    stack: ['GitHub', 'SVG', 'Responsive', 'ASCII'],
+    repo: 'https://github.com/chavansrikar/chavansrikar',
+    ascii: '◈',
+    accent: 'from-cyan-500/25 to-violet-600/10',
+    metrics: [
+      { label: 'Variants', value: '4' },
+      { label: 'JavaScript', value: '0' },
+      { label: 'Globe', value: 'Live' },
+    ],
+  },
+  {
+    slug: 'ganesha-frames',
+    name: 'Sri Ganesha Photo Frames',
+    kind: 'Client',
+    status: 'Building',
+    year: '2026',
+    tagline: 'A bilingual devotional storefront with a real inventory ledger.',
+    description:
+      'A React storefront for a local photo-frame shop: English and Telugu cataloguing, WhatsApp checkout, an installable PWA, compressed photo uploads and an owner workspace with stock history, reorder levels and CSV export.',
+    stack: ['React 19', 'TypeScript', 'Supabase', 'Vite', 'Tailwind 4'],
+    ascii: '✦',
+    accent: 'from-pink-500/25 to-rose-600/10',
+    metrics: [
+      { label: 'Languages', value: 'EN / TE' },
+      { label: 'Installable', value: 'PWA' },
+      { label: 'Stock', value: 'Ledger' },
+    ],
+  },
+]
+
 export type TimelineEntry = {
   period: string
   title: string
@@ -1011,6 +1147,7 @@ export const navLinks = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'nasa', label: 'NASA' },
+  { id: 'builds', label: 'Builds' },
   { id: 'skills', label: 'Skills' },
   { id: 'work', label: 'Work' },
   { id: 'journey', label: 'Journey' },

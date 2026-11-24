@@ -29,7 +29,7 @@ export function Skills() {
   return (
     <Section
       id="skills"
-      index="03"
+      index="04"
       eyebrow="Toolkit"
       title={
         <>
