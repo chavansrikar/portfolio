@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useInteractive } from '@/hooks/useInteractive'
+import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 
 /** Luminance ramp — dark → light. */
 const RAMP = ' .,:;irsXA253hMHGS#9B&@'
@@ -36,6 +37,7 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
   const [loaded, setLoaded] = useState(false)
   const touch = useInteractive({ duration: 3400 })
   const isActive = touch.active
+  const reduced = usePrefersReducedMotion()
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -104,9 +106,11 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
       const h = canvas.height / dpr
       const now = performance.now()
 
-      // Ease the reveal
+      // Ease the reveal — snap straight to the final frame when reduced.
       const target = hoverRef.current ? 1 : 0
-      progress += (target - progress) * (hoverRef.current ? 0.09 : 0.14)
+      progress = reduced
+        ? target
+        : progress + (target - progress) * (hoverRef.current ? 0.09 : 0.14)
       const p = Math.min(1, Math.max(0, progress))
 
       ctx.clearRect(0, 0, w, h)
@@ -158,7 +162,7 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
       }
 
       // ---- Cursor trail ----
-      if (hoverRef.current && now - lastTrail > 42) {
+      if (!reduced && hoverRef.current && now - lastTrail > 42) {
         lastTrail = now
         const gx = Math.round(pointerRef.current.x / cellW)
         const gy = Math.round(pointerRef.current.y / cellH)
@@ -189,7 +193,10 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
       }
 
       // Keep running only while the effect is actually visible.
-      if (hoverRef.current || progress > 0.012 || trailRef.current.length > 0) {
+      if (
+        !reduced &&
+        (hoverRef.current || progress > 0.012 || trailRef.current.length > 0)
+      ) {
         raf = requestAnimationFrame(draw)
       } else {
         raf = 0
@@ -234,12 +241,19 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
       img.removeEventListener('load', onLoad)
       window.removeEventListener('resize', onResize)
     }
-  }, [])
+  }, [reduced])
 
   // anime.js drives the cross-fade between photo and ASCII
   useEffect(() => {
     hoverRef.current = isActive
     loopRef.current()
+
+    if (reduced) {
+      const canvas = canvasRef.current
+      if (canvas) canvas.style.opacity = isActive ? '1' : '0'
+      return
+    }
+
     let cancelled = false
     const run = async () => {
       const { animate } = await import('animejs')
@@ -256,7 +270,7 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
     return () => {
       cancelled = true
     }
-  }, [isActive])
+  }, [isActive, reduced])
 
   const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect()
@@ -283,7 +297,9 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
             ? 'grayscale(1) contrast(1.6) brightness(0.4)'
             : 'grayscale(0.1) contrast(1.05) brightness(0.96)',
         }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        transition={
+          reduced ? { duration: 0 } : { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
+        }
         className="h-full w-full object-cover"
       />
 

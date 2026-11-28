@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
+import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 import { profile, roles } from '@/data/site'
 import { asciiArt } from '@/lib/ascii'
 import { AsciiName } from './ui/AsciiName'
@@ -19,8 +20,10 @@ function Typewriter({ words }: { words: readonly string[] }) {
   const [index, setIndex] = useState(0)
   const [text, setText] = useState('')
   const [deleting, setDeleting] = useState(false)
+  const reduced = usePrefersReducedMotion()
 
   useEffect(() => {
+    if (reduced) return
     const word = words[index]
     const full = word
 
@@ -42,11 +45,11 @@ function Typewriter({ words }: { words: readonly string[] }) {
     }, speed)
 
     return () => clearTimeout(t)
-  }, [text, deleting, index, words])
+  }, [text, deleting, index, words, reduced])
 
   return (
     <span className="text-gradient-static">
-      {text}
+      {reduced ? words[0] : text}
       <span className="ascii ml-0.5 inline-block animate-blink">▊</span>
     </span>
   )
@@ -54,6 +57,7 @@ function Typewriter({ words }: { words: readonly string[] }) {
 
 export function Hero({ ready = true }: { ready?: boolean }) {
   const ref = useRef<HTMLElement>(null)
+  const reduced = usePrefersReducedMotion()
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start start', 'end start'],
@@ -62,6 +66,11 @@ export function Hero({ ready = true }: { ready?: boolean }) {
   const opacity = useTransform(scrollYProgress, [0, 0.75], [1, 0])
   const scale = useTransform(scrollYProgress, [0, 1], [1, 0.94])
   const artY = useTransform(scrollYProgress, [0, 1], [0, -80])
+
+  // Scroll-linked motion values must be frozen explicitly: MotionConfig only
+  // suppresses transform animations, not MotionValues driven by scroll.
+  const heroStyle = reduced ? { y: 0, opacity: 1, scale: 1 } : { y, opacity, scale }
+  const artStyle = reduced ? { y: 0 } : { y: artY }
 
   return (
     <section
@@ -74,11 +83,11 @@ export function Hero({ ready = true }: { ready?: boolean }) {
         <div className="absolute inset-0 bg-void" />
         <AsciiGridField />
         <motion.div
-          style={{ y: artY }}
+          style={artStyle}
           className="absolute -left-32 top-[-10%] h-[34rem] w-[34rem] rounded-full bg-purple-600/20 blur-[130px]"
         />
         <motion.div
-          style={{ y: artY }}
+          style={artStyle}
           className="absolute -right-24 top-[18%] h-[30rem] w-[30rem] rounded-full bg-teal-500/12 blur-[130px]"
         />
         <div className="absolute bottom-[-12%] left-1/3 h-[26rem] w-[26rem] rounded-full bg-violet-600/16 blur-[130px]" />
@@ -111,7 +120,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
       </div>
 
       <motion.div
-        style={{ y, opacity, scale }}
+        style={heroStyle}
         className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.35fr_1fr] lg:gap-8"
       >
         {/* Left column */}
@@ -247,13 +256,13 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             <TerminalCard />
             <FloatTag
               className="-right-2 -top-5 sm:-right-6"
-              delay={1.25}
+              delay={1.0}
               drift={['0 0 0px', '0 -12px 0px', '0 0 0px']}
               text="// vibe coder"
             />
             <FloatTag
               className="-bottom-5 -left-2 sm:-left-6"
-              delay={1.45}
+              delay={1.12}
               drift={['0 0 0px', '0 12px 0px', '0 0 0px']}
               text="[ AI / ML ]"
             />
@@ -274,7 +283,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.4 }}
+        transition={{ delay: 1.15 }}
         className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex"
       >
         <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-mist/60">
@@ -347,7 +356,7 @@ function TerminalCard() {
             key={l.t}
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.9 + i * 0.18, duration: 0.4 }}
+            transition={{ delay: 0.85 + i * 0.10, duration: 0.4 }}
             className="flex flex-wrap gap-x-2"
           >
             <span className="text-purple-400/80">{l.p}</span>

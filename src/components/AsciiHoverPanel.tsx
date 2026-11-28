@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useInteractive } from '@/hooks/useInteractive'
+import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 
 type Props = {
   art: string
@@ -7,6 +8,11 @@ type Props = {
   /** Label shown in the corner readout. */
   label?: string
 }
+
+const GLOW_ON =
+  '0 0 0 1px rgba(116,255,176,0.4), 0 0 60px -14px rgba(116,255,176,0.5)'
+const GLOW_OFF =
+  '0 0 0 1px rgba(255,255,255,0.06), 0 0 0px -14px rgba(0,0,0,0)'
 
 /**
  * A framed ASCII art panel that reacts to hover:
@@ -23,9 +29,10 @@ export function AsciiHoverPanel({ art, className = '', label }: Props) {
   const raf = useRef(0)
   const touch = useInteractive({ duration: 2600 })
   const hovered = touch.active
+  const reduced = usePrefersReducedMotion()
 
   useEffect(() => {
-    if (!hovered) {
+    if (!hovered || reduced) {
       setDisplay(art)
       return
     }
@@ -59,20 +66,24 @@ export function AsciiHoverPanel({ art, className = '', label }: Props) {
 
     raf.current = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf.current)
-  }, [hovered, art])
+  }, [hovered, art, reduced])
 
   // anime.js handles the glow + panel transitions
   useEffect(() => {
+    const el = ref.current
+    if (!el) return
+
+    if (reduced) {
+      el.style.boxShadow = hovered ? GLOW_ON : GLOW_OFF
+      return
+    }
+
     let cancelled = false
     const run = async () => {
       const { animate } = await import('animejs')
       if (cancelled) return
-      const el = ref.current
-      if (!el) return
       animate(el, {
-        boxShadow: hovered
-          ? '0 0 0 1px rgba(116,255,176,0.4), 0 0 60px -14px rgba(116,255,176,0.5)'
-          : '0 0 0 1px rgba(255,255,255,0.06), 0 0 0px -14px rgba(0,0,0,0)',
+        boxShadow: hovered ? GLOW_ON : GLOW_OFF,
         duration: 700,
         ease: 'outExpo',
       })
@@ -81,7 +92,7 @@ export function AsciiHoverPanel({ art, className = '', label }: Props) {
     return () => {
       cancelled = true
     }
-  }, [hovered])
+  }, [hovered, reduced])
 
   return (
     <div

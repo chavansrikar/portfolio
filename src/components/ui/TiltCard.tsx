@@ -45,7 +45,7 @@ export function TiltCard({ children, className = '', max = 9, glare = true }: Pr
         ref={ref}
         onPointerMove={handleMove}
         onPointerLeave={handleLeave}
-        className={`preserve-3d relative transition-transform duration-300 ease-out will-change-transform ${className}`}
+        className={`preserve-3d relative transition-transform duration-150 ease-out will-change-transform ${className}`}
         style={{
           transform:
             'rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0)',

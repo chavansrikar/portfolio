@@ -100,10 +100,15 @@ export function CommandPalette({ open, onOpen, onClose }: Props) {
         group: 'Action',
         hint: '⧉',
         keywords: `email mail contact ${profile.email}`,
-        run: () => {
-          navigator.clipboard?.writeText(profile.email).catch(() => {
+        run: async () => {
+          // Optional chaining alone would short-circuit to `undefined` and
+          // `.catch` would then throw when the Clipboard API is unavailable.
+          try {
+            if (!navigator.clipboard?.writeText) throw new Error('clipboard unavailable')
+            await navigator.clipboard.writeText(profile.email)
+          } catch {
             window.location.href = profile.links.email
-          })
+          }
         },
       },
     ]

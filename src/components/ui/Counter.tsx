@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'framer-motion'
+import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 
 type Props = {
   value: number
@@ -22,9 +23,14 @@ export function Counter({
   const ref = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref, { once: true, margin: '-40px' })
   const [display, setDisplay] = useState(0)
+  const reduced = usePrefersReducedMotion()
 
   useEffect(() => {
     if (!inView) return
+    if (reduced) {
+      setDisplay(value)
+      return
+    }
     let cancelled = false
 
     const run = async () => {
@@ -48,7 +54,7 @@ export function Counter({
     return () => {
       cancelled = true
     }
-  }, [inView, value, duration])
+  }, [inView, value, duration, reduced])
 
   const text = pad > 0 ? String(display).padStart(pad, '0') : String(display)
 

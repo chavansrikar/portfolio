@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 import { motion } from 'framer-motion'
 import { profile } from '@/data/site'
 import { toAscii } from '@/lib/ascii'
@@ -13,6 +13,7 @@ import {
 } from './ui/icons'
 
 export function Footer() {
+  const footerRef = useRef<HTMLElement>(null)
   const [time, setTime] = useState('')
 
   useEffect(() => {
@@ -43,7 +44,7 @@ export function Footer() {
   ]
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/8 bg-abyss/50">
+    <footer ref={footerRef} className="relative overflow-hidden border-t border-white/8 bg-abyss/50">
       {/* Giant ASCII name */}
       <div className="pointer-events-none relative overflow-hidden py-10 opacity-[0.07]">
         <div
@@ -173,23 +174,38 @@ export function Footer() {
       </div>
 
       {/* Back to top */}
-      <BackToTop />
+      <BackToTop footerRef={footerRef} />
     </footer>
   )
 }
 
-function BackToTop() {
+function BackToTop({ footerRef }: { footerRef: RefObject<HTMLElement | null> }) {
   const [show, setShow] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > 900)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    // Only surface the FAB once the footer is in view, so it can never sit
+    // over tap targets in the sections above.
+    const update = () => {
+      const footer = footerRef.current
+      if (!footer) {
+        setShow(false)
+        return
+      }
+      const rect = footer.getBoundingClientRect()
+      setShow(window.scrollY > 900 && rect.top < window.innerHeight && rect.bottom > 0)
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [footerRef])
 
   return (
     <motion.button
+      type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       initial={false}
       animate={{
@@ -199,7 +215,9 @@ function BackToTop() {
       }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       aria-label="Back to top"
-      className="group fixed bottom-6 right-5 z-[100] grid h-11 w-11 place-items-center rounded-full border border-white/12 bg-abyss/90 text-mist backdrop-blur-md transition-colors duration-300 hover:border-cyan-400/50 hover:text-cyan-300 sm:right-8"
+      aria-hidden={!show}
+      tabIndex={show ? 0 : -1}
+      className="group fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-[calc(1.5rem+env(safe-area-inset-right))] z-[100] grid h-11 w-11 place-items-center rounded-full border border-white/12 bg-abyss/90 text-mist backdrop-blur-md transition-colors duration-300 hover:border-cyan-400/50 hover:text-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#74ffb0]"
     >
       <span className="absolute inset-0 rounded-full bg-cyan-400/0 blur-md transition-all duration-500 group-hover:bg-cyan-400/25" />
       <svg viewBox="0 0 24 24" className="relative h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

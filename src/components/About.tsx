@@ -2,11 +2,13 @@ import { motion } from 'framer-motion'
 import { focusAreas, profile } from '@/data/site'
 import { asset } from '@/lib/assets'
 import { AnsiPhoto } from './AnsiPhoto'
+import { useInteractive } from '@/hooks/useInteractive'
 import { Section } from './ui/Section'
 import { Reveal, RevealGroup, RevealItem } from './ui/Reveal'
 import { Counter } from './ui/Counter'
 import { TiltCard } from './ui/TiltCard'
 import {
+  ArrowUpRightIcon,
   BrainIcon,
   CameraIcon,
   LayersIcon,
@@ -193,65 +195,7 @@ export function About() {
       <RevealGroup className="no-scrollbar -mx-5 mt-14 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:mt-16 sm:px-8 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0">
         {/* VBYLD certificate */}
         <RevealItem className="w-[84%] shrink-0 snap-center sm:w-[62%] md:w-auto">
-          <a
-            href="https://lnkd.in/p/d5VwF7Dm"
-            target="_blank"
-            rel="noreferrer noopener"
-            data-cursor="OPEN"
-            className="group relative block h-full overflow-hidden rounded-2xl border border-white/10 bg-black"
-          >
-            <div className="relative aspect-[4/5] w-full overflow-hidden">
-              {/* Certificate (default) */}
-              <img
-                src={asset('/my-bharat-post.webp')}
-                alt="Viksit Bharat Young Leaders Dialogue 2026 — state championship participation certificate"
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover object-center transition-all duration-700 group-hover:scale-[1.04] group-hover:opacity-0"
-              />
-              {/* The event — revealed on hover */}
-              <img
-                src={asset('/my-bharat-event.webp')}
-                alt="VBYLD 2026 state championship venue with fellow participants"
-                loading="lazy"
-                className="absolute inset-0 h-full w-full scale-105 object-cover object-center opacity-0 transition-all duration-700 group-hover:scale-100 group-hover:opacity-100"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-void via-void/25 to-transparent" />
-
-              {/* Scanline */}
-              <div className="pointer-events-none absolute inset-0 opacity-45 mix-blend-overlay">
-                <div
-                  className="h-full w-full"
-                  style={{
-                    background:
-                      'repeating-linear-gradient(0deg, rgba(0,0,0,0.35) 0px, rgba(0,0,0,0.35) 1px, transparent 1px, transparent 3px)',
-                  }}
-                />
-              </div>
-
-              <div className="absolute inset-x-0 bottom-0 p-4">
-                <div className="mb-1.5 flex items-center gap-2">
-                  <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-amber-300">
-                    VBYLD 2026
-                  </span>
-                  <span className="h-px flex-1 bg-gradient-to-r from-amber-400/50 to-transparent" />
-                </div>
-                <h3 className="font-display text-sm font-bold leading-tight tracking-tight text-chalk">
-                  Participation Certificate
-                </h3>
-                <p className="mt-1 font-mono text-[10px] text-mist/80">
-                  VBYLD 2026 · Govt. of Telangana, Youth Services
-                </p>
-                <span className="ascii mt-2 inline-block rounded border border-white/10 bg-void/80 px-1.5 py-0.5 text-[8px] text-mist/70 opacity-0 transition-opacity duration-400 group-hover:opacity-100">
-                  hover → venue photo
-                </span>
-              </div>
-            </div>
-
-            {/* ASCII corner frame */}
-            <span className="ascii pointer-events-none absolute left-3 top-3 text-[10px] text-amber-300/70">
-              ╔══╗
-            </span>
-          </a>
+          <RecognitionCard />
         </RevealItem>
 
         {/* Flag photo — becomes ANSI art on hover */}
@@ -318,5 +262,91 @@ export function About() {
         ))}
       </RevealGroup>
     </Section>
+  )
+}
+
+/** VBYLD card: the venue photo reveals on hover, or on tap via useInteractive. */
+function RecognitionCard() {
+  const touch = useInteractive({ duration: 3200 })
+  const reveal = touch.active
+
+  return (
+    <div
+      {...touch.handlers}
+      data-cursor="TAP"
+      className="group relative block h-full overflow-hidden rounded-2xl border border-white/10 bg-black"
+    >
+      <div className="relative aspect-[4/5] w-full overflow-hidden">
+        {/* Certificate (default) */}
+        <img
+          src={asset('/my-bharat-post.webp')}
+          alt="Viksit Bharat Young Leaders Dialogue 2026 — state championship participation certificate"
+          loading="lazy"
+          className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-700 ${
+            reveal ? 'scale-[1.04] opacity-0' : 'group-hover:scale-[1.04] group-hover:opacity-0'
+          }`}
+        />
+        {/* The event — revealed on hover or tap */}
+        <img
+          src={asset('/my-bharat-event.webp')}
+          alt="VBYLD 2026 state championship venue with fellow participants"
+          loading="lazy"
+          className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-700 ${
+            reveal
+              ? 'scale-100 opacity-100'
+              : 'scale-105 opacity-0 group-hover:scale-100 group-hover:opacity-100'
+          }`}
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-void via-void/25 to-transparent" />
+
+        {/* Scanline */}
+        <div className="pointer-events-none absolute inset-0 opacity-45 mix-blend-overlay">
+          <div
+            className="h-full w-full"
+            style={{
+              background:
+                'repeating-linear-gradient(0deg, rgba(0,0,0,0.35) 0px, rgba(0,0,0,0.35) 1px, transparent 1px, transparent 3px)',
+            }}
+          />
+        </div>
+
+        <div className="absolute inset-x-0 bottom-0 z-10 p-4">
+          <div className="mb-1.5 flex items-center gap-2">
+            <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-amber-300">
+              VBYLD 2026
+            </span>
+            <span className="h-px flex-1 bg-gradient-to-r from-amber-400/50 to-transparent" />
+          </div>
+          <h3 className="font-display text-sm font-bold leading-tight tracking-tight text-chalk">
+            Participation Certificate
+          </h3>
+          <p className="mt-1 font-mono text-[10px] text-mist/80">
+            VBYLD 2026 · Govt. of Telangana, Youth Services
+          </p>
+          <span
+            className={`ascii mt-2 inline-block rounded border border-white/10 bg-void/80 px-1.5 py-0.5 text-[8px] text-mist/70 transition-opacity duration-400 ${
+              reveal ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+            }`}
+          >
+            tap / hover → venue photo
+          </span>
+          <a
+            href="https://lnkd.in/p/d5VwF7Dm"
+            target="_blank"
+            rel="noreferrer noopener"
+            data-cursor="OPEN"
+            className="mt-3 inline-flex min-h-10 items-center gap-1.5 font-mono text-[10px] text-cyan-300 underline decoration-cyan-400/40 underline-offset-4 transition-colors hover:text-chalk focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#74ffb0]"
+          >
+            View certificate on LinkedIn
+            <ArrowUpRightIcon className="h-3 w-3" aria-hidden />
+          </a>
+        </div>
+      </div>
+
+      {/* ASCII corner frame */}
+      <span className="ascii pointer-events-none absolute left-3 top-3 text-[10px] text-amber-300/70">
+        ╔══╗
+      </span>
+    </div>
   )
 }

@@ -40,6 +40,7 @@ export function AsciiGridField() {
     if (!ctx) return
 
     const mobile = window.matchMedia('(max-width: 767px)').matches
+    const hoverCapable = window.matchMedia('(hover: hover)').matches
     const CELL = mobile ? 20 : 17
     const RADIUS = mobile ? 130 : 170
     const TRAIL_MAX = 26
@@ -71,7 +72,8 @@ export function AsciiGridField() {
       bctx.font = `${CELL - 3}px 'JetBrains Mono', monospace`
       bctx.textBaseline = 'middle'
       bctx.textAlign = 'center'
-      bctx.fillStyle = 'rgba(116,255,176,0.24)'
+      // Quieter dot field on small screens (same green, lower alpha).
+      bctx.fillStyle = `rgba(116,255,176,${mobile ? 0.11 : 0.24})`
       for (let y = 0; y < rows; y++) {
         for (let x = 0; x < cols; x++) {
           bctx.fillText('·', x * CELL + CELL / 2, y * CELL + CELL / 2)
@@ -80,7 +82,13 @@ export function AsciiGridField() {
     }
 
     const buildMotes = () => {
-      const count = Math.min(mobile ? 14 : 28, Math.floor((w * h) / 34000))
+      // Ambient motes are decorative: only render them for hover-capable
+      // devices, and at most 4 on small screens.
+      if (!hoverCapable) {
+        motes = []
+        return
+      }
+      const count = Math.min(mobile ? 4 : 28, Math.floor((w * h) / 34000))
       motes = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -234,8 +242,10 @@ export function AsciiGridField() {
     io.observe(canvas)
 
     window.addEventListener('resize', resize)
-    window.addEventListener('pointermove', onMove, { passive: true })
-    window.addEventListener('pointerleave', onLeave)
+    if (hoverCapable) {
+      window.addEventListener('pointermove', onMove, { passive: true })
+      window.addEventListener('pointerleave', onLeave)
+    }
     document.addEventListener('visibilitychange', onVisibility)
 
     // Fonts may arrive after the first paint; rebuild the dot atlas then.
@@ -247,8 +257,10 @@ export function AsciiGridField() {
       cancelAnimationFrame(raf)
       io.disconnect()
       window.removeEventListener('resize', resize)
-      window.removeEventListener('pointermove', onMove)
-      window.removeEventListener('pointerleave', onLeave)
+      if (hoverCapable) {
+        window.removeEventListener('pointermove', onMove)
+        window.removeEventListener('pointerleave', onLeave)
+      }
       document.removeEventListener('visibilitychange', onVisibility)
     }
   }, [reduced])

@@ -25,7 +25,7 @@
   --color-cyan: #c084fc;
   --color-pink: #2dd4bf;
 
-  --color-mist: #8d8ba6;
+  --color-mist: #b9b7cb;
   --color-chalk: #eceaf5;
 
   --animate-marquee: marquee 42s linear infinite;
@@ -676,7 +676,7 @@
     transparent 70%
   );
   transform: translateX(-130%);
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 .shine:hover::after {
@@ -886,6 +886,7 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;

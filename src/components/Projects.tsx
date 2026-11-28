@@ -1,14 +1,14 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { projects } from '@/data/site'
 import type { Project } from '@/data/site'
-import { useMediaQuery } from '@/hooks/useMediaQuery'
+import { useMediaQuery, usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 import { Section } from './ui/Section'
 import { Reveal } from './ui/Reveal'
 import { TiltCard } from './ui/TiltCard'
 import { Button } from './ui/Button'
 import { ShowMore } from './ui/ShowMore'
-import { ArrowUpRightIcon, ExternalLinkIcon, GithubIcon } from './ui/icons'
+import { ArrowUpRightIcon, CloseIcon, ExternalLinkIcon, GithubIcon } from './ui/icons'
 
 const FILTERS = ['All', 'AI / ML', 'Computer Vision', 'Full-Stack', 'Blockchain', 'DevTools'] as const
 const INITIAL_VISIBLE = 6
@@ -76,7 +76,7 @@ export function Projects() {
             initial={{ opacity: 0, y: 26, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, scale: 0.94 }}
-            transition={{ delay: i * 0.05, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ delay: Math.min(i, 5) * 0.05, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
             <ProjectCard project={p} onOpen={() => setOpen(p)} />
           </motion.div>
@@ -100,14 +100,26 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
   return (
     <TiltCard max={7} className="h-full">
       <article
+        role="button"
+        tabIndex={0}
         onClick={onOpen}
+        onKeyDown={(e) => {
+          // Let the nested external links own their own keyboard activation.
+          if (e.target !== e.currentTarget) return
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            onOpen()
+          }
+        }}
+        aria-label={`Read case study: ${project.title}`}
+        data-project-card={project.slug}
         data-cursor="VIEW"
-        className="glass card-hover shine group relative flex h-full flex-col overflow-hidden rounded-2xl active:scale-[0.99]"
+        className="glass card-hover shine group relative flex h-full flex-col overflow-hidden rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 active:scale-[0.99]"
       >
         {/* ASCII corner frame — fades in with the pointer */}
         <div
           aria-hidden
-          className="ascii pointer-events-none absolute inset-2.5 z-20 font-mono text-[10px] leading-none opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          className="ascii pointer-events-none absolute inset-2.5 z-20 font-mono text-[10px] leading-none opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
         >
           <span className="absolute left-0 top-0">┌</span>
           <span className="absolute right-0 top-0">┐</span>
@@ -116,7 +128,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
         </div>
         {/* Gradient wash */}
         <div
-          className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${project.accent} opacity-0 transition-opacity duration-500 group-hover:opacity-100`}
+          className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${project.accent} opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100`}
         />
 
         {/* Top strip */}
@@ -222,42 +234,114 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
 }
 
 function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const openerRef = useRef<HTMLElement | null>(null)
+  const onCloseRef = useRef(onClose)
+  const closedRef = useRef(false)
+  const reduced = usePrefersReducedMotion()
+
+  // The parent passes a fresh callback each render; keep the dialog effect stable.
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-    }
-    document.addEventListener('keydown', onKey)
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = ''
-    }
+    onCloseRef.current = onClose
   }, [onClose])
+
+  const restoreFocus = () => {
+    const opener = openerRef.current
+    if (opener && document.contains(opener)) opener.focus?.()
+    else document.body.focus?.()
+  }
+
+  // The dialog can stay mounted through an exit animation, so hand focus back
+  // as soon as a close is requested, not on unmount.
+  const close = () => {
+    if (closedRef.current) return
+    closedRef.current = true
+    onCloseRef.current()
+    restoreFocus()
+  }
+
+  useEffect(() => {
+    closedRef.current = false
+
+    const card = document.querySelector<HTMLElement>(`[data-project-card="${project.slug}"]`)
+    const active = document.activeElement as HTMLElement | null
+    openerRef.current =
+      card ?? (active && active !== document.body && document.contains(active) ? active : null)
+
+    const onKey = (e: KeyboardEvent) => {
+      // The command palette renders above this dialog and owns the keys.
+      if (closedRef.current || document.querySelector('[data-dialog="command-palette"]')) return
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        close()
+        return
+      }
+      if (e.key !== 'Tab' || !dialogRef.current) return
+      const dialog = dialogRef.current
+      const focusable = Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => el.getClientRects().length > 0)
+      if (!focusable.length) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      const current = document.activeElement as HTMLElement | null
+      if (!current || !dialog.contains(current)) {
+        e.preventDefault()
+        first.focus()
+      } else if (e.shiftKey && current === first) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && current === last) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
+
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    document.addEventListener('keydown', onKey)
+    const frame = requestAnimationFrame(() => closeRef.current?.focus())
+    return () => {
+      cancelAnimationFrame(frame)
+      document.body.style.overflow = previous
+      document.removeEventListener('keydown', onKey)
+      closedRef.current = true
+      restoreFocus()
+    }
+  }, [project.slug])
 
   return (
     <motion.div
+      ref={dialogRef}
       className="fixed inset-0 z-[130] flex items-start justify-center overflow-y-auto p-4 sm:p-8"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      onClick={onClose}
+      onClick={close}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="project-modal-title"
+      data-dialog="project"
     >
       <div className="absolute inset-0 bg-void/85 backdrop-blur-md" />
 
       <motion.div
         className="glass-strong relative z-10 my-auto w-full max-w-3xl overflow-hidden rounded-2xl"
-        initial={{ opacity: 0, y: 40, scale: 0.95 }}
+        initial={{ opacity: 0, y: reduced ? 0 : 40, scale: reduced ? 1 : 0.95 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 20, scale: 0.97 }}
-        transition={{ type: 'spring', stiffness: 260, damping: 26 }}
+        exit={{ opacity: 0, y: reduced ? 0 : 20, scale: reduced ? 1 : 0.97 }}
+        transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 260, damping: 26 }}
         onClick={(e) => e.stopPropagation()}
       >
         <div
           className={`pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-br ${project.accent} opacity-60 blur-2xl`}
         />
 
-        <div className="relative flex items-start gap-4 border-b border-white/8 p-6">
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-white/10 bg-void/50 text-2xl">
+        <div className="relative flex items-start gap-3 border-b border-white/8 p-4 pr-14 sm:gap-4 sm:p-6 sm:pr-6">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-void/50 text-xl sm:h-12 sm:w-12 sm:text-2xl">
             {project.ascii}
           </span>
           <div className="min-w-0 flex-1">
@@ -268,21 +352,26 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
               <span className="h-1 w-1 rounded-full bg-mist/40" />
               <span className="font-mono text-[10px] text-mist/60">{project.year}</span>
             </div>
-            <h3 className="mt-1 font-display text-xl font-bold tracking-tight text-chalk sm:text-2xl">
+            <h3
+              id="project-modal-title"
+              className="mt-1 font-display text-base font-bold leading-snug tracking-tight text-chalk sm:text-2xl"
+            >
               {project.title}
             </h3>
             <p className="mt-1 font-mono text-[11px] text-cyan-200/70">{project.tagline}</p>
           </div>
           <button
-            onClick={onClose}
-            aria-label="Close"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/10 text-mist transition-colors hover:bg-white/10 hover:text-chalk"
+            ref={closeRef}
+            type="button"
+            onClick={close}
+            aria-label="Close case study"
+            className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-xl border border-white/10 text-mist transition-colors hover:bg-white/10 hover:text-chalk focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 sm:right-5 sm:top-5 sm:h-11 sm:w-11"
           >
             ✕
           </button>
         </div>
 
-        <div className="relative space-y-6 p-6">
+        <div className="relative space-y-6 p-4 pb-20 sm:p-6 sm:pb-6">
           {project.metrics && (
             <div className="grid grid-cols-3 gap-3">
               {project.metrics.map((m) => (
@@ -342,6 +431,19 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           </div>
         </div>
       </motion.div>
+
+      {/* Long case studies scroll on phones — keep a thumb-reachable exit. */}
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation()
+          close()
+        }}
+        aria-label="Close case study"
+        className="fixed bottom-5 right-5 z-[140] grid h-12 w-12 place-items-center rounded-full border border-white/20 bg-void/85 text-chalk shadow-lg backdrop-blur-md transition-colors hover:border-cyan-400/50 hover:text-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 sm:hidden"
+      >
+        <CloseIcon className="h-5 w-5" />
+      </button>
     </motion.div>
   )
 }

@@ -56,7 +56,8 @@ const SOCIALS = [
 
 export function Contact() {
   const [status, setStatus] = useState<Status>('idle')
-  const [copied, setCopied] = useState(false)
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'mailto'>('idle')
+  const copied = copyStatus === 'copied'
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [errors, setErrors] = useState<Record<string, string>>({})
   const formRef = useRef<HTMLFormElement>(null)
@@ -66,6 +67,12 @@ export function Contact() {
     const t = setTimeout(() => setStatus('idle'), 6000)
     return () => clearTimeout(t)
   }, [status])
+
+  useEffect(() => {
+    if (copyStatus === 'idle') return
+    const t = setTimeout(() => setCopyStatus('idle'), 2200)
+    return () => clearTimeout(t)
+  }, [copyStatus])
 
   const validate = () => {
     const e: Record<string, string> = {}
@@ -93,12 +100,19 @@ export function Contact() {
   }
 
   const copyEmail = async () => {
+    const fallback = () => {
+      window.location.href = profile.links.email
+      setCopyStatus('mailto')
+    }
+    if (!navigator.clipboard?.writeText) {
+      fallback()
+      return
+    }
     try {
       await navigator.clipboard.writeText(profile.email)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2200)
+      setCopyStatus('copied')
     } catch {
-      /* clipboard unavailable */
+      fallback()
     }
   }
 
@@ -128,7 +142,9 @@ export function Contact() {
                 Direct line
               </p>
               <button
+                type="button"
                 onClick={copyEmail}
+                aria-label={`Copy email address ${profile.email}, or open your mail app`}
                 className="group mt-1 flex min-h-11 w-full items-center gap-3 text-left"
               >
                 <span className="min-w-0 break-words font-display text-lg font-bold tracking-tight text-chalk transition-colors group-hover:text-cyan-300 sm:text-xl">
@@ -139,17 +155,25 @@ export function Contact() {
                 </span>
               </button>
               <AnimatePresence>
-                {copied && (
+                {copyStatus !== 'idle' && (
                   <motion.p
                     initial={{ opacity: 0, y: -6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
                     className="mt-2 font-mono text-[10px] text-lime-300"
                   >
-                    ✓ Copied to clipboard
+                    {copied ? '✓ Copied to clipboard' : '↗ Clipboard unavailable — opening mail app'}
                   </motion.p>
                 )}
               </AnimatePresence>
+              {/* Mirror Section.tsx: announce both outcomes to screen readers. */}
+              <span className="sr-only" aria-live="polite">
+                {copied
+                  ? `Email address ${profile.email} copied to clipboard`
+                  : copyStatus === 'mailto'
+                    ? 'Clipboard unavailable — opening your mail app'
+                    : ''}
+              </span>
             </div>
 
             <div className="glass card-hover rounded-2xl p-6">

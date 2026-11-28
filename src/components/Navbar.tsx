@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { navLinks, profile } from '@/data/site'
 import { useScrollSpy } from '@/hooks/useAnimation'
@@ -11,11 +11,17 @@ const ids = navLinks.map((l) => l.id)
 export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const drawerRef = useRef<HTMLElement>(null)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
   const active = useScrollSpy(ids)
   const { scrollYProgress } = useScroll()
-  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 26, mass: 0.3 })
   const reduced = usePrefersReducedMotion()
-  const runnerX = useTransform(progress, (v) => `${Math.min(100, Math.max(0, v * 100))}%`)
+  const springProgress = useSpring(scrollYProgress, { stiffness: 320, damping: 38, mass: 0.5 })
+  const progress = reduced ? scrollYProgress : springProgress
+  // One clamped value drives both the rail and the glyph so they land together,
+  // even if the spring overshoots at either end.
+  const clampedProgress = useTransform(progress, (v) => Math.min(1, Math.max(0, v)))
+  const runnerX = useTransform(clampedProgress, (v) => `${v * 100}%`)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -31,8 +37,59 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
     }
   }, [open])
 
-  const go = (id: string) => {
+  // The drawer behaves as a modal: Escape closes, Tab stays inside, and focus
+  // returns to the menu button when it goes away.
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (document.querySelector('[data-dialog="command-palette"]')) return
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        closeDrawer()
+        return
+      }
+      if (e.key !== 'Tab' || !drawerRef.current) return
+      const panel = drawerRef.current
+      const focusable = Array.from(
+        panel.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => el.getClientRects().length > 0)
+      if (!focusable.length) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      const current = document.activeElement as HTMLElement | null
+      if (!current || !panel.contains(current)) {
+        e.preventDefault()
+        first.focus()
+      } else if (e.shiftKey && current === first) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && current === last) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    const frame = requestAnimationFrame(() => {
+      drawerRef.current?.querySelector<HTMLElement>('button:not([disabled])')?.focus()
+    })
+    return () => {
+      cancelAnimationFrame(frame)
+      document.removeEventListener('keydown', onKey)
+      const button = menuButtonRef.current
+      if (button && button.getClientRects().length > 0) button.focus()
+    }
+  }, [open])
+
+  const closeDrawer = () => {
     setOpen(false)
+    const button = menuButtonRef.current
+    if (button && button.getClientRects().length > 0) button.focus()
+  }
+
+  const go = (id: string) => {
+    closeDrawer()
     const el = document.getElementById(id)
     if (el) {
       const top = el.getBoundingClientRect().top + window.scrollY - 72
@@ -45,7 +102,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
       {/* Scroll progress */}
       <motion.div
         className="fixed left-0 top-0 z-[120] h-[2px] w-full origin-left bg-gradient-to-r from-purple-400 via-teal-400 to-violet-500"
-        style={{ scaleX: progress }}
+        style={{ scaleX: clampedProgress }}
       />
       {/* A single glyph rides the progress rail — visible on every viewport. */}
       {!reduced && (
@@ -149,6 +206,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
 
             <button
               id="nav-menu-button"
+              ref={menuButtonRef}
               onClick={() => setOpen((v) => !v)}
               aria-label={open ? 'Close menu' : 'Open menu'}
               aria-expanded={open}
@@ -169,21 +227,28 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={() => setOpen(false)}
+              onClick={closeDrawer}
             />
             <motion.nav
+              ref={drawerRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Navigation menu"
               className="fixed right-0 top-0 z-[108] flex h-full w-[min(20rem,86vw)] flex-col border-l border-white/10 bg-abyss/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-2xl lg:hidden"
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
-              transition={{ type: 'spring', stiffness: 300, damping: 32 }}
+              transition={
+                reduced ? { duration: 0 } : { type: 'spring', stiffness: 300, damping: 32 }
+              }
             >
               <div className="flex items-center justify-between border-b border-white/8 px-6 py-5">
                 <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-mist">
                   Navigation
                 </span>
                 <button
-                  onClick={() => setOpen(false)}
+                  type="button"
+                  onClick={closeDrawer}
                   aria-label="Close menu"
                   className="grid h-11 w-11 place-items-center rounded-lg border border-white/10 text-mist"
                 >
@@ -195,9 +260,13 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
                 {navLinks.map((link, i) => (
                   <motion.li
                     key={link.id}
-                    initial={{ opacity: 0, x: 40 }}
+                    initial={{ opacity: 0, x: reduced ? 0 : 40 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.06 + i * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                    transition={
+                      reduced
+                        ? { duration: 0 }
+                        : { delay: 0.06 + i * 0.05, ease: [0.22, 1, 0.36, 1] }
+                    }
                   >
                     <button
                       onClick={() => go(link.id)}
@@ -222,7 +291,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
               <div className="border-t border-white/8 p-6">
                 <button
                   onClick={() => {
-                    setOpen(false)
+                    closeDrawer()
                     onOpenPalette()
                   }}
                   className="mb-5 flex min-h-11 w-full items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 font-mono text-[11px] uppercase tracking-[0.14em] text-mist transition-colors hover:border-teal-400/40 hover:text-teal-300"

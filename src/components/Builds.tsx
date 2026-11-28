@@ -82,7 +82,7 @@ function BuildCard({ build }: { build: Build }) {
         {/* ASCII corner frame, only while hovered */}
         <div
           aria-hidden
-          className="ascii pointer-events-none absolute inset-2.5 z-20 font-mono text-[10px] leading-none opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          className="ascii pointer-events-none absolute inset-2.5 z-20 font-mono text-[10px] leading-none opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         >
           <span className="absolute left-0 top-0">┌</span>
           <span className="absolute right-0 top-0">┐</span>
@@ -91,7 +91,7 @@ function BuildCard({ build }: { build: Build }) {
         </div>
 
         <div
-          className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${build.accent} opacity-0 transition-opacity duration-500 group-hover:opacity-100`}
+          className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${build.accent} opacity-0 transition-opacity duration-300 group-hover:opacity-100`}
         />
 
         <div className="relative flex items-start justify-between gap-3">
