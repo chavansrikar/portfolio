@@ -31,7 +31,7 @@ export function Projects() {
       eyebrow="Selected work"
       title={
         <>
-          Things I&apos;ve <span className="text-gradient-static">built and shipped</span>.
+          Things I&apos;ve <span className="text-[#0b7a3e]">built and shipped</span>.
         </>
       }
       description="Ten of 21 public repos, with the ones that taught me the most up front."
@@ -47,19 +47,19 @@ export function Projects() {
                 setShowAll(false)
               }}
               aria-pressed={filter === f}
-              className={`relative inline-flex min-h-10 shrink-0 items-center justify-center rounded-full px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors duration-300 ${
-                filter === f ? 'text-void' : 'text-mist hover:text-chalk'
+              className={`relative inline-flex min-h-10 shrink-0 items-center justify-center rounded-full px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a3e] ${
+                filter === f ? 'text-white' : 'text-mist hover:text-chalk'
               }`}
             >
               {filter === f && (
                 <motion.span
                   layoutId="proj-pill"
-                  className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-300 to-indigo-400"
+                  className="absolute inset-0 rounded-full bg-[#0b7a3e]"
                   transition={{ type: 'spring', stiffness: 350, damping: 32 }}
                 />
               )}
               {filter !== f && (
-                <span className="absolute inset-0 rounded-full border border-white/10 bg-white/[0.03]" />
+                <span className="absolute inset-0 rounded-full border border-black/10 bg-white" />
               )}
               <span className="relative z-10">{f}</span>
             </button>
@@ -114,9 +114,9 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
         aria-label={`Read case study: ${project.title}`}
         data-project-card={project.slug}
         data-cursor="VIEW"
-        className="glass card-hover group relative flex h-full flex-col overflow-hidden rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 active:scale-[0.99]"
+        className="glass card-hover group relative flex h-full flex-col overflow-hidden rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a3e] active:scale-[0.99]"
       >
-        {/* Animated ASCII corner frame — same phosphor-green ink as the rest. */}
+        {/* Animated ASCII corner frame — dark-green ink on the white card. */}
         <div
           aria-hidden
           className="ascii pointer-events-none absolute inset-2.5 z-20 font-mono text-[10px] leading-none opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
@@ -130,17 +130,17 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
         <div className="relative flex flex-1 flex-col gap-4 p-5 sm:p-6">
           {/* Icon → category / year */}
           <div className="flex items-center gap-3">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/10 bg-void/50 text-xl backdrop-blur-sm transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-black/10 bg-white text-xl transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
               {project.ascii}
             </span>
             <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1">
-              <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-cyan-400/80">
+              <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#0b7a3e]">
                 {project.category}
               </span>
               <span className="h-1 w-1 rounded-full bg-mist/40" />
-              <span className="font-mono text-[9px] text-mist/60">{project.year}</span>
+              <span className="font-mono text-[9px] text-mist/70">{project.year}</span>
             </div>
-            <ArrowUpRightIcon className="h-4 w-4 shrink-0 text-mist/50 transition-all duration-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-cyan-300" />
+            <ArrowUpRightIcon className="h-4 w-4 shrink-0 text-mist/60 transition-all duration-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0b7a3e]" />
           </div>
 
           {/* Title → tagline */}
@@ -148,23 +148,23 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
             <h3 className="break-words font-display text-base font-bold leading-snug tracking-tight text-chalk sm:text-lg">
               {project.title}
             </h3>
-            <p className="mt-1.5 font-mono text-[11px] leading-relaxed text-cyan-200/80">
+            <p className="mt-1.5 font-mono text-[11px] leading-relaxed text-[#0b7a3e]">
               {project.tagline}
             </p>
           </div>
 
           {/* Full description — never clamped, so mobile never cuts a sentence. */}
-          <p className="text-[13px] leading-relaxed text-mist/90">{project.description}</p>
+          <p className="text-[13px] leading-relaxed text-mist">{project.description}</p>
 
           {/* Metrics */}
           {project.metrics && (
-            <div className="grid grid-cols-3 gap-2 rounded-xl border border-white/8 bg-void/40 p-3">
+            <div className="grid grid-cols-3 gap-2 rounded-xl border border-black/10 bg-abyss/60 p-3">
               {project.metrics.map((m) => (
                 <div key={m.label} className="text-center">
-                  <div className="font-display text-[13px] font-bold text-gradient-static">
+                  <div className="font-display text-[13px] font-bold text-[#0b7a3e]">
                     {m.value}
                   </div>
-                  <div className="mt-0.5 font-mono text-[8px] uppercase leading-tight tracking-[0.1em] text-mist/70">
+                  <div className="mt-0.5 font-mono text-[8px] uppercase leading-tight tracking-[0.1em] text-mist/80">
                     {m.label}
                   </div>
                 </div>
@@ -177,13 +177,13 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
             {project.stack.slice(0, 5).map((s) => (
               <span
                 key={s}
-                className="rounded-md border border-white/8 bg-white/[0.04] px-2 py-0.5 font-mono text-[9px] text-mist/85 transition-colors duration-300 group-hover:border-cyan-400/25 group-hover:text-chalk/90"
+                className="rounded-md border border-black/10 bg-black/[0.03] px-2 py-0.5 font-mono text-[9px] text-mist transition-colors duration-300 group-hover:border-[#0b7a3e]/30 group-hover:text-chalk"
               >
                 {s}
               </span>
             ))}
             {project.stack.length > 5 && (
-              <span className="rounded-md border border-white/8 px-2 py-0.5 font-mono text-[9px] text-mist/50">
+              <span className="rounded-md border border-black/10 px-2 py-0.5 font-mono text-[9px] text-mist/70">
                 +{project.stack.length - 5}
               </span>
             )}
@@ -191,8 +191,8 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
         </div>
 
         {/* Actions */}
-        <div className="relative mt-auto flex items-center justify-between gap-3 border-t border-white/8 px-5 py-3.5 sm:px-6">
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-mist/60 transition-colors duration-300 group-hover:text-cyan-300/90">
+        <div className="relative mt-auto flex items-center justify-between gap-3 border-t border-black/10 px-5 py-3.5 sm:px-6">
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-mist/80 transition-colors duration-300 group-hover:text-[#0b7a3e]">
             Read case study
           </span>
           <div className="flex items-center gap-2">
@@ -203,7 +203,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
                 rel="noreferrer noopener"
                 onClick={(e) => e.stopPropagation()}
                 aria-label={`Open live demo of ${project.title}`}
-                className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 text-mist transition-all duration-300 hover:border-lime-400/40 hover:text-lime-300"
+                className="grid h-10 w-10 place-items-center rounded-lg border border-black/10 text-mist transition-all duration-300 hover:border-[#0b7a3e]/45 hover:bg-[#0b7a3e]/[0.06] hover:text-[#0b7a3e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a3e]"
               >
                 <ExternalLinkIcon className="h-3.5 w-3.5" />
               </a>
@@ -215,7 +215,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
                 rel="noreferrer noopener"
                 onClick={(e) => e.stopPropagation()}
                 aria-label={`Open GitHub repo for ${project.title}`}
-                className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 text-mist transition-all duration-300 hover:border-cyan-400/40 hover:text-cyan-300"
+                className="grid h-10 w-10 place-items-center rounded-lg border border-black/10 text-mist transition-all duration-300 hover:border-[#0b7a3e]/45 hover:bg-[#0b7a3e]/[0.06] hover:text-[#0b7a3e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a3e]"
               >
                 <GithubIcon className="h-3.5 w-3.5" />
               </a>
@@ -320,7 +320,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
       aria-labelledby="project-modal-title"
       data-dialog="project"
     >
-      <div className="absolute inset-0 bg-void/85 backdrop-blur-md" />
+      <div className="absolute inset-0 bg-black/40 backdrop-blur-md" />
 
       <motion.div
         className="glass-strong relative z-10 my-auto w-full max-w-3xl overflow-hidden rounded-2xl"
@@ -331,20 +331,20 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         onClick={(e) => e.stopPropagation()}
       >
         <div
-          className={`pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-br ${project.accent} opacity-60 blur-2xl`}
+          className={`pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-br ${project.accent} opacity-40 blur-2xl`}
         />
 
-        <div className="relative flex items-start gap-3 border-b border-white/8 p-4 pr-14 sm:gap-4 sm:p-6 sm:pr-6">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-void/50 text-xl sm:h-12 sm:w-12 sm:text-2xl">
+        <div className="relative flex items-start gap-3 border-b border-black/10 p-4 pr-14 sm:gap-4 sm:p-6 sm:pr-6">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-black/10 bg-white text-xl sm:h-12 sm:w-12 sm:text-2xl">
             {project.ascii}
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-400/80">
+              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#0b7a3e]">
                 {project.category}
               </span>
               <span className="h-1 w-1 rounded-full bg-mist/40" />
-              <span className="font-mono text-[10px] text-mist/60">{project.year}</span>
+              <span className="font-mono text-[10px] text-mist/70">{project.year}</span>
             </div>
             <h3
               id="project-modal-title"
@@ -352,14 +352,14 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             >
               {project.title}
             </h3>
-            <p className="mt-1 font-mono text-[11px] text-cyan-200/70">{project.tagline}</p>
+            <p className="mt-1 font-mono text-[11px] text-[#0b7a3e]">{project.tagline}</p>
           </div>
           <button
             ref={closeRef}
             type="button"
             onClick={close}
             aria-label="Close case study"
-            className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-xl border border-white/10 text-mist transition-colors hover:bg-white/10 hover:text-chalk focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 sm:right-5 sm:top-5 sm:h-11 sm:w-11"
+            className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-xl border border-black/10 text-mist transition-colors hover:bg-black/[0.05] hover:text-[#0b7a3e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a3e] sm:right-5 sm:top-5 sm:h-11 sm:w-11"
           >
             ✕
           </button>
@@ -371,12 +371,12 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
               {project.metrics.map((m) => (
                 <div
                   key={m.label}
-                  className="rounded-xl border border-white/8 bg-white/[0.03] p-3 text-center"
+                  className="rounded-xl border border-black/10 bg-black/[0.03] p-3 text-center"
                 >
-                  <div className="font-display text-lg font-bold text-gradient-static">
+                  <div className="font-display text-lg font-bold text-[#0b7a3e]">
                     {m.value}
                   </div>
-                  <div className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-mist/70">
+                  <div className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-mist/80">
                     {m.label}
                   </div>
                 </div>
@@ -384,9 +384,9 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             </div>
           )}
 
-          <Block label="The problem" body={project.problem} accent="text-rose-300/80" />
-          <Block label="What I built" body={project.built} accent="text-cyan-300/80" />
-          <Block label="Why it matters" body={project.why} accent="text-lime-300/80" />
+          <Block label="The problem" body={project.problem} accent="text-[#0b7a3e]" />
+          <Block label="What I built" body={project.built} accent="text-[#096634]" />
+          <Block label="Why it matters" body={project.why} accent="text-[#07512a]" />
 
           <div>
             <h4 className="mb-2.5 font-mono text-[10px] uppercase tracking-[0.24em] text-mist">
@@ -396,7 +396,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
               {project.stack.map((s) => (
                 <span
                   key={s}
-                  className="rounded-lg border border-cyan-400/20 bg-cyan-400/[0.06] px-2.5 py-1 font-mono text-[11px] text-cyan-200/90"
+                  className="rounded-lg border border-[#0b7a3e]/25 bg-[#0b7a3e]/[0.06] px-2.5 py-1 font-mono text-[11px] text-[#0b7a3e]"
                 >
                   {s}
                 </span>
@@ -434,7 +434,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           close()
         }}
         aria-label="Close case study"
-        className="fixed bottom-5 right-5 z-[140] grid h-12 w-12 place-items-center rounded-full border border-white/20 bg-void/85 text-chalk shadow-lg backdrop-blur-md transition-colors hover:border-cyan-400/50 hover:text-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 sm:hidden"
+        className="fixed bottom-5 right-5 z-[140] grid h-12 w-12 place-items-center rounded-full border border-black/10 bg-white text-chalk shadow-lg transition-colors hover:border-[#0b7a3e]/45 hover:text-[#0b7a3e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a3e] sm:hidden"
       >
         <CloseIcon className="h-5 w-5" />
       </button>

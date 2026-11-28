@@ -10,9 +10,9 @@ type Props = {
 }
 
 const GLOW_ON =
-  '0 0 0 1px rgba(116,255,176,0.4), 0 0 60px -14px rgba(116,255,176,0.5)'
+  '0 0 0 1px rgba(11,122,62,0.4), 0 0 60px -14px rgba(16,150,78,0.5)'
 const GLOW_OFF =
-  '0 0 0 1px rgba(255,255,255,0.06), 0 0 0px -14px rgba(0,0,0,0)'
+  '0 0 0 1px rgba(11,122,62,0.06), 0 0 0px -14px rgba(0,0,0,0)'
 
 /**
  * A framed ASCII art panel that reacts to hover:
@@ -99,7 +99,7 @@ export function AsciiHoverPanel({ art, className = '', label }: Props) {
       ref={ref}
       {...touch.handlers}
       data-cursor="none"
-      className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-void/60 ${className}`}
+      className={`group relative overflow-hidden rounded-2xl border border-[#0b7a3e]/15 bg-white/80 shadow-sm ${className}`}
     >
       {/* Corner frame */}
       <div className="pointer-events-none absolute inset-3 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
@@ -109,7 +109,7 @@ export function AsciiHoverPanel({ art, className = '', label }: Props) {
           'left-0 bottom-0 border-l border-b',
           'right-0 bottom-0 border-r border-b',
         ].map((c) => (
-          <span key={c} className={`absolute h-4 w-4 border-[#74ffb0]/70 ${c}`} />
+          <span key={c} className={`absolute h-4 w-4 border-[#0b7a3e]/70 ${c}`} />
         ))}
       </div>
 
@@ -118,22 +118,22 @@ export function AsciiHoverPanel({ art, className = '', label }: Props) {
         className="pointer-events-none absolute inset-x-0 h-20 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         style={{
           background:
-            'linear-gradient(180deg, transparent, rgba(116,255,176,0.09), transparent)',
+            'linear-gradient(180deg, transparent, rgba(16,150,78,0.09), transparent)',
           animation: 'scan 3.4s linear infinite',
         }}
       />
 
       <pre
-        className="ascii relative overflow-x-auto px-5 py-6 text-[8px] leading-[1.15] text-purple-300/80 transition-all duration-500 group-hover:text-purple-200 sm:text-[10px]"
+        className="ascii relative overflow-x-auto px-5 py-6 text-[8px] leading-[1.15] text-[#0b7a3e]/90 transition-all duration-500 group-hover:text-[#0b7a3e] sm:text-[10px]"
         style={{
-          textShadow: hovered ? '0 0 14px rgba(116,255,176,0.55)' : 'none',
+          textShadow: hovered ? '0 0 14px rgba(16,150,78,0.55)' : 'none',
         }}
       >
         {display}
       </pre>
 
       {label && (
-        <div className="absolute bottom-3 right-4 font-mono text-[9px] uppercase tracking-[0.2em] text-mist/45 transition-colors duration-500 group-hover:text-purple-300/80">
+        <div className="absolute bottom-3 right-4 font-mono text-[9px] uppercase tracking-[0.2em] text-slate-500 transition-colors duration-500 group-hover:text-[#0b7a3e]">
           {label}
         </div>
       )}

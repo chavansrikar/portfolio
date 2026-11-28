@@ -17,7 +17,6 @@ async function open(page: Page, width: number, height = 900) {
 test('has no horizontal overflow at phone, tablet and desktop widths', async ({ page }) => {
   for (const width of [320, 390, 768, 1024, 1440]) {
     await open(page, width)
-    await expect(page.getByTestId('wallpaper')).toBeAttached()
     const layout = await page.evaluate(() => {
       const row = document.querySelector<HTMLElement>('#home .ascii.flex')
       const wrap = row?.parentElement
@@ -39,10 +38,9 @@ test('has no horizontal overflow at phone, tablet and desktop widths', async ({ 
 })
 
 test('every ASCII glyph uses one monochrome green ink', async ({ page }) => {
-  // The ambient wallpaper is mounted at both widths; the ink must stay uniform.
+  // The ink must stay a single dark green at both widths.
   for (const width of [320, 1440]) {
     await open(page, width)
-    await expect(page.getByTestId('wallpaper')).toBeAttached()
     const inks = await page.evaluate(() =>
       [...document.querySelectorAll<HTMLElement>('.ascii')]
         .filter((el) => el.textContent?.trim())
@@ -50,9 +48,30 @@ test('every ASCII glyph uses one monochrome green ink', async ({ page }) => {
     )
     expect(inks.length, `glyph count at ${width}px`).toBeGreaterThan(20)
     expect(new Set(inks), `monochrome ink at ${width}px`).toEqual(
-      new Set(['rgb(116, 255, 176)'])
+      new Set(['rgb(11, 122, 62)'])
     )
   }
+})
+
+test('page has a white/light background and dark body text', async ({ page }) => {
+  await open(page, 1440)
+  const theme = await page.evaluate(() => {
+    const channels = (value: string) =>
+      (value.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number)
+    const body = getComputedStyle(document.body)
+    const root = getComputedStyle(document.documentElement)
+    const transparent = /^(transparent|rgba\(0, 0, 0, 0\))$/
+    return {
+      bg: channels(
+        transparent.test(body.backgroundColor) ? root.backgroundColor : body.backgroundColor
+      ),
+      text: channels(body.color),
+    }
+  })
+  expect(theme.bg.length).toBe(3)
+  expect(theme.text.length).toBe(3)
+  for (const channel of theme.bg) expect(channel).toBeGreaterThanOrEqual(245)
+  for (const channel of theme.text) expect(channel).toBeLessThanOrEqual(80)
 })
 
 test('mobile show-more controls reveal the full lists', async ({ page }) => {
@@ -156,86 +175,8 @@ test('the mobile drawer can open quick jump', async ({ page }) => {
   await expect(page.getByRole('dialog', { name: 'Command palette' })).toBeVisible()
 })
 
-test('ambient wallpaper is fixed, inert and behind page content', async ({ page }) => {
+test('hero CTA still scrolls to builds', async ({ page }) => {
   await open(page, 1440)
-  const wallpaper = page.getByTestId('wallpaper')
-  await expect(wallpaper).toBeAttached()
-
-  const box = await wallpaper.evaluate((el) => {
-    const s = getComputedStyle(el)
-    const r = el.getBoundingClientRect()
-    return {
-      position: s.position,
-      pointerEvents: s.pointerEvents,
-      ariaHidden: el.getAttribute('aria-hidden'),
-      top: r.top,
-      left: r.left,
-      right: r.right,
-      bottom: r.bottom,
-      viewportWidth: window.innerWidth,
-      viewportHeight: window.innerHeight,
-    }
-  })
-  expect(box.position).toBe('fixed')
-  expect(box.pointerEvents).toBe('none')
-  expect(box.ariaHidden).toBe('true')
-  // inset-0 semantics: the wallpaper covers the whole viewport (allow a little
-  // slack for a subtle transform used by the drift effect).
-  const slack = box.viewportWidth * 0.01
-  expect(box.top).toBeLessThanOrEqual(slack)
-  expect(box.left).toBeLessThanOrEqual(slack)
-  expect(box.right).toBeGreaterThanOrEqual(box.viewportWidth - slack)
-  expect(box.bottom).toBeGreaterThanOrEqual(box.viewportHeight - slack)
-
-  // A hero button must win the hit test — the wallpaper never intercepts clicks.
-  const cta = page.getByRole('link', { name: /See latest builds/i })
-  await cta.scrollIntoViewIfNeeded()
-  const clickable = await cta.evaluate((el) => {
-    const r = el.getBoundingClientRect()
-    const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
-    return !!hit && el.contains(hit)
-  })
-  expect(clickable, 'hero CTA is on top of the wallpaper').toBe(true)
-})
-
-test('wallpaper drift has no running animation under reduced motion', async ({ page }) => {
-  await open(page, 1440)
-  await expect(page.getByTestId('wallpaper')).toBeAttached()
-
-  const animations = await page.getByTestId('wallpaper').evaluate((root) => {
-    // Check ribbons when present, otherwise fall back to the root element.
-    const nodes = [root, ...root.querySelectorAll<HTMLElement>('*')]
-    return nodes.map((el) => {
-      const s = getComputedStyle(el)
-      return {
-        name: s.animationName,
-        duration: s.animationDuration,
-        iterationCount: s.animationIterationCount,
-        playState: s.animationPlayState,
-        // An implementation may expose its own "drift disabled" flag.
-        disabled: [...el.attributes].some(
-          ({ name, value }) =>
-            name.startsWith('data-') &&
-            /^(true|none|off|disabled|reduced|paused|static)$/i.test(value.trim())
-        ),
-      }
-    })
-  })
-
-  const running = animations.filter(
-    (a) =>
-      !a.disabled &&
-      a.name !== 'none' &&
-      a.playState !== 'paused' &&
-      /infinite/i.test(a.iterationCount) &&
-      parseFloat(a.duration) > 0.05
-  )
-  expect(running, 'no infinite running CSS animation in the wallpaper').toEqual([])
-})
-
-test('hero CTA still scrolls to builds with the wallpaper present', async ({ page }) => {
-  await open(page, 1440)
-  await expect(page.getByTestId('wallpaper')).toBeAttached()
 
   const builds = page.locator('#builds')
   await expect(builds).not.toBeInViewport()

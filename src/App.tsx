@@ -3,7 +3,6 @@ import Lenis from 'lenis'
 import { AnimatePresence, motion } from 'framer-motion'
 
 import { AsciiBoot } from './components/AsciiBoot'
-import { Wallpaper } from './components/Wallpaper'
 import { Cursor } from './components/Cursor'
 import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
@@ -90,8 +89,6 @@ export default function App() {
 
   return (
     <>
-      <Wallpaper />
-
       <AnimatePresence>
         {loading && <AsciiBoot onDone={finishBoot} />}
       </AnimatePresence>

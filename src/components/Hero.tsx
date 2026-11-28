@@ -48,7 +48,7 @@ function Typewriter({ words }: { words: readonly string[] }) {
   }, [text, deleting, index, words, reduced])
 
   return (
-    <span className="text-gradient-static">
+    <span className="text-[color:var(--ascii-ink)]">
       {reduced ? words[0] : text}
       <span className="ascii ml-0.5 inline-block animate-blink">▊</span>
     </span>
@@ -84,13 +84,13 @@ export function Hero({ ready = true }: { ready?: boolean }) {
         <AsciiGridField />
         <motion.div
           style={artStyle}
-          className="absolute -left-32 top-[-10%] h-[34rem] w-[34rem] rounded-full bg-purple-600/20 blur-[130px]"
+          className="absolute -left-32 top-[-10%] h-[34rem] w-[34rem] rounded-full bg-emerald-300/20 blur-[130px]"
         />
         <motion.div
           style={artStyle}
-          className="absolute -right-24 top-[18%] h-[30rem] w-[30rem] rounded-full bg-teal-500/12 blur-[130px]"
+          className="absolute -right-24 top-[18%] h-[30rem] w-[30rem] rounded-full bg-indigo-300/20 blur-[130px]"
         />
-        <div className="absolute bottom-[-12%] left-1/3 h-[26rem] w-[26rem] rounded-full bg-violet-600/16 blur-[130px]" />
+        <div className="absolute bottom-[-12%] left-1/3 h-[26rem] w-[26rem] rounded-full bg-teal-300/20 blur-[130px]" />
         <div className="absolute inset-0 noise opacity-[0.12] mix-blend-overlay" />
 
         {/* Ambient ASCII constellation — desktop only, very low contrast */}
@@ -98,7 +98,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
           aria-hidden
           className="absolute right-[2%] top-[8%] hidden select-none opacity-[0.07] xl:block"
         >
-          <pre className="ascii text-[10px] leading-[1.1] text-purple-300">
+          <pre className="ascii text-[10px] leading-[1.1] text-[color:var(--ascii-ink)]">
             {asciiArt.neural.split('\n').map((line, i) => (
               <span
                 key={i}
@@ -129,19 +129,19 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-purple-400/30 bg-purple-400/[0.07] px-4 py-2"
+            className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-emerald-600/25 bg-emerald-500/[0.06] px-4 py-2"
           >
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-purple-400" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-purple-400" />
+              <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-[color:var(--ascii-ink)]" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[color:var(--ascii-ink)]" />
             </span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-purple-200/90 sm:text-[11px]">
+            <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-mist sm:text-[11px]">
               Available for collaborations
             </span>
           </motion.div>
 
           {/* ASCII name — each letter drops in after the boot screen clears */}
-          <div className="ascii ascii-3d ascii-glitch mb-6 w-full max-w-full min-w-0 text-purple-400">
+          <div className="ascii ascii-3d ascii-glitch mb-6 w-full max-w-full min-w-0 text-[color:var(--ascii-ink)]">
             <AsciiName
               text={profile.name}
               max={13}
@@ -156,13 +156,13 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-2xl text-4xl font-black leading-[1.03] tracking-[-0.035em] sm:text-5xl lg:text-[3.9rem]"
+            className="max-w-2xl text-4xl font-black leading-[1.03] tracking-[-0.035em] text-chalk sm:text-5xl lg:text-[3.9rem]"
           >
             I turn ideas into{' '}
             <span className="relative inline-block">
-              <span className="text-gradient">prototypes</span>
+              <span className="text-[color:var(--ascii-ink)]">prototypes</span>
               <motion.span
-                className="absolute -bottom-1 left-0 h-[3px] rounded-full bg-gradient-to-r from-purple-400 via-teal-400 to-violet-500"
+                className="absolute -bottom-1 left-0 h-[3px] rounded-full bg-gradient-to-r from-[color:var(--ascii-ink)] via-teal-500 to-indigo-500"
                 initial={{ width: 0 }}
                 animate={{ width: '100%' }}
                 transition={{ delay: 1.1, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
@@ -228,7 +228,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.16em] text-mist/80"
           >
             <span className="flex items-center gap-2">
-              <LocationIcon className="h-3.5 w-3.5 text-purple-400/70" />
+              <LocationIcon className="h-3.5 w-3.5 text-emerald-700/70" />
               {profile.location}
             </span>
             <span className="flex items-center gap-2">
@@ -292,9 +292,9 @@ export function Hero({ ready = true }: { ready?: boolean }) {
         <motion.div
           animate={{ y: [0, 7, 0], opacity: [0.9, 0.25, 0.9] }}
           transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          className="h-9 w-[22px] rounded-full border border-white/20 p-1"
+          className="h-9 w-[22px] rounded-full border border-black/15 p-1"
         >
-          <span className="block h-1.5 w-1.5 rounded-full bg-purple-400" />
+          <span className="block h-1.5 w-1.5 rounded-full bg-[color:var(--ascii-ink)]" />
         </motion.div>
       </motion.div>
     </section>
@@ -322,7 +322,7 @@ function FloatTag({
       <motion.div
         animate={{ y: drift }}
         transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-        className="ascii rounded-lg border border-white/10 bg-abyss/85 px-3 py-1.5 text-[10px] text-purple-300/90 shadow-[0_8px_30px_-10px_rgba(0,0,0,0.9)] backdrop-blur-md"
+        className="ascii rounded-lg border border-black/10 bg-white/90 px-3 py-1.5 text-[10px] text-[color:var(--ascii-ink)] shadow-[0_8px_30px_-12px_rgba(15,23,42,0.25)]"
       >
         {text}
       </motion.div>
@@ -340,8 +340,8 @@ function TerminalCard() {
   ]
 
   return (
-    <div className="glass glow-ring scanline relative overflow-hidden rounded-2xl">
-      <div className="flex items-center gap-2 border-b border-white/8 px-4 py-3">
+    <div className="scanline relative overflow-hidden rounded-2xl border border-black/10 bg-white/90 shadow-[0_18px_50px_-24px_rgba(15,23,42,0.35)]">
+      <div className="flex items-center gap-2 border-b border-black/10 px-4 py-3">
         <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
@@ -359,15 +359,15 @@ function TerminalCard() {
             transition={{ delay: 0.85 + i * 0.10, duration: 0.4 }}
             className="flex flex-wrap gap-x-2"
           >
-            <span className="text-purple-400/80">{l.p}</span>
-            <span className="text-teal-300/90">{l.t}</span>
+            <span className="text-[color:var(--ascii-ink)]">{l.p}</span>
+            <span className="text-[color:var(--ascii-ink)]">{l.t}</span>
             <span className="text-mist/40">→</span>
             <span className="text-chalk/85">{l.o}</span>
           </motion.div>
         ))}
         <div className="flex gap-2 pt-1">
-          <span className="text-purple-400">❯</span>
-          <span className="inline-block h-4 w-2 animate-blink bg-purple-300/80" />
+          <span className="text-[color:var(--ascii-ink)]">❯</span>
+          <span className="inline-block h-4 w-2 animate-blink bg-[color:var(--ascii-ink)]" />
         </div>
       </div>
     </div>

@@ -55,7 +55,7 @@ export function About() {
       eyebrow="About"
       title={
         <>
-          The <span className="text-gradient-static">build-fast, harden-later</span>{' '}
+          The <span className="text-[color:var(--ascii-ink)]">build-fast, harden-later</span>{' '}
           engineer.
         </>
       }
@@ -78,7 +78,7 @@ export function About() {
             </div>
 
             {/* Mission — the education arc + the why */}
-            <div className="rounded-xl bg-white/[0.03] p-5">
+            <div className="rounded-xl border border-black/[0.06] bg-black/[0.025] p-5">
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-mist/60">
                 The arc
               </p>
@@ -93,7 +93,7 @@ export function About() {
               </div>
             </div>
 
-            <blockquote className="rounded-r-xl border-l-2 border-[#74ffb0]/40 bg-white/[0.02] px-5 py-4">
+            <blockquote className="rounded-r-xl border-l-2 border-[rgb(var(--ascii-ink-rgb)/0.4)] bg-black/[0.02] px-5 py-4">
               <p className="font-display text-base font-medium leading-relaxed text-chalk sm:text-lg">
                 “For a well-scoped problem where the models, APIs or data already
                 exist, I can take it from concept to a clickable, working prototype
@@ -108,9 +108,9 @@ export function About() {
                 const Icon = ICONS[area.icon as keyof typeof ICONS]
                 return (
                   <RevealItem key={area.title}>
-                    <div className="h-full rounded-xl bg-white/[0.03] p-4">
-                      <div className="mb-3 grid h-9 w-9 place-items-center rounded-lg bg-white/[0.06]">
-                        <Icon className="h-4.5 w-4.5 text-purple-300" />
+                    <div className="h-full rounded-xl border border-black/[0.06] bg-black/[0.025] p-4">
+                      <div className="mb-3 grid h-9 w-9 place-items-center rounded-lg bg-emerald-500/10">
+                        <Icon className="h-4.5 w-4.5 text-[color:var(--ascii-ink)]" />
                       </div>
                       <h3 className="mb-1.5 font-display text-sm font-semibold tracking-tight text-chalk">
                         {area.title}
@@ -136,9 +136,9 @@ export function About() {
               {BUILD_LOOP.map((step) => (
                 <div
                   key={step.n}
-                  className="flex items-start gap-4 rounded-xl bg-white/[0.03] p-4"
+                  className="flex items-start gap-4 rounded-xl border border-black/[0.06] bg-black/[0.025] p-4"
                 >
-                  <pre className="ascii shrink-0 text-[10px] text-[#74ffb0]">
+                  <pre className="ascii shrink-0 text-[10px] text-[color:var(--ascii-ink)]">
                     {step.ascii}
                   </pre>
                   <div className="min-w-0">
@@ -169,7 +169,7 @@ export function About() {
 
         {/* Flag photo — becomes ANSI art on hover or tap */}
         <RevealItem className="w-[84%] shrink-0 snap-center sm:w-[62%] md:w-auto">
-          <div className="flex h-full flex-col overflow-hidden rounded-xl bg-white/[0.03]">
+          <div className="flex h-full flex-col overflow-hidden rounded-xl border border-black/[0.06] bg-black/[0.025]">
             <div className="relative aspect-[4/5] w-full">
               <AnsiPhoto
                 src={asset('/portrait-alt.webp')}
@@ -178,7 +178,7 @@ export function About() {
               />
             </div>
             <div className="p-4">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-pink-300">
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--ascii-ink)]">
                 ANSI Noise
               </p>
               <h3 className="mt-1 font-display text-sm font-bold leading-tight tracking-tight text-chalk">
@@ -207,8 +207,8 @@ export function About() {
           { v: 1, s: 'st', l: 'NASA Space Apps', sub: 'Warangal · first place' },
         ].map((stat) => (
           <RevealItem key={stat.l}>
-            <div className="rounded-xl bg-white/[0.03] px-4 py-5 text-center sm:px-5 sm:py-6">
-              <div className="font-display text-4xl font-black tracking-tight text-gradient sm:text-5xl">
+            <div className="rounded-xl border border-black/[0.06] bg-black/[0.025] px-4 py-5 text-center sm:px-5 sm:py-6">
+              <div className="font-display text-4xl font-black tracking-tight text-[color:var(--ascii-ink)] sm:text-5xl">
                 <Counter value={stat.v} suffix={stat.s} />
               </div>
               <div className="mt-2 font-display text-sm font-semibold text-chalk">
@@ -234,7 +234,7 @@ function RecognitionCard() {
     <div
       {...touch.handlers}
       data-cursor="TAP"
-      className="group flex h-full flex-col overflow-hidden rounded-xl bg-white/[0.03]"
+      className="group flex h-full flex-col overflow-hidden rounded-xl border border-black/[0.06] bg-black/[0.025]"
     >
       <div className="relative aspect-[4/5] w-full overflow-hidden">
         {/* Certificate (default) */}
@@ -258,7 +258,7 @@ function RecognitionCard() {
       </div>
 
       <div className="p-4">
-        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-amber-300">
+        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--ascii-ink)]">
           VBYLD 2026
         </p>
         <h3 className="mt-1 font-display text-sm font-bold leading-tight tracking-tight text-chalk">
@@ -267,7 +267,7 @@ function RecognitionCard() {
         <p className="mt-1 font-mono text-[10px] text-mist/70">
           VBYLD 2026 · Govt. of Telangana, Youth Services
         </p>
-        <p className="ascii mt-2 text-[10px] text-[#74ffb0]">
+        <p className="ascii mt-2 text-[10px] text-[color:var(--ascii-ink)]">
           tap / hover → venue photo
         </p>
         <a
@@ -275,7 +275,7 @@ function RecognitionCard() {
           target="_blank"
           rel="noreferrer noopener"
           data-cursor="OPEN"
-          className="mt-3 inline-flex min-h-10 items-center gap-1.5 font-mono text-[11px] text-[#74ffb0] underline decoration-white/20 underline-offset-4 transition-colors hover:text-chalk focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#74ffb0]"
+          className="mt-3 inline-flex min-h-10 items-center gap-1.5 font-mono text-[11px] text-[color:var(--ascii-ink)] underline decoration-black/20 underline-offset-4 transition-colors hover:text-chalk focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ascii-ink)]"
         >
           View certificate on LinkedIn
           <ArrowUpRightIcon className="h-3 w-3" aria-hidden />

@@ -12,9 +12,9 @@ import { ArrowUpRightIcon, GithubIcon, ExternalLinkIcon } from './ui/icons'
 const INITIAL_VISIBLE = 4
 
 const STATUS_STYLE: Record<Build['status'], string> = {
-  Live: 'border-teal-400/30 bg-teal-400/[0.08] text-teal-300',
-  Beta: 'border-amber-400/30 bg-amber-400/[0.08] text-amber-300',
-  Building: 'border-purple-400/30 bg-purple-400/[0.08] text-purple-300',
+  Live: 'border-[#0b7a3e]/30 bg-[#0b7a3e]/[0.08] text-[#0b7a3e]',
+  Beta: 'border-[#096634]/30 bg-[#096634]/[0.08] text-[#096634]',
+  Building: 'border-[#07512a]/30 bg-[#07512a]/[0.08] text-[#07512a]',
 }
 
 export function Builds() {
@@ -30,16 +30,16 @@ export function Builds() {
       eyebrow="Latest builds"
       title={
         <>
-          Shipping <span className="text-gradient-static">products, not just demos</span>.
+          Shipping <span className="text-[#0b7a3e]">products, not just demos</span>.
         </>
       }
       description="The newest things out of the workshop — live tools, a small SaaS, client sites and the studio behind them."
     >
       <Reveal>
-        <div className="mb-8 flex flex-wrap items-center gap-x-3 gap-y-1 border-y border-white/[0.07] py-3.5 font-mono text-[10px] uppercase tracking-[0.16em] text-mist/70 sm:text-[11px]">
-          <span className="text-teal-300/80">$</span>
+        <div className="mb-8 flex flex-wrap items-center gap-x-3 gap-y-1 border-y border-black/10 py-3.5 font-mono text-[10px] uppercase tracking-[0.16em] text-mist/80 sm:text-[11px]">
+          <span className="text-[#0b7a3e]">$</span>
           <span>ls ./builds --sort=recent</span>
-          <span className="ml-auto text-purple-300/70">
+          <span className="ml-auto text-[#0b7a3e]">
             {String(visible.length).padStart(2, '0')} / {String(recentBuilds.length).padStart(2, '0')}
           </span>
         </div>
@@ -93,11 +93,11 @@ function BuildCard({ build }: { build: Build }) {
         <div className="relative flex flex-1 flex-col gap-4 p-5 sm:p-6">
           {/* Icon → kind / year → status */}
           <div className="flex items-center gap-3">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-white/10 bg-void/50 ascii text-xl text-teal-200 backdrop-blur-sm transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-black/10 bg-white text-xl text-[#0b7a3e] transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6">
               {build.ascii}
             </span>
-            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] uppercase tracking-[0.18em] text-mist/60">
-              <span className="text-purple-300/80">{build.kind}</span>
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] uppercase tracking-[0.18em] text-mist/70">
+              <span className="text-[#0b7a3e]">{build.kind}</span>
               <span className="h-1 w-1 rounded-full bg-mist/40" />
               <span>{build.year}</span>
             </div>
@@ -113,23 +113,23 @@ function BuildCard({ build }: { build: Build }) {
             <h3 className="break-words font-display text-base font-bold leading-snug tracking-tight text-chalk sm:text-lg">
               {build.name}
             </h3>
-            <p className="mt-1.5 font-mono text-[11px] leading-relaxed text-teal-200/80">
+            <p className="mt-1.5 font-mono text-[11px] leading-relaxed text-[#0b7a3e]">
               {build.tagline}
             </p>
           </div>
 
           {/* Full description — never clamped, so mobile never cuts a sentence. */}
-          <p className="text-[13px] leading-relaxed text-mist/90">{build.description}</p>
+          <p className="text-[13px] leading-relaxed text-mist">{build.description}</p>
 
           {/* Metrics */}
           {build.metrics && (
-            <div className="grid grid-cols-3 gap-2 rounded-xl border border-white/8 bg-void/40 p-3">
+            <div className="grid grid-cols-3 gap-2 rounded-xl border border-black/10 bg-abyss/60 p-3">
               {build.metrics.map((m) => (
                 <div key={m.label} className="text-center">
-                  <div className="font-display text-[13px] font-bold text-gradient-static">
+                  <div className="font-display text-[13px] font-bold text-[#0b7a3e]">
                     {m.value}
                   </div>
-                  <div className="mt-0.5 font-mono text-[8px] uppercase leading-tight tracking-[0.1em] text-mist/70">
+                  <div className="mt-0.5 font-mono text-[8px] uppercase leading-tight tracking-[0.1em] text-mist/80">
                     {m.label}
                   </div>
                 </div>
@@ -142,13 +142,13 @@ function BuildCard({ build }: { build: Build }) {
             {build.stack.slice(0, 4).map((s) => (
               <span
                 key={s}
-                className="rounded-md border border-white/8 bg-white/[0.04] px-2 py-0.5 font-mono text-[9px] text-mist/85"
+                className="rounded-md border border-black/10 bg-black/[0.03] px-2 py-0.5 font-mono text-[9px] text-mist"
               >
                 {s}
               </span>
             ))}
             {build.stack.length > 4 && (
-              <span className="rounded-md border border-white/8 px-2 py-0.5 font-mono text-[9px] text-mist/50">
+              <span className="rounded-md border border-black/10 px-2 py-0.5 font-mono text-[9px] text-mist/70">
                 +{build.stack.length - 4}
               </span>
             )}
@@ -156,14 +156,14 @@ function BuildCard({ build }: { build: Build }) {
         </div>
 
         {/* Actions */}
-        <div className="relative mt-auto flex flex-wrap items-center gap-2 border-t border-white/8 px-5 py-3.5 sm:px-6">
+        <div className="relative mt-auto flex flex-wrap items-center gap-2 border-t border-black/10 px-5 py-3.5 sm:px-6">
           {build.live && (
             <a
               href={build.live}
               target="_blank"
               rel="noreferrer noopener"
               aria-label={`Open live site for ${build.name}`}
-              className="inline-flex min-h-10 min-w-10 items-center justify-center gap-2 rounded-lg border border-white/10 px-3 font-mono text-[10px] uppercase tracking-[0.14em] text-mist transition-all duration-300 hover:border-lime-400/40 hover:text-lime-300"
+              className="inline-flex min-h-10 min-w-10 items-center justify-center gap-2 rounded-lg border border-black/10 px-3 font-mono text-[10px] uppercase tracking-[0.14em] text-mist transition-all duration-300 hover:border-[#0b7a3e]/45 hover:bg-[#0b7a3e]/[0.06] hover:text-[#0b7a3e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a3e]"
             >
               <ExternalLinkIcon className="h-3.5 w-3.5" />
               Live site
@@ -176,14 +176,14 @@ function BuildCard({ build }: { build: Build }) {
               target="_blank"
               rel="noreferrer noopener"
               aria-label={`Open source for ${build.name}`}
-              className="inline-flex min-h-10 min-w-10 items-center justify-center gap-2 rounded-lg border border-white/10 px-3 font-mono text-[10px] uppercase tracking-[0.14em] text-mist transition-all duration-300 hover:border-cyan-400/40 hover:text-cyan-300"
+              className="inline-flex min-h-10 min-w-10 items-center justify-center gap-2 rounded-lg border border-black/10 px-3 font-mono text-[10px] uppercase tracking-[0.14em] text-mist transition-all duration-300 hover:border-[#0b7a3e]/45 hover:bg-[#0b7a3e]/[0.06] hover:text-[#0b7a3e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a3e]"
             >
               <GithubIcon className="h-3.5 w-3.5" />
               Source
             </a>
           )}
           {!build.live && !build.repo && (
-            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-mist/50">
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-mist/70">
               &gt; launch in progress_
             </span>
           )}

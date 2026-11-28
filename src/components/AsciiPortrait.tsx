@@ -135,12 +135,12 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
           const alpha = a * (0.34 + glow * 0.66)
 
           if (glow > 0.45) {
-            ctx.fillStyle = `rgba(116,255,176,${alpha})`
+            ctx.fillStyle = `rgba(16,150,78,${alpha})`
           } else {
-            // Collapse the source pixels into one phosphor green, using
-            // luminance only for brightness variation.
+            // Collapse the source pixels into one dark green ink, using
+            // luminance only to choose a shade within that single hue.
             const lum = (cell.r * 0.299 + cell.g * 0.587 + cell.b * 0.114) / 255
-            ctx.fillStyle = `rgba(${Math.round(70 + lum * 60)},255,${Math.round(140 + lum * 55)},${alpha * 0.92})`
+            ctx.fillStyle = `rgba(${Math.round(6 + lum * 10)},${Math.round(95 + lum * 55)},${Math.round(49 + lum * 29)},${alpha * 0.92})`
           }
           ctx.fillText(cell.ch, x * cellW, y * cellH)
         }
@@ -154,9 +154,9 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
           0,
           (sweep + 1.8) * cellH
         )
-        grad.addColorStop(0, 'rgba(116,255,176,0)')
-        grad.addColorStop(0.5, 'rgba(116,255,176,0.45)')
-        grad.addColorStop(1, 'rgba(116,255,176,0)')
+        grad.addColorStop(0, 'rgba(11,122,62,0)')
+        grad.addColorStop(0.5, 'rgba(16,150,78,0.45)')
+        grad.addColorStop(1, 'rgba(11,122,62,0)')
         ctx.fillStyle = grad
         ctx.fillRect(0, (sweep - 1.2) * cellH, w, cellH * 3)
       }
@@ -188,7 +188,7 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
         }
         const row = grid[t.y]
         if (!row || !row[t.x]) continue
-        ctx.fillStyle = `rgba(190,255,215,${t.life * 0.95})`
+        ctx.fillStyle = `rgba(16,150,78,${t.life * 0.95})`
         ctx.fillText(t.ch, t.x * cellW, t.y * cellH)
       }
 
@@ -329,7 +329,7 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
         ].map((c) => (
           <span
             key={c}
-            className={`absolute h-5 w-5 border-[#74ffb0]/80 transition-all duration-500 ${c}`}
+            className={`absolute h-5 w-5 border-[#10964e]/80 transition-all duration-500 ${c}`}
             style={{ opacity: isActive ? 1 : 0 }}
           />
         ))}
@@ -340,10 +340,10 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
         className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between p-3 transition-opacity duration-400"
         style={{ opacity: isActive ? 1 : 0 }}
       >
-        <span className="ascii rounded-md border border-[#74ffb0]/40 bg-void/85 px-2 py-1 text-[9px] text-[#74ffb0] backdrop-blur-sm">
+        <span className="ascii rounded-md border border-[#0b7a3e]/40 bg-white/85 px-2 py-1 text-[9px] text-[#0b7a3e] backdrop-blur-sm">
           ▓▒░ ASCII MODE ░▒▓
         </span>
-        <span className="ascii rounded-md border border-white/12 bg-void/85 px-2 py-1 text-[9px] text-mist backdrop-blur-sm">
+        <span className="ascii rounded-md border border-black/10 bg-white/85 px-2 py-1 text-[9px] text-[#0b7a3e] backdrop-blur-sm">
           {loaded ? 'rend 60fps' : 'load'}
         </span>
       </div>

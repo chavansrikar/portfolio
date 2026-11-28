@@ -17,15 +17,15 @@ type Props = {
 }
 
 const base =
-  'group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full px-6 py-3 text-sm font-semibold tracking-tight transition-all duration-300 sm:text-[15px]'
+  'group relative inline-flex min-h-11 items-center justify-center gap-2.5 overflow-hidden rounded-full px-6 py-3 text-sm font-semibold tracking-tight transition-all duration-300 sm:text-[15px]'
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-purple-500 text-black shadow-[0_10px_40px_-12px_rgba(168,85,247,0.75)] hover:bg-purple-400 hover:shadow-[0_16px_54px_-10px_rgba(168,85,247,0.9)] hover:-translate-y-0.5',
+    'bg-[color:var(--ascii-ink)] text-white shadow-[0_10px_40px_-12px_rgb(var(--ascii-ink-rgb)/0.45)] hover:bg-emerald-700 hover:shadow-[0_16px_54px_-10px_rgb(var(--ascii-ink-rgb)/0.6)] hover:-translate-y-0.5',
   ghost:
-    'border border-white/12 bg-white/[0.04] text-chalk backdrop-blur-md hover:border-purple-400/50 hover:bg-purple-500/10 hover:-translate-y-0.5',
+    'border border-black/12 bg-white/60 text-chalk backdrop-blur-md hover:border-emerald-600/50 hover:bg-emerald-500/10 hover:-translate-y-0.5',
   outline:
-    'border border-teal-400/50 text-teal-300 hover:border-teal-300 hover:bg-teal-400/10 hover:-translate-y-0.5',
+    'border border-indigo-500/50 text-indigo-600 hover:border-indigo-600 hover:bg-indigo-500/10 hover:-translate-y-0.5',
 }
 
 export function Button({

@@ -61,19 +61,19 @@ export function Section({
               ].map((c) => (
                 <span
                   key={c}
-                  className={`absolute h-3 w-3 border-[#74ffb0]/20 ${c}`}
+                  className={`absolute h-3 w-3 border-[#0b7a3e]/30 ${c}`}
                 />
               ))}
             </div>
 
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:flex-nowrap sm:gap-x-4 sm:px-3">
-              <span className="ascii text-[10px] leading-none text-[#74ffb0]/50">
+              <span className="ascii text-[10px] leading-none text-[#0b7a3e]/70">
                 ┌
               </span>
               <span className="ascii font-mono text-xs tracking-[0.3em]">
                 <ScrambleText text={`[${index}]`} duration={520} />
               </span>
-              <span className="ascii text-[9px] leading-none tracking-[0.1em] text-[#74ffb0]/45">
+              <span className="ascii text-[9px] leading-none tracking-[0.1em] text-[#0b7a3e]/60">
                 ▓▒░
               </span>
               <span className="ascii font-mono text-xs uppercase tracking-[0.3em]">
@@ -85,16 +85,16 @@ export function Section({
                   onClick={copyLink}
                   aria-label={`Copy link to ${eyebrow} section`}
                   title={`Copy link to ${eyebrow}`}
-                  className={`ascii grid h-10 w-10 place-items-center rounded-lg border font-mono text-[11px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#74ffb0] ${
+                  className={`ascii grid h-10 w-10 place-items-center rounded-lg border font-mono text-[11px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a3e] ${
                     copied
-                      ? 'border-[#74ffb0]/50 bg-[#74ffb0]/10 text-[#74ffb0]'
-                      : 'border-white/10 text-mist/60 hover:border-[#74ffb0]/40'
+                      ? 'border-[#0b7a3e]/50 bg-[#0b7a3e]/[0.08] text-[#0b7a3e]'
+                      : 'border-black/10 bg-white text-mist hover:border-[#0b7a3e]/45 hover:text-[#0b7a3e]'
                   }`}
                 >
                   <span aria-hidden>{copied ? '✓' : '#'}</span>
                 </button>
                 <span className="hidden items-center gap-2 font-mono text-[9px] uppercase tracking-[0.2em] text-mist/60 sm:flex">
-                  <span className="h-1 w-1 animate-blink rounded-full bg-[#74ffb0]" />
+                  <span className="h-1 w-1 animate-blink rounded-full bg-[#0b7a3e]" />
                   section.{index} · live
                 </span>
                 <span className="sr-only" aria-live="polite">
@@ -128,13 +128,13 @@ export function Section({
 
             {/* Animated character rule (desktop only) */}
             <div aria-hidden className="mt-2 hidden items-center gap-2 sm:flex sm:px-3">
-              <span className="ascii text-[10px] leading-none text-[#74ffb0]/40">
+              <span className="ascii text-[10px] leading-none text-[#0b7a3e]/60">
                 ╾
               </span>
-              <div className="relative h-px flex-1 overflow-hidden bg-white/[0.07]">
-                <div className="ascii-rule-sweep absolute inset-y-0 w-24 bg-gradient-to-r from-transparent via-[#74ffb0]/80 to-transparent" />
+              <div className="relative h-px flex-1 overflow-hidden bg-black/10">
+                <div className="ascii-rule-sweep absolute inset-y-0 w-24 bg-gradient-to-r from-transparent via-[#0b7a3e]/50 to-transparent" />
               </div>
-              <span className="ascii text-[10px] leading-none text-[#74ffb0]/35">
+              <span className="ascii text-[10px] leading-none text-[#0b7a3e]/50">
                 ╼
               </span>
             </div>

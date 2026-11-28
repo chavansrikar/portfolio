@@ -22,10 +22,10 @@ export function AsciiDivider({ index, label, reverse = false, speed = 38 }: Prop
   return (
     <div
       aria-hidden
-      className="relative z-10 overflow-hidden border-y border-white/[0.055] bg-void/50 py-1 sm:py-[7px]"
+      className="relative z-10 overflow-hidden border-y border-black/[0.06] bg-white/70 py-1 sm:py-[7px]"
     >
       <div className="flex items-center gap-2 px-4 sm:gap-3 sm:px-6">
-        <span className="ascii shrink-0 text-[10px] leading-none text-purple-400/45">
+        <span className="ascii shrink-0 text-[10px] leading-none text-[#0b7a3e]/50">
           ╞
         </span>
 
@@ -50,11 +50,11 @@ export function AsciiDivider({ index, label, reverse = false, speed = 38 }: Prop
           </div>
         </div>
 
-        <span className="ascii shrink-0 text-[9px] leading-none tracking-[0.14em] text-purple-300/60">
+        <span className="ascii shrink-0 text-[9px] leading-none tracking-[0.14em] text-[#0b7a3e]/70">
           [ {index} / {label} ]
         </span>
 
-        <span className="ascii shrink-0 text-[10px] leading-none text-teal-400/40">
+        <span className="ascii shrink-0 text-[10px] leading-none text-[#0b7a3e]/50">
           ╡
         </span>
       </div>

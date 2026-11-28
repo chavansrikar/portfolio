@@ -36,10 +36,10 @@ export function ProfileCard() {
   return (
     <div className="relative mx-auto w-full max-w-[18rem] sm:max-w-[19rem] lg:max-w-[21rem]">
       {/* Glow halo */}
-      <div className="pointer-events-none absolute -inset-8 rounded-full bg-gradient-to-br from-purple-500/25 via-teal-500/15 to-violet-600/20 blur-3xl" />
+      <div className="pointer-events-none absolute -inset-8 rounded-full bg-gradient-to-br from-emerald-300/20 via-teal-300/15 to-indigo-300/20 blur-3xl" />
 
       {/* Orbit ring */}
-      <div className="pointer-events-none absolute -inset-4 rounded-[2rem] border border-dashed border-purple-300/15 animate-spin-slower" />
+      <div className="pointer-events-none absolute -inset-4 rounded-[2rem] border border-dashed border-emerald-600/25 animate-spin-slower" />
 
       <motion.div
         ref={ref}
@@ -47,7 +47,7 @@ export function ProfileCard() {
         transition={{ type: 'spring', stiffness: 180, damping: 20 }}
         className="perspective relative"
       >
-        <div className="preserve-3d relative overflow-hidden rounded-[1.75rem] border border-white/12 bg-abyss shadow-[0_40px_90px_-30px_rgba(0,0,0,0.95)]">
+        <div className="preserve-3d relative overflow-hidden rounded-[1.75rem] border border-black/10 bg-white shadow-[0_40px_90px_-40px_rgba(15,23,42,0.28)]">
           {/* Photo with ASCII hover */}
           <AsciiPortrait
             src={asset('/profile-full.webp')}
@@ -57,22 +57,22 @@ export function ProfileCard() {
           />
 
           {/* Gradient scrim */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-void via-void/10 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white via-white/10 to-transparent" />
 
           {/* Name plate */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 p-4">
             <div className="mb-2 flex items-center gap-2">
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-lime-400" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-lime-400" />
+                <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-[color:var(--ascii-ink)]" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[color:var(--ascii-ink)]" />
               </span>
-              <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-lime-300/90">
+              <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[color:var(--ascii-ink)]">
                 online · bhongir, in
               </span>            </div>
             <h2 className="font-display text-lg font-bold leading-tight tracking-tight text-chalk">
               {profile.name}
             </h2>
-            <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-purple-300/90">
+            <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-indigo-600">
               {profile.role}
             </p>
           </div>
@@ -88,7 +88,7 @@ export function ProfileCard() {
             target="_blank"
             rel="noreferrer noopener"
             aria-label="GitHub"
-            className="grid h-11 w-11 place-items-center rounded-xl border border-white/12 bg-abyss/95 text-mist shadow-lg backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/50 hover:text-cyan-300"
+            className="grid h-11 w-11 place-items-center rounded-xl border border-black/10 bg-white/95 text-mist shadow-lg backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-emerald-600/50 hover:text-[color:var(--ascii-ink)]"
           >
             <GithubIcon className="h-4 w-4" />
           </a>
@@ -97,7 +97,7 @@ export function ProfileCard() {
             target="_blank"
             rel="noreferrer noopener"
             aria-label="LinkedIn"
-            className="grid h-11 w-11 place-items-center rounded-xl border border-white/12 bg-abyss/95 text-mist shadow-lg backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-indigo-400/50 hover:text-indigo-300"
+            className="grid h-11 w-11 place-items-center rounded-xl border border-black/10 bg-white/95 text-mist shadow-lg backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-indigo-500/50 hover:text-indigo-600"
           >
             <LinkedinIcon className="h-4 w-4" />
           </a>

@@ -107,10 +107,10 @@ export function SkillDetail({ name, onClose }: { name: string | null; onClose: (
       aria-labelledby="skill-detail-title"
       data-dialog="skill-detail"
     >
-      <div className="absolute inset-0 bg-void/85 backdrop-blur-md" />
+      <div className="absolute inset-0 bg-slate-900/20 backdrop-blur-sm" />
       <motion.div
         ref={panelRef}
-        className="glass-strong relative z-10 w-full max-w-md overflow-hidden rounded-2xl p-6"
+        className="relative z-10 w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-xl"
         initial={{ opacity: 0, y: reduced ? 0 : 24, scale: reduced ? 1 : 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: reduced ? 0 : 12, scale: reduced ? 1 : 0.98 }}
@@ -119,10 +119,10 @@ export function SkillDetail({ name, onClose }: { name: string | null; onClose: (
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-[#74ffb0]/80">
+            <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-[#0b7a3e]/80">
               {skill?.category ?? 'Toolkit'}
             </p>
-            <h3 id="skill-detail-title" className="mt-1 font-display text-xl font-bold text-chalk">
+            <h3 id="skill-detail-title" className="mt-1 font-display text-xl font-bold text-slate-900">
               {name}
             </h3>
           </div>
@@ -131,28 +131,28 @@ export function SkillDetail({ name, onClose }: { name: string | null; onClose: (
             type="button"
             onClick={close}
             aria-label="Close skill detail"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/10 text-mist transition-colors hover:bg-white/10 hover:text-chalk focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#74ffb0]"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-slate-200 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a3e]"
           >
             <CloseIcon className="h-4 w-4" />
           </button>
         </div>
 
-        <p className="mt-5 text-[14px] leading-relaxed text-mist">{detail}</p>
+        <p className="mt-5 text-[14px] leading-relaxed text-slate-600">{detail}</p>
 
         <div className="mt-6">
-          <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-mist/60">
+          <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-slate-500">
             <span>familiarity</span>
-            <span className="tabular-nums text-[#74ffb0]/80">{skill?.level ?? 0}%</span>
+            <span className="tabular-nums text-[#0b7a3e]/80">{skill?.level ?? 0}%</span>
           </div>
-          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/[0.08]">
+          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#74ffb0]/70 to-[#74ffb0]/30"
+              className="h-full rounded-full bg-gradient-to-r from-[#0b7a3e]/70 to-[#0b7a3e]/30"
               style={{ width: `${skill?.level ?? 0}%` }}
             />
           </div>
         </div>
 
-        <p className="mt-6 font-mono text-[10px] text-mist/45">&gt; esc to close_</p>
+        <p className="mt-6 font-mono text-[10px] text-slate-400">&gt; esc to close_</p>
       </motion.div>
     </motion.div>
   )

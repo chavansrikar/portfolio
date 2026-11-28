@@ -1,7 +1,6 @@
 import {
   useEffect,
   useRef,
-  type CSSProperties,
   type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
 } from 'react'
@@ -82,7 +81,7 @@ export function SkillTile({ label, category, index, onOpen }: Props) {
     const w = rect.width
     const h = rect.height
     // ASCII ink is monochrome; the brand colour stays on the real logo only.
-    const color = '#74ffb0'
+    const color = '#0b7a3e'
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     const spawn = (x: number, y: number, count: number, burst = false) => {
@@ -135,7 +134,7 @@ export function SkillTile({ label, category, index, onOpen }: Props) {
               const wave = 1 - Math.abs(d - ring) / 24
               if (wave <= 0) continue
               ctx.globalAlpha = wave * (1 - sweep) * 0.85
-              ctx.fillStyle = (gx + gy) % 8 < 3 ? '#d9ffe9' : color
+              ctx.fillStyle = (gx + gy) % 8 < 3 ? '#10964e' : color
               ctx.fillText(GLYPHS[(gx * 5 + gy * 7 + phase) % GLYPHS.length], gx, gy)
             }
           }
@@ -153,7 +152,7 @@ export function SkillTile({ label, category, index, onOpen }: Props) {
             const alpha = (1 - d / radius) ** 1.6 * 0.9
             const char = GLYPHS[(gx * 7 + gy * 13 + t) % GLYPHS.length]
             ctx.globalAlpha = alpha
-            ctx.fillStyle = (gx * 3 + gy * 5) % 9 < 4 ? '#d9ffe9' : color
+            ctx.fillStyle = (gx * 3 + gy * 5) % 9 < 4 ? '#10964e' : color
             ctx.fillText(char, gx, gy)
           }
         }
@@ -163,7 +162,7 @@ export function SkillTile({ label, category, index, onOpen }: Props) {
         ctx.shadowColor = color
         ctx.shadowBlur = 8
         ctx.globalAlpha = 1
-        ctx.fillStyle = '#d9ffe9'
+        ctx.fillStyle = '#10964e'
         ctx.font = '700 12px "JetBrains Mono", ui-monospace, monospace'
         ctx.fillText('+', p.x, p.y)
         ctx.restore()
@@ -201,7 +200,7 @@ export function SkillTile({ label, category, index, onOpen }: Props) {
         q.vy = q.vy * 0.975 - 14 * dt
         const k = 1 - q.life / q.ttl
         ctx.globalAlpha = k * (q.bright ? 0.95 : 0.72)
-        ctx.fillStyle = q.bright ? '#d9ffe9' : color
+        ctx.fillStyle = q.bright ? '#10964e' : color
         ctx.fillText(q.char, q.x, q.y)
       }
 
@@ -299,16 +298,8 @@ export function SkillTile({ label, category, index, onOpen }: Props) {
         aria-label={onOpen ? `About ${label}` : undefined}
         aria-haspopup={onOpen ? 'dialog' : undefined}
         data-cursor="none"
-        style={{ '--brand': brand } as CSSProperties}
-        className="skill-tile relative grid aspect-square w-full place-items-center rounded-2xl border text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#74ffb0]"
+        className="skill-tile relative grid aspect-square w-full place-items-center rounded-2xl border text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a3e]"
       >
-        {/* Brand bloom */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-5 rounded-full opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-25"
-          style={{ backgroundColor: brand }}
-        />
-
         {/* ASCII corner marks */}
         <span
           aria-hidden
@@ -368,10 +359,10 @@ export function SkillTile({ label, category, index, onOpen }: Props) {
 
       {/* Label — wraps inside the tile width so rows stay aligned */}
       <div className="mt-2.5 flex w-full flex-col items-center">
-        <span className="min-h-[2.4rem] w-full break-words text-center font-mono text-[9px] leading-[1.2] text-mist/80 transition-colors duration-300 group-hover:text-chalk sm:text-[10px]">
+        <span className="min-h-[2.4rem] w-full break-words text-center font-mono text-[9px] leading-[1.2] text-slate-600 transition-colors duration-300 group-hover:text-slate-900 sm:text-[10px]">
           {label}
         </span>
-        <span className="mt-0.5 h-2.5 font-mono text-[8px] uppercase tracking-[0.14em] text-mist/30 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+        <span className="mt-0.5 h-2.5 font-mono text-[8px] uppercase tracking-[0.14em] text-slate-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
           {category}
         </span>
       </div>

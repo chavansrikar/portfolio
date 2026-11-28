@@ -23,7 +23,7 @@ export function Posts() {
       eyebrow="Writing"
       title={
         <>
-          Notes from the <span className="text-gradient-static">build</span>.
+          Notes from the <span className="text-[#0b7a3e]">build</span>.
         </>
       }
       description="Posts published on LinkedIn — field notes on the AI/ML track, the hackathon circuit and shipping things that matter."
@@ -39,15 +39,15 @@ export function Posts() {
                   onClick={() => setActive(i)}
                   onMouseEnter={() => setActive(i)}
                   data-cursor="READ"
-                  className={`flex min-h-14 w-full items-center gap-3 rounded-xl px-3.5 py-3 text-left transition-colors duration-300 ${
+                  className={`flex min-h-14 w-full items-center gap-3 rounded-xl px-3.5 py-3 text-left transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a3e] ${
                     active === i
-                      ? 'bg-white/[0.07] ring-1 ring-white/15'
-                      : 'bg-white/[0.025] hover:bg-white/[0.055]'
+                      ? 'bg-black/[0.05] ring-1 ring-black/10'
+                      : 'bg-black/[0.025] hover:bg-black/[0.05]'
                   }`}
                 >
                   <span
                     className={`ascii grid h-10 w-10 shrink-0 place-items-center rounded-lg text-base leading-none ${
-                      active === i ? 'text-[#74ffb0]' : 'text-mist/70'
+                      active === i ? 'text-[#0b7a3e]' : 'text-mist/70'
                     }`}
                   >
                     {postGlyph[p.title] ?? '·'}
@@ -57,19 +57,19 @@ export function Posts() {
                       <LinkedinIcon className="mt-0.5 h-3 w-3 shrink-0 text-mist/60" />
                       <span
                         className={`break-words font-display text-[13px] font-semibold leading-snug tracking-tight transition-colors sm:text-[13.5px] ${
-                          active === i ? 'text-chalk' : 'text-chalk/90'
+                          active === i ? 'text-chalk' : 'text-mist'
                         }`}
                       >
                         {p.title}
                       </span>
                     </span>
-                    <span className="mt-1 block break-words font-mono text-[9px] uppercase tracking-[0.12em] text-mist/55">
+                    <span className="mt-1 block break-words font-mono text-[9px] uppercase tracking-[0.12em] text-mist/70">
                       {p.date} · {p.tags[0]}
                     </span>
                   </span>
                   <ArrowUpRightIcon
                     className={`h-3.5 w-3.5 shrink-0 transition-colors ${
-                      active === i ? 'text-[#74ffb0]' : 'text-mist/35'
+                      active === i ? 'text-[#0b7a3e]' : 'text-mist/50'
                     }`}
                   />
                 </button>
@@ -80,8 +80,8 @@ export function Posts() {
 
         {/* Active post */}
         <Reveal delay={0.08}>
-          <div className="flex h-full min-h-[20rem] flex-col overflow-hidden rounded-xl bg-white/[0.03]">
-            <div className="flex min-h-[11rem] items-center justify-center overflow-hidden border-b border-white/8 px-4 py-6">
+          <div className="flex h-full min-h-[20rem] flex-col overflow-hidden rounded-xl bg-black/[0.025]">
+            <div className="flex min-h-[11rem] items-center justify-center overflow-hidden border-b border-black/10 px-4 py-6">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={active}
@@ -94,7 +94,7 @@ export function Posts() {
                     art={art}
                     trigger={active}
                     fontSize={10}
-                    className="ascii-3d-sm text-center text-[#74ffb0]"
+                    className="ascii-3d-sm text-center text-[#0b7a3e]"
                   />
                 </motion.div>
               </AnimatePresence>
@@ -111,12 +111,12 @@ export function Posts() {
               >
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                   <div className="flex items-center gap-2">
-                    <LinkedinIcon className="h-4 w-4 text-indigo-400" />
-                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-mist/70">
+                    <LinkedinIcon className="h-4 w-4 text-[#0b7a3e]" />
+                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-mist/80">
                       {post.date} · LinkedIn
                     </span>
                   </div>
-                  <span className="font-mono text-[10px] text-mist/45">
+                  <span className="font-mono text-[10px] text-mist/70">
                     post.{String(active + 1).padStart(2, '0')}
                   </span>
                 </div>
@@ -133,7 +133,7 @@ export function Posts() {
                   {post.tags.map((t) => (
                     <span
                       key={t}
-                      className="rounded-md bg-white/[0.045] px-2 py-1 font-mono text-[9.5px] text-indigo-200/85"
+                      className="rounded-md bg-black/[0.04] px-2 py-1 font-mono text-[9.5px] text-[#0b7a3e]"
                     >
                       {t}
                     </span>

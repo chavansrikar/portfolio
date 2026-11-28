@@ -47,7 +47,7 @@ export function Skills() {
       eyebrow="Toolkit"
       title={
         <>
-          A stack that <span className="text-gradient-static">actually ships</span>.
+          A stack that <span className="text-[#0b7a3e]">actually ships</span>.
         </>
       }
       description="Hover a tile, tap it for a short note on where I use it. Everything else is noise."
@@ -69,17 +69,17 @@ export function Skills() {
                   setShowAll(false)
                 }}
                 aria-pressed={cat === c}
-                className={`inline-flex min-h-10 shrink-0 items-center rounded-full border px-4 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors duration-300 ${
+                className={`inline-flex min-h-10 shrink-0 items-center rounded-full border px-4 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a3e] ${
                   cat === c
-                    ? 'border-[#74ffb0]/45 bg-[#74ffb0]/10 text-[#74ffb0]'
-                    : 'border-white/10 bg-white/[0.03] text-mist hover:border-[#74ffb0]/35 hover:text-chalk'
+                    ? 'border-[#0b7a3e]/50 bg-[#0b7a3e]/[0.08] text-[#0b7a3e]'
+                    : 'border-black/10 bg-white text-mist hover:border-[#0b7a3e]/40 hover:text-[#0b7a3e]'
                 }`}
               >
                 {c}
               </button>
             ))}
           </div>
-          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.14em] text-mist/55">
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.14em] text-mist/70">
             <span>{filtered.length} tools</span>
             <span className="h-1 w-1 rounded-full bg-mist/30" />
             <span>avg {avg}%</span>
@@ -91,12 +91,12 @@ export function Skills() {
       <motion.div layout className="space-y-10">
         {groups.map((group) => (
           <section key={group.category} aria-label={group.category}>
-            <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-white/[0.07] pb-2.5">
+            <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-black/10 pb-2.5">
               <span className="ascii text-[10px] leading-none">└</span>
-              <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-chalk/90">
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-chalk">
                 {group.category}
               </h3>
-              <span className="font-mono text-[10px] tabular-nums text-mist/50">
+              <span className="font-mono text-[10px] tabular-nums text-mist/70">
                 {String(group.items.length).padStart(2, '0')}
               </span>
             </div>
@@ -126,8 +126,8 @@ export function Skills() {
 
       {/* Single terminal line */}
       <Reveal delay={0.12}>
-        <div className="mt-14 border-t border-white/[0.07] pt-6">
-          <pre className="overflow-x-auto font-mono text-[10px] leading-relaxed text-mist/60 sm:text-[11.5px]">
+        <div className="mt-14 border-t border-black/10 pt-6">
+          <pre className="overflow-x-auto font-mono text-[10px] leading-relaxed text-mist/70 sm:text-[11.5px]">
             {[
               '$ stack --list',
               `  ${['python', 'typescript', 'mediapipe', 'tensorflow', 'next.js', 'opencv', 'yolov8', 'gradio', 'streamlit', 'sqlalchemy', 'node.js', 'scikit-learn', 'sanity', 'tailwind', 'sqlite', 'huggingface', 'docker', 'fastapi', 'plotly', 'pandas'].join(' · ')}`,
