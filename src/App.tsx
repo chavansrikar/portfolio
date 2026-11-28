@@ -110,8 +110,9 @@ export default function App() {
             items={marqueeItems}
             separator="░"
             className="py-3"
-            itemClassName="px-5 font-mono text-[11px] uppercase tracking-[0.18em] text-mist/85 transition-colors duration-300 hover:text-purple-300 sm:text-sm"
-            separatorClassName="text-[9px] text-teal-400/35"
+            itemClassName="px-5 font-mono text-[11px] uppercase tracking-[0.18em] text-mist/85 opacity-40 transition-colors duration-300 hover:text-purple-300 sm:text-sm"
+            separatorClassName="text-[9px] text-teal-400/35 opacity-30"
+            speed={70}
           />
           <div className="border-t border-white/[0.045]">
             <Marquee
@@ -119,9 +120,9 @@ export default function App() {
               items={GLYPH_RAIL}
               separator="·"
               className="py-1.5"
-              itemClassName="ascii px-2 text-[9px] leading-none text-mist/20"
-              separatorClassName="ascii text-[8px] leading-none text-purple-400/20"
-              speed={26}
+              itemClassName="ascii px-2 text-[9px] leading-none text-mist/20 opacity-40"
+              separatorClassName="ascii text-[8px] leading-none text-purple-400/20 opacity-30"
+              speed={55}
             />
           </div>
         </div>

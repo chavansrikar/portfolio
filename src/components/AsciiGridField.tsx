@@ -73,7 +73,7 @@ export function AsciiGridField() {
       bctx.textBaseline = 'middle'
       bctx.textAlign = 'center'
       // Quieter dot field on small screens (same green, lower alpha).
-      bctx.fillStyle = `rgba(11,122,62,${mobile ? 0.11 : 0.24})`
+      bctx.fillStyle = `rgba(11,122,62,${mobile ? 0.07 : 0.13})`
       for (let y = 0; y < rows; y++) {
         for (let x = 0; x < cols; x++) {
           bctx.fillText('·', x * CELL + CELL / 2, y * CELL + CELL / 2)
@@ -83,12 +83,12 @@ export function AsciiGridField() {
 
     const buildMotes = () => {
       // Ambient motes are decorative: only render them for hover-capable
-      // devices, and at most 4 on small screens.
+      // devices, and at most 2 on small screens.
       if (!hoverCapable) {
         motes = []
         return
       }
-      const count = Math.min(mobile ? 4 : 28, Math.floor((w * h) / 34000))
+      const count = Math.min(mobile ? 2 : 12, Math.floor((w * h) / 60000))
       motes = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -139,10 +139,7 @@ export function AsciiGridField() {
 
         const pulse = 0.28 + 0.42 * (0.5 + 0.5 * Math.sin(time / 900 + m.phase))
         ctx.font = `${m.size}px 'JetBrains Mono', monospace`
-        ctx.fillStyle =
-          m.glyph === '×' || m.glyph === '+'
-            ? `rgba(11,122,62,${pulse * 0.55})`
-            : `rgba(16,150,78,${pulse * 0.6})`
+        ctx.fillStyle = `rgba(11,122,62,${pulse * (m.glyph === '×' || m.glyph === '+' ? 0.3 : 0.32)})`
         ctx.fillText(m.glyph, m.x, m.y)
       }
 
@@ -162,10 +159,7 @@ export function AsciiGridField() {
             if (d > gr) continue
             const f = 1 - d / gr
             const ch = f > 0.66 ? '*' : '+'
-            ctx.fillStyle =
-              f > 0.66
-                ? `rgba(16,150,78,${0.35 + f * 0.6})`
-                : `rgba(11,122,62,${0.22 + f * 0.5})`
+            ctx.fillStyle = `rgba(11,122,62,${f > 0.66 ? 0.18 + f * 0.32 : 0.12 + f * 0.26})`
             ctx.fillText(ch, x * CELL + CELL / 2, y * CELL + CELL / 2)
           }
         }
@@ -179,7 +173,7 @@ export function AsciiGridField() {
           trail.splice(i, 1)
           continue
         }
-        ctx.fillStyle = `rgba(11,122,62,${t.life * 0.75})`
+        ctx.fillStyle = `rgba(11,122,62,${t.life * 0.42})`
         ctx.fillText('*', t.x, t.y)
       }
 
@@ -187,7 +181,7 @@ export function AsciiGridField() {
       const bandY = ((time / 30) % (h + 260)) - 130
       const grad = ctx.createLinearGradient(0, bandY, 0, bandY + 110)
       grad.addColorStop(0, 'rgba(11,122,62,0)')
-      grad.addColorStop(0.5, 'rgba(16,150,78,0.035)')
+      grad.addColorStop(0.5, 'rgba(11,122,62,0.02)')
       grad.addColorStop(1, 'rgba(11,122,62,0)')
       ctx.fillStyle = grad
       ctx.fillRect(0, bandY, w, 110)

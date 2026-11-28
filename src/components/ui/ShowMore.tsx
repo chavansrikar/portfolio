@@ -34,7 +34,7 @@ export function ShowMore({ remaining, label = 'more', onClick, className = '' }:
         {/* one-shot scan on mount */}
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-black/[0.07] to-transparent"
+          className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-black/[0.03] to-transparent"
           style={{ animation: 'show-more-scan 1.8s cubic-bezier(0.45, 0, 0.55, 1) 0.2s 1 both' }}
         />
       </button>

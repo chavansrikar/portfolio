@@ -61,19 +61,19 @@ export function Section({
               ].map((c) => (
                 <span
                   key={c}
-                  className={`absolute h-3 w-3 border-[#0b7a3e]/30 ${c}`}
+                  className={`absolute h-3 w-3 border-[#0b7a3e]/20 opacity-50 ${c}`}
                 />
               ))}
             </div>
 
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:flex-nowrap sm:gap-x-4 sm:px-3">
-              <span className="ascii text-[10px] leading-none text-[#0b7a3e]/70">
+              <span className="ascii text-[10px] leading-none text-[#0b7a3e]/40 opacity-50">
                 ┌
               </span>
               <span className="ascii font-mono text-xs tracking-[0.3em]">
                 <ScrambleText text={`[${index}]`} duration={520} />
               </span>
-              <span className="ascii text-[9px] leading-none tracking-[0.1em] text-[#0b7a3e]/60">
+              <span className="ascii text-[9px] leading-none tracking-[0.1em] text-[#0b7a3e]/30 opacity-40">
                 ▓▒░
               </span>
               <span className="ascii font-mono text-xs uppercase tracking-[0.3em]">
@@ -128,13 +128,13 @@ export function Section({
 
             {/* Animated character rule (desktop only) */}
             <div aria-hidden className="mt-2 hidden items-center gap-2 sm:flex sm:px-3">
-              <span className="ascii text-[10px] leading-none text-[#0b7a3e]/60">
+              <span className="ascii text-[10px] leading-none text-[#0b7a3e]/40 opacity-40">
                 ╾
               </span>
               <div className="relative h-px flex-1 overflow-hidden bg-black/10">
-                <div className="ascii-rule-sweep absolute inset-y-0 w-24 bg-gradient-to-r from-transparent via-[#0b7a3e]/50 to-transparent" />
+                <div className="ascii-rule-sweep absolute inset-y-0 w-24 bg-gradient-to-r from-transparent via-[#0b7a3e]/20 to-transparent" />
               </div>
-              <span className="ascii text-[10px] leading-none text-[#0b7a3e]/50">
+              <span className="ascii text-[10px] leading-none text-[#0b7a3e]/40 opacity-40">
                 ╼
               </span>
             </div>

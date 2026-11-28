@@ -119,7 +119,7 @@ export function SkillDetail({ name, onClose }: { name: string | null; onClose: (
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-[#0b7a3e]/80">
+            <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-[#0b7a3e]/70">
               {skill?.category ?? 'Toolkit'}
             </p>
             <h3 id="skill-detail-title" className="mt-1 font-display text-xl font-bold text-slate-900">
@@ -142,11 +142,11 @@ export function SkillDetail({ name, onClose }: { name: string | null; onClose: (
         <div className="mt-6">
           <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-slate-500">
             <span>familiarity</span>
-            <span className="tabular-nums text-[#0b7a3e]/80">{skill?.level ?? 0}%</span>
+            <span className="tabular-nums text-[#0b7a3e]/70">{skill?.level ?? 0}%</span>
           </div>
           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#0b7a3e]/70 to-[#0b7a3e]/30"
+              className="h-full rounded-full bg-gradient-to-r from-[#0b7a3e]/45 to-[#0b7a3e]/20"
               style={{ width: `${skill?.level ?? 0}%` }}
             />
           </div>

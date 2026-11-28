@@ -46,7 +46,7 @@ export function Footer() {
   return (
     <footer ref={footerRef} className="relative overflow-hidden border-t border-black/[0.08] bg-white/80">
       {/* Giant ASCII name */}
-      <div className="pointer-events-none relative overflow-hidden py-8 opacity-[0.07]">
+      <div className="pointer-events-none relative overflow-hidden py-8 opacity-[0.04]">
         <div
           className="ascii whitespace-pre text-center text-[color:var(--ascii-ink)]"
           style={{ fontSize: 'clamp(5px, 1.5vw, 14px)' }}
@@ -68,7 +68,7 @@ export function Footer() {
           <div className="col-span-2 md:col-span-1">
             <div className="mb-3 flex items-center gap-3">
               <span className="grid h-9 w-9 place-items-center rounded-lg bg-black/[0.04]">
-                <span className="font-mono text-sm font-bold text-[color:var(--ascii-ink)]">CS</span>
+                <span className="font-mono text-sm font-bold text-[color:var(--ascii-ink)]/80">CS</span>
               </span>
               <div>
                 <div className="font-display text-base font-bold tracking-tight text-chalk">
@@ -86,8 +86,8 @@ export function Footer() {
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[10px] text-mist/70">
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-[color:var(--ascii-ink)]" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[color:var(--ascii-ink)]" />
+                <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-[color:var(--ascii-ink)]/60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[color:var(--ascii-ink)]/80" />
               </span>
               <span>Local time (IST)</span>
               <span className="tabular-nums text-chalk">{time}</span>
@@ -146,7 +146,7 @@ export function Footer() {
                       rel="noreferrer noopener"
                       className="group inline-flex min-h-10 max-w-full items-center gap-2 font-mono text-[12px] text-mist transition-colors hover:text-chalk"
                     >
-                      <Icon className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:text-[color:var(--ascii-ink)]" />
+                      <Icon className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:text-[color:var(--ascii-ink)]/75" />
                       <span>{l.name}</span>
                       <ArrowUpRightIcon className="hidden h-3 w-3 shrink-0 opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-60 sm:block" />
                     </a>
@@ -168,7 +168,7 @@ export function Footer() {
             </span>
             <span className="h-3 w-px bg-black/15" />
             <span className="font-mono text-[10px] text-mist/50">
-              <span className="text-rose-600">♥</span> &amp; a lot of coffee
+              <span className="text-rose-600/70">♥</span> &amp; a lot of coffee
             </span>
           </div>
         </div>
@@ -218,9 +218,9 @@ function BackToTop({ footerRef }: { footerRef: RefObject<HTMLElement | null> }) 
       aria-label="Back to top"
       aria-hidden={!show}
       tabIndex={show ? 0 : -1}
-      className="group fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-[calc(1.5rem+env(safe-area-inset-right))] z-[100] grid h-11 w-11 place-items-center rounded-full border border-black/10 bg-white/95 text-mist shadow-[0_8px_30px_-10px_rgba(15,23,42,0.35)] backdrop-blur-md transition-colors duration-300 hover:border-emerald-600/50 hover:text-[color:var(--ascii-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ascii-ink)]"
+      className="group fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-[calc(1.5rem+env(safe-area-inset-right))] z-[100] grid h-11 w-11 place-items-center rounded-full border border-black/10 bg-white/95 text-mist shadow-[0_8px_30px_-10px_rgba(15,23,42,0.35)] backdrop-blur-md transition-colors duration-300 hover:border-emerald-600/30 hover:text-[color:var(--ascii-ink)]/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ascii-ink)]"
     >
-      <span className="absolute inset-0 rounded-full bg-emerald-500/0 blur-md transition-all duration-500 group-hover:bg-emerald-500/20" />
+      <span className="absolute inset-0 rounded-full bg-emerald-500/0 blur-md transition-all duration-500 group-hover:bg-emerald-500/10" />
       <svg viewBox="0 0 24 24" className="relative h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 19V5m-7 7 7-7 7 7" />
       </svg>

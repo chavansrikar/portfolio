@@ -47,7 +47,11 @@ export function Skills() {
       eyebrow="Toolkit"
       title={
         <>
-          A stack that <span className="text-[#0b7a3e]">actually ships</span>.
+          A stack that{' '}
+          <span className="text-chalk underline decoration-[#0b7a3e]/50 decoration-2 underline-offset-4">
+            actually ships
+          </span>
+          .
         </>
       }
       description="Hover a tile, tap it for a short note on where I use it. Everything else is noise."
@@ -71,8 +75,8 @@ export function Skills() {
                 aria-pressed={cat === c}
                 className={`inline-flex min-h-10 shrink-0 items-center rounded-full border px-4 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a3e] ${
                   cat === c
-                    ? 'border-[#0b7a3e]/50 bg-[#0b7a3e]/[0.08] text-[#0b7a3e]'
-                    : 'border-black/10 bg-white text-mist hover:border-[#0b7a3e]/40 hover:text-[#0b7a3e]'
+                    ? 'border-[#0b7a3e]/30 bg-[#0b7a3e]/[0.06] text-chalk'
+                    : 'border-black/10 bg-white text-mist hover:border-[#0b7a3e]/25 hover:text-chalk'
                 }`}
               >
                 {c}
@@ -92,7 +96,7 @@ export function Skills() {
         {groups.map((group) => (
           <section key={group.category} aria-label={group.category}>
             <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-black/10 pb-2.5">
-              <span className="ascii text-[10px] leading-none">└</span>
+              <span className="ascii text-[10px] leading-none opacity-60">└</span>
               <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-chalk">
                 {group.category}
               </h3>

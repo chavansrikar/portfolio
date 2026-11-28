@@ -8,7 +8,7 @@ type Props = {
 
 const RAIL = '░▒▓█ · + × : ─────── · ░▒▓█ · × + : ────── · '
 /** A shorter row for phones: same glyph family, far less repeated noise. */
-const MOBILE_RAIL = '░▒▓█ · ──── · ░▒▓█ · ──── · '
+const MOBILE_RAIL = '░▒▓ · ── · '
 
 /**
  * A moving ASCII rail between sections.
@@ -18,14 +18,14 @@ const MOBILE_RAIL = '░▒▓█ · ──── · ░▒▓█ · ───�
  */
 export function AsciiDivider({ index, label, reverse = false, speed = 38 }: Props) {
   const row = RAIL.repeat(4)
-  const mobileRow = MOBILE_RAIL.repeat(2)
+  const mobileRow = MOBILE_RAIL.repeat(3)
   return (
     <div
       aria-hidden
       className="relative z-10 overflow-hidden border-y border-black/[0.06] bg-white/70 py-1 sm:py-[7px]"
     >
       <div className="flex items-center gap-2 px-4 sm:gap-3 sm:px-6">
-        <span className="ascii shrink-0 text-[10px] leading-none text-[#0b7a3e]/50">
+        <span className="ascii shrink-0 text-[10px] leading-none text-[#0b7a3e]/30 opacity-40">
           ╞
         </span>
 
@@ -35,26 +35,26 @@ export function AsciiDivider({ index, label, reverse = false, speed = 38 }: Prop
             style={{ animationDuration: `${speed}s` }}
           >
             {/* Two identical copies keep the -50% loop seamless at either size. */}
-            <span className="ascii whitespace-pre text-[10px] leading-none text-mist/25 sm:hidden">
+            <span className="ascii whitespace-pre text-[10px] leading-none text-mist/20 opacity-25 sm:hidden">
               {mobileRow}
             </span>
-            <span className="ascii whitespace-pre text-[10px] leading-none text-mist/25 sm:hidden">
+            <span className="ascii whitespace-pre text-[10px] leading-none text-mist/20 opacity-25 sm:hidden">
               {mobileRow}
             </span>
-            <span className="ascii hidden whitespace-pre text-[10px] leading-none text-mist/25 sm:block">
+            <span className="ascii hidden whitespace-pre text-[10px] leading-none text-mist/20 opacity-25 sm:block">
               {row}
             </span>
-            <span className="ascii hidden whitespace-pre text-[10px] leading-none text-mist/25 sm:block">
+            <span className="ascii hidden whitespace-pre text-[10px] leading-none text-mist/20 opacity-25 sm:block">
               {row}
             </span>
           </div>
         </div>
 
-        <span className="ascii shrink-0 text-[9px] leading-none tracking-[0.14em] text-[#0b7a3e]/70">
+        <span className="ascii shrink-0 text-[9px] leading-none tracking-[0.14em] text-[#0b7a3e]/40 opacity-50">
           [ {index} / {label} ]
         </span>
 
-        <span className="ascii shrink-0 text-[10px] leading-none text-[#0b7a3e]/50">
+        <span className="ascii shrink-0 text-[10px] leading-none text-[#0b7a3e]/30 opacity-40">
           ╡
         </span>
       </div>

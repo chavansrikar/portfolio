@@ -101,7 +101,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
     <>
       {/* Scroll progress */}
       <motion.div
-        className="fixed left-0 top-0 z-[120] h-[2px] w-full origin-left bg-gradient-to-r from-[color:var(--ascii-ink)] via-teal-500 to-indigo-500"
+        className="fixed left-0 top-0 z-[120] h-[2px] w-full origin-left bg-[color:var(--ascii-ink)]/25"
         style={{ scaleX: clampedProgress }}
       />
       {/* A single glyph rides the progress rail — visible on every viewport. */}
@@ -109,7 +109,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
         <motion.span
           aria-hidden
           style={{ left: runnerX }}
-          className="ascii pointer-events-none fixed top-0 z-[121] -translate-x-1/2 -translate-y-[3px] font-mono text-[10px] leading-none [text-shadow:0_0_8px_rgb(var(--ascii-ink-rgb)/0.45)]"
+          className="ascii pointer-events-none fixed top-0 z-[121] -translate-x-1/2 -translate-y-[3px] font-mono text-[10px] leading-none opacity-70 [text-shadow:0_0_6px_rgb(var(--ascii-ink-rgb)/0.2)]"
         >
           ◆
         </motion.span>
@@ -129,11 +129,14 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
             className="group flex items-center gap-3"
             aria-label="Back to top"
           >
-            <span className="relative grid h-11 w-11 place-items-center rounded-lg bg-emerald-500/10 ring-1 ring-emerald-600/30 sm:h-10 sm:w-10">
-              <span className="ascii ascii-3d-sm font-mono text-sm font-bold">
+            <span className="relative grid h-11 w-11 place-items-center rounded-lg bg-emerald-500/[0.06] ring-1 ring-emerald-600/[0.18] sm:h-10 sm:w-10">
+              <span
+                className="ascii font-mono text-sm font-bold"
+                style={{ textShadow: '1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.2)' }}
+              >
                 CS
               </span>
-              <span className="absolute inset-0 rounded-lg opacity-0 ring-2 ring-indigo-400/50 transition-opacity duration-300 group-hover:opacity-100" />
+              <span className="absolute inset-0 rounded-lg opacity-0 ring-2 ring-indigo-400/30 transition-opacity duration-300 group-hover:opacity-100" />
             </span>
             <span className="hidden text-left leading-tight sm:block">
               <span className="block font-display text-sm font-bold tracking-tight text-chalk">
@@ -153,14 +156,14 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
                   onClick={() => go(link.id)}
                   data-active={active === link.id}
                   className={`link-underline relative inline-flex min-h-11 items-center rounded-lg px-2 py-2 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors duration-300 hover:text-chalk xl:px-3.5 xl:text-[12px] xl:tracking-[0.14em] ${
-                    active === link.id ? 'text-[color:var(--ascii-ink)]' : 'text-mist'
+                    active === link.id ? 'text-chalk' : 'text-mist'
                   }`}
                 >
                   {link.label}
                   {active === link.id && (
                     <motion.span
                       layoutId="nav-dot"
-                      className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[color:var(--ascii-ink)]"
+                      className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[color:var(--ascii-ink)]/80"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -176,7 +179,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="GitHub profile"
-                className="hidden h-11 w-11 place-items-center rounded-xl border border-black/10 bg-white/60 text-mist transition-colors duration-300 hover:border-emerald-600/45 hover:text-[color:var(--ascii-ink)] sm:grid"
+                className="hidden h-11 w-11 place-items-center rounded-xl border border-black/10 bg-white/60 text-mist transition-colors duration-300 hover:border-emerald-600/25 hover:text-[color:var(--ascii-ink)]/80 sm:grid"
               >
                 <GithubIcon className="h-4 w-4" />
               </a>
@@ -188,7 +191,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="LinkedIn profile"
-                className="hidden h-11 w-11 place-items-center rounded-xl border border-black/10 bg-white/60 text-mist transition-colors duration-300 hover:border-indigo-500/45 hover:text-indigo-600 sm:grid"
+                className="hidden h-11 w-11 place-items-center rounded-xl border border-black/10 bg-white/60 text-mist transition-colors duration-300 hover:border-indigo-500/25 hover:text-indigo-600/80 sm:grid"
               >
                 <LinkedinIcon className="h-4 w-4" />
               </a>
@@ -197,9 +200,9 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
             <button
               onClick={onOpenPalette}
               aria-label="Open command palette"
-              className="hidden h-11 items-center gap-1.5 rounded-xl border border-black/10 bg-white/60 px-3 font-mono text-[10px] text-mist transition-colors hover:border-emerald-600/45 hover:text-[color:var(--ascii-ink)] xl:inline-flex"
+              className="hidden h-11 items-center gap-1.5 rounded-xl border border-black/10 bg-white/60 px-3 font-mono text-[10px] text-mist transition-colors hover:border-emerald-600/25 hover:text-[color:var(--ascii-ink)]/80 xl:inline-flex"
             >
-              <span aria-hidden className="ascii text-xs">⌘</span>
+              <span aria-hidden className="ascii text-xs opacity-70">⌘</span>
               K
             </button>
 
@@ -271,17 +274,19 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
                       onClick={() => go(link.id)}
                       className="group flex w-full items-center gap-4 rounded-xl px-4 py-3.5 text-left transition-colors duration-300 hover:bg-black/[0.04]"
                     >
-                      <span className="font-mono text-[10px] text-[color:var(--ascii-ink)]">
+                      <span className="font-mono text-[10px] text-[color:var(--ascii-ink)]/70">
                         {String(i + 1).padStart(2, '0')}
                       </span>
-                      <span
-                        className={`font-display text-lg font-semibold tracking-tight transition-colors ${
-                          active === link.id ? 'text-[color:var(--ascii-ink)]' : 'text-chalk'
-                        }`}
-                      >
+                      <span className="font-display text-lg font-semibold tracking-tight text-chalk">
                         {link.label}
+                        {active === link.id && (
+                          <span
+                            aria-hidden
+                            className="ml-2 inline-block h-1 w-1 rounded-full bg-[color:var(--ascii-ink)]/80 align-middle"
+                          />
+                        )}
                       </span>
-                      <span className="ml-auto h-px w-0 bg-gradient-to-r from-[color:var(--ascii-ink)] to-transparent transition-all duration-300 group-hover:w-10" />
+                      <span className="ml-auto h-px w-0 bg-gradient-to-r from-[color:var(--ascii-ink)]/50 to-transparent transition-all duration-300 group-hover:w-10" />
                     </button>
                   </motion.li>
                 ))}
@@ -293,11 +298,11 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
                     closeDrawer()
                     onOpenPalette()
                   }}
-                  className="mb-5 flex min-h-11 w-full items-center gap-3 rounded-xl border border-black/10 bg-white/60 px-4 font-mono text-[11px] uppercase tracking-[0.14em] text-mist transition-colors hover:border-emerald-600/40 hover:text-[color:var(--ascii-ink)]"
+                  className="mb-5 flex min-h-11 w-full items-center gap-3 rounded-xl border border-black/10 bg-white/60 px-4 font-mono text-[11px] uppercase tracking-[0.14em] text-mist transition-colors hover:border-emerald-600/25 hover:text-[color:var(--ascii-ink)]/80"
                 >
-                  <span aria-hidden className="ascii text-sm">⌘</span>
+                  <span aria-hidden className="ascii text-sm opacity-70">⌘</span>
                   Quick jump
-                  <span aria-hidden className="ml-auto text-[color:var(--ascii-ink)]">K</span>
+                  <span aria-hidden className="ml-auto text-[color:var(--ascii-ink)]/70">K</span>
                 </button>
                 <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.28em] text-mist">
                   Find me
@@ -307,7 +312,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
                     href={profile.links.github}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="grid h-11 w-11 place-items-center rounded-xl border border-black/10 bg-white/60 text-mist transition-colors hover:text-[color:var(--ascii-ink)]"
+                    className="grid h-11 w-11 place-items-center rounded-xl border border-black/10 bg-white/60 text-mist transition-colors hover:text-[color:var(--ascii-ink)]/80"
                     aria-label="GitHub"
                   >
                     <GithubIcon className="h-4 w-4" />
@@ -316,7 +321,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
                     href={profile.links.linkedin}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="grid h-11 w-11 place-items-center rounded-xl border border-black/10 bg-white/60 text-mist transition-colors hover:text-indigo-600"
+                    className="grid h-11 w-11 place-items-center rounded-xl border border-black/10 bg-white/60 text-mist transition-colors hover:text-indigo-600/80"
                     aria-label="LinkedIn"
                   >
                     <LinkedinIcon className="h-4 w-4" />

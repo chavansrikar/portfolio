@@ -132,15 +132,15 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
           if (a <= 0.02) continue
 
           const glow = 1 - Math.min(1, Math.abs(y - sweep) / 11)
-          const alpha = a * (0.34 + glow * 0.66)
+          const alpha = a * (0.22 + glow * 0.42)
 
           if (glow > 0.45) {
-            ctx.fillStyle = `rgba(16,150,78,${alpha})`
+            ctx.fillStyle = `rgba(11,122,62,${alpha})`
           } else {
             // Collapse the source pixels into one dark green ink, using
-            // luminance only to choose a shade within that single hue.
+            // luminance only to modulate alpha within that single hue.
             const lum = (cell.r * 0.299 + cell.g * 0.587 + cell.b * 0.114) / 255
-            ctx.fillStyle = `rgba(${Math.round(6 + lum * 10)},${Math.round(95 + lum * 55)},${Math.round(49 + lum * 29)},${alpha * 0.92})`
+            ctx.fillStyle = `rgba(11,122,62,${alpha * (0.45 + lum * 0.3)})`
           }
           ctx.fillText(cell.ch, x * cellW, y * cellH)
         }
@@ -155,18 +155,18 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
           (sweep + 1.8) * cellH
         )
         grad.addColorStop(0, 'rgba(11,122,62,0)')
-        grad.addColorStop(0.5, 'rgba(16,150,78,0.45)')
+        grad.addColorStop(0.5, 'rgba(11,122,62,0.18)')
         grad.addColorStop(1, 'rgba(11,122,62,0)')
         ctx.fillStyle = grad
         ctx.fillRect(0, (sweep - 1.2) * cellH, w, cellH * 3)
       }
 
       // ---- Cursor trail ----
-      if (!reduced && hoverRef.current && now - lastTrail > 42) {
+      if (!reduced && hoverRef.current && now - lastTrail > 72) {
         lastTrail = now
         const gx = Math.round(pointerRef.current.x / cellW)
         const gy = Math.round(pointerRef.current.y / cellH)
-        for (let i = 0; i < 3; i++) {
+        for (let i = 0; i < 2; i++) {
           trailRef.current.push({
             x: gx + (Math.random() * 5 - 2) | 0,
             y: gy + (Math.random() * 4 - 2) | 0,
@@ -174,8 +174,8 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
             life: 1,
           })
         }
-        if (trailRef.current.length > 260) {
-          trailRef.current.splice(0, trailRef.current.length - 260)
+        if (trailRef.current.length > 150) {
+          trailRef.current.splice(0, trailRef.current.length - 150)
         }
       }
 
@@ -188,7 +188,7 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
         }
         const row = grid[t.y]
         if (!row || !row[t.x]) continue
-        ctx.fillStyle = `rgba(16,150,78,${t.life * 0.95})`
+        ctx.fillStyle = `rgba(11,122,62,${t.life * 0.55})`
         ctx.fillText(t.ch, t.x * cellW, t.y * cellH)
       }
 
@@ -329,7 +329,7 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
         ].map((c) => (
           <span
             key={c}
-            className={`absolute h-5 w-5 border-[#10964e]/80 transition-all duration-500 ${c}`}
+            className={`absolute h-5 w-5 border-[#0b7a3e]/50 transition-all duration-500 ${c}`}
             style={{ opacity: isActive ? 1 : 0 }}
           />
         ))}

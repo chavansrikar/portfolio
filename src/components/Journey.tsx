@@ -16,10 +16,10 @@ const TYPE_META: Record<
   TimelineEntry['type'],
   { icon: typeof BriefcaseIcon; color: string; label: string }
 > = {
-  work: { icon: BriefcaseIcon, color: 'text-[#0b7a3e]', label: 'Experience' },
-  education: { icon: GraduationIcon, color: 'text-[#0b7a3e]', label: 'Education' },
-  certification: { icon: AwardIcon, color: 'text-[#0b7a3e]', label: 'Certification' },
-  achievement: { icon: SparklesIcon, color: 'text-[#0b7a3e]', label: 'Achievement' },
+  work: { icon: BriefcaseIcon, color: 'text-[#0b7a3e]/70', label: 'Experience' },
+  education: { icon: GraduationIcon, color: 'text-[#0b7a3e]/70', label: 'Education' },
+  certification: { icon: AwardIcon, color: 'text-[#0b7a3e]/70', label: 'Certification' },
+  achievement: { icon: SparklesIcon, color: 'text-[#0b7a3e]/70', label: 'Achievement' },
 }
 
 type Filter = 'all' | TimelineEntry['type']
@@ -55,7 +55,10 @@ export function Journey() {
         title={
           <>
             Education, certifications and{' '}
-            <span className="text-[#0b7a3e]">the work in between</span>.
+            <span className="text-chalk underline decoration-[#0b7a3e]/50 decoration-2 underline-offset-4">
+              the work in between
+            </span>
+            .
           </>
         }
         description="A diploma in AI & Machine Learning, an engineering degree alongside it, and a habit of shipping on the side."
@@ -74,8 +77,8 @@ export function Journey() {
               aria-pressed={filter === f.value}
               className={`inline-flex min-h-10 shrink-0 items-center rounded-full border px-3.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a3e] ${
                 filter === f.value
-                  ? 'border-[#0b7a3e]/50 bg-[#0b7a3e]/[0.08] text-[#0b7a3e]'
-                  : 'border-black/10 bg-white text-mist hover:border-[#0b7a3e]/40 hover:text-[#0b7a3e]'
+                  ? 'border-[#0b7a3e]/30 bg-[#0b7a3e]/[0.06] text-chalk'
+                  : 'border-black/10 bg-white text-mist hover:border-[#0b7a3e]/25 hover:text-chalk'
               }`}
             >
               {f.label}
@@ -99,7 +102,7 @@ export function Journey() {
       <div className="relative">
         {/* Center line (desktop) */}
         <motion.div
-          className="absolute left-[19px] top-0 hidden w-px bg-gradient-to-b from-[#0b7a3e]/40 via-[#0b7a3e]/20 to-transparent md:block"
+          className="absolute left-[19px] top-0 hidden w-px bg-gradient-to-b from-[#0b7a3e]/25 via-[#0b7a3e]/[0.12] to-transparent md:block"
           style={reduced ? { height: '100%' } : undefined}
           initial={reduced ? false : { height: 0 }}
           whileInView={{ height: '100%' }}
@@ -125,15 +128,15 @@ export function Journey() {
               >
                 {/* Node */}
                 <div className="absolute left-0 top-6 z-10 hidden md:block">
-                  <div className="relative grid h-[38px] w-[38px] place-items-center rounded-xl border border-black/15 bg-white shadow-[0_0_0_5px_rgba(255,255,255,1)] transition-all duration-500 group-hover:border-[#0b7a3e]/60">
+                  <div className="relative grid h-[38px] w-[38px] place-items-center rounded-xl border border-black/15 bg-white shadow-[0_0_0_5px_rgba(255,255,255,1)] transition-all duration-500 group-hover:border-[#0b7a3e]/40">
                     <Icon className={`h-4 w-4 ${meta.color}`} />
-                    <span className="absolute inset-0 animate-pulse-ring rounded-xl border border-[#0b7a3e]/30" />
+                    <span className="absolute inset-0 animate-pulse-ring rounded-xl border border-[#0b7a3e]/20" />
                   </div>
                 </div>
 
                 <div className="glass card-hover shine relative overflow-hidden rounded-2xl p-5 sm:p-6 md:p-7">
                   {/* Left accent */}
-                  <span className="absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-[#0b7a3e]/60 via-[#0b7a3e]/30 to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-100" />
+                  <span className="absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-[#0b7a3e]/35 via-[#0b7a3e]/[0.15] to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-80" />
 
                   <div className="flex flex-wrap items-center gap-2.5">
                     <span
@@ -144,8 +147,8 @@ export function Journey() {
                     <span className="h-1 w-1 rounded-full bg-mist/40" />
                     <span className="font-mono text-[10px] text-mist/70">{entry.period}</span>
                     {entry.current && (
-                      <span className="flex items-center gap-1.5 rounded-full border border-[#0b7a3e]/25 bg-[#0b7a3e]/[0.08] px-2 py-0.5 font-mono text-[8px] uppercase tracking-wider text-[#0b7a3e]">
-                        <span className="h-1 w-1 rounded-full bg-[#0b7a3e] glow-dot" />
+                      <span className="flex items-center gap-1.5 rounded-full border border-[#0b7a3e]/25 bg-transparent px-2 py-0.5 font-mono text-[8px] uppercase tracking-wider text-[#0b7a3e]/80">
+                        <span className="h-1 w-1 rounded-full bg-[#0b7a3e]/70 glow-dot" />
                         current
                       </span>
                     )}
@@ -154,7 +157,7 @@ export function Journey() {
                       onClick={() => setHiddenNotes((prev) => ({ ...prev, [i]: !prev[i] }))}
                       aria-expanded={notesOpen}
                       aria-controls={`journey-notes-${i}`}
-                      className="ml-auto inline-flex min-h-10 items-center gap-1.5 rounded-full border border-black/10 bg-white px-2.5 font-mono text-[8px] uppercase tracking-[0.14em] text-mist/80 transition-colors hover:border-[#0b7a3e]/45 hover:text-[#0b7a3e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a3e]"
+                      className="ml-auto inline-flex min-h-10 items-center gap-1.5 rounded-full border border-black/10 bg-white px-2.5 font-mono text-[8px] uppercase tracking-[0.14em] text-mist/80 transition-colors hover:border-[#0b7a3e]/30 hover:text-[#0b7a3e]/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a3e]"
                     >
                       <span aria-hidden className="ascii text-[10px] leading-none">
                         {notesOpen ? '−' : '+'}
@@ -168,7 +171,11 @@ export function Journey() {
                   <h3 className="mt-2 font-display text-lg font-bold tracking-tight text-chalk sm:text-xl">
                     {entry.title}
                   </h3>
-                  <p className="mt-0.5 text-[13px] font-medium text-[#0b7a3e]">
+                  <p className="mt-0.5 text-[13px] font-medium text-chalk">
+                    <span
+                      aria-hidden
+                      className="mr-1.5 inline-block h-1 w-1 rounded-full bg-[#0b7a3e]/60 align-middle"
+                    />
                     {entry.org}
                     <span className="ml-2 font-mono text-[11px] font-normal text-mist/70">
                       · {entry.location}
@@ -188,7 +195,7 @@ export function Journey() {
                         transition={{ delay: reduced ? 0 : 0.1 + pi * 0.07, duration: reduced ? 0 : 0.45 }}
                         className="flex gap-2.5 text-[13px] leading-relaxed text-mist"
                       >
-                        <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[#0b7a3e]/70" />
+                        <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[#0b7a3e]/50" />
                         {p}
                       </motion.li>
                     ))}
@@ -204,10 +211,10 @@ export function Journey() {
       <Reveal delay={0.1}>
         <div className="mt-14">
           <div className="mb-5 flex items-center gap-3">
-            <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#0b7a3e]">
+            <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#0b7a3e]/70">
               Badges &amp; recognition
             </span>
-            <span className="h-px flex-1 bg-gradient-to-r from-[#0b7a3e]/40 to-transparent" />
+            <span className="h-px flex-1 bg-gradient-to-r from-[#0b7a3e]/25 to-transparent" />
           </div>
 
           <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3">

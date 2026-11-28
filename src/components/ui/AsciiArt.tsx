@@ -45,7 +45,7 @@ export function AsciiArt({
             line
               .split('')
               .map((c) =>
-                c !== ' ' && Math.random() < intensity * 0.45
+                c !== ' ' && Math.random() < intensity * 0.28
                   ? GLITCH[(Math.random() * GLITCH.length) | 0]
                   : c
               )
@@ -78,7 +78,7 @@ export function AsciiArt({
           line
             .split('')
             .map((c) =>
-              c !== ' ' && Math.random() < 0.045
+              c !== ' ' && Math.random() < 0.022
                 ? GLITCH[(Math.random() * GLITCH.length) | 0]
                 : c
             )
@@ -104,7 +104,7 @@ export function AsciiArt({
           key={i}
           className="block will-change-transform"
           style={{
-            animation: `ascii-wave ${2.8 + (i % 3) * 0.35}s ease-in-out ${i * 0.14}s infinite`,
+            animation: `ascii-wave ${4.2 + (i % 3) * 0.5}s ease-in-out ${i * 0.1}s infinite`,
           }}
         >
           {line}

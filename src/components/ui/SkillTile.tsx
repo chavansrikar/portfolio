@@ -76,7 +76,7 @@ export function SkillTile({ label, category, index, onOpen }: Props) {
     canvas.width = Math.round(rect.width * dpr)
     canvas.height = Math.round(rect.height * dpr)
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-    canvas.style.opacity = '1'
+    canvas.style.opacity = '0.75'
 
     const w = rect.width
     const h = rect.height
@@ -133,7 +133,7 @@ export function SkillTile({ label, category, index, onOpen }: Props) {
               const d = Math.hypot(gx - origin.x, gy - origin.y)
               const wave = 1 - Math.abs(d - ring) / 24
               if (wave <= 0) continue
-              ctx.globalAlpha = wave * (1 - sweep) * 0.85
+              ctx.globalAlpha = wave * (1 - sweep) * 0.5
               ctx.fillStyle = (gx + gy) % 8 < 3 ? '#10964e' : color
               ctx.fillText(GLYPHS[(gx * 5 + gy * 7 + phase) % GLYPHS.length], gx, gy)
             }
@@ -149,7 +149,7 @@ export function SkillTile({ label, category, index, onOpen }: Props) {
           for (let gy = step; gy < h; gy += step) {
             const d = Math.hypot(gx - p.x, gy - p.y)
             if (d > radius) continue
-            const alpha = (1 - d / radius) ** 1.6 * 0.9
+            const alpha = (1 - d / radius) ** 1.6 * 0.55
             const char = GLYPHS[(gx * 7 + gy * 13 + t) % GLYPHS.length]
             ctx.globalAlpha = alpha
             ctx.fillStyle = (gx * 3 + gy * 5) % 9 < 4 ? '#10964e' : color
@@ -160,8 +160,8 @@ export function SkillTile({ label, category, index, onOpen }: Props) {
         // Cursor marker with a small brand glow.
         ctx.save()
         ctx.shadowColor = color
-        ctx.shadowBlur = 8
-        ctx.globalAlpha = 1
+        ctx.shadowBlur = 4
+        ctx.globalAlpha = 0.7
         ctx.fillStyle = '#10964e'
         ctx.font = '700 12px "JetBrains Mono", ui-monospace, monospace'
         ctx.fillText('+', p.x, p.y)
@@ -199,7 +199,7 @@ export function SkillTile({ label, category, index, onOpen }: Props) {
         q.vx *= 0.975
         q.vy = q.vy * 0.975 - 14 * dt
         const k = 1 - q.life / q.ttl
-        ctx.globalAlpha = k * (q.bright ? 0.95 : 0.72)
+        ctx.globalAlpha = k * (q.bright ? 0.6 : 0.45)
         ctx.fillStyle = q.bright ? '#10964e' : color
         ctx.fillText(q.char, q.x, q.y)
       }
@@ -303,7 +303,7 @@ export function SkillTile({ label, category, index, onOpen }: Props) {
         {/* ASCII corner marks */}
         <span
           aria-hidden
-          className="ascii pointer-events-none absolute inset-0 z-10 text-[9px] leading-none opacity-0 transition-opacity duration-300 group-hover:opacity-60"
+          className="ascii pointer-events-none absolute inset-0 z-10 text-[9px] leading-none opacity-0 transition-opacity duration-300 group-hover:opacity-40"
         >
           <span className="absolute left-1.5 top-1">┌</span>
           <span className="absolute right-1.5 top-1">┐</span>
@@ -350,7 +350,7 @@ export function SkillTile({ label, category, index, onOpen }: Props) {
         {onOpen && (
           <span
             aria-hidden
-            className="ascii pointer-events-none absolute bottom-1 right-1.5 z-30 text-[10px] leading-none opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+            className="ascii pointer-events-none absolute bottom-1 right-1.5 z-30 text-[10px] leading-none opacity-0 transition-opacity duration-300 group-hover:opacity-70 group-focus-visible:opacity-70"
           >
             ?
           </span>

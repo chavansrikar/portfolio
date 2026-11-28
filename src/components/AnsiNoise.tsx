@@ -2,15 +2,15 @@ import { useEffect, useRef } from 'react'
 import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 
 /**
- * Monochrome dark-green ramp — several shades of one terminal ink keep
- * the ANSI photo textured without breaking the single-ink rule.
+ * Monochrome dark-green ramp — one terminal ink, modulated only by alpha,
+ * so the ANSI photo stays textured without breaking the single-ink rule.
  */
 const ANSI = [
   'rgba(11,122,62,',
-  'rgba(6,95,49,',
-  'rgba(16,150,78,',
-  'rgba(6,95,49,',
-  'rgba(16,150,78,',
+  'rgba(11,122,62,',
+  'rgba(11,122,62,',
+  'rgba(11,122,62,',
+  'rgba(11,122,62,',
   'rgba(11,122,62,',
 ]
 
@@ -196,7 +196,7 @@ export function AnsiNoise({
             ANSI.length - 1,
             Math.floor((c.hue * 0.75 + n * 0.45) * ANSI.length) % ANSI.length
           )
-          bctx.fillStyle = `${ANSI[ci]}${0.55 + v * 0.45})`
+          bctx.fillStyle = `${ANSI[ci]}${0.3 + v * 0.26})`
           bctx.fillText(ch, x * cellW + cellW / 2, y * cellH)
         }
       }
@@ -207,7 +207,7 @@ export function AnsiNoise({
         raf = 0
         return
       }
-      if (time - last < 40) {
+      if (time - last < 72) {
         raf = requestAnimationFrame(draw)
         return
       }
@@ -222,7 +222,7 @@ export function AnsiNoise({
       if (base.width) ctx.drawImage(base, 0, 0, w, h)
 
       // Re-dither a moving band so the panel shimmers like a live terminal.
-      const bandH = Math.max(3, Math.floor(gridH * 0.22))
+      const bandH = Math.max(2, Math.floor(gridH * 0.14))
       bandY = (bandY + 1) % (gridH + bandH)
 
       ctx.font = `${cellH * 0.92}px 'JetBrains Mono', monospace`
@@ -241,7 +241,7 @@ export function AnsiNoise({
             ANSI.length - 1,
             Math.floor((c.hue + n * 0.2) * ANSI.length) % ANSI.length
           )
-          ctx.fillStyle = `${ANSI[ci]}${0.55 + n * 0.45})`
+          ctx.fillStyle = `${ANSI[ci]}${0.3 + n * 0.24})`
           ctx.fillText(ch, x * cellW + cellW / 2, y * cellH)
         }
       }

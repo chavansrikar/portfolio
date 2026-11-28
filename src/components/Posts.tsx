@@ -81,7 +81,7 @@ export function Posts() {
         {/* Active post */}
         <Reveal delay={0.08}>
           <div className="flex h-full min-h-[20rem] flex-col overflow-hidden rounded-xl bg-black/[0.025]">
-            <div className="flex min-h-[11rem] items-center justify-center overflow-hidden border-b border-black/10 px-4 py-6">
+            <div className="flex min-h-[8.5rem] items-center justify-center overflow-hidden border-b border-[#0b7a3e]/10 bg-[#0b7a3e]/[0.04] px-4 py-4">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={active}
@@ -93,8 +93,8 @@ export function Posts() {
                   <AsciiArt
                     art={art}
                     trigger={active}
-                    fontSize={10}
-                    className="ascii-3d-sm text-center text-[#0b7a3e]"
+                    fontSize={7}
+                    className="ascii-3d-sm text-center text-[#0b7a3e] opacity-[0.45]"
                   />
                 </motion.div>
               </AnimatePresence>

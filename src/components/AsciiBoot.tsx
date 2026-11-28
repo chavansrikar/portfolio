@@ -177,10 +177,10 @@ export function AsciiBoot({ onDone }: Props) {
         }
         ctx.fillStyle =
           d.tone > 0.72
-            ? 'rgba(16,150,78,0.55)'
+            ? 'rgba(11,122,62,0.28)'
             : d.tone > 0.3
-              ? 'rgba(11,122,62,0.45)'
-              : 'rgba(6,95,49,0.28)'
+              ? 'rgba(11,122,62,0.24)'
+              : 'rgba(11,122,62,0.16)'
         ctx.fillText(d.ch, x, d.y)
       }
 
@@ -188,7 +188,7 @@ export function AsciiBoot({ onDone }: Props) {
       const bandY = ((time / 18) % (h + 200)) - 100
       const grad = ctx.createLinearGradient(0, bandY, 0, bandY + 90)
       grad.addColorStop(0, 'rgba(11,122,62,0)')
-      grad.addColorStop(0.5, 'rgba(16,150,78,0.06)')
+      grad.addColorStop(0.5, 'rgba(11,122,62,0.03)')
       grad.addColorStop(1, 'rgba(11,122,62,0)')
       ctx.fillStyle = grad
       ctx.fillRect(0, bandY, w, 90)
@@ -232,7 +232,7 @@ export function AsciiBoot({ onDone }: Props) {
       <canvas
         ref={canvasRef}
         aria-hidden
-        className="absolute inset-0 h-full w-full opacity-60"
+        className="absolute inset-0 h-full w-full opacity-40"
       />
 
       {/* Vignette keeps the centre readable */}
@@ -304,7 +304,7 @@ export function AsciiBoot({ onDone }: Props) {
             </div>
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-[#0b7a3e]/[0.06] to-transparent"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-[#0b7a3e]/[0.035] to-transparent"
               style={{ animation: 'shimmer 1.8s linear infinite', backgroundSize: '200% 100%' }}
             />
           </div>

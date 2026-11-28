@@ -129,8 +129,11 @@ export function Github() {
       eyebrow="Open source"
       title={
         <>
-          The <span className="text-[#0b7a3e]">public record</span>, straight from
-          the API.
+          The{' '}
+          <span className="text-chalk underline decoration-[#0b7a3e]/50 decoration-2 underline-offset-4">
+            public record
+          </span>
+          , straight from the API.
         </>
       }
       description={`${repos.length} public repositories and ${totalStars} stars. Fetched live from the GitHub API, with a cached snapshot as fallback.`}
@@ -139,12 +142,12 @@ export function Github() {
         <div className="mb-6 flex flex-wrap items-center gap-3">
           <span
             className={`inline-flex min-h-10 items-center gap-2 rounded-full px-3 font-mono text-[10px] uppercase tracking-[0.16em] ${
-              live ? 'text-[#0b7a3e]' : 'text-mist'
+              live ? 'text-[#0b7a3e]/80' : 'text-mist'
             }`}
           >
             <span
               className={`h-2 w-2 rounded-full ${
-                live ? 'bg-[#0b7a3e]' : 'bg-mist/60'
+                live ? 'bg-[#0b7a3e]/70' : 'bg-mist/60'
               }`}
             />
             {loading ? 'Syncing' : live ? 'Live API' : 'Cached snapshot'}
@@ -224,7 +227,7 @@ export function Github() {
 
       <Reveal delay={0.15}>
         <div className="mt-8 max-w-full overflow-x-auto rounded-xl border border-black/10 bg-black/[0.025] p-4">
-          <pre className="ascii text-[9px] leading-relaxed text-[#0b7a3e] sm:text-[11px]">
+          <pre className="ascii text-[9px] leading-relaxed text-[#0b7a3e] opacity-70 sm:text-[11px]">
             {[
               '$ gh repo list chavansrikar --limit 6',
               ...repos.slice(0, 6).map((r) => `  ${r.name.padEnd(46)} ★${r.stars}  ${r.language ?? '-'}`),

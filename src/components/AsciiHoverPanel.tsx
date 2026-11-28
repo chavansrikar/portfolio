@@ -10,9 +10,9 @@ type Props = {
 }
 
 const GLOW_ON =
-  '0 0 0 1px rgba(11,122,62,0.4), 0 0 60px -14px rgba(16,150,78,0.5)'
+  '0 0 0 1px rgba(11,122,62,0.18), 0 0 40px -18px rgba(11,122,62,0.2)'
 const GLOW_OFF =
-  '0 0 0 1px rgba(11,122,62,0.06), 0 0 0px -14px rgba(0,0,0,0)'
+  '0 0 0 1px rgba(11,122,62,0.04), 0 0 0px -14px rgba(0,0,0,0)'
 
 /**
  * A framed ASCII art panel that reacts to hover:
@@ -43,16 +43,17 @@ export function AsciiHoverPanel({ art, className = '', label }: Props) {
 
     const tick = () => {
       frame++
-      // Ramp the scramble up then settle back into the original art
-      const intensity = frame < 14 ? 1 - frame / 14 : frame < 22 ? 0.6 : 0.18
-      if (intensity > 0.02 && Math.random() > 0.45) {
+      // Ramp the scramble up then settle back into the original art.
+      // Throttled to every fourth frame so the shimmer stays unobtrusive.
+      const intensity = frame < 18 ? 1 - frame / 18 : 0.12
+      if (frame % 4 === 0 && intensity > 0.02 && Math.random() > 0.55) {
         setDisplay(
           lines
             .map((line) =>
               line
                 .split('')
                 .map((c) =>
-                  c !== ' ' && Math.random() < intensity * 0.35
+                  c !== ' ' && Math.random() < intensity * 0.22
                     ? glitchChars[(Math.random() * glitchChars.length) | 0]
                     : c
                 )
@@ -118,15 +119,15 @@ export function AsciiHoverPanel({ art, className = '', label }: Props) {
         className="pointer-events-none absolute inset-x-0 h-20 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         style={{
           background:
-            'linear-gradient(180deg, transparent, rgba(16,150,78,0.09), transparent)',
+            'linear-gradient(180deg, transparent, rgba(11,122,62,0.05), transparent)',
           animation: 'scan 3.4s linear infinite',
         }}
       />
 
       <pre
-        className="ascii relative overflow-x-auto px-5 py-6 text-[8px] leading-[1.15] text-[#0b7a3e]/90 transition-all duration-500 group-hover:text-[#0b7a3e] sm:text-[10px]"
+        className="ascii relative overflow-x-auto px-5 py-6 text-[8px] leading-[1.15] text-[#0b7a3e]/90 opacity-[0.85] transition-all duration-500 group-hover:text-[#0b7a3e] sm:text-[10px]"
         style={{
-          textShadow: hovered ? '0 0 14px rgba(16,150,78,0.55)' : 'none',
+          textShadow: hovered ? '0 0 8px rgba(11,122,62,0.25)' : 'none',
         }}
       >
         {display}

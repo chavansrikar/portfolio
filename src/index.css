@@ -385,16 +385,16 @@
  */
 @utility ascii-3d {
   text-shadow:
-    1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.55),
-    2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.38),
-    3px 3px 0 rgb(var(--ascii-ink-rgb) / 0.2),
-    4px 4px 0 rgb(var(--ascii-ink-rgb) / 0.1);
+    1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.22),
+    2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.14),
+    3px 3px 0 rgb(var(--ascii-ink-rgb) / 0.08),
+    4px 4px 0 rgb(var(--ascii-ink-rgb) / 0.04);
 }
 
 @utility ascii-3d-sm {
   text-shadow:
-    1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.5),
-    2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.2);
+    1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.2),
+    2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.08);
 }
 
 /**
@@ -402,7 +402,7 @@
  * Pure CSS, so it costs nothing on the main thread.
  */
 @utility ascii-glitch {
-  animation: ascii-glitch 5.5s steps(1, end) infinite;
+  animation: ascii-glitch 10s steps(1, end) infinite;
 }
 
 @keyframes ascii-glitch {
@@ -410,36 +410,36 @@
   86%,
   100% {
     text-shadow:
-      1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.55),
-      2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.38),
-      3px 3px 0 rgb(var(--ascii-ink-rgb) / 0.2),
-      4px 4px 0 rgb(var(--ascii-ink-rgb) / 0.1);
+      1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.22),
+      2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.14),
+      3px 3px 0 rgb(var(--ascii-ink-rgb) / 0.08),
+      4px 4px 0 rgb(var(--ascii-ink-rgb) / 0.04);
   }
   88% {
     text-shadow:
-      -2px 0 rgb(var(--ascii-ink-rgb) / 0.7),
-      2px 0 rgb(var(--ascii-ink-rgb) / 0.4),
-      2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.28);
+      -2px 0 rgb(var(--ascii-ink-rgb) / 0.25),
+      2px 0 rgb(var(--ascii-ink-rgb) / 0.15),
+      2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.1);
   }
   91% {
     text-shadow:
-      3px 0 rgb(var(--ascii-ink-rgb) / 0.6),
-      -3px 0 rgb(var(--ascii-ink-rgb) / 0.35),
-      2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.4);
+      3px 0 rgb(var(--ascii-ink-rgb) / 0.2),
+      -3px 0 rgb(var(--ascii-ink-rgb) / 0.12),
+      2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.15);
   }
   94% {
     text-shadow:
-      -1px 0 rgb(var(--ascii-ink-rgb) / 0.65),
-      1px 0 rgb(var(--ascii-ink-rgb) / 0.4),
-      1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.5),
-      2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.3);
+      -1px 0 rgb(var(--ascii-ink-rgb) / 0.22),
+      1px 0 rgb(var(--ascii-ink-rgb) / 0.15),
+      1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.2),
+      2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.12);
   }
   97% {
     text-shadow:
-      1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.55),
-      2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.38),
-      3px 3px 0 rgb(var(--ascii-ink-rgb) / 0.2),
-      4px 4px 0 rgb(var(--ascii-ink-rgb) / 0.1);
+      1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.22),
+      2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.14),
+      3px 3px 0 rgb(var(--ascii-ink-rgb) / 0.08),
+      4px 4px 0 rgb(var(--ascii-ink-rgb) / 0.04);
   }
 }
 
@@ -519,10 +519,10 @@
     opacity: 0;
   }
   12% {
-    opacity: 1;
+    opacity: 0.35;
   }
   88% {
-    opacity: 1;
+    opacity: 0.35;
   }
   100% {
     left: 102%;
@@ -530,11 +530,11 @@
   }
 }
 .ascii-rule-sweep {
-  animation: rule-sweep 5.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  animation: rule-sweep 9.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
   background-image: linear-gradient(
     90deg,
     transparent,
-    rgb(var(--ascii-ink-rgb) / 0.7),
+    rgb(var(--ascii-ink-rgb) / 0.15),
     transparent
   );
 }
@@ -546,10 +546,10 @@
     opacity: 0;
   }
   20% {
-    opacity: 1;
+    opacity: 0.35;
   }
   80% {
-    opacity: 1;
+    opacity: 0.35;
   }
   to {
     transform: translateX(420%);
@@ -560,7 +560,7 @@ button > span[style*='show-more-scan'] {
   background-image: linear-gradient(
     90deg,
     transparent,
-    rgb(var(--ascii-ink-rgb) / 0.16),
+    rgb(var(--ascii-ink-rgb) / 0.06),
     transparent
   );
 }
@@ -916,20 +916,20 @@ main > div.border-y > div.border-t {
   color: inherit;
 }
 .ascii {
-  text-shadow: 0 0 10px rgb(var(--ascii-ink-rgb) / 0.18);
+  text-shadow: 0 0 8px rgb(var(--ascii-ink-rgb) / 0.06);
 }
 .ascii-3d,
 .ascii-glitch {
   text-shadow:
-    1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.55),
-    2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.38),
-    3px 3px 0 rgb(var(--ascii-ink-rgb) / 0.2),
-    4px 4px 0 rgb(var(--ascii-ink-rgb) / 0.1);
+    1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.22),
+    2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.14),
+    3px 3px 0 rgb(var(--ascii-ink-rgb) / 0.08),
+    4px 4px 0 rgb(var(--ascii-ink-rgb) / 0.04);
 }
 .ascii-3d-sm {
   text-shadow:
-    1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.5),
-    2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.2);
+    1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.2),
+    2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.08);
 }
 
 /* Custom cursor is desktop-only */
@@ -959,7 +959,7 @@ main > div.border-y > div.border-t {
     color: var(--ascii-ink);
   }
   .ascii {
-    text-shadow: 0 0 6px rgb(var(--ascii-ink-rgb) / 0.14);
+    text-shadow: 0 0 6px rgb(var(--ascii-ink-rgb) / 0.05);
   }
   .ascii-rule-sweep,
   button > span[style*='show-more-scan'] {

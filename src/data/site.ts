@@ -730,11 +730,13 @@ export const timeline: TimelineEntry[] = [
   },
   {
     period: '2026',
-    title: 'My Bharat Budget — National Quiz',
-    org: 'Ministry of Finance, Govt. of India',
+    title: 'My Bharat Budget Quest — 83%',
+    org: 'MY Bharat · National-level quizzes',
     location: 'National Level',
     points: [
-      'Participated in national-level quizzes tracking the Union Budget and fiscal policy.',
+      'Took two national-level quizzes by MY Bharat — the Budget Quest (scored 83%) and the Commonwealth Quiz.',
+      'The fast-paced Commonwealth format tested speed and presence of mind as much as knowledge.',
+      'Strengthened understanding of national highway expansion (around 1.45 lakh km), continued defence allocation and the growing role of youth in the MY Bharat mission.',
     ],
     type: 'achievement',
   },
@@ -771,9 +773,10 @@ export const achievements: Achievement[] = [
     href: 'https://lnkd.in/p/d5VwF7Dm',
   },
   {
-    title: 'My Bharat Budget Quest 2026',
-    detail: 'National level quiz participant',
+    title: 'My Bharat Budget Quest — 83%',
+    detail: 'MY Bharat · national-level quiz',
     emoji: '📊',
+    href: 'https://www.linkedin.com/posts/chavansrikar_learningneverstops-mybharat-budget2026-activity-7424484938600615936-MoEO',
   },
   {
     title: 'Infosys Springboard',
@@ -922,8 +925,8 @@ export const posts: Post[] = [
   {
     title: 'My Bharat Budget Quest 2026',
     excerpt:
-      'Budget insights were already on my radar from 1st February, and recently I had the opportunity to participate in two national-level quizzes by MY — a deep dive into fiscal policy, allocations and what they mean on the ground.',
-    tags: ['#MyBharatBudget2026', '#LearningNeverStops', '#Budget2026'],
+      'Budget insights were already on my radar from 1st February, and I got the chance to take two national-level quizzes by MY Bharat. The Budget Quest went well (83%); the Commonwealth Quiz tested speed and presence of mind — a reminder that quick decisions matter as much as deep analysis.',
+    tags: ['#MyBharat', '#Budget2026', '#SpeedQuiz', '#LearningNeverStops', '#ViksitBharat'],
     platform: 'LinkedIn',
     date: '2026',
     url: POST_LINKS['My Bharat Budget Quest 2026'],
