@@ -26,25 +26,21 @@ const BUILD_LOOP = [
     n: '01',
     title: 'Rapid Idea Validation',
     desc: 'A minimal inference demo in Gradio or Streamlit to prove the concept actually works.',
-    ascii: '┌─┐\n│▓│\n└─┘',
   },
   {
     n: '02',
     title: 'Model & UX Improvement',
     desc: 'Real preprocessing, fine-tuning, annotated outputs — charts, videos, scored results.',
-    ascii: '╱╲\n╱  ╲\n╲  ╱\n╲╱',
   },
   {
     n: '03',
     title: 'Productionize',
     desc: 'Containerize, add tests, wire up the database and auth as the product demands.',
-    ascii: '▤▥▦\n▥▦▧\n▦▧█',
   },
   {
     n: '04',
     title: 'Iterate',
     desc: 'Refine against real data and real users, then tighten the metrics that matter.',
-    ascii: '↻\n↻↻\n↻↻↻',
   },
 ]
 
@@ -59,7 +55,7 @@ export function About() {
           The <span className="accent-underline">build-fast, harden-later</span> engineer.
         </>
       }
-      description="Most of my work follows the same loop — get something running fast enough to see if the idea holds up, then go back and do it properly."
+      description="Get it running fast to test the idea, then go back and build it properly."
     >
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
         {/* Bio, mission and focus areas */}
@@ -70,15 +66,14 @@ export function About() {
                 {profile.bio}
               </p>
               <p className="text-base leading-relaxed text-[#222] sm:text-lg">
-                I use <strong className="bg-[#ffd400]/70 px-0.5">Gradio</strong> and{' '}
-                <strong className="bg-[#ffd400]/70 px-0.5">Streamlit</strong> heavily for the first pass,
-                and I&apos;m comfortable moving between Python, Java and JavaScript/Node
-                depending on what the project needs.
+                <strong className="font-bold text-[#111]">Gradio</strong> and{' '}
+                <strong className="font-bold text-[#111]">Streamlit</strong> are my first pass; I move
+                between Python, Java and JavaScript/Node as the project needs.
               </p>
             </div>
 
             {/* Mission — the education arc + the why */}
-            <div className="border-2 border-[#111] bg-[#fbf9f2] p-5 shadow-[3px_3px_0_#111]">
+            <div className="border-2 border-[#111] bg-[#fbf9f2] p-4 shadow-[2px_2px_0_#111] sm:p-5">
               <p className="inline-flex border-2 border-[#111] bg-[#fbf9f2] px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#111]">
                 The arc
               </p>
@@ -86,21 +81,20 @@ export function About() {
                 {profile.mission}
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-2 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111]">
-                <span className="ascii">diploma · AIML ✓</span>
-                <span aria-hidden className="ascii">→</span>
-                <span className="ascii">btech · CSE (lateral)</span>
+                <span className="font-mono">diploma · AIML ✓</span>
+                <span aria-hidden className="font-mono">→</span>
+                <span className="font-mono">btech · CSE (lateral)</span>
                 <span className="font-mono text-[10px] font-normal uppercase tracking-[0.12em] text-[#444]">
                   TG ECET · rank 1965
                 </span>
               </div>
             </div>
 
-            <blockquote className="border-l-4 border-[#111] bg-[#fbf9f2] px-5 py-4 shadow-[3px_3px_0_#111]">
+            <blockquote className="border-l-4 border-[#111] bg-[#fbf9f2] px-4 py-3.5 shadow-[2px_2px_0_#111]">
               <p className="font-display text-base font-medium leading-relaxed text-[#111] sm:text-lg">
-                “For a well-scoped problem where the models, APIs or data already
-                exist, I can take it from concept to a clickable, working prototype
-                fast — then iterate toward accuracy, robustness and a solution that
-                holds up in the real world.”
+                “For a well-scoped problem with the models, APIs or data in place, I
+                can take it to a clickable prototype fast — then iterate toward
+                accuracy, robustness and something that holds up in the real world.”
               </p>
             </blockquote>
 
@@ -110,7 +104,7 @@ export function About() {
                 const Icon = ICONS[area.icon as keyof typeof ICONS]
                 return (
                   <RevealItem key={area.title}>
-                    <div className="h-full border-2 border-[#111] bg-[#fbf9f2] p-4 shadow-[3px_3px_0_#111] transition-transform hover:-translate-y-0.5">
+                    <div className="h-full border-2 border-[#111] bg-[#fbf9f2] p-4 shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5">
                       <div className="flex items-center gap-3">
                         <span className="grid h-10 w-10 shrink-0 place-items-center border-2 border-[#111] bg-[#f1eee3]">
                           <Icon className="h-4.5 w-4.5 text-[#111]" />
@@ -148,9 +142,8 @@ export function About() {
               {BUILD_LOOP.map((step) => (
                 <div
                   key={step.n}
-                  className="flex items-start gap-4 border-2 border-[#111] bg-[#fbf9f2] p-4 shadow-[3px_3px_0_#111] transition-transform hover:-translate-y-0.5"
+                  className="flex items-start gap-4 border-2 border-[#111] bg-[#fbf9f2] p-4 shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5"
                 >
-                  <pre className="ascii shrink-0 text-[10px] leading-none">{step.ascii}</pre>
                   <div className="min-w-0 flex-1">
                     {/* 1. meta row → 2. title → 3. description */}
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111]">
@@ -180,7 +173,7 @@ export function About() {
 
         {/* Flag photo — becomes ANSI art on hover or tap */}
         <RevealItem className="w-[84%] shrink-0 snap-center sm:w-[62%] md:w-auto">
-          <div className="flex h-full flex-col overflow-hidden border-2 border-[#111] bg-[#fbf9f2] shadow-[5px_5px_0_#111]">
+          <div className="flex h-full flex-col overflow-hidden border-2 border-[#111] bg-[#fbf9f2] shadow-[2px_2px_0_#111]">
             <div className="relative aspect-[4/5] w-full">
               <AnsiPhoto
                 src={asset('/portrait-alt.webp')}
@@ -218,7 +211,7 @@ export function About() {
           { v: 1, s: 'st', l: 'NASA Space Apps', sub: 'Warangal · first place' },
         ].map((stat, index) => (
           <RevealItem key={stat.l}>
-            <div className="h-full border-2 border-[#111] bg-[#fbf9f2] px-4 py-5 text-center shadow-[3px_3px_0_#111] sm:px-5 sm:py-6">
+            <div className="h-full border-2 border-[#111] bg-[#fbf9f2] px-4 py-5 text-center shadow-[2px_2px_0_#111] sm:px-5 sm:py-6">
               <div className="flex items-center justify-center gap-2 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111]">
                 <span className="border-2 border-[#111] bg-[#fbf9f2] px-1.5 py-0.5">
                   {String(index + 1).padStart(2, '0')}
@@ -252,7 +245,7 @@ function RecognitionCard() {
   const reveal = touch.active || pinned
 
   return (
-    <div className="group flex h-full flex-col overflow-hidden border-2 border-[#111] bg-[#fbf9f2] shadow-[5px_5px_0_#111]">
+    <div className="group flex h-full flex-col overflow-hidden border-2 border-[#111] bg-[#fbf9f2] shadow-[2px_2px_0_#111]">
       <div
         {...touch.handlers}
         data-cursor="TAP"

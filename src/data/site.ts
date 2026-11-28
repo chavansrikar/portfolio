@@ -13,20 +13,16 @@ export const profile = {
   location: 'Bhongir, Telangana, India',
   company: 'AIML Dashers',
   email: 'chavansrikar@gmail.com',
-  bio: `Aspiring entrepreneur and AI generalist based in India. I work across computer
-    vision, deep learning, LLM tooling and scalable systems, and I lean heavily on
-    "vibe coding" — for a well-scoped problem with the right data or APIs already
-    available, I can get a working prototype up fast, then spend the real
-    time making it accurate and robust. I'm also building toward impactful
-    e-commerce products that solve everyday problems. First place at the NASA
-    Space Apps Challenge 2026 Warangal local event with ATLAS Earth.`,
-  summary: `Most of my work follows the same loop: get something running fast enough to see if
-    the idea holds up, then go back and do it properly — real preprocessing, model tuning,
-    proper outputs, a UI someone else could actually use.`,
-  mission: `I finished the AI & ML diploma, then took the lateral entry seat into B.Tech CSE
-    at ACE Engineering College (TG ECET, rank 1965) — because after living inside the model
-    layer I wanted to understand the hardware architecture and infrastructure underneath it.
-    The goal is simple: build things that hold up, and put them to work for Bharat and
+  bio: `Aspiring entrepreneur and AI generalist based in India, working across computer
+    vision, deep learning, LLM tooling and scalable systems. I "vibe code" — when the data
+    or APIs already exist, I can get a working prototype up fast, then do the real work of
+    making it accurate and robust. I'm building toward e-commerce products that solve
+    everyday problems. First place at NASA Space Apps 2026 (Warangal) with ATLAS Earth.`,
+  summary: `Get something running fast enough to test the idea, then go back and do it properly —
+    real preprocessing, model tuning, clean outputs, a UI someone else could use.`,
+  mission: `AI & ML diploma, then lateral entry into B.Tech CSE at ACE Engineering College
+    (TG ECET rank 1965) — I wanted to understand the hardware and infrastructure beneath
+    the models. Build things that hold up, and put them to work for Bharat and
     Viksit Bharat 2047.`,
   links: {
     github: 'https://github.com/chavansrikar',
