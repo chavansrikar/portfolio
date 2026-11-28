@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { Reveal } from './Reveal'
 import { ScrambleText } from './ScrambleText'
+import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 
 type Props = {
   id: string
@@ -25,6 +26,7 @@ export function Section({
 }: Props) {
   const [status, setStatus] = useState<'copied' | 'hash' | null>(null)
   const copied = status === 'copied'
+  const reduced = usePrefersReducedMotion()
 
   useEffect(() => {
     if (!status) return
@@ -45,12 +47,12 @@ export function Section({
   }
 
   return (
-    <section id={id} className={`relative scroll-mt-24 py-16 sm:py-24 lg:py-32 ${className}`}>
+    <section id={id} className={`section-shell relative scroll-mt-24 ${className}`}>
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
         <Reveal>
-          <div className="relative mb-10 flex flex-col gap-5 sm:mb-16 lg:mb-20">
-            {/* ASCII corner brackets around the section header */}
-            <div aria-hidden className="pointer-events-none absolute inset-0">
+          <div className="section-shell__header relative flex flex-col gap-4 sm:gap-5">
+            {/* ASCII corner brackets around the section header (desktop only) */}
+            <div aria-hidden className="pointer-events-none absolute inset-0 hidden sm:block">
               {[
                 'left-0 top-0 border-l border-t',
                 'right-0 top-0 border-r border-t',
@@ -64,7 +66,7 @@ export function Section({
               ))}
             </div>
 
-            <div className="flex items-center gap-4 sm:px-3">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:flex-nowrap sm:gap-x-4 sm:px-3">
               <span className="ascii text-[10px] leading-none text-[#74ffb0]/50">
                 ┌
               </span>
@@ -91,7 +93,7 @@ export function Section({
                 >
                   <span aria-hidden>{copied ? '✓' : '#'}</span>
                 </button>
-                <span className="hidden items-center gap-2 font-mono text-[9px] uppercase tracking-[0.2em] text-mist/40 sm:flex">
+                <span className="hidden items-center gap-2 font-mono text-[9px] uppercase tracking-[0.2em] text-mist/60 sm:flex">
                   <span className="h-1 w-1 animate-blink rounded-full bg-[#74ffb0]" />
                   section.{index} · live
                 </span>
@@ -108,9 +110,9 @@ export function Section({
             {/* Masked heading reveal */}
             <div className="overflow-hidden">
               <motion.h2
-                className="max-w-4xl text-4xl font-bold leading-[1.05] tracking-tight sm:px-3 sm:text-5xl lg:text-6xl"
-                initial={{ y: '0.28em', opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
+                className="section-shell__heading max-w-4xl font-bold tracking-tight sm:px-3"
+                initial={reduced ? false : { y: '0.28em', opacity: 0 }}
+                whileInView={reduced ? undefined : { y: 0, opacity: 1 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
               >
@@ -119,13 +121,13 @@ export function Section({
             </div>
 
             {description && (
-              <p className="max-w-2xl text-base leading-relaxed text-mist sm:px-3 sm:text-lg">
+              <p className="section-shell__body max-w-2xl text-mist sm:px-3">
                 {description}
               </p>
             )}
 
-            {/* Animated character rule */}
-            <div aria-hidden className="mt-2 flex items-center gap-2 sm:px-3">
+            {/* Animated character rule (desktop only) */}
+            <div aria-hidden className="mt-2 hidden items-center gap-2 sm:flex sm:px-3">
               <span className="ascii text-[10px] leading-none text-[#74ffb0]/40">
                 ╾
               </span>

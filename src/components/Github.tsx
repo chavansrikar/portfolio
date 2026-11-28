@@ -136,17 +136,15 @@ export function Github() {
       description={`${repos.length} public repositories and ${totalStars} stars. Fetched live from the GitHub API, with a cached snapshot as fallback.`}
     >
       <Reveal>
-        <div className="mb-8 flex flex-wrap items-center gap-3">
+        <div className="mb-6 flex flex-wrap items-center gap-3">
           <span
-            className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] ${
-              live
-                ? 'border-lime-400/25 bg-lime-400/[0.07] text-lime-300'
-                : 'border-purple-400/25 bg-purple-400/[0.07] text-purple-300'
+            className={`inline-flex min-h-10 items-center gap-2 rounded-full px-3 font-mono text-[10px] uppercase tracking-[0.16em] ${
+              live ? 'text-lime-300' : 'text-purple-300'
             }`}
           >
             <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                live ? 'bg-lime-400 glow-dot' : 'bg-purple-400'
+              className={`h-2 w-2 rounded-full ${
+                live ? 'bg-lime-400' : 'bg-purple-400'
               }`}
             />
             {loading ? 'Syncing' : live ? 'Live API' : 'Cached snapshot'}
@@ -176,31 +174,27 @@ export function Github() {
                   href={repo.html_url}
                   target="_blank"
                   rel="noreferrer noopener"
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ delay: i * 0.035, duration: 0.45 }}
-                  whileHover={{ y: -4 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ delay: i * 0.03, duration: 0.35 }}
                   data-cursor="REPO"
-                  className="glass card-hover group flex flex-col rounded-xl p-4 active:scale-[0.99]"
+                  className="glass flex flex-col gap-2 rounded-xl p-4"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex min-w-0 items-center gap-2">
-                      <GithubIcon className="h-3.5 w-3.5 shrink-0 text-mist/50 transition-colors group-hover:text-cyan-300" />
-                      <span className="line-clamp-3 break-words font-mono text-[12px] leading-snug text-chalk transition-colors group-hover:text-cyan-200">
-                        {repo.name}
-                      </span>
-                    </div>
-                    <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0 text-mist/30 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-cyan-300" />
+                    <span className="min-w-0 break-words font-mono text-[12.5px] font-semibold leading-snug text-chalk">
+                      {repo.name}
+                    </span>
+                    <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0 text-mist/40" />
                   </div>
 
-                  <p className="mt-2 line-clamp-2 flex-1 text-[12px] leading-relaxed text-mist/80">
+                  <p className="text-[12.5px] leading-relaxed text-mist/80">
                     {repo.description || 'No description provided.'}
                   </p>
 
-                  <div className="mt-3 flex items-center gap-3.5 font-mono text-[10px] text-mist/70">
+                  <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px] text-mist/70">
                     {repo.language && (
-                      <span className="flex items-center gap-1.5">
+                      <span className="inline-flex items-center gap-1.5">
                         <span
                           className="h-2.5 w-2.5 rounded-full"
                           style={{
@@ -210,11 +204,11 @@ export function Github() {
                         {repo.language}
                       </span>
                     )}
-                    <span className="flex items-center gap-1">
+                    <span className="inline-flex items-center gap-1">
                       <StarIcon className="h-3 w-3" />
                       {repo.stars}
                     </span>
-                    <span className="flex items-center gap-1">
+                    <span className="inline-flex items-center gap-1">
                       <ForkIcon className="h-3 w-3" />
                       {repo.forks}
                     </span>
@@ -229,8 +223,8 @@ export function Github() {
       )}
 
       <Reveal delay={0.15}>
-        <div className="mt-8 overflow-x-auto">
-          <pre className="ascii text-[9px] leading-relaxed text-mist/35 sm:text-[11px]">
+        <div className="mt-8 max-w-full overflow-x-auto">
+          <pre className="ascii text-[9px] leading-relaxed sm:text-[11px]">
             {[
               '$ gh repo list chavansrikar --limit 6',
               ...repos.slice(0, 6).map((r) => `  ${r.name.padEnd(46)} ★${r.stars}  ${r.language ?? '-'}`),
@@ -248,7 +242,7 @@ export function Github() {
 
 function RepoSkeleton() {
   return (
-    <div className="glass overflow-hidden rounded-xl p-4">
+    <div className="glass rounded-xl p-4">
       <div className="mb-3 h-3 w-2/3 animate-pulse rounded bg-white/8" />
       <div className="mb-2 h-2.5 w-full animate-pulse rounded bg-white/5" />
       <div className="mb-4 h-2.5 w-4/5 animate-pulse rounded bg-white/5" />

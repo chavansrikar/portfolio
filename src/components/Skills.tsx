@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { skillCategories, skills } from '@/data/site'
+import { skillCategories, skills, type Skill } from '@/data/site'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { Section } from './ui/Section'
 import { Reveal } from './ui/Reveal'
@@ -28,6 +28,18 @@ export function Skills() {
     filtered.reduce((sum, s) => sum + s.level, 0) / (filtered.length || 1)
   )
 
+  // Group the tools that are currently visible. The tile's own category label
+  // is hover-only, so an explicit heading makes each group readable at a glance.
+  const groups: { category: string; items: { skill: Skill; index: number }[] }[] = []
+  visible.forEach((skill, index) => {
+    let group = groups.find((g) => g.category === skill.category)
+    if (!group) {
+      group = { category: skill.category, items: [] }
+      groups.push(group)
+    }
+    group.items.push({ skill, index })
+  })
+
   return (
     <Section
       id="skills"
@@ -40,62 +52,79 @@ export function Skills() {
       }
       description="Hover a tile, tap it for a short note on where I use it. Everything else is noise."
     >
-      {/* Minimal filter */}
+      {/* Filter row — one scrollable strip on small screens, with a quiet summary. */}
       <Reveal>
-        <div className="mb-10 flex flex-wrap items-center gap-x-5 gap-y-3">
-          {cats.map((c) => (
-            <button
-              key={c}
-              onClick={() => {
-                setCat(c)
-                setShowAll(false)
-              }}
-              aria-pressed={cat === c}
-              className="relative -mx-2 inline-flex min-h-10 items-center px-2 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors duration-300"
-              style={{ color: cat === c ? '#fbbf24' : '#a09bb8' }}
-            >
-              <span className="relative">
+        <div className="mb-9">
+          <div
+            className="no-scrollbar flex gap-2 overflow-x-auto pb-2"
+            role="group"
+            aria-label="Filter skills by category"
+          >
+            {cats.map((c) => (
+              <button
+                key={c}
+                type="button"
+                onClick={() => {
+                  setCat(c)
+                  setShowAll(false)
+                }}
+                aria-pressed={cat === c}
+                className={`inline-flex min-h-10 shrink-0 items-center rounded-full border px-4 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors duration-300 ${
+                  cat === c
+                    ? 'border-[#74ffb0]/45 bg-[#74ffb0]/10 text-[#74ffb0]'
+                    : 'border-white/10 bg-white/[0.03] text-mist hover:border-[#74ffb0]/35 hover:text-chalk'
+                }`}
+              >
                 {c}
-                {cat === c && (
-                  <motion.span
-                    layoutId="skill-underline"
-                    className="absolute -bottom-1 left-0 h-px w-full bg-gradient-to-r from-purple-400 to-teal-400"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                  />
-                )}
-              </span>
-            </button>
-          ))}
-
-          <span className="ml-auto hidden font-mono text-[11px] tabular-nums text-mist/60 sm:block">
-            {filtered.length} tools · avg {avg}%
-          </span>
+              </button>
+            ))}
+          </div>
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.14em] text-mist/55">
+            <span>{filtered.length} tools</span>
+            <span className="h-1 w-1 rounded-full bg-mist/30" />
+            <span>avg {avg}%</span>
+          </div>
         </div>
       </Reveal>
 
-      {/* Minimal tile grid */}
-      <motion.div
-        layout
-        className="flex flex-wrap justify-start gap-x-2.5 gap-y-6 sm:gap-x-4 sm:gap-y-8"
-      >
-        <AnimatePresence mode="popLayout">
-          {visible.map((s, i) => (
-            <SkillTile
-              key={s.name}
-              label={s.name}
-              category={s.category}
-              index={i}
-              onOpen={() => setSelected(s.name)}
-            />
-          ))}
-        </AnimatePresence>
+      {/* Category groups — all 35 real-logo tiles, no clamped section text. */}
+      <motion.div layout className="space-y-10">
+        {groups.map((group) => (
+          <section key={group.category} aria-label={group.category}>
+            <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-white/[0.07] pb-2.5">
+              <span className="ascii text-[10px] leading-none">└</span>
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-chalk/90">
+                {group.category}
+              </h3>
+              <span className="font-mono text-[10px] tabular-nums text-mist/50">
+                {String(group.items.length).padStart(2, '0')}
+              </span>
+            </div>
+            <motion.div
+              layout
+              className="flex flex-wrap justify-start gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8"
+            >
+              <AnimatePresence mode="popLayout">
+                {group.items.map(({ skill, index }) => (
+                  <SkillTile
+                    key={skill.name}
+                    label={skill.name}
+                    category={skill.category}
+                    index={index}
+                    onOpen={() => setSelected(skill.name)}
+                  />
+                ))}
+              </AnimatePresence>
+            </motion.div>
+          </section>
+        ))}
       </motion.div>
 
       {remaining > 0 && (
         <ShowMore remaining={remaining} label="tools" onClick={() => setShowAll(true)} />
       )}
 
-      {/* Single minimal terminal line */}
+      {/* Single terminal line */}
       <Reveal delay={0.12}>
         <div className="mt-14 border-t border-white/[0.07] pt-6">
           <pre className="overflow-x-auto font-mono text-[10px] leading-relaxed text-mist/60 sm:text-[11.5px]">

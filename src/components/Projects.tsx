@@ -114,9 +114,9 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
         aria-label={`Read case study: ${project.title}`}
         data-project-card={project.slug}
         data-cursor="VIEW"
-        className="glass card-hover shine group relative flex h-full flex-col overflow-hidden rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 active:scale-[0.99]"
+        className="glass card-hover group relative flex h-full flex-col overflow-hidden rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 active:scale-[0.99]"
       >
-        {/* ASCII corner frame — fades in with the pointer */}
+        {/* Animated ASCII corner frame — same phosphor-green ink as the rest. */}
         <div
           aria-hidden
           className="ascii pointer-events-none absolute inset-2.5 z-20 font-mono text-[10px] leading-none opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
@@ -126,82 +126,76 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
           <span className="absolute bottom-0 left-0">└</span>
           <span className="absolute bottom-0 right-0">┘</span>
         </div>
-        {/* Gradient wash */}
-        <div
-          className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${project.accent} opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100`}
-        />
 
-        {/* Top strip */}
-        <div className="relative flex items-start justify-between gap-3 p-5 pb-0">
+        <div className="relative flex flex-1 flex-col gap-4 p-5 sm:p-6">
+          {/* Icon → category / year */}
           <div className="flex items-center gap-3">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/10 bg-void/50 text-xl backdrop-blur-sm transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
               {project.ascii}
             </span>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-cyan-400/70">
-                  {project.category}
-                </span>
-                <span className="h-1 w-1 rounded-full bg-mist/40" />
-                <span className="font-mono text-[9px] text-mist/60">{project.year}</span>
-              </div>
-              <h3 className="mt-0.5 line-clamp-2 break-words font-display text-[15px] font-bold leading-tight tracking-tight text-chalk">
-                {project.title}
-              </h3>
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-cyan-400/80">
+                {project.category}
+              </span>
+              <span className="h-1 w-1 rounded-full bg-mist/40" />
+              <span className="font-mono text-[9px] text-mist/60">{project.year}</span>
             </div>
+            <ArrowUpRightIcon className="h-4 w-4 shrink-0 text-mist/50 transition-all duration-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-cyan-300" />
           </div>
-          <ArrowUpRightIcon className="h-4 w-4 shrink-0 text-mist/50 transition-all duration-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-cyan-300" />
-        </div>
 
-        {/* Tagline */}
-        <p className="relative mt-4 px-5 font-mono text-[11px] leading-relaxed text-cyan-200/75">
-          {project.tagline}
-        </p>
-
-        {/* Description */}
-        <p className="relative mt-3 line-clamp-3 flex-1 px-5 text-[13px] leading-relaxed text-mist/90 sm:line-clamp-none">
-          {project.description}
-        </p>
-
-        {/* Metrics */}
-        {project.metrics && (
-          <div className="relative mx-5 mt-4 grid grid-cols-3 gap-2 rounded-xl border border-white/8 bg-void/40 p-3">
-            {project.metrics.map((m) => (
-              <div key={m.label} className="text-center">
-                <div className="font-display text-[13px] font-bold text-gradient-static">
-                  {m.value}
-                </div>
-                <div className="mt-0.5 font-mono text-[8px] uppercase leading-tight tracking-[0.1em] text-mist/70">
-                  {m.label}
-                </div>
-              </div>
-            ))}
+          {/* Title → tagline */}
+          <div>
+            <h3 className="break-words font-display text-base font-bold leading-snug tracking-tight text-chalk sm:text-lg">
+              {project.title}
+            </h3>
+            <p className="mt-1.5 font-mono text-[11px] leading-relaxed text-cyan-200/80">
+              {project.tagline}
+            </p>
           </div>
-        )}
 
-        {/* Stack */}
-        <div className="relative mt-4 flex flex-wrap gap-1.5 px-5">
-          {project.stack.slice(0, 5).map((s) => (
-            <span
-              key={s}
-              className="rounded-md border border-white/8 bg-white/[0.04] px-2 py-0.5 font-mono text-[9px] text-mist/85 transition-colors duration-300 group-hover:border-cyan-400/25 group-hover:text-chalk/90"
-            >
-              {s}
-            </span>
-          ))}
-          {project.stack.length > 5 && (
-            <span className="rounded-md border border-white/8 px-2 py-0.5 font-mono text-[9px] text-mist/50">
-              +{project.stack.length - 5}
-            </span>
+          {/* Full description — never clamped, so mobile never cuts a sentence. */}
+          <p className="text-[13px] leading-relaxed text-mist/90">{project.description}</p>
+
+          {/* Metrics */}
+          {project.metrics && (
+            <div className="grid grid-cols-3 gap-2 rounded-xl border border-white/8 bg-void/40 p-3">
+              {project.metrics.map((m) => (
+                <div key={m.label} className="text-center">
+                  <div className="font-display text-[13px] font-bold text-gradient-static">
+                    {m.value}
+                  </div>
+                  <div className="mt-0.5 font-mono text-[8px] uppercase leading-tight tracking-[0.1em] text-mist/70">
+                    {m.label}
+                  </div>
+                </div>
+              ))}
+            </div>
           )}
+
+          {/* Stack */}
+          <div className="flex flex-wrap gap-1.5">
+            {project.stack.slice(0, 5).map((s) => (
+              <span
+                key={s}
+                className="rounded-md border border-white/8 bg-white/[0.04] px-2 py-0.5 font-mono text-[9px] text-mist/85 transition-colors duration-300 group-hover:border-cyan-400/25 group-hover:text-chalk/90"
+              >
+                {s}
+              </span>
+            ))}
+            {project.stack.length > 5 && (
+              <span className="rounded-md border border-white/8 px-2 py-0.5 font-mono text-[9px] text-mist/50">
+                +{project.stack.length - 5}
+              </span>
+            )}
+          </div>
         </div>
 
-        {/* Footer */}
-        <div className="relative mt-5 flex items-center justify-between border-t border-white/8 px-5 py-3.5">
+        {/* Actions */}
+        <div className="relative mt-auto flex items-center justify-between gap-3 border-t border-white/8 px-5 py-3.5 sm:px-6">
           <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-mist/60 transition-colors duration-300 group-hover:text-cyan-300/90">
             Read case study
           </span>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             {project.demo && (
               <a
                 href={project.demo}

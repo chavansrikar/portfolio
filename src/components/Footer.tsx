@@ -46,7 +46,7 @@ export function Footer() {
   return (
     <footer ref={footerRef} className="relative overflow-hidden border-t border-white/8 bg-abyss/50">
       {/* Giant ASCII name */}
-      <div className="pointer-events-none relative overflow-hidden py-10 opacity-[0.07]">
+      <div className="pointer-events-none relative overflow-hidden py-8 opacity-[0.07]">
         <div
           className="ascii whitespace-pre text-center text-cyan-300"
           style={{ fontSize: 'clamp(5px, 1.5vw, 14px)' }}
@@ -62,12 +62,12 @@ export function Footer() {
         className="border-y border-white/6 py-3"
       />
 
-      <div className="mx-auto w-full max-w-7xl px-5 pb-[calc(2.5rem+env(safe-area-inset-bottom))] pt-14 sm:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="mx-auto w-full max-w-7xl px-5 pb-[calc(2.5rem+env(safe-area-inset-bottom))] pt-12 sm:px-8">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-[1.4fr_1fr_1fr] md:gap-x-10 md:gap-y-0">
           {/* Brand */}
-          <div>
+          <div className="col-span-2 md:col-span-1">
             <div className="mb-3 flex items-center gap-3">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-cyan-400/20 to-violet-500/20 ring-1 ring-white/10">
+              <span className="grid h-9 w-9 place-items-center rounded-lg bg-white/[0.06]">
                 <span className="font-mono text-sm font-bold text-cyan-300">CS</span>
               </span>
               <div>
@@ -84,7 +84,7 @@ export function Footer() {
               deep learning and LLM tooling — shipping prototypes fast and products
               properly.
             </p>
-            <div className="mt-5 flex items-center gap-2 font-mono text-[10px] text-mist/70">
+            <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[10px] text-mist/70">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-lime-400" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-lime-400" />
@@ -96,10 +96,10 @@ export function Footer() {
 
           {/* Nav */}
           <div>
-            <h3 className="mb-4 font-mono text-[10px] uppercase tracking-[0.24em] text-mist">
+            <h3 className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-mist">
               Navigate
             </h3>
-            <ul className="grid grid-cols-2 gap-x-6 gap-y-1 sm:block sm:space-y-2.5">
+            <ul className="space-y-0.5">
               {[
                 ['About', 'about'],
                 ['Builds', 'builds'],
@@ -112,6 +112,7 @@ export function Footer() {
               ].map(([label, id]) => (
                 <li key={id}>
                   <button
+                    type="button"
                     onClick={() => {
                       const el = document.getElementById(id)
                       if (el)
@@ -131,10 +132,10 @@ export function Footer() {
 
           {/* Social */}
           <div>
-            <h3 className="mb-4 font-mono text-[10px] uppercase tracking-[0.24em] text-mist">
+            <h3 className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-mist">
               Elsewhere
             </h3>
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-1 sm:block sm:space-y-2.5">
+            <ul className="space-y-0.5">
               {links.map((l) => {
                 const Icon = l.icon
                 return (
@@ -143,11 +144,11 @@ export function Footer() {
                       href={l.href}
                       target={l.href.startsWith('mailto') ? undefined : '_blank'}
                       rel="noreferrer noopener"
-                      className="group inline-flex min-h-10 items-center gap-2 font-mono text-[12px] text-mist transition-colors hover:text-chalk"
+                      className="group inline-flex min-h-10 max-w-full items-center gap-2 font-mono text-[12px] text-mist transition-colors hover:text-chalk"
                     >
-                      <Icon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:scale-110 group-hover:text-cyan-300" />
-                      {l.name}
-                      <ArrowUpRightIcon className="h-3 w-3 opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-60" />
+                      <Icon className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:text-cyan-300" />
+                      <span>{l.name}</span>
+                      <ArrowUpRightIcon className="hidden h-3 w-3 shrink-0 opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-60 sm:block" />
                     </a>
                   </li>
                 )
@@ -156,7 +157,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/8 pt-7 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/8 pt-6 sm:flex-row">
           <p className="text-center font-mono text-[10px] text-mist/60 sm:text-left">
             © {new Date().getFullYear()} {profile.name}. Built with React, Tailwind,
             Framer Motion &amp; anime.js.

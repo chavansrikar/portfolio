@@ -77,9 +77,9 @@ function BuildCard({ build }: { build: Build }) {
     <TiltCard max={6} className="h-full">
       <article
         data-cursor={build.live || build.repo ? 'OPEN' : 'none'}
-        className="glass card-hover shine group relative flex h-full flex-col overflow-hidden rounded-2xl p-5"
+        className="glass card-hover group relative flex h-full flex-col overflow-hidden rounded-2xl"
       >
-        {/* ASCII corner frame, only while hovered */}
+        {/* Same animated ASCII corner frame as the project cards. */}
         <div
           aria-hidden
           className="ascii pointer-events-none absolute inset-2.5 z-20 font-mono text-[10px] leading-none opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -90,69 +90,73 @@ function BuildCard({ build }: { build: Build }) {
           <span className="absolute bottom-0 right-0">┘</span>
         </div>
 
-        <div
-          className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${build.accent} opacity-0 transition-opacity duration-300 group-hover:opacity-100`}
-        />
-
-        <div className="relative flex items-start justify-between gap-3">
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-white/10 bg-void/50 ascii text-xl text-teal-200 backdrop-blur-sm transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6">
-            {build.ascii}
-          </span>
-          <span
-            className={`inline-flex min-h-8 items-center rounded-full border px-2.5 font-mono text-[9px] uppercase tracking-[0.16em] ${STATUS_STYLE[build.status]}`}
-          >
-            {build.status}
-          </span>
-        </div>
-
-        <div className="relative mt-4 flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-mist/60">
-          <span className="text-purple-300/80">{build.kind}</span>
-          <span className="h-1 w-1 rounded-full bg-mist/40" />
-          <span>{build.year}</span>
-        </div>
-
-        <h3 className="relative mt-1 break-words font-display text-[17px] font-bold leading-tight tracking-tight text-chalk">
-          {build.name}
-        </h3>
-        <p className="relative mt-2 font-mono text-[11px] leading-relaxed text-teal-200/80">
-          {build.tagline}
-        </p>
-        <p className="relative mt-3 line-clamp-3 flex-1 text-[13px] leading-relaxed text-mist/90 sm:line-clamp-none">
-          {build.description}
-        </p>
-
-        {build.metrics && (
-          <div className="relative mt-4 grid grid-cols-3 gap-2 rounded-xl border border-white/8 bg-void/40 p-3">
-            {build.metrics.map((m) => (
-              <div key={m.label} className="text-center">
-                <div className="font-display text-[13px] font-bold text-gradient-static">
-                  {m.value}
-                </div>
-                <div className="mt-0.5 font-mono text-[8px] uppercase leading-tight tracking-[0.1em] text-mist/70">
-                  {m.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        <div className="relative mt-4 flex flex-wrap gap-1.5">
-          {build.stack.slice(0, 4).map((s) => (
+        <div className="relative flex flex-1 flex-col gap-4 p-5 sm:p-6">
+          {/* Icon → kind / year → status */}
+          <div className="flex items-center gap-3">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-white/10 bg-void/50 ascii text-xl text-teal-200 backdrop-blur-sm transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6">
+              {build.ascii}
+            </span>
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] uppercase tracking-[0.18em] text-mist/60">
+              <span className="text-purple-300/80">{build.kind}</span>
+              <span className="h-1 w-1 rounded-full bg-mist/40" />
+              <span>{build.year}</span>
+            </div>
             <span
-              key={s}
-              className="rounded-md border border-white/8 bg-white/[0.04] px-2 py-0.5 font-mono text-[9px] text-mist/85"
+              className={`inline-flex min-h-8 shrink-0 items-center rounded-full border px-2.5 font-mono text-[9px] uppercase tracking-[0.16em] ${STATUS_STYLE[build.status]}`}
             >
-              {s}
+              {build.status}
             </span>
-          ))}
-          {build.stack.length > 4 && (
-            <span className="rounded-md border border-white/8 px-2 py-0.5 font-mono text-[9px] text-mist/50">
-              +{build.stack.length - 4}
-            </span>
+          </div>
+
+          {/* Title → tagline */}
+          <div>
+            <h3 className="break-words font-display text-base font-bold leading-snug tracking-tight text-chalk sm:text-lg">
+              {build.name}
+            </h3>
+            <p className="mt-1.5 font-mono text-[11px] leading-relaxed text-teal-200/80">
+              {build.tagline}
+            </p>
+          </div>
+
+          {/* Full description — never clamped, so mobile never cuts a sentence. */}
+          <p className="text-[13px] leading-relaxed text-mist/90">{build.description}</p>
+
+          {/* Metrics */}
+          {build.metrics && (
+            <div className="grid grid-cols-3 gap-2 rounded-xl border border-white/8 bg-void/40 p-3">
+              {build.metrics.map((m) => (
+                <div key={m.label} className="text-center">
+                  <div className="font-display text-[13px] font-bold text-gradient-static">
+                    {m.value}
+                  </div>
+                  <div className="mt-0.5 font-mono text-[8px] uppercase leading-tight tracking-[0.1em] text-mist/70">
+                    {m.label}
+                  </div>
+                </div>
+              ))}
+            </div>
           )}
+
+          {/* Stack */}
+          <div className="flex flex-wrap gap-1.5">
+            {build.stack.slice(0, 4).map((s) => (
+              <span
+                key={s}
+                className="rounded-md border border-white/8 bg-white/[0.04] px-2 py-0.5 font-mono text-[9px] text-mist/85"
+              >
+                {s}
+              </span>
+            ))}
+            {build.stack.length > 4 && (
+              <span className="rounded-md border border-white/8 px-2 py-0.5 font-mono text-[9px] text-mist/50">
+                +{build.stack.length - 4}
+              </span>
+            )}
+          </div>
         </div>
 
-        <div className="relative mt-5 flex items-center gap-2 border-t border-white/8 pt-3.5">
+        {/* Actions */}
+        <div className="relative mt-auto flex flex-wrap items-center gap-2 border-t border-white/8 px-5 py-3.5 sm:px-6">
           {build.live && (
             <a
               href={build.live}

@@ -812,6 +812,57 @@
 }
 
 /* ============================================================
+   SECTION SHELL — one quiet rhythm shared by every section.
+   Phones get slimmer padding, a tighter header and no decorative
+   brackets or sweeping rule; sm and up keep the full framed look.
+   ============================================================ */
+.section-shell {
+  padding-block: 2.5rem;
+}
+
+.section-shell__header {
+  margin-bottom: 1.75rem;
+}
+
+.section-shell__heading {
+  font-size: 1.875rem;
+  line-height: 1.15;
+}
+
+.section-shell__body {
+  font-size: 1rem;
+  line-height: 1.625;
+}
+
+@media (min-width: 40rem) {
+  .section-shell {
+    padding-block: 6rem;
+  }
+  .section-shell__header {
+    margin-bottom: 4rem;
+  }
+  .section-shell__heading {
+    font-size: 3rem;
+    line-height: 1.05;
+  }
+  .section-shell__body {
+    font-size: 1.125rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .section-shell {
+    padding-block: 8rem;
+  }
+  .section-shell__header {
+    margin-bottom: 5rem;
+  }
+  .section-shell__heading {
+    font-size: 3.75rem;
+  }
+}
+
+/* ============================================================
    SKILL TILES — real logos, quiet until the pointer arrives
    ============================================================ */
 .skill-tile {

@@ -340,3 +340,184 @@ test.describe('contact copy email', () => {
     await expect(status.first()).toHaveText(/copied|copy/i)
   })
 })
+
+// ---------------------------------------------------------------------------
+// Guards for the "simple and clear" redesign.
+//
+// These tests intentionally assert on computed styles and geometry rather than
+// pixel-perfect values, so they keep working while spacing/animation details
+// change. They only fail on structural problems: clamped or clipped copy,
+// genuinely overlapping text blocks, and collapsed journey notes on mobile.
+// ---------------------------------------------------------------------------
+
+/** Walk the whole document so lazy sections mount and in-view reveals settle. */
+async function settleReveals(page: Page) {
+  await page.evaluate(async () => {
+    const step = Math.max(300, Math.floor(window.innerHeight * 0.7))
+    const bottom = document.documentElement.scrollHeight
+    for (let y = 0; y <= bottom; y += step) {
+      window.scrollTo(0, y)
+      await new Promise<void>((resolve) => setTimeout(resolve, 120))
+    }
+    window.scrollTo(0, 0)
+  })
+  // Reveal transitions can have staggered delays; give them time to finish.
+  await page.waitForTimeout(1500)
+}
+
+/** Elements that are decorative or deliberately scrollable are not prose. */
+const DECORATIVE =
+  'pre, .ascii, .no-scrollbar, .overflow-x-auto, [aria-hidden="true"], [hidden], script, style'
+
+// Meaningful text nodes called out in the redesign brief: section headings,
+// paragraphs, card descriptions, list items and journey notes entries.
+const MEANINGFUL_TEXT = 'h1, h2, h3, h4, p, li'
+
+for (const width of [320, 1440]) {
+  test(`all meaningful text is fully visible at ${width}px`, async ({ page }) => {
+    await open(page, width)
+    await settleReveals(page)
+
+    const problems = await page.evaluate(
+      ({ decorative, meaningful }) => {
+        const issues: string[] = []
+        const label = (el: Element) => {
+          const text = (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 48)
+          return `<${el.tagName.toLowerCase()}> "${text}"`
+        }
+
+        for (const el of document.querySelectorAll<HTMLElement>('main *, footer *')) {
+          if (el.closest(decorative)) continue
+          if (!(el.textContent || '').trim()) continue
+          const style = getComputedStyle(el)
+          if (style.display === 'none' || style.visibility === 'hidden') continue
+          if (el.getClientRects().length === 0) continue
+
+          // Tailwind's line-clamp-* sets -webkit-line-clamp to a positive number.
+          const clamp = style.getPropertyValue('-webkit-line-clamp').trim()
+          if (clamp && clamp !== 'none' && Number.parseInt(clamp, 10) > 0) {
+            issues.push(`line-clamp:${clamp} on ${label(el)}`)
+          }
+
+          if (!el.matches(meaningful)) continue
+
+          // A text box that hides its own overflow while its content is taller.
+          const hidesVertical =
+            style.overflowY === 'hidden' || style.overflowY === 'clip'
+          if (
+            hidesVertical &&
+            el.clientHeight > 0 &&
+            el.scrollHeight > el.clientHeight + 2
+          ) {
+            issues.push(
+              `clipped by overflow:hidden (${el.scrollHeight} > ${el.clientHeight}) on ${label(el)}`
+            )
+          }
+
+          // Also catch a clipping wrapper (e.g. a masked reveal) that cuts the
+          // text box itself. Small rounding differences are tolerated.
+          const box = el.getBoundingClientRect()
+          let ancestor = el.parentElement
+          while (ancestor && ancestor !== document.body) {
+            const ancestorStyle = getComputedStyle(ancestor)
+            const clips =
+              ancestorStyle.overflowY === 'hidden' || ancestorStyle.overflowY === 'clip'
+            if (clips && !ancestor.matches(decorative)) {
+              const parentBox = ancestor.getBoundingClientRect()
+              if (box.bottom > parentBox.bottom + 6 || box.top < parentBox.top - 6) {
+                issues.push(
+                  `clipped by <${ancestor.tagName.toLowerCase()}> overflow:hidden on ${label(el)}`
+                )
+                break
+              }
+            }
+            ancestor = ancestor.parentElement
+          }
+        }
+        return issues
+      },
+      { decorative: DECORATIVE, meaningful: MEANINGFUL_TEXT }
+    )
+
+    expect(problems, `no clamped or clipped text at ${width}px`).toEqual([])
+  })
+
+  test(`text blocks do not overlap at ${width}px`, async ({ page }) => {
+    await open(page, width)
+    await settleReveals(page)
+
+    const problems = await page.evaluate((decorative) => {
+      // A representative cross-section: hero copy, section/card headings,
+      // card descriptions and footer copy.
+      const selector = 'main h1, main h2, main h3, main p, footer p'
+      const blocks = [...document.querySelectorAll<HTMLElement>(selector)]
+        .filter((el) => !el.closest(decorative))
+        .filter((el) => (el.textContent || '').trim())
+        .filter((el) => {
+          const style = getComputedStyle(el)
+          return (
+            style.display !== 'none' &&
+            style.visibility !== 'hidden' &&
+            el.getClientRects().length > 0
+          )
+        })
+        .map((el) => ({ el, box: el.getBoundingClientRect() }))
+
+      const issues: string[] = []
+      const snippet = (el: Element) =>
+        (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 36)
+      // Allow small tolerance for sub-pixel line box rounding; nested text
+      // (a heading containing a highlighted span, etc.) is not a collision.
+      const tolerance = 8
+
+      for (let i = 0; i < blocks.length; i++) {
+        for (let j = i + 1; j < blocks.length; j++) {
+          const a = blocks[i]
+          const b = blocks[j]
+          if (a.el.contains(b.el) || b.el.contains(a.el)) continue
+
+          const overlapX = Math.min(a.box.right, b.box.right) - Math.max(a.box.left, b.box.left)
+          const overlapY = Math.min(a.box.bottom, b.box.bottom) - Math.max(a.box.top, b.box.top)
+          if (overlapX > tolerance && overlapY > tolerance) {
+            issues.push(
+              `"${snippet(a.el)}" overlaps "${snippet(b.el)}" by ` +
+                `${Math.round(overlapX)}x${Math.round(overlapY)}px`
+            )
+          }
+        }
+      }
+      return issues
+    }, DECORATIVE)
+
+    expect(problems, `distinct text blocks do not overlap at ${width}px`).toEqual([])
+  })
+}
+
+test('journey notes are open by default on mobile and collapse on click', async ({ page }) => {
+  await open(page, 320)
+  await page.locator('#journey').scrollIntoViewIfNeeded()
+
+  // The first timeline toggle is in its default (untouched) state.
+  const toggle = page.locator('#journey button[aria-controls^="journey-notes-"]').first()
+  await expect(toggle).toBeVisible()
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+
+  const id = await toggle.getAttribute('aria-controls')
+  expect(id, 'notes toggle points at a list').toBeTruthy()
+  const notes = page.locator(`[id="${id}"]`)
+  await expect(notes).toBeVisible()
+  await expect(notes.locator('li').first()).toBeVisible()
+  expect((await notes.locator('li').first().innerText()).trim().length).toBeGreaterThan(0)
+
+  await toggle.click()
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  // Accept either display:none or a collapsed (zero-height) container so an
+  // animated collapse does not make the check brittle.
+  await expect
+    .poll(async () => {
+      const visible = await notes.isVisible()
+      const box = await notes.boundingBox()
+      return !visible || (box?.height ?? 0) <= 2
+    })
+    .toBe(true)
+})

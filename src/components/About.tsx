@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { focusAreas, profile } from '@/data/site'
 import { asset } from '@/lib/assets'
 import { AnsiPhoto } from './AnsiPhoto'
@@ -6,7 +5,6 @@ import { useInteractive } from '@/hooks/useInteractive'
 import { Section } from './ui/Section'
 import { Reveal, RevealGroup, RevealItem } from './ui/Reveal'
 import { Counter } from './ui/Counter'
-import { TiltCard } from './ui/TiltCard'
 import {
   ArrowUpRightIcon,
   BrainIcon,
@@ -63,49 +61,39 @@ export function About() {
       }
       description="Most of my work follows the same loop — get something running fast enough to see if the idea holds up, then go back and do it properly."
     >
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
-        {/* Bio column */}
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+        {/* Bio, mission and focus areas */}
         <Reveal>
-          <div className="flex flex-col gap-5">
-            <p className="text-base leading-relaxed text-mist sm:text-lg">
-              {profile.bio}
-            </p>
-            <p className="text-base leading-relaxed text-mist sm:text-lg">
-              I use <span className="text-chalk">Gradio</span> and{' '}
-              <span className="text-chalk">Streamlit</span> heavily for the first pass,
-              and I'm comfortable moving between Python, Java and JavaScript/Node
-              depending on what the project needs.
-            </p>
+          <div className="space-y-6">
+            <div className="space-y-4">
+              <p className="text-base leading-relaxed text-mist sm:text-lg">
+                {profile.bio}
+              </p>
+              <p className="text-base leading-relaxed text-mist sm:text-lg">
+                I use <span className="text-chalk">Gradio</span> and{' '}
+                <span className="text-chalk">Streamlit</span> heavily for the first pass,
+                and I'm comfortable moving between Python, Java and JavaScript/Node
+                depending on what the project needs.
+              </p>
+            </div>
 
             {/* Mission — the education arc + the why */}
-            <div className="relative overflow-hidden rounded-2xl border border-purple-400/20 bg-gradient-to-br from-purple-400/[0.07] via-transparent to-violet-600/[0.08] p-5">
-              <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-purple-500/15 blur-2xl" />
-              <div className="relative">
-                <div className="mb-2 flex items-center gap-2">
-                  <span className="font-mono text-[9px] uppercase tracking-[0.26em] text-purple-300/90">
-                    The arc
-                  </span>
-                  <span className="h-px flex-1 bg-gradient-to-r from-purple-400/40 to-transparent" />
-                </div>
-                <p className="text-[13.5px] leading-relaxed text-mist sm:text-sm">
-                  {profile.mission}
-                </p>
-                <div className="mt-4 flex flex-wrap items-center gap-2">
-                  <span className="ascii rounded-lg border border-[#74ffb0]/25 bg-[#74ffb0]/[0.07] px-2.5 py-1 text-[10px] text-purple-200">
-                    diploma · AIML ✓
-                  </span>
-                  <span className="ascii text-mist/40">→</span>
-                  <span className="ascii rounded-lg border border-[#74ffb0]/25 bg-[#74ffb0]/[0.07] px-2.5 py-1 text-[10px] text-violet-200">
-                    btech · CSE (lateral)
-                  </span>
-                  <span className="ascii rounded-lg border border-[#74ffb0]/25 bg-[#74ffb0]/[0.07] px-2.5 py-1 text-[10px] text-teal-200">
-                    TG ECET · rank 1965
-                  </span>
-                </div>
+            <div className="rounded-xl bg-white/[0.03] p-5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-mist/60">
+                The arc
+              </p>
+              <p className="mt-3 text-[13.5px] leading-relaxed text-mist sm:text-sm">
+                {profile.mission}
+              </p>
+              <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[10px]">
+                <span className="ascii">diploma · AIML ✓</span>
+                <span aria-hidden className="ascii">→</span>
+                <span className="ascii">btech · CSE (lateral)</span>
+                <span className="ascii">TG ECET · rank 1965</span>
               </div>
             </div>
 
-            <blockquote className="mt-2 rounded-2xl border-l-2 border-cyan-400/60 bg-gradient-to-r from-cyan-400/[0.07] to-transparent px-5 py-4">
+            <blockquote className="rounded-r-xl border-l-2 border-[#74ffb0]/40 bg-white/[0.02] px-5 py-4">
               <p className="font-display text-base font-medium leading-relaxed text-chalk sm:text-lg">
                 “For a well-scoped problem where the models, APIs or data already
                 exist, I can take it from concept to a clickable, working prototype
@@ -115,13 +103,13 @@ export function About() {
             </blockquote>
 
             {/* Focus areas */}
-            <RevealGroup className="mt-4 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2">
+            <RevealGroup className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2">
               {focusAreas.map((area) => {
                 const Icon = ICONS[area.icon as keyof typeof ICONS]
                 return (
                   <RevealItem key={area.title}>
-                    <div className="group glass card-hover shine h-full rounded-xl p-4">
-                      <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-purple-400/20 to-teal-500/20 ring-1 ring-white/10 transition-transform duration-500 group-hover:scale-110">
+                    <div className="h-full rounded-xl bg-white/[0.03] p-4">
+                      <div className="mb-3 grid h-9 w-9 place-items-center rounded-lg bg-white/[0.06]">
                         <Icon className="h-4.5 w-4.5 text-purple-300" />
                       </div>
                       <h3 className="mb-1.5 font-display text-sm font-semibold tracking-tight text-chalk">
@@ -135,108 +123,83 @@ export function About() {
                 )
               })}
             </RevealGroup>
-
           </div>
         </Reveal>
+
         {/* Build loop */}
         <Reveal delay={0.1}>
-          <div className="relative">
-            <div className="mb-5 flex items-center gap-3">
-              <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-cyan-400/80">
-                How I build
-              </span>
-              <span className="h-px flex-1 bg-gradient-to-r from-cyan-400/40 to-transparent" />
-            </div>
-
-            <div className="relative space-y-3">
-              {/* Animated connector */}
-              <motion.div
-                className="absolute left-[27px] top-6 hidden w-px bg-gradient-to-b from-cyan-400/60 via-indigo-400/40 to-transparent sm:block"
-                initial={{ height: 0 }}
-                whileInView={{ height: 'calc(100% - 3rem)' }}
-                viewport={{ once: true }}
-                transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
-              />
-
-              {BUILD_LOOP.map((step, i) => (
-                <motion.div
+          <div className="space-y-4">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-mist/60">
+              How I build
+            </p>
+            <div className="space-y-3">
+              {BUILD_LOOP.map((step) => (
+                <div
                   key={step.n}
-                  initial={{ opacity: 0, x: 26 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: '-60px' }}
-                  transition={{ delay: 0.12 * i, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                  className="group relative flex items-start gap-4"
+                  className="flex items-start gap-4 rounded-xl bg-white/[0.03] p-4"
                 >
-                  <div className="relative z-10 grid h-14 w-14 shrink-0 place-items-center rounded-xl border border-white/10 bg-abyss shadow-[0_0_0_6px_rgba(5,6,10,1)] transition-colors duration-400 group-hover:border-cyan-400/50">
-                    <pre className="ascii text-[9px] leading-[1.15] text-cyan-300/90">
-                      {step.ascii}
-                    </pre>
-                  </div>
-
-                  <div className="glass card-hover flex-1 rounded-xl px-5 py-4">
-                    <div className="mb-1 flex items-center gap-3">
-                      <span className="font-mono text-[10px] tracking-widest text-cyan-400/70">
+                  <pre className="ascii shrink-0 text-[10px] text-[#74ffb0]">
+                    {step.ascii}
+                  </pre>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                      <span className="font-mono text-[10px] tracking-widest text-mist/50">
                         {step.n}
                       </span>
                       <h3 className="font-display text-[15px] font-semibold tracking-tight text-chalk">
                         {step.title}
                       </h3>
                     </div>
-                    <p className="text-[13px] leading-relaxed text-mist/90">{step.desc}</p>
+                    <p className="mt-1 text-[13px] leading-relaxed text-mist/90">
+                      {step.desc}
+                    </p>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
         </Reveal>
       </div>
 
-      {/* Row 2 — visual / recognition band */}
-      <RevealGroup className="no-scrollbar -mx-5 mt-14 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:mt-16 sm:px-8 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0">
-        {/* VBYLD certificate */}
+      {/* Visual / recognition band */}
+      <RevealGroup className="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:mt-12 sm:px-8 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0">
         <RevealItem className="w-[84%] shrink-0 snap-center sm:w-[62%] md:w-auto">
           <RecognitionCard />
         </RevealItem>
 
-        {/* Flag photo — becomes ANSI art on hover */}
+        {/* Flag photo — becomes ANSI art on hover or tap */}
         <RevealItem className="w-[84%] shrink-0 snap-center sm:w-[62%] md:w-auto">
-          <div className="relative h-full overflow-hidden rounded-2xl border border-white/10 bg-black">
+          <div className="flex h-full flex-col overflow-hidden rounded-xl bg-white/[0.03]">
             <div className="relative aspect-[4/5] w-full">
               <AnsiPhoto
                 src={asset('/portrait-alt.webp')}
                 alt={`${profile.name} with the Indian flag in Bhongir`}
                 cols={72}
               />
-
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-void via-void/25 to-transparent" />
-
-              <div className="absolute inset-x-0 bottom-0 p-4">
-                <div className="mb-1.5 flex items-center gap-2">
-                  <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-pink-300">
-                    ANSI Noise
-                  </span>
-                  <span className="h-px flex-1 bg-gradient-to-r from-pink-400/50 to-transparent" />
-                </div>
-                <h3 className="font-display text-sm font-bold leading-tight tracking-tight text-chalk">
-                  Rendered, not photographed
-                </h3>
-                <p className="mt-1 font-mono text-[10px] text-mist/80">
-                  hover to dissolve into characters
-                </p>
-              </div>
+            </div>
+            <div className="p-4">
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-pink-300">
+                ANSI Noise
+              </p>
+              <h3 className="mt-1 font-display text-sm font-bold leading-tight tracking-tight text-chalk">
+                Rendered, not photographed
+              </h3>
+              <p className="mt-1 font-mono text-[10px] text-mist/70">
+                hover to dissolve into characters
+              </p>
             </div>
           </div>
         </RevealItem>
-
       </RevealGroup>
-      <p className="mt-2 flex items-center justify-center gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-mist/45 md:hidden">
-        <span aria-hidden className="ascii text-teal-300/50">←</span>
+
+      <p className="mt-3 flex items-center justify-center gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-mist/50 md:hidden">
+        <span aria-hidden className="ascii">←</span>
         swipe
-        <span aria-hidden className="ascii text-teal-300/50">→</span>
+        <span aria-hidden className="ascii">→</span>
       </p>
 
-      {/* Stats strip */}
-      <RevealGroup className="mt-16 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      {/* Stats */}
+      <RevealGroup className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {[
           { v: 21, s: '', l: 'Public repos', sub: 'shipped & public' },
           { v: 12, s: '', l: 'GitHub stars', sub: 'earned on open source' },
@@ -244,20 +207,17 @@ export function About() {
           { v: 1, s: 'st', l: 'NASA Space Apps', sub: 'Warangal · first place' },
         ].map((stat) => (
           <RevealItem key={stat.l}>
-            <TiltCard max={6}>
-              <div className="glass card-hover relative overflow-hidden rounded-2xl px-5 py-6 text-center sm:px-6 sm:py-8">
-                <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent" />
-                <div className="font-display text-4xl font-black tracking-tight text-gradient sm:text-5xl">
-                  <Counter value={stat.v} suffix={stat.s} />
-                </div>
-                <div className="mt-2 font-display text-sm font-semibold text-chalk">
-                  {stat.l}
-                </div>
-                <div className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-mist/70">
-                  {stat.sub}
-                </div>
+            <div className="rounded-xl bg-white/[0.03] px-4 py-5 text-center sm:px-5 sm:py-6">
+              <div className="font-display text-4xl font-black tracking-tight text-gradient sm:text-5xl">
+                <Counter value={stat.v} suffix={stat.s} />
               </div>
-            </TiltCard>
+              <div className="mt-2 font-display text-sm font-semibold text-chalk">
+                {stat.l}
+              </div>
+              <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-mist/70">
+                {stat.sub}
+              </div>
+            </div>
           </RevealItem>
         ))}
       </RevealGroup>
@@ -274,7 +234,7 @@ function RecognitionCard() {
     <div
       {...touch.handlers}
       data-cursor="TAP"
-      className="group relative block h-full overflow-hidden rounded-2xl border border-white/10 bg-black"
+      className="group flex h-full flex-col overflow-hidden rounded-xl bg-white/[0.03]"
     >
       <div className="relative aspect-[4/5] w-full overflow-hidden">
         {/* Certificate (default) */}
@@ -282,8 +242,8 @@ function RecognitionCard() {
           src={asset('/my-bharat-post.webp')}
           alt="Viksit Bharat Young Leaders Dialogue 2026 — state championship participation certificate"
           loading="lazy"
-          className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-700 ${
-            reveal ? 'scale-[1.04] opacity-0' : 'group-hover:scale-[1.04] group-hover:opacity-0'
+          className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${
+            reveal ? 'opacity-0' : 'group-hover:opacity-0'
           }`}
         />
         {/* The event — revealed on hover or tap */}
@@ -291,62 +251,36 @@ function RecognitionCard() {
           src={asset('/my-bharat-event.webp')}
           alt="VBYLD 2026 state championship venue with fellow participants"
           loading="lazy"
-          className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-700 ${
-            reveal
-              ? 'scale-100 opacity-100'
-              : 'scale-105 opacity-0 group-hover:scale-100 group-hover:opacity-100'
+          className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${
+            reveal ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
           }`}
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-void via-void/25 to-transparent" />
-
-        {/* Scanline */}
-        <div className="pointer-events-none absolute inset-0 opacity-45 mix-blend-overlay">
-          <div
-            className="h-full w-full"
-            style={{
-              background:
-                'repeating-linear-gradient(0deg, rgba(0,0,0,0.35) 0px, rgba(0,0,0,0.35) 1px, transparent 1px, transparent 3px)',
-            }}
-          />
-        </div>
-
-        <div className="absolute inset-x-0 bottom-0 z-10 p-4">
-          <div className="mb-1.5 flex items-center gap-2">
-            <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-amber-300">
-              VBYLD 2026
-            </span>
-            <span className="h-px flex-1 bg-gradient-to-r from-amber-400/50 to-transparent" />
-          </div>
-          <h3 className="font-display text-sm font-bold leading-tight tracking-tight text-chalk">
-            Participation Certificate
-          </h3>
-          <p className="mt-1 font-mono text-[10px] text-mist/80">
-            VBYLD 2026 · Govt. of Telangana, Youth Services
-          </p>
-          <span
-            className={`ascii mt-2 inline-block rounded border border-white/10 bg-void/80 px-1.5 py-0.5 text-[8px] text-mist/70 transition-opacity duration-400 ${
-              reveal ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-            }`}
-          >
-            tap / hover → venue photo
-          </span>
-          <a
-            href="https://lnkd.in/p/d5VwF7Dm"
-            target="_blank"
-            rel="noreferrer noopener"
-            data-cursor="OPEN"
-            className="mt-3 inline-flex min-h-10 items-center gap-1.5 font-mono text-[10px] text-cyan-300 underline decoration-cyan-400/40 underline-offset-4 transition-colors hover:text-chalk focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#74ffb0]"
-          >
-            View certificate on LinkedIn
-            <ArrowUpRightIcon className="h-3 w-3" aria-hidden />
-          </a>
-        </div>
       </div>
 
-      {/* ASCII corner frame */}
-      <span className="ascii pointer-events-none absolute left-3 top-3 text-[10px] text-amber-300/70">
-        ╔══╗
-      </span>
+      <div className="p-4">
+        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-amber-300">
+          VBYLD 2026
+        </p>
+        <h3 className="mt-1 font-display text-sm font-bold leading-tight tracking-tight text-chalk">
+          Participation Certificate
+        </h3>
+        <p className="mt-1 font-mono text-[10px] text-mist/70">
+          VBYLD 2026 · Govt. of Telangana, Youth Services
+        </p>
+        <p className="ascii mt-2 text-[10px] text-[#74ffb0]">
+          tap / hover → venue photo
+        </p>
+        <a
+          href="https://lnkd.in/p/d5VwF7Dm"
+          target="_blank"
+          rel="noreferrer noopener"
+          data-cursor="OPEN"
+          className="mt-3 inline-flex min-h-10 items-center gap-1.5 font-mono text-[11px] text-[#74ffb0] underline decoration-white/20 underline-offset-4 transition-colors hover:text-chalk focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#74ffb0]"
+        >
+          View certificate on LinkedIn
+          <ArrowUpRightIcon className="h-3 w-3" aria-hidden />
+        </a>
+      </div>
     </div>
   )
 }

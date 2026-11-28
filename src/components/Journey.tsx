@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { motion, MotionConfig } from 'framer-motion'
 import { achievements, timeline } from '@/data/site'
 import type { TimelineEntry } from '@/data/site'
-import { useMediaQuery, usePrefersReducedMotion } from '@/hooks/useMediaQuery'
+import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 import { Section } from './ui/Section'
 import { Reveal } from './ui/Reveal'
 import {
@@ -33,9 +33,9 @@ const FILTERS: { value: Filter; label: string }[] = [
 ]
 
 export function Journey() {
-  const isWide = useMediaQuery('(min-width: 1024px)')
   const reduced = usePrefersReducedMotion()
-  const [openNotes, setOpenNotes] = useState<Record<number, boolean>>({})
+  // Notes are visible on every viewport by default; the toggle hides them.
+  const [hiddenNotes, setHiddenNotes] = useState<Record<number, boolean>>({})
   const [filter, setFilter] = useState<Filter>('all')
 
   const shown = useMemo(
@@ -111,7 +111,7 @@ export function Journey() {
           {shown.map(({ entry, i }) => {
             const meta = TYPE_META[entry.type]
             const Icon = meta.icon
-            const notesOpen = isWide || !!openNotes[i]
+            const notesOpen = !hiddenNotes[i]
 
             return (
               <motion.div
@@ -151,15 +151,17 @@ export function Journey() {
                     )}
                     <button
                       type="button"
-                      onClick={() => setOpenNotes((prev) => ({ ...prev, [i]: !prev[i] }))}
+                      onClick={() => setHiddenNotes((prev) => ({ ...prev, [i]: !prev[i] }))}
                       aria-expanded={notesOpen}
                       aria-controls={`journey-notes-${i}`}
-                      className="ml-auto inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-2.5 font-mono text-[8px] uppercase tracking-[0.14em] text-mist/70 transition-colors hover:border-[#74ffb0]/40 hover:text-[#74ffb0] lg:hidden"
+                      className="ml-auto inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-2.5 font-mono text-[8px] uppercase tracking-[0.14em] text-mist/70 transition-colors hover:border-[#74ffb0]/40 hover:text-[#74ffb0]"
                     >
                       <span aria-hidden className="ascii text-[10px] leading-none">
                         {notesOpen ? '−' : '+'}
                       </span>
-                      {notesOpen ? 'Hide notes' : `${entry.points.length} notes`}
+                      {notesOpen
+                        ? 'Hide notes'
+                        : `Show ${entry.points.length} ${entry.points.length === 1 ? 'note' : 'notes'}`}
                     </button>
                   </div>
 
@@ -175,7 +177,7 @@ export function Journey() {
 
                   <ul
                     id={`journey-notes-${i}`}
-                    className={`mt-3.5 space-y-2 ${notesOpen ? 'block' : 'hidden'} lg:block`}
+                    className={`mt-3.5 space-y-2 ${notesOpen ? 'block' : 'hidden'}`}
                   >
                     {entry.points.map((p, pi) => (
                       <motion.li

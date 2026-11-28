@@ -7,6 +7,8 @@ type Props = {
 }
 
 const RAIL = '░▒▓█ · + × : ─────── · ░▒▓█ · × + : ────── · '
+/** A shorter row for phones: same glyph family, far less repeated noise. */
+const MOBILE_RAIL = '░▒▓█ · ──── · ░▒▓█ · ──── · '
 
 /**
  * A moving ASCII rail between sections.
@@ -16,12 +18,13 @@ const RAIL = '░▒▓█ · + × : ─────── · ░▒▓█ · ×
  */
 export function AsciiDivider({ index, label, reverse = false, speed = 38 }: Props) {
   const row = RAIL.repeat(4)
+  const mobileRow = MOBILE_RAIL.repeat(2)
   return (
     <div
       aria-hidden
-      className="relative z-10 overflow-hidden border-y border-white/[0.055] bg-void/50 py-[7px]"
+      className="relative z-10 overflow-hidden border-y border-white/[0.055] bg-void/50 py-1 sm:py-[7px]"
     >
-      <div className="flex items-center gap-3 px-4 sm:px-6">
+      <div className="flex items-center gap-2 px-4 sm:gap-3 sm:px-6">
         <span className="ascii shrink-0 text-[10px] leading-none text-purple-400/45">
           ╞
         </span>
@@ -31,10 +34,17 @@ export function AsciiDivider({ index, label, reverse = false, speed = 38 }: Prop
             className={`flex w-max ${reverse ? 'animate-marquee-rev' : 'animate-marquee'}`}
             style={{ animationDuration: `${speed}s` }}
           >
-            <span className="ascii whitespace-pre text-[10px] leading-none text-mist/25">
+            {/* Two identical copies keep the -50% loop seamless at either size. */}
+            <span className="ascii whitespace-pre text-[10px] leading-none text-mist/25 sm:hidden">
+              {mobileRow}
+            </span>
+            <span className="ascii whitespace-pre text-[10px] leading-none text-mist/25 sm:hidden">
+              {mobileRow}
+            </span>
+            <span className="ascii hidden whitespace-pre text-[10px] leading-none text-mist/25 sm:block">
               {row}
             </span>
-            <span className="ascii whitespace-pre text-[10px] leading-none text-mist/25">
+            <span className="ascii hidden whitespace-pre text-[10px] leading-none text-mist/25 sm:block">
               {row}
             </span>
           </div>
