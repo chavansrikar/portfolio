@@ -4,18 +4,19 @@ type Props = {
 }
 
 /**
- * A quiet, static rule between sections. No marquee, no copies, no loop, no
- * glyph clutter — just the hairline and the section index on cream grid paper.
+ * A quiet, static rule between sections. One 2px ink line with a single
+ * centred label chip on cream grid paper — no marquee, no loop, no glyph
+ * clutter around the required `[ index / LABEL ]` text.
  */
 export function AsciiDivider({ index, label }: Props) {
   return (
     <div
       aria-hidden
       data-testid="section-divider"
-      className="relative z-10 border-t-2 border-[#111] bg-[#f1eee3] py-1.5 sm:py-2"
+      className="relative z-10 border-t-2 border-[#111] bg-[#f1eee3] px-[var(--space-4)] py-[var(--space-2)] sm:px-[var(--space-6)] sm:py-[var(--space-3)]"
     >
-      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 sm:gap-x-4 sm:px-6">
-        <span className="ascii shrink-0 border-2 border-[#111] bg-[#ffd400] px-1.5 py-0.5 text-[9px] leading-none tracking-[0.1em]">
+      <div className="flex justify-center">
+        <span className="ui-chip whitespace-nowrap border-2 bg-[#ffd400] font-mono text-[9px] uppercase tracking-[0.1em] text-[#111] sm:text-[10px]">
           [ {index} / {label} ]
         </span>
       </div>

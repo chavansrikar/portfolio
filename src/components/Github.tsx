@@ -135,7 +135,7 @@ export function Github() {
       description={`${repos.length} public repositories and ${totalStars} stars. Fetched live from the GitHub API, with a cached snapshot as fallback.`}
     >
       <Reveal>
-        <div className="mb-6 flex flex-wrap items-center gap-3">
+        <div className="mb-8 flex flex-wrap items-center gap-3">
           <span
             role="status"
             className={`inline-flex min-h-10 items-center gap-2 border-2 border-[#111] px-3 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#111] shadow-[3px_3px_0_#111] ${
@@ -185,34 +185,52 @@ export function Github() {
                   exit={{ opacity: 0 }}
                   transition={{ delay: i * 0.03, duration: 0.35 }}
                   data-cursor="REPO"
-                  className="flex flex-col gap-2 rounded-md border-2 border-[#111] bg-[#fbf9f2] p-4 shadow-[3px_3px_0_#111] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]"
+                  className="group flex h-full flex-col border-2 border-[#111] bg-[#fbf9f2] shadow-[3px_3px_0_#111] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]"
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <span className="min-w-0 break-words font-mono text-[12.5px] font-bold leading-snug text-[#111]">
-                      {repo.name}
-                    </span>
-                    <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0 text-[#111]/60" />
-                  </div>
-
-                  <p className="text-[12.5px] leading-relaxed text-[#222]">
-                    {repo.description || 'No description provided.'}
-                  </p>
-
-                  <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-[#111]">
-                    {repo.language && (
-                      <span className="inline-flex items-center gap-1.5">
-                        <span className="h-2.5 w-2.5 border-2 border-[#111] bg-[#111]" />
-                        {repo.language}
+                  <div className="flex flex-1 flex-col gap-3 p-4">
+                    {/* 1. marker + meta */}
+                    <div className="flex items-center gap-3">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center border-2 border-[#111] bg-[#f1eee3]">
+                        <GithubIcon className="h-4 w-4" />
                       </span>
-                    )}
-                    <span className="inline-flex items-center gap-1">
-                      <StarIcon className="h-3 w-3" />
-                      {repo.stars}
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <ForkIcon className="h-3 w-3" />
-                      {repo.forks}
-                    </span>
+                      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111]">
+                        <span className="border-2 border-[#111] bg-[#fbf9f2] px-1.5 py-0.5">
+                          repo
+                        </span>
+                        <span className="font-mono text-[10px] font-normal uppercase tracking-[0.12em] text-[#444]">
+                          {repo.updated_at}
+                        </span>
+                      </div>
+                      <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0 text-[#111]/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </div>
+
+                    {/* 2. title */}
+                    <h3 className="break-words font-mono text-[12.5px] font-bold leading-snug text-[#111]">
+                      {repo.name}
+                    </h3>
+
+                    {/* 3–4. short description / full text */}
+                    <p className="text-[12.5px] leading-relaxed text-[#222]">
+                      {repo.description || 'No description provided.'}
+                    </p>
+
+                    {/* 5. metrics */}
+                    <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 border-t-2 border-[#111] pt-3 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-[#111]">
+                      {repo.language && (
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="h-2.5 w-2.5 border-2 border-[#111] bg-[#111]" />
+                          {repo.language}
+                        </span>
+                      )}
+                      <span className="inline-flex items-center gap-1">
+                        <StarIcon className="h-3 w-3" />
+                        {repo.stars}
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <ForkIcon className="h-3 w-3" />
+                        {repo.forks}
+                      </span>
+                    </div>
                   </div>
                 </motion.a>
               ))}
@@ -243,11 +261,15 @@ export function Github() {
 
 function RepoSkeleton() {
   return (
-    <div className="rounded-md border-2 border-[#111] bg-[#fbf9f2] p-4 shadow-[3px_3px_0_#111]">
-      <div className="mb-3 h-3 w-2/3 animate-pulse bg-[#111]/25" />
-      <div className="mb-2 h-2.5 w-full animate-pulse bg-[#111]/20" />
-      <div className="mb-4 h-2.5 w-4/5 animate-pulse bg-[#111]/20" />
-      <div className="flex gap-3">
+    <div className="border-2 border-[#111] bg-[#fbf9f2] p-4 shadow-[3px_3px_0_#111]">
+      <div className="flex items-center gap-3">
+        <div className="h-10 w-10 shrink-0 animate-pulse border-2 border-[#111] bg-[#f1eee3]" />
+        <div className="h-2.5 w-2/3 animate-pulse bg-[#111]/25" />
+      </div>
+      <div className="mt-3 h-3 w-2/3 animate-pulse bg-[#111]/25" />
+      <div className="mt-3 h-2.5 w-full animate-pulse bg-[#111]/20" />
+      <div className="mt-2 h-2.5 w-4/5 animate-pulse bg-[#111]/20" />
+      <div className="mt-4 flex gap-3 border-t-2 border-[#111] pt-3">
         <div className="h-2.5 w-14 animate-pulse bg-[#111]/20" />
         <div className="h-2.5 w-8 animate-pulse bg-[#111]/20" />
       </div>

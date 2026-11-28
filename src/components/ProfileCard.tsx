@@ -34,15 +34,12 @@ export function ProfileCard() {
   }, [])
 
   return (
-    <div className="relative mx-auto w-full max-w-[18rem] sm:max-w-[19rem] lg:max-w-[21rem]">
-      {/* Orbit ring */}
-      <div className="pointer-events-none absolute -inset-4 rounded-xl border-2 border-dashed border-[#111]/25 animate-spin-slower" />
-
+    <div className="mx-auto w-full max-w-[18rem] sm:max-w-[19rem] lg:max-w-[21rem]">
       <motion.div
         ref={ref}
         animate={{ rotateX: tilt.x, rotateY: tilt.y }}
         transition={{ type: 'spring', stiffness: 180, damping: 20 }}
-        className="perspective relative"
+        className="perspective flex flex-col gap-4"
       >
         <div className="preserve-3d relative overflow-hidden rounded-md border-2 border-[#111] bg-[#fbf9f2] shadow-[6px_6px_0_#111]">
           {/* Photo with ASCII hover */}
@@ -56,10 +53,10 @@ export function ProfileCard() {
           {/* Gradient scrim */}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#fbf9f2] via-[#fbf9f2]/10 to-transparent" />
 
-          {/* Name plate */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 p-4">
+          {/* Name plate — status, name and role share one quiet stack. */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 p-4 sm:p-5">
             <div
-              className="mb-2 flex items-center gap-2"
+              className="mb-2.5 flex items-center gap-2"
               style={{ '--ascii-ink-rgb': '255 212 0' } as CSSProperties}
             >
               <span className="relative flex h-2.5 w-2.5">
@@ -68,11 +65,12 @@ export function ProfileCard() {
               </span>
               <span className="font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#111]">
                 online · bhongir, in
-              </span>            </div>
+              </span>
+            </div>
             <h2 className="font-display text-lg font-bold leading-tight tracking-tight text-[#111]">
               {profile.name}
             </h2>
-            <p className="mt-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#111]">
+            <p className="mt-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#111]">
               <span className="inline-block bg-[#ffd400] px-1.5 py-0.5 shadow-[2px_2px_0_#111]">
                 {profile.role}
               </span>
@@ -80,17 +78,14 @@ export function ProfileCard() {
           </div>
         </div>
 
-        {/* Social row */}
-        <div
-          className="preserve-3d absolute -bottom-5 right-4 flex gap-2"
-          style={{ transform: 'translateZ(40px)' }}
-        >
+        {/* Social row — in flow under the plate, no floating overlap. */}
+        <div className="flex items-center gap-3">
           <a
             href={profile.links.github}
             target="_blank"
             rel="noreferrer noopener"
             aria-label="GitHub"
-            className="grid h-11 w-11 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[3px_3px_0_#111] transition-all duration-300 hover:-translate-y-1 hover:bg-[#ffd400]"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[3px_3px_0_#111] transition-all duration-300 hover:-translate-y-1 hover:bg-[#ffd400]"
           >
             <GithubIcon className="h-4 w-4" />
           </a>
@@ -99,7 +94,7 @@ export function ProfileCard() {
             target="_blank"
             rel="noreferrer noopener"
             aria-label="LinkedIn"
-            className="grid h-11 w-11 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[3px_3px_0_#111] transition-all duration-300 hover:-translate-y-1 hover:bg-[#ffd400]"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[3px_3px_0_#111] transition-all duration-300 hover:-translate-y-1 hover:bg-[#ffd400]"
           >
             <LinkedinIcon className="h-4 w-4" />
           </a>

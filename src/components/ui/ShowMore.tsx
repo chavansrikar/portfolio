@@ -7,27 +7,24 @@ type Props = {
 
 /**
  * Compact "load more" control used where a long list would otherwise turn
- * into an endless mobile scroll. The glyph bar gets a slow one-shot scan
- * each time it mounts, so the control reads as part of the terminal theme.
+ * into an endless mobile scroll. It is the same centred, square-edged chip
+ * as the other controls, with the one-shot scan on mount preserved.
  */
 export function ShowMore({ remaining, label = 'more', onClick, className = '' }: Props) {
   return (
-    <div className={`mt-8 flex justify-center sm:mt-10 ${className}`}>
+    <div className={`mt-[var(--space-8)] flex justify-center sm:mt-[var(--space-12)] ${className}`}>
       <button
         type="button"
         onClick={onClick}
         aria-label={`Show ${remaining} ${label}`}
-        className="group relative inline-flex min-h-11 items-center gap-3 overflow-hidden border-2 border-[#111] bg-[#fbf9f2] px-5 py-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#111] shadow-[3px_3px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#ffd400] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]"
+        className="ui-chip group relative inline-flex min-h-[var(--space-12)] items-center justify-center gap-[var(--space-2)] border-2 bg-[#fbf9f2] font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#111] shadow-[3px_3px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#ffd400] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]"
       >
-        <span aria-hidden className="ascii text-[9px] leading-none">
-          ▓▒░
-        </span>
         <span className="relative z-10">
           show {remaining} {label}
         </span>
         <span
           aria-hidden
-          className="ascii text-[10px] leading-none transition-transform duration-300 group-hover:translate-y-0.5"
+          className="font-mono text-[10px] leading-none transition-transform duration-300 group-hover:translate-y-0.5"
         >
           ↓
         </span>

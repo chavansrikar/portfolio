@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 import { profile, roles } from '@/data/site'
-import { asciiArt } from '@/lib/ascii'
 import { AsciiName } from './ui/AsciiName'
 import { AsciiGridField } from './AsciiGridField'
 import { ProfileCard } from './ProfileCard'
@@ -121,26 +120,6 @@ export function Hero({ ready = true }: { ready?: boolean }) {
         <div className="absolute bottom-[-12%] left-1/3 h-[26rem] w-[26rem] rounded-full bg-[#ffd400]/10 blur-[130px]" />
         <div className="absolute inset-0 noise opacity-[0.08] mix-blend-overlay" />
 
-        {/* Ambient ASCII constellation — desktop only, very low contrast */}
-        <div
-          aria-hidden
-          className="absolute right-[2%] top-[8%] hidden select-none opacity-[0.10] xl:block"
-        >
-          <pre className="ascii text-[10px] leading-[1.1] text-[color:var(--ascii-ink)]">
-            {asciiArt.neural.split('\n').map((line, i) => (
-              <span
-                key={i}
-                className="block"
-                style={{
-                  animation: `ascii-wave ${3.4 + (i % 4) * 0.4}s ease-in-out ${i * 0.2}s infinite`,
-                }}
-              >
-                {line}
-              </span>
-            ))}
-          </pre>
-        </div>
-
         {/* Periodic CRT scan band */}
         <div className="hero-scan absolute inset-x-0 h-28" />
 
@@ -151,14 +130,14 @@ export function Hero({ ready = true }: { ready?: boolean }) {
         style={heroStyle}
         className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.35fr_1fr] lg:gap-8"
       >
-        {/* Left column */}
-        <div className="flex min-w-0 flex-col items-start">
+        {/* Left column — one 24px rhythm from badge through meta. */}
+        <div className="flex min-w-0 flex-col items-start gap-6">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             style={{ '--ascii-ink-rgb': '255 212 0' } as CSSProperties}
-            className="mb-7 inline-flex items-center gap-2.5 border-2 border-[#111] bg-[#fbf9f2] px-4 py-2 shadow-[3px_3px_0_#111]"
+            className="inline-flex items-center gap-2.5 border-2 border-[#111] bg-[#fbf9f2] px-4 py-2 shadow-[3px_3px_0_#111]"
           >
             <span className="relative flex h-2.5 w-2.5">
               <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full border border-[#111] bg-[#ffd400]/60" />
@@ -174,7 +153,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
               louder layered 3D/glitch utilities. `ascii-orange` is the hook
               that paints this name in #ff6b1a while the fall animation runs. */}
           <div
-            className="ascii-orange mb-6 w-full max-w-full min-w-0"
+            className="ascii-orange w-full max-w-full min-w-0"
             style={
               {
                 '--ascii-ink': '#ff6b1a',
@@ -208,7 +187,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.8 }}
-            className="mt-6 max-w-xl text-base leading-relaxed text-[#333] sm:text-lg"
+            className="max-w-xl text-base leading-relaxed text-[#333] sm:text-lg"
           >
             Aspiring entrepreneur and AI generalist turning{' '}
             <span className="font-semibold text-[#111]">real-world problems</span> into working
@@ -222,7 +201,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.62, duration: 0.8 }}
-            className="mt-7 flex items-center gap-2 font-mono text-sm sm:text-base"
+            className="flex items-center gap-2 font-mono text-sm sm:text-base"
           >
             <span className="font-bold text-[#a07800]">&gt;</span>
             <Typewriter words={roles} />
@@ -232,7 +211,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.74, duration: 0.8 }}
-            className="mt-9 flex flex-wrap items-center gap-3"
+            className="flex flex-wrap items-center gap-3"
           >
             <Magnetic strength={0.28}>
               <Button
@@ -274,7 +253,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.9, duration: 0.8 }}
-            className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#444]"
+            className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#444]"
           >
             <span className="flex items-center gap-2">
               <LocationIcon className="h-3.5 w-3.5 text-[#111]" />
@@ -292,7 +271,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
           initial={{ opacity: 0, scale: 0.94, y: 30 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ delay: 0.55, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto flex w-full min-w-0 max-w-md flex-col items-center gap-8 lg:max-w-none"
+          className="relative mx-auto flex w-full min-w-0 max-w-md flex-col items-center gap-6 lg:max-w-none"
         >
           <ProfileCard />
 
@@ -321,7 +300,7 @@ function TerminalCard() {
 
   return (
     <div className="scanline relative overflow-hidden border-2 border-[#111] bg-[#fbf9f2] shadow-[4px_4px_0_#111]">
-      <div className="flex items-center gap-1.5 border-b-2 border-[#111] px-4 py-3">
+      <div className="flex items-center gap-1.5 border-b-2 border-[#111] px-4 py-3 sm:px-5">
         <span className="h-2.5 w-2.5 rounded-full border border-[#111] bg-[#ff5f57]" />
         <span className="h-2.5 w-2.5 rounded-full border border-[#111] bg-[#ffd400]" />
         <span className="h-2.5 w-2.5 rounded-full border border-[#111] bg-[#28c840]" />
@@ -330,7 +309,7 @@ function TerminalCard() {
         </span>
       </div>
 
-      <div className="space-y-2.5 px-4 py-5 font-mono text-[11px] leading-relaxed sm:text-[12.5px]">
+      <div className="space-y-2.5 px-4 py-5 font-mono text-[11px] leading-relaxed sm:px-5 sm:text-[12.5px]">
         {lines.map((l, i) => (
           <motion.div
             key={l.t}

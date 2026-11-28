@@ -39,16 +39,13 @@ export function Builds() {
         <div className="mb-8 flex flex-wrap items-center gap-x-3 gap-y-1 border-y-2 border-[#111] bg-[#fbf9f2] px-3 py-3.5 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111] shadow-[3px_3px_0_#111] sm:text-[10px]">
           <span aria-hidden>$</span>
           <span>ls ./builds --sort=recent</span>
-          <span className="ml-auto border-2 border-[#111] bg-[#ffd400] px-1.5 py-0.5 shadow-[3px_3px_0_#111]">
+          <span className="ml-auto border-2 border-[#111] bg-[#f1eee3] px-1.5 py-0.5">
             {String(visible.length).padStart(2, '0')} / {String(recentBuilds.length).padStart(2, '0')}
           </span>
         </div>
       </Reveal>
 
-      <motion.div
-        layout
-        className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3"
-      >
+      <motion.div layout className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
         <AnimatePresence mode="popLayout" initial={false}>
           {visible.map((build, i) => (
             <motion.div
@@ -91,16 +88,18 @@ function BuildCard({ build }: { build: Build }) {
         </div>
 
         <div className="relative flex flex-1 flex-col gap-4 p-5 sm:p-6">
-          {/* Icon → kind / year → status */}
+          {/* 1. marker + category / year → status */}
           <div className="flex items-center gap-3">
-            <span className="ascii grid h-12 w-12 shrink-0 place-items-center border-2 border-[#111] bg-[#ffd400] font-mono text-xl leading-none transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6">
+            <span className="ascii grid h-11 w-11 shrink-0 place-items-center border-2 border-[#111] bg-[#f1eee3] font-mono text-xl leading-none transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6">
               {build.ascii}
             </span>
             <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111]">
-              <span className="border-2 border-[#111] bg-[#f1eee3] px-1.5 py-0.5">
+              <span className="border-2 border-[#111] bg-[#fbf9f2] px-1.5 py-0.5">
                 {build.kind}
               </span>
-              <span>{build.year}</span>
+              <span className="font-mono text-[10px] font-normal uppercase tracking-[0.12em] text-[#444]">
+                {build.year}
+              </span>
             </div>
             <span
               className={`inline-flex min-h-8 shrink-0 items-center px-2.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] ${STATUS_STYLE[build.status]}`}
@@ -109,7 +108,7 @@ function BuildCard({ build }: { build: Build }) {
             </span>
           </div>
 
-          {/* Title → tagline */}
+          {/* 2–3. title → tagline */}
           <div>
             <h3 className="break-words font-display text-base font-bold leading-snug tracking-tight text-[#111] sm:text-lg">
               {build.name}
@@ -119,10 +118,10 @@ function BuildCard({ build }: { build: Build }) {
             </p>
           </div>
 
-          {/* Full description — never clamped, so mobile never cuts a sentence. */}
+          {/* 4. Full description — never clamped, so mobile never cuts a sentence. */}
           <p className="text-[13px] leading-relaxed text-[#222]">{build.description}</p>
 
-          {/* Metrics */}
+          {/* 5. metrics → tags */}
           {build.metrics && (
             <div className="grid grid-cols-3 gap-2 border-2 border-[#111] bg-[#f1eee3] p-3">
               {build.metrics.map((m) => (
@@ -138,7 +137,6 @@ function BuildCard({ build }: { build: Build }) {
             </div>
           )}
 
-          {/* Stack */}
           <div className="flex flex-wrap gap-1.5">
             {build.stack.slice(0, 4).map((s) => (
               <span
@@ -156,7 +154,7 @@ function BuildCard({ build }: { build: Build }) {
           </div>
         </div>
 
-        {/* Actions */}
+        {/* 6. Actions */}
         <div className="relative mt-auto flex flex-wrap items-center gap-2 border-t-2 border-[#111] px-5 py-3.5 sm:px-6">
           {build.live && (
             <a

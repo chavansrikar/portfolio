@@ -92,9 +92,9 @@ export function Footer() {
       </div>
 
       <div className="mx-auto w-full max-w-7xl px-5 pb-[calc(4.5rem+env(safe-area-inset-bottom))] pt-12 sm:px-8">
-        <div className="grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr] md:gap-x-10 md:gap-y-0">
-          {/* Brand — full width on phones, one column again from md. */}
-          <div className="min-w-0 sm:col-span-2 md:col-span-1">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-[1.4fr_1fr_1fr]">
+          {/* Brand — one tidy column on phones, first of three from md. */}
+          <div className="min-w-0">
             <div className="mb-3 flex items-center gap-3">
               <span className="grid h-9 w-9 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] shadow-[2px_2px_0_#111]">
                 <span className="font-mono text-sm font-bold text-[#111]">CS</span>
@@ -208,7 +208,7 @@ export function Footer() {
             © {new Date().getFullYear()} {profile.name}. Built with React, Tailwind,
             Framer Motion &amp; anime.js.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 pr-16 text-center sm:justify-end sm:pr-0 sm:text-right">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 pr-20 text-center sm:justify-end sm:pr-16 sm:text-right">
             <span className="font-mono text-[10px] text-[#555]">
               Made in Bhongir, India
             </span>

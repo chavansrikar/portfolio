@@ -14,7 +14,7 @@ type Props = {
   className?: string
 }
 
-/** Consistent section shell: cream grid paper, ink brackets, index, eyebrow, heading. */
+/** Consistent section shell: cream grid paper and one left-aligned header rhythm. */
 export function Section({
   id,
   index,
@@ -62,28 +62,27 @@ export function Section({
         }}
       />
 
-      <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8">
+      <div className="relative mx-auto w-full max-w-7xl px-[var(--space-4)] sm:px-[var(--space-8)]">
         <Reveal>
-          <div className="section-shell__header relative flex flex-col gap-4 sm:gap-5">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:flex-nowrap sm:gap-x-4 sm:px-3">
-              <span className="inline-flex items-center gap-2 border-2 border-[#111] bg-[#fbf9f2] px-2.5 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.18em] shadow-[2px_2px_0_#111] sm:text-[10px]">
-                <span
-                  aria-hidden
-                  className="grid h-4 w-4 shrink-0 place-items-center bg-[#111] font-mono text-[8px] leading-none text-[#ffd400]"
-                >
-                  ✳
-                </span>
+          {/*
+            Header order is fixed: index + eyebrow on one mono row, heading,
+            description, static rule. Every row shares the same left edge and
+            the same flex gap, so no decorative glyph is needed to align them.
+          */}
+          <div className="section-shell__header relative">
+            <div className="section-shell__meta flex flex-wrap items-center gap-[var(--space-2)] sm:flex-nowrap sm:gap-[var(--space-3)]">
+              <span className="ui-chip shrink-0 whitespace-nowrap border-2 bg-[#fbf9f2] font-mono text-[9px] uppercase tracking-[0.18em] text-[#111] sm:text-[10px]">
                 <ScrambleText text={`[${index}]`} duration={520} />
                 <ScrambleText text={eyebrow} duration={620} />
               </span>
 
-              <div className="ml-auto flex items-center gap-2 sm:gap-3">
+              <div className="flex flex-wrap items-center gap-[var(--space-2)] sm:ml-auto sm:gap-[var(--space-3)]">
                 <button
                   type="button"
                   onClick={copyLink}
                   aria-label={`Copy link to ${eyebrow} section`}
                   title={`Copy link to ${eyebrow}`}
-                  className={`grid h-10 w-10 shrink-0 place-items-center border-2 border-[#111] font-mono text-[11px] font-bold shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 active:translate-x-[1px] active:translate-y-[1px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400] ${
+                  className={`ui-chip grid h-[var(--space-12)] w-[var(--space-12)] shrink-0 place-items-center bg-[#fbf9f2] font-mono text-[11px] transition-transform hover:-translate-y-0.5 active:translate-x-[1px] active:translate-y-[1px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400] ${
                     copied
                       ? 'bg-[#ffd400] text-[#111]'
                       : 'bg-[#fbf9f2] text-[#111] hover:bg-[#ffd400]'
@@ -91,7 +90,7 @@ export function Section({
                 >
                   <span aria-hidden>{copied ? '✓' : '#'}</span>
                 </button>
-                <span className="hidden items-center gap-1.5 border-2 border-[#111] bg-[#ffd400] px-2 py-1 font-mono text-[8px] font-bold uppercase tracking-[0.14em] text-[#111] shadow-[2px_2px_0_#111] sm:inline-flex">
+                <span className="ui-chip inline-flex items-center gap-[var(--space-2)] border-2 bg-[#ffd400] font-mono text-[8px] uppercase tracking-[0.14em] text-[#111]">
                   <span className="h-1.5 w-1.5 animate-blink bg-[#111]" />
                   section.{index} · live
                 </span>
@@ -105,32 +104,20 @@ export function Section({
               </div>
             </div>
 
-            {/* Masked heading reveal — extra bottom room keeps the accent
-                underline inside the clip without changing the layout. */}
-            <div className="-mt-0.5 -mb-3 overflow-hidden pt-0.5 pb-3">
-              <motion.h2
-                className="section-shell__heading max-w-4xl font-bold leading-[1.2]! tracking-tight sm:px-3"
-                initial={reduced ? false : { y: '0.28em', opacity: 0 }}
-                whileInView={reduced ? undefined : { y: 0, opacity: 1 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-              >
-                {title}
-              </motion.h2>
-            </div>
+            <motion.h2
+              className="section-shell__heading max-w-4xl font-bold tracking-tight"
+              initial={reduced ? false : { y: '0.28em', opacity: 0 }}
+              whileInView={reduced ? undefined : { y: 0, opacity: 1 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {title}
+            </motion.h2>
 
-            {description && (
-              <p className="max-w-2xl text-[15px] leading-relaxed text-[#222] sm:px-3 sm:text-[17px]">
-                {description}
-              </p>
-            )}
+            {description && <p className="section-shell__body max-w-2xl">{description}</p>}
 
-            {/* Static ink rule — no sweep, no marquee. */}
-            <div aria-hidden className="mt-2 hidden items-center gap-2 sm:flex sm:px-3">
-              <span className="ascii text-[10px] leading-none">╾</span>
-              <div className="relative h-[2px] flex-1 bg-[#111]" />
-              <span className="ascii text-[10px] leading-none">╼</span>
-            </div>
+            {/* Static ink rule — no end glyphs, no sweep, no marquee. */}
+            <div aria-hidden className="section-shell__rule" />
           </div>
         </Reveal>
         {children}

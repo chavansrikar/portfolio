@@ -54,9 +54,9 @@ export function Skills() {
     >
       {/* Filter row — one scrollable strip on small screens, with a quiet summary. */}
       <Reveal>
-        <div className="mb-9">
+        <div className="mb-8">
           <div
-            className="no-scrollbar flex gap-2 overflow-x-auto pb-2"
+            className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-2"
             role="group"
             aria-label="Filter skills by category"
           >
@@ -79,30 +79,45 @@ export function Skills() {
               </button>
             ))}
           </div>
-          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111]">
-            <span className="border-2 border-[#111] bg-[#ffd400] px-1.5 py-0.5">
+          <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111]">
+            <span className="border-2 border-[#111] bg-[#fbf9f2] px-1.5 py-0.5">
               {filtered.length} tools
             </span>
             <span className="h-1 w-1 bg-[#111]/50" />
-            <span>avg {avg}%</span>
+            <span className="font-mono text-[10px] font-normal uppercase tracking-[0.12em] text-[#444]">
+              avg {avg}%
+            </span>
           </div>
         </div>
       </Reveal>
 
       {/* Category groups — all 35 real-logo tiles, no clamped section text. */}
       <motion.div layout className="space-y-10">
-        {groups.map((group) => (
+        {groups.map((group, gi) => (
           <section key={group.category} aria-label={group.category}>
-            <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-b-2 border-[#111] pb-2.5">
-              <span className="ascii text-[10px] leading-none" aria-hidden>└</span>
-              <span aria-hidden className="h-2.5 w-2.5 border-2 border-[#111] bg-[#ffd400]" />
-              <h3 className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#111]">
-                {group.category}
-              </h3>
+            {/* 1. marker + meta row → 2. title */}
+            <div className="mb-4 flex items-center gap-3 border-b-2 border-[#111] pb-3">
+              <span
+                aria-hidden
+                className="ascii grid h-9 w-9 shrink-0 place-items-center border-2 border-[#111] bg-[#f1eee3] text-[10px] leading-none"
+              >
+                └
+              </span>
+              <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111]">
+                <span className="border-2 border-[#111] bg-[#fbf9f2] px-1.5 py-0.5">
+                  toolkit
+                </span>
+                <span className="font-mono text-[10px] font-normal uppercase tracking-[0.12em] text-[#444]">
+                  {String(gi + 1).padStart(2, '0')}
+                </span>
+              </div>
               <span className="border-2 border-[#111] bg-[#fbf9f2] px-1.5 py-0.5 font-mono text-[9px] tabular-nums text-[#111]">
                 {String(group.items.length).padStart(2, '0')}
               </span>
             </div>
+            <h3 className="mb-4 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#111]">
+              {group.category}
+            </h3>
             <motion.div
               layout
               className="flex flex-wrap justify-start gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8"

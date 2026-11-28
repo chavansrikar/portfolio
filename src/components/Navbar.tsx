@@ -119,16 +119,16 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
       <header className="fixed inset-x-0 top-0 z-[110] border-b-2 border-[#111] bg-[#f1eee3]">
         <nav
           aria-label="Primary"
-          className="mx-auto flex h-[68px] w-full max-w-7xl items-center justify-between px-5 sm:px-8"
+          className="mx-auto flex h-[68px] w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8"
         >
-          {/* Logo */}
+          {/* Logo — fixed-size tile so it never squeezes the row. */}
           <a
             href="#home"
             onClick={(event) => handleNavClick(event, 'home')}
-            className="group flex items-center gap-3"
+            className="group flex shrink-0 items-center gap-3"
             aria-label="Back to top"
           >
-            <span className="relative grid h-11 w-11 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] shadow-[3px_3px_0_#111] sm:h-10 sm:w-10">
+            <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] shadow-[2px_2px_0_#111]">
               <span
                 className="ascii-orange font-mono text-sm font-bold"
                 style={
@@ -154,15 +154,17 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
             </span>
           </a>
 
-          {/* Desktop links */}
-          <ul className="hidden items-center gap-1 lg:flex">
+          {/* Desktop links — one evenly spaced row of identical chips. A
+              transparent 2px border on every link keeps the active chip from
+              shifting its neighbours when it lights up. */}
+          <ul className="hidden items-center gap-1 lg:flex xl:gap-1.5">
             {navLinks.map((link) => (
-              <li key={link.id}>
+              <li key={link.id} className="shrink-0">
                 <a
                   href={`#${link.id}`}
                   onClick={(event) => handleNavClick(event, link.id)}
                   data-active={active === link.id}
-                  className={`relative inline-flex min-h-11 items-center rounded-md border-2 px-2 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.1em] transition-colors duration-300 hover:bg-[#ffd400]/40 xl:px-3.5 xl:text-[12px] xl:tracking-[0.14em] ${
+                  className={`relative inline-flex min-h-11 items-center rounded-md border-2 px-2 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.1em] transition-colors duration-200 hover:bg-[#ffd400]/40 xl:px-3 ${
                     active === link.id
                       ? 'border-[#111] bg-[#ffd400] text-[#111] shadow-[2px_2px_0_#111]'
                       : 'border-transparent text-[#111]'
@@ -172,7 +174,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
                   {active === link.id && (
                     <motion.span
                       layoutId="nav-dot"
-                      className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#111]"
+                      className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#111]"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -181,14 +183,15 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
             ))}
           </ul>
 
-          <div className="flex items-center gap-2.5">
+          {/* Action chips — same 44px size, 2px border and hard shadow. */}
+          <div className="flex shrink-0 items-center gap-2">
             <Magnetic strength={0.22}>
               <a
                 href={profile.links.github}
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="GitHub profile"
-                className="hidden h-11 w-11 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111] transition-colors duration-300 hover:bg-[#ffd400] sm:grid"
+                className="hidden h-11 w-11 shrink-0 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111] transition-colors duration-200 hover:bg-[#ffd400] sm:grid"
               >
                 <GithubIcon className="h-4 w-4" />
               </a>
@@ -200,7 +203,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="LinkedIn profile"
-                className="hidden h-11 w-11 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111] transition-colors duration-300 hover:bg-[#ffd400] sm:grid"
+                className="hidden h-11 w-11 shrink-0 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111] transition-colors duration-200 hover:bg-[#ffd400] sm:grid"
               >
                 <LinkedinIcon className="h-4 w-4" />
               </a>
@@ -209,7 +212,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
             <button
               onClick={onOpenPalette}
               aria-label="Open command palette"
-              className="hidden h-11 items-center gap-1.5 rounded-md border-2 border-[#111] bg-[#fbf9f2] px-3 font-mono text-[10px] font-bold text-[#111] shadow-[2px_2px_0_#111] transition-colors hover:bg-[#ffd400] xl:inline-flex"
+              className="hidden h-11 shrink-0 items-center gap-1.5 rounded-md border-2 border-[#111] bg-[#fbf9f2] px-3 font-mono text-[10px] font-bold text-[#111] shadow-[2px_2px_0_#111] transition-colors duration-200 hover:bg-[#ffd400] xl:inline-flex"
             >
               <span aria-hidden className="ascii text-xs">⌘</span>
               K
@@ -221,7 +224,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
               onClick={() => setOpen((v) => !v)}
               aria-label={open ? 'Close menu' : 'Open menu'}
               aria-expanded={open}
-              className="grid h-11 w-11 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[3px_3px_0_#111] lg:hidden"
+              className="grid h-11 w-11 shrink-0 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111] lg:hidden"
             >
               {open ? <CloseIcon className="h-4.5 w-4.5" /> : <MenuIcon className="h-4.5 w-4.5" />}
             </button>
@@ -261,13 +264,13 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
                   type="button"
                   onClick={closeDrawer}
                   aria-label="Close menu"
-                  className="grid h-11 w-11 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111]"
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111]"
                 >
                   <CloseIcon className="h-4 w-4" />
                 </button>
               </div>
 
-              <ul className="flex flex-1 flex-col gap-1 overflow-y-auto p-4">
+              <ul className="flex flex-1 flex-col gap-2 overflow-y-auto p-4">
                 {navLinks.map((link, i) => (
                   <motion.li
                     key={link.id}

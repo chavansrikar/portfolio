@@ -35,20 +35,19 @@ export function Projects() {
       }
       description="Ten of 21 public repos, with the ones that taught me the most up front."
     >
-      {/* Filters */}
+      {/* Filters — one tidy row of equal-height chips. */}
       <Reveal>
-        <div className="no-scrollbar mb-10 flex gap-2 overflow-x-auto pb-2">
+        <div className="no-scrollbar mb-8 flex items-center gap-2 overflow-x-auto pb-2">
           {FILTERS.map((f) => (
             <button
               key={f}
+              type="button"
               onClick={() => {
                 setFilter(f)
                 setShowAll(false)
               }}
               aria-pressed={filter === f}
-              className={`relative inline-flex min-h-11 shrink-0 items-center justify-center border-2 border-[#111] px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400] ${
-                filter === f ? 'text-[#111]' : 'text-[#111] hover:text-[#111]'
-              }`}
+              className="relative inline-flex min-h-11 shrink-0 items-center justify-center border-2 border-[#111] px-4 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]"
             >
               {filter === f && (
                 <motion.span
@@ -127,24 +126,24 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
         </div>
 
         <div className="relative flex flex-1 flex-col gap-4 p-5 sm:p-6">
-          {/* Icon → category / year */}
+          {/* 1. marker + category / year */}
           <div className="flex items-center gap-3">
-            <span className="ascii grid h-11 w-11 shrink-0 place-items-center border-2 border-[#111] bg-[#ffd400] font-mono text-xl leading-none transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
+            <span className="ascii grid h-11 w-11 shrink-0 place-items-center border-2 border-[#111] bg-[#f1eee3] font-mono text-xl leading-none transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
               {project.ascii}
             </span>
-            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1">
-              <span className="inline-flex border-2 border-[#111] bg-[#ffd400] px-1.5 py-0.5 font-mono text-[8px] font-bold uppercase tracking-[0.16em] text-[#111]">
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111]">
+              <span className="border-2 border-[#111] bg-[#fbf9f2] px-1.5 py-0.5">
                 {project.category}
               </span>
               <span className="h-1 w-1 bg-[#111]/50" />
-              <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#444]">
+              <span className="font-mono text-[10px] font-normal uppercase tracking-[0.12em] text-[#444]">
                 {project.year}
               </span>
             </div>
             <ArrowUpRightIcon className="h-4 w-4 shrink-0 text-[#111]/60 transition-all duration-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#111]" />
           </div>
 
-          {/* Title → tagline */}
+          {/* 2–3. title → tagline */}
           <div>
             <h3 className="break-words font-display text-base font-bold leading-snug tracking-tight text-[#111] sm:text-lg">
               {project.title}
@@ -154,10 +153,10 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
             </p>
           </div>
 
-          {/* Full description — never clamped, so mobile never cuts a sentence. */}
+          {/* 4. Full description — never clamped, so mobile never cuts a sentence. */}
           <p className="text-[13px] leading-relaxed text-[#222]">{project.description}</p>
 
-          {/* Metrics */}
+          {/* 5. metrics → tags */}
           {project.metrics && (
             <div className="grid grid-cols-3 gap-2 border-2 border-[#111] bg-[#f1eee3] p-3">
               {project.metrics.map((m) => (
@@ -173,7 +172,6 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
             </div>
           )}
 
-          {/* Stack */}
           <div className="flex flex-wrap gap-1.5">
             {project.stack.slice(0, 5).map((s) => (
               <span
@@ -191,7 +189,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
           </div>
         </div>
 
-        {/* Actions */}
+        {/* 6. Actions */}
         <div className="relative mt-auto flex items-center justify-between gap-3 border-t-2 border-[#111] px-5 py-3.5 sm:px-6">
           <span className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111]">
             Read case study
@@ -331,19 +329,17 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 260, damping: 26 }}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Mission-strip accent */}
-        <div className="h-2 border-b-2 border-[#111] bg-[#ffd400]" />
-
+        {/* 1–3. marker + meta → title → tagline */}
         <div className="sticky top-0 z-20 flex items-start gap-3 border-b-2 border-[#111] bg-[#fbf9f2] p-4 pr-14 sm:gap-4 sm:p-6 sm:pr-6">
-          <span className="ascii grid h-10 w-10 shrink-0 place-items-center border-2 border-[#111] bg-[#ffd400] font-mono text-xl leading-none sm:h-12 sm:w-12 sm:text-2xl">
+          <span className="ascii grid h-10 w-10 shrink-0 place-items-center border-2 border-[#111] bg-[#f1eee3] font-mono text-xl leading-none sm:h-12 sm:w-12 sm:text-2xl">
             {project.ascii}
           </span>
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex border-2 border-[#111] bg-[#ffd400] px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111]">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111]">
+              <span className="border-2 border-[#111] bg-[#fbf9f2] px-1.5 py-0.5">
                 {project.category}
               </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#444]">
+              <span className="font-mono text-[10px] font-normal uppercase tracking-[0.12em] text-[#444]">
                 {project.year}
               </span>
             </div>
@@ -368,14 +364,16 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           </button>
         </div>
 
-        <div className="relative space-y-6 p-4 sm:p-6">
+        {/* 4. full text → 5. metrics/tags → 6. actions */}
+        <div className="relative flex flex-col gap-6 p-4 sm:p-6">
+          <Block label="The problem" body={project.problem} accent="text-[#111]" />
+          <Block label="What I built" body={project.built} accent="text-[#111]" />
+          <Block label="Why it matters" body={project.why} accent="text-[#111]" />
+
           {project.metrics && (
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-3 gap-2 border-2 border-[#111] bg-[#f1eee3] p-3">
               {project.metrics.map((m) => (
-                <div
-                  key={m.label}
-                  className="border-2 border-[#111] bg-[#f1eee3] p-3 text-center shadow-[2px_2px_0_#111]"
-                >
+                <div key={m.label} className="text-center">
                   <div className="font-display text-lg font-bold text-[#111]">
                     {m.value}
                   </div>
@@ -387,19 +385,15 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             </div>
           )}
 
-          <Block label="The problem" body={project.problem} accent="text-[#111]" />
-          <Block label="What I built" body={project.built} accent="text-[#111]" />
-          <Block label="Why it matters" body={project.why} accent="text-[#111]" />
-
           <div>
-            <h4 className="mb-2.5 inline-flex border-2 border-[#111] bg-[#ffd400] px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#111]">
+            <h4 className="inline-flex border-2 border-[#111] bg-[#fbf9f2] px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#111]">
               Stack
             </h4>
-            <div className="mt-2 flex flex-wrap gap-2">
+            <div className="mt-2 flex flex-wrap gap-1.5">
               {project.stack.map((s) => (
                 <span
                   key={s}
-                  className="border-2 border-[#111] bg-[#f1eee3] px-2.5 py-1 font-mono text-[10px] uppercase text-[#111]"
+                  className="border-2 border-[#111] bg-[#f1eee3] px-2 py-1 font-mono text-[10px] uppercase text-[#111]"
                 >
                   {s}
                 </span>
@@ -407,13 +401,13 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-3 pt-1">
+          <div className="flex flex-wrap gap-2 border-t-2 border-[#111] pt-4">
             {project.url && (
               <a
                 href={project.url}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="inline-flex min-h-11 items-center gap-2 border-2 border-[#111] bg-[#ffd400] px-4 py-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111] shadow-[3px_3px_0_#111] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]"
+                className="inline-flex min-h-11 items-center gap-2 border-2 border-[#111] bg-[#fbf9f2] px-4 py-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111] shadow-[3px_3px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#f1eee3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]"
               >
                 <GithubIcon className="h-4 w-4" />
                 View source

@@ -6,6 +6,7 @@ import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 import { Section } from './ui/Section'
 import { Reveal } from './ui/Reveal'
 import {
+  ArrowUpRightIcon,
   AwardIcon,
   BriefcaseIcon,
   GraduationIcon,
@@ -62,206 +63,231 @@ export function Journey() {
       >
         <Reveal>
           <div
-            className="no-scrollbar mb-9 flex items-center gap-2 overflow-x-auto pb-1"
+            className="no-scrollbar mb-8 flex items-center gap-2 overflow-x-auto pb-2"
             role="group"
             aria-label="Filter journey entries"
           >
-          {FILTERS.map((f) => (
-            <button
-              key={f.value}
-              type="button"
-              onClick={() => setFilter(f.value)}
-              aria-pressed={filter === f.value}
-              className={`inline-flex min-h-11 shrink-0 items-center border-2 border-[#111] px-3.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400] ${
-                filter === f.value
-                  ? 'bg-[#ffd400] text-[#111] shadow-[2px_2px_0_#111]'
-                  : 'bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111] hover:bg-[#f1eee3]'
-              }`}
+            {FILTERS.map((f) => (
+              <button
+                key={f.value}
+                type="button"
+                onClick={() => setFilter(f.value)}
+                aria-pressed={filter === f.value}
+                className={`inline-flex min-h-11 shrink-0 items-center border-2 border-[#111] px-4 font-mono text-[10px] font-bold uppercase tracking-[0.14em] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400] ${
+                  filter === f.value
+                    ? 'bg-[#ffd400] text-[#111] shadow-[3px_3px_0_#111]'
+                    : 'bg-[#fbf9f2] text-[#111] shadow-[3px_3px_0_#111] hover:bg-[#f1eee3]'
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+            <span
+              aria-live="polite"
+              aria-atomic="true"
+              className="ml-auto shrink-0 whitespace-nowrap border-2 border-[#111] bg-[#fbf9f2] px-1.5 py-0.5 font-mono text-[9px] tabular-nums text-[#111]"
             >
-              {f.label}
-            </button>
-          ))}
-          <span
-            aria-live="polite"
-            aria-atomic="true"
-            className="ml-auto shrink-0 whitespace-nowrap border-2 border-[#111] bg-[#fbf9f2] px-1.5 py-0.5 font-mono text-[9px] tabular-nums text-[#111]"
-          >
-            <span className="sm:hidden">
-              {String(shown.length).padStart(2, '0')}/{String(timeline.length).padStart(2, '0')}
+              <span className="sm:hidden">
+                {String(shown.length).padStart(2, '0')}/{String(timeline.length).padStart(2, '0')}
+              </span>
+              <span className="hidden sm:inline">
+                {String(shown.length).padStart(2, '0')} / {String(timeline.length).padStart(2, '0')} entries
+              </span>
             </span>
-            <span className="hidden sm:inline">
-              {String(shown.length).padStart(2, '0')} / {String(timeline.length).padStart(2, '0')} entries
-            </span>
-          </span>
           </div>
         </Reveal>
 
-      <div className="relative">
-        {/* Center line (desktop) */}
-        <motion.div
-          className="absolute left-[19px] top-0 hidden w-[2px] bg-gradient-to-b from-[#111] via-[#111]/60 to-transparent md:block"
-          style={reduced ? { height: '100%' } : undefined}
-          initial={reduced ? false : { height: 0 }}
-          whileInView={{ height: '100%' }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: reduced ? 0 : 1.8, ease: [0.22, 1, 0.36, 1] }}
-        />
+        <div className="relative">
+          {/* Center line (desktop) */}
+          <motion.div
+            className="absolute left-[19px] top-0 hidden w-[2px] bg-gradient-to-b from-[#111] via-[#111]/60 to-transparent md:block"
+            style={reduced ? { height: '100%' } : undefined}
+            initial={reduced ? false : { height: 0 }}
+            whileInView={{ height: '100%' }}
+            viewport={{ once: true, margin: '-100px' }}
+            transition={{ duration: reduced ? 0 : 1.8, ease: [0.22, 1, 0.36, 1] }}
+          />
 
-        <div className="space-y-4">
-          {shown.map(({ entry, i }) => {
-            const meta = TYPE_META[entry.type]
-            const Icon = meta.icon
-            const notesOpen = !hiddenNotes[i]
+          <div className="space-y-4">
+            {shown.map(({ entry, i }) => {
+              const meta = TYPE_META[entry.type]
+              const Icon = meta.icon
+              const notesOpen = !hiddenNotes[i]
 
-            return (
-              <motion.div
-                key={`${filter}-${entry.title}-${entry.period}`}
-                initial={reduced ? false : { opacity: 0, y: 26 }}
-                whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ delay: reduced ? 0 : Math.min(i * 0.06, 0.4), duration: reduced ? 0 : 0.6 }}
-                className="group relative md:pl-14"
-                data-testid="timeline-card"
-              >
-                {/* Node */}
-                <div className="absolute left-0 top-6 z-10 hidden md:block">
-                  <div className="relative grid h-[38px] w-[38px] place-items-center border-2 border-[#111] bg-[#fbf9f2] shadow-[3px_3px_0_#111] transition-transform duration-500 group-hover:-translate-y-0.5">
-                    <Icon className={`h-4 w-4 ${meta.color}`} />
-                    <span className="absolute -inset-1 animate-pulse-ring border-2 border-[#111]/30" />
-                  </div>
-                </div>
-
-                <div className="group/card relative overflow-hidden border-2 border-[#111] bg-[#fbf9f2] p-5 shadow-[5px_5px_0_#111] transition-transform hover:-translate-y-0.5 sm:p-6 md:p-7">
-                  {/* Yellow accent strip */}
-                  <span className="absolute inset-y-0 left-0 w-[5px] border-r-2 border-[#111] bg-[#ffd400]" />
-
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <span
-                      className={`font-mono text-[9px] font-bold uppercase tracking-[0.2em] ${meta.color}`}
-                    >
-                      {meta.label}
-                    </span>
-                    <span className="h-1 w-1 bg-[#111]/50" />
-                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#444]">{entry.period}</span>
-                    {entry.current && (
-                      <span className="inline-flex items-center gap-1.5 border-2 border-[#111] bg-[#ffd400] px-1.5 py-0.5 font-mono text-[8px] font-bold uppercase tracking-wider text-[#111]">
-                        <span className="h-1 w-1 rounded-full bg-[#111] glow-dot" />
-                        current
-                      </span>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => setHiddenNotes((prev) => ({ ...prev, [i]: !prev[i] }))}
-                      aria-expanded={notesOpen}
-                      aria-controls={`journey-notes-${i}`}
-                      className="ml-auto inline-flex min-h-10 items-center gap-1.5 border-2 border-[#111] bg-[#fbf9f2] px-2.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#111] shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#ffd400] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]"
-                    >
-                      <span aria-hidden className="ascii text-[10px] leading-none">
-                        {notesOpen ? '−' : '+'}
-                      </span>
-                      {notesOpen
-                        ? 'Hide notes'
-                        : `Show ${entry.points.length} ${entry.points.length === 1 ? 'note' : 'notes'}`}
-                    </button>
-                  </div>
-
-                  <h3 className="mt-2 font-display text-lg font-bold tracking-tight text-[#111] sm:text-xl">
-                    {entry.title}
-                  </h3>
-                  <p className="mt-0.5 text-[13px] font-medium text-[#111]">
-                    <span
-                      aria-hidden
-                      className="mr-1.5 inline-block h-1 w-1 rounded-full bg-[#111] align-middle"
-                    />
-                    {entry.org}
-                    <span className="ml-2 font-mono text-[11px] font-normal text-[#444]">
-                      · {entry.location}
-                    </span>
-                  </p>
-
-                  <ul
-                    id={`journey-notes-${i}`}
-                    className={`mt-3.5 space-y-2 ${notesOpen ? 'block' : 'hidden'}`}
-                  >
-                    {entry.points.map((p, pi) => (
-                      <motion.li
-                        key={p}
-                        initial={reduced ? false : { opacity: 0, x: -8 }}
-                        whileInView={reduced ? undefined : { opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: reduced ? 0 : 0.1 + pi * 0.07, duration: reduced ? 0 : 0.45 }}
-                        className="flex gap-2.5 text-[13px] leading-relaxed text-[#222]"
-                      >
-                        <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[#111]" />
-                        {p}
-                      </motion.li>
-                    ))}
-                  </ul>
-                </div>
-              </motion.div>
-            )
-          })}
-        </div>
-      </div>
-
-      {/* Achievement badges */}
-      <Reveal delay={0.1}>
-        <div className="mt-14">
-          <div className="mb-5 flex items-center gap-3">
-            <span className="h-2.5 w-2.5 shrink-0 border-2 border-[#111] bg-[#ffd400]" />
-            <span className="font-mono text-[9px] font-bold uppercase tracking-[0.24em] text-[#111]">
-              Badges &amp; recognition
-            </span>
-            <span className="h-[2px] flex-1 bg-[#111]" />
-          </div>
-
-          <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3">
-            {achievements.map((a, i) => {
-              const badgeProps = {
-                initial: reduced ? false : { opacity: 0, y: 20, rotateX: -12 },
-                whileInView: reduced ? undefined : { opacity: 1, y: 0, rotateX: 0 },
-                viewport: { once: true, margin: '-40px' },
-                transition: {
-                  delay: reduced ? 0 : i * 0.07,
-                  duration: reduced ? 0 : 0.55,
-                  ease: [0.22, 1, 0.36, 1] as const,
-                },
-                whileHover: reduced ? undefined : { scale: 1.03, y: -4 },
-                className:
-                  'flex items-center gap-3 border-2 border-[#111] bg-[#fbf9f2] px-3 py-3 shadow-[3px_3px_0_#111] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400] sm:gap-3.5 sm:px-4 sm:py-3.5',
-              }
-              const content = (
-                <>
-                  <span className="grid h-9 w-9 shrink-0 place-items-center border-2 border-[#111] bg-[#f1eee3] text-lg transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6 sm:h-10 sm:w-10 sm:text-xl">
-                    {a.emoji}
-                  </span>
-                  <div className="min-w-0">
-                    <div className="break-words font-display text-[12px] font-semibold uppercase leading-snug tracking-tight text-[#111] sm:text-[13.5px]">
-                      {a.title}
-                    </div>
-                    <div className="mt-0.5 break-words font-mono text-[10px] leading-snug text-[#444] sm:text-[11px]">
-                      {a.detail}
-                    </div>
-                  </div>
-                </>
-              )
-              return a.href ? (
-                <motion.a
-                  key={a.title}
-                  {...badgeProps}
-                  href={a.href}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  data-cursor="OPEN"
+              return (
+                <motion.div
+                  key={`${filter}-${entry.title}-${entry.period}`}
+                  initial={reduced ? false : { opacity: 0, y: 26 }}
+                  whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ delay: reduced ? 0 : Math.min(i * 0.06, 0.4), duration: reduced ? 0 : 0.6 }}
+                  className="group relative md:pl-14"
+                  data-testid="timeline-card"
                 >
-                  {content}
-                </motion.a>
-              ) : (
-                <motion.div key={a.title} {...badgeProps}>{content}</motion.div>
+                  {/* Timeline node (desktop) */}
+                  <div className="absolute left-0 top-6 z-10 hidden md:block">
+                    <div className="relative grid h-[38px] w-[38px] place-items-center border-2 border-[#111] bg-[#fbf9f2] shadow-[3px_3px_0_#111] transition-transform duration-500 group-hover:-translate-y-0.5">
+                      <Icon className={`h-4 w-4 ${meta.color}`} />
+                      <span className="absolute -inset-1 animate-pulse-ring border-2 border-[#111]/30" />
+                    </div>
+                  </div>
+
+                  <div className="group/card relative border-2 border-[#111] bg-[#fbf9f2] shadow-[5px_5px_0_#111] transition-transform hover:-translate-y-0.5">
+                    <div className="flex flex-col gap-3 p-5 sm:p-6 md:p-7">
+                      {/* 1. marker + category / period row */}
+                      <div className="flex items-center gap-3">
+                        <span className="grid h-10 w-10 shrink-0 place-items-center border-2 border-[#111] bg-[#f1eee3] transition-transform duration-500 group-hover:-translate-y-0.5 group-hover/card:scale-105 md:hidden">
+                          <Icon className={`h-4 w-4 ${meta.color}`} />
+                        </span>
+                        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111]">
+                          <span className="border-2 border-[#111] bg-[#fbf9f2] px-1.5 py-0.5">
+                            {meta.label}
+                          </span>
+                          <span className="font-mono text-[10px] font-normal uppercase tracking-[0.12em] text-[#444]">
+                            {entry.period}
+                          </span>
+                        </div>
+                        {entry.current && (
+                          <span className="inline-flex shrink-0 items-center gap-1.5 border-2 border-[#111] bg-[#ffd400] px-1.5 py-0.5 font-mono text-[8px] font-bold uppercase tracking-wider text-[#111]">
+                            <span className="h-1 w-1 rounded-full bg-[#111] glow-dot" />
+                            current
+                          </span>
+                        )}
+                      </div>
+
+                      {/* 2. title */}
+                      <h3 className="font-display text-lg font-bold tracking-tight text-[#111] sm:text-xl">
+                        {entry.title}
+                      </h3>
+
+                      {/* 3. tagline: organisation / location */}
+                      <p className="text-[13px] font-medium text-[#111]">
+                        <span
+                          aria-hidden
+                          className="mr-1.5 inline-block h-1 w-1 rounded-full bg-[#111] align-middle"
+                        />
+                        {entry.org}
+                        <span className="ml-2 font-mono text-[11px] font-normal text-[#444]">
+                          · {entry.location}
+                        </span>
+                      </p>
+
+                      {/* 4. full text: notes (open by default) */}
+                      <ul
+                        id={`journey-notes-${i}`}
+                        className={`space-y-2 ${notesOpen ? 'block' : 'hidden'}`}
+                      >
+                        {entry.points.map((p, pi) => (
+                          <motion.li
+                            key={p}
+                            initial={reduced ? false : { opacity: 0, x: -8 }}
+                            whileInView={reduced ? undefined : { opacity: 1, x: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: reduced ? 0 : 0.1 + pi * 0.07, duration: reduced ? 0 : 0.45 }}
+                            className="flex gap-2.5 text-[13px] leading-relaxed text-[#222]"
+                          >
+                            <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[#111]" />
+                            {p}
+                          </motion.li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* 6. actions */}
+                    <div className="flex items-center justify-end gap-3 border-t-2 border-[#111] px-5 py-3 sm:px-6">
+                      <button
+                        type="button"
+                        onClick={() => setHiddenNotes((prev) => ({ ...prev, [i]: !prev[i] }))}
+                        aria-expanded={notesOpen}
+                        aria-controls={`journey-notes-${i}`}
+                        className="inline-flex min-h-10 items-center gap-1.5 border-2 border-[#111] bg-[#fbf9f2] px-2.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#111] shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#ffd400] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]"
+                      >
+                        <span aria-hidden className="ascii text-[10px] leading-none">
+                          {notesOpen ? '−' : '+'}
+                        </span>
+                        {notesOpen
+                          ? 'Hide notes'
+                          : `Show ${entry.points.length} ${entry.points.length === 1 ? 'note' : 'notes'}`}
+                      </button>
+                    </div>
+                  </div>
+                </motion.div>
               )
             })}
           </div>
         </div>
+
+        {/* Achievement badges */}
+        <Reveal delay={0.1}>
+          <div className="mt-14">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="h-2.5 w-2.5 shrink-0 border-2 border-[#111] bg-[#ffd400]" />
+              <span className="font-mono text-[9px] font-bold uppercase tracking-[0.24em] text-[#111]">
+                Badges &amp; recognition
+              </span>
+              <span className="h-[2px] flex-1 bg-[#111]" />
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3">
+              {achievements.map((a, i) => {
+                const badgeProps = {
+                  initial: reduced ? false : { opacity: 0, y: 20, rotateX: -12 },
+                  whileInView: reduced ? undefined : { opacity: 1, y: 0, rotateX: 0 },
+                  viewport: { once: true, margin: '-40px' },
+                  transition: {
+                    delay: reduced ? 0 : i * 0.07,
+                    duration: reduced ? 0 : 0.55,
+                    ease: [0.22, 1, 0.36, 1] as const,
+                  },
+                  whileHover: reduced ? undefined : { scale: 1.03, y: -4 },
+                  className:
+                    'group flex h-full flex-col gap-3 border-2 border-[#111] bg-[#fbf9f2] p-3 shadow-[3px_3px_0_#111] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400] sm:p-4',
+                }
+                const content = (
+                  <>
+                    {/* 1. marker + meta row */}
+                    <div className="flex items-center gap-3">
+                      <span className="grid h-9 w-9 shrink-0 place-items-center border-2 border-[#111] bg-[#f1eee3] text-lg transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6 sm:h-10 sm:w-10 sm:text-xl">
+                        {a.emoji}
+                      </span>
+                      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111]">
+                        <span className="border-2 border-[#111] bg-[#fbf9f2] px-1.5 py-0.5">
+                          badge
+                        </span>
+                      </div>
+                      {a.href && (
+                        <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0 text-[#111]/60" />
+                      )}
+                    </div>
+
+                    {/* 2. title */}
+                    <div className="break-words font-display text-[12px] font-semibold uppercase leading-snug tracking-tight text-[#111] sm:text-[13.5px]">
+                      {a.title}
+                    </div>
+
+                    {/* 3. tagline / short description */}
+                    <div className="mt-auto break-words font-mono text-[10px] leading-snug text-[#444] sm:text-[11px]">
+                      {a.detail}
+                    </div>
+                  </>
+                )
+                return a.href ? (
+                  <motion.a
+                    key={a.title}
+                    {...badgeProps}
+                    href={a.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    data-cursor="OPEN"
+                  >
+                    {content}
+                  </motion.a>
+                ) : (
+                  <motion.div key={a.title} {...badgeProps}>{content}</motion.div>
+                )
+              })}
+            </div>
+          </div>
         </Reveal>
       </Section>
     </MotionConfig>
