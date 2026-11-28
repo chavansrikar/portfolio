@@ -44,6 +44,15 @@
   --animate-bob: bob 4.5s ease-in-out infinite;
   --animate-dash: dash 3s linear infinite;
 
+  /* Ambient wallpaper — long, staggered, compositor-only drift. */
+  --animate-wallpaper-a: wallpaper-drift-a 36s ease-in-out infinite;
+  --animate-wallpaper-b: wallpaper-drift-b 44s ease-in-out infinite -9s;
+  --animate-wallpaper-c: wallpaper-drift-c 40s ease-in-out infinite -15s;
+  --animate-wallpaper-d: wallpaper-drift-d 48s ease-in-out infinite -22s;
+  --animate-wallpaper-e: wallpaper-drift-e 34s ease-in-out infinite -6s;
+  --animate-wallpaper-ribbon-a: wallpaper-ribbon-a 46s ease-in-out infinite -12s;
+  --animate-wallpaper-ribbon-b: wallpaper-ribbon-b 42s ease-in-out infinite -20s;
+
   /* Remap the cyan scale to purple and pink to teal, so every existing
      usage shifts to the ASCII Motion palette. */
   --color-cyan-50: #faf5ff;
@@ -183,6 +192,71 @@
 @keyframes dash {
   to {
     stroke-dashoffset: -1000;
+  }
+}
+
+/* ---- Ambient wallpaper: transform-only, so everything stays on the compositor ---- */
+@keyframes wallpaper-drift-a {
+  0%,
+  100% {
+    transform: translate3d(-3%, -2%, 0) rotate(-6deg) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, 5%, 0) rotate(5deg) scale(1.08);
+  }
+}
+@keyframes wallpaper-drift-b {
+  0%,
+  100% {
+    transform: translate3d(4%, 3%, 0) rotate(7deg) scale(1.06);
+  }
+  50% {
+    transform: translate3d(-5%, -4%, 0) rotate(-4deg) scale(1);
+  }
+}
+@keyframes wallpaper-drift-c {
+  0%,
+  100% {
+    transform: translate3d(2%, -5%, 0) rotate(3deg) scale(1);
+  }
+  50% {
+    transform: translate3d(-6%, 6%, 0) rotate(-8deg) scale(1.12);
+  }
+}
+@keyframes wallpaper-drift-d {
+  0%,
+  100% {
+    transform: translate3d(-5%, 4%, 0) rotate(-9deg) scale(1.1);
+  }
+  50% {
+    transform: translate3d(5%, -5%, 0) rotate(6deg) scale(1);
+  }
+}
+@keyframes wallpaper-drift-e {
+  0%,
+  100% {
+    transform: translate3d(0, 2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-8%, -6%, 0) scale(1.18);
+  }
+}
+@keyframes wallpaper-ribbon-a {
+  0%,
+  100% {
+    transform: translate3d(-3%, -2%, 0) rotate(-19deg) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, 4%, 0) rotate(-12deg) scale(1.07);
+  }
+}
+@keyframes wallpaper-ribbon-b {
+  0%,
+  100% {
+    transform: translate3d(4%, 1%, 0) rotate(24deg) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-5%, -5%, 0) rotate(31deg) scale(1);
   }
 }
 
@@ -815,6 +889,162 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   AMBIENT WALLPAPER
+   Layered blobs + crossing ribbons, all transform-only so drift stays on
+   the compositor. Never affects the monochrome ASCII ink or canvas colours.
+   ============================================================ */
+.wallpaper {
+  isolation: isolate;
+  contain: paint;
+  background-color: #030308;
+  background-image:
+    radial-gradient(ellipse 72% 58% at 16% 10%, rgb(18 42 96 / 0.55), transparent 70%),
+    radial-gradient(ellipse 62% 52% at 84% 84%, rgb(44 24 76 / 0.5), transparent 72%),
+    linear-gradient(180deg, #050610 0%, #030308 58%, #05040b 100%);
+}
+
+.wallpaper__layer {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+}
+
+.wallpaper__ribbon {
+  width: 150vmax;
+  height: 44vmax;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.9;
+}
+.wallpaper__ribbon--one {
+  top: 6%;
+  left: -28vmax;
+  background: linear-gradient(
+    112deg,
+    transparent 6%,
+    rgb(29 78 216 / 0.34) 30%,
+    rgb(99 60 220 / 0.3) 52%,
+    rgb(20 184 166 / 0.2) 70%,
+    transparent 94%
+  );
+}
+.wallpaper__ribbon--two {
+  top: -20vmax;
+  left: 14%;
+  width: 132vmax;
+  height: 38vmax;
+  background: linear-gradient(
+    100deg,
+    transparent 8%,
+    rgb(13 148 136 / 0.18) 28%,
+    rgb(79 70 229 / 0.3) 52%,
+    rgb(139 92 246 / 0.26) 74%,
+    transparent 94%
+  );
+}
+
+.wallpaper__blob {
+  border-radius: 50%;
+  filter: blur(105px);
+  opacity: 0.92;
+}
+.wallpaper__blob--blue {
+  top: -18vmax;
+  left: -14vmax;
+  width: 64vmax;
+  height: 64vmax;
+  background: radial-gradient(
+    circle,
+    rgb(30 84 210 / 0.55) 0%,
+    rgb(30 84 210 / 0.2) 44%,
+    transparent 70%
+  );
+}
+.wallpaper__blob--indigo {
+  top: 2%;
+  right: -16vmax;
+  width: 58vmax;
+  height: 58vmax;
+  background: radial-gradient(
+    circle,
+    rgb(79 70 229 / 0.5) 0%,
+    rgb(79 70 229 / 0.18) 46%,
+    transparent 72%
+  );
+}
+.wallpaper__blob--violet {
+  bottom: -22vmax;
+  left: 18%;
+  width: 62vmax;
+  height: 62vmax;
+  background: radial-gradient(
+    circle,
+    rgb(139 92 246 / 0.42) 0%,
+    rgb(109 40 217 / 0.16) 46%,
+    transparent 72%
+  );
+}
+.wallpaper__blob--teal {
+  top: 34%;
+  left: -20vmax;
+  width: 54vmax;
+  height: 54vmax;
+  background: radial-gradient(
+    circle,
+    rgb(13 148 136 / 0.34) 0%,
+    rgb(13 148 136 / 0.12) 46%,
+    transparent 72%
+  );
+}
+.wallpaper__blob--warm {
+  top: 12%;
+  left: 46%;
+  width: 32vmax;
+  height: 32vmax;
+  background: radial-gradient(
+    circle,
+    rgb(214 145 96 / 0.16) 0%,
+    rgb(190 110 90 / 0.06) 48%,
+    transparent 72%
+  );
+}
+
+.wallpaper__wash {
+  background:
+    linear-gradient(
+      180deg,
+      rgb(2 2 7 / 0.58) 0%,
+      rgb(2 2 7 / 0.34) 22%,
+      rgb(2 2 7 / 0.38) 64%,
+      rgb(2 2 7 / 0.7) 100%
+    ),
+    radial-gradient(
+      ellipse 80% 64% at 50% 42%,
+      transparent 0%,
+      rgb(2 2 7 / 0.34) 56%,
+      rgb(2 2 7 / 0.8) 100%
+    );
+}
+.wallpaper__vignette {
+  background: radial-gradient(ellipse at center, transparent 38%, rgb(0 0 0 / 0.55) 100%);
+}
+
+/* The hero used to paint an opaque base over the backdrop. Keep its grid and
+   scan layers, but let the ambient wallpaper glow through underneath them. */
+#home > div[aria-hidden] > div.bg-void {
+  background-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wallpaper__layer {
+    animation: none !important;
+    transform: none !important;
   }
 }
 

@@ -80,6 +80,10 @@ Every ASCII glyph, divider, art piece and canvas-drawn character uses a single
 phosphor green (`#74ffb0`) on near-black, with green-only extrusion/glitch
 shadows — no second ink colour.
 
+The page sits on an ambient, macOS Sonoma-inspired wallpaper built from pure
+CSS gradient ribbons and blobs — no image files, no network calls. It drifts
+slowly when motion is allowed and stays still under `prefers-reduced-motion`.
+
 ---
 
 ## Deploying to GitHub Pages (free)
