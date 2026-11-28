@@ -90,6 +90,35 @@ export function About() {
               </div>
             </div>
 
+            {/* Hardware — what sits beneath the model layer */}
+            <div className="border-2 border-[#111] bg-[#fbf9f2] p-4 shadow-[2px_2px_0_#111] sm:p-5">
+              <p className="inline-flex border-2 border-[#111] bg-[#fbf9f2] px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#111]">
+                Under the hood
+              </p>
+              <h3 className="mt-3 font-display text-base font-bold tracking-tight text-[#111]">
+                Hardware &amp; Systems
+              </h3>
+              <p className="mt-2 text-[13.5px] leading-relaxed text-[#222] sm:text-sm">
+                After living in the model layer, I wanted to understand the hardware
+                architecture and infrastructure underneath it — not just the code on
+                top. That curiosity took me through lateral entry into B.Tech Computer
+                Science &amp; Engineering at ACE Engineering College, with TG ECET rank
+                1965. Everything points at one goal: build things that hold up in the
+                real world and serve Bharat on the road to Viksit Bharat 2047.
+              </p>
+              <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111]">
+                <span className="border-2 border-[#111] bg-[#fbf9f2] px-1.5 py-0.5">
+                  B.TECH · CSE (LATERAL)
+                </span>
+                <span className="border-2 border-[#111] bg-[#fbf9f2] px-1.5 py-0.5">
+                  TG ECET · RANK 1965
+                </span>
+                <span className="border-2 border-[#111] bg-[#ffd400] px-1.5 py-0.5">
+                  HARDWARE · INFRASTRUCTURE
+                </span>
+              </div>
+            </div>
+
             <blockquote className="border-l-4 border-[#111] bg-[#fbf9f2] px-4 py-3.5 shadow-[2px_2px_0_#111]">
               <p className="font-display text-base font-medium leading-relaxed text-[#111] sm:text-lg">
                 “For a well-scoped problem with the models, APIs or data in place, I
