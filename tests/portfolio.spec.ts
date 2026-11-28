@@ -553,3 +553,223 @@ test('static rails do not create horizontal overflow at 320px', async ({ page })
   )
   expect(layout.protruding, 'rails stay inside the viewport').toEqual([])
 })
+
+// ---------------------------------------------------------------------------
+// Footer redesign: section Navigate items are real, boxed anchors inside a
+// labelled nav; the mobile footer stays one column and off the overflow axis.
+// Geometry assertions allow sub-pixel rounding but not structural breakage.
+// ---------------------------------------------------------------------------
+
+const FOOTER_NAV_NAME = 'Footer navigation'
+const FOOTER_SECTIONS = [
+  'About',
+  'Builds',
+  'Skills',
+  'Work',
+  'Journey',
+  'Posts',
+  'GitHub',
+  'Contact',
+] as const
+
+/** Scroll the footer into layout and return its section anchors. */
+async function footerSectionLinks(page: Page) {
+  await page.locator('footer').scrollIntoViewIfNeeded()
+  const nav = page.getByRole('navigation', { name: FOOTER_NAV_NAME })
+  await expect(nav).toBeVisible()
+  return nav.locator('a[href^="#"]')
+}
+
+for (const width of [320, 1440]) {
+  test(`footer Navigate items are boxed section anchors at ${width}px`, async ({ page }) => {
+    await open(page, width)
+    const links = await footerSectionLinks(page)
+
+    const items = await links.evaluateAll((els) =>
+      els.map((el) => {
+        const style = getComputedStyle(el)
+        const edges: ReadonlyArray<readonly [number, string]> = [
+          [parseFloat(style.borderTopWidth), style.borderTopStyle],
+          [parseFloat(style.borderRightWidth), style.borderRightStyle],
+          [parseFloat(style.borderBottomWidth), style.borderBottomStyle],
+          [parseFloat(style.borderLeftWidth), style.borderLeftStyle],
+        ]
+        return {
+          text: (el.textContent ?? '').replace(/\s+/g, ' ').trim(),
+          href: (el.getAttribute('href') ?? '').trim(),
+          minHeight: Number.isFinite(parseFloat(style.minHeight))
+            ? parseFloat(style.minHeight)
+            : 0,
+          // A border only counts when it is actually painted.
+          border: Math.max(
+            ...edges.map(([size, kind]) =>
+              kind === 'none' || kind === 'hidden' || !Number.isFinite(size) ? 0 : size
+            )
+          ),
+          height: el.getBoundingClientRect().height,
+        }
+      })
+    )
+
+    expect(items.length, `at least eight footer section links at ${width}px`).toBeGreaterThanOrEqual(
+      8
+    )
+    for (const item of items) {
+      expect(item.href, 'section link uses a fragment href').toMatch(/^#[\w-]+$/)
+      expect(item.minHeight, `min-height of "${item.text}"`).toBeGreaterThanOrEqual(40)
+      expect(item.border, `visible border of "${item.text}"`).toBeGreaterThanOrEqual(1)
+      expect(item.height, `laid-out height of "${item.text}"`).toBeGreaterThan(0)
+    }
+    for (const label of FOOTER_SECTIONS) {
+      const item = items.find((it) => it.text.toLowerCase().includes(label.toLowerCase()))
+      expect(item, `footer Navigate includes "${label}"`).toBeDefined()
+      expect(item?.href, `"${label}" jumps to its section`).toBe(`#${label.toLowerCase()}`)
+    }
+  })
+}
+
+test('footer Navigate links do not overlap at 320px', async ({ page }) => {
+  await open(page, 320)
+  const links = await footerSectionLinks(page)
+
+  const boxes = await links.evaluateAll((els) =>
+    els
+      .map((el) => {
+        const rect = el.getBoundingClientRect()
+        return {
+          text: (el.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 24),
+          left: rect.left,
+          right: rect.right,
+          top: rect.top,
+          bottom: rect.bottom,
+        }
+      })
+      .filter((box) => box.right > box.left && box.bottom > box.top)
+  )
+  expect(boxes.length, 'distinct anchors to compare').toBeGreaterThanOrEqual(8)
+
+  const overlaps: string[] = []
+  for (let i = 0; i < boxes.length; i++) {
+    for (let j = i + 1; j < boxes.length; j++) {
+      const a = boxes[i]
+      const b = boxes[j]
+      const overlapX = Math.min(a.right, b.right) - Math.max(a.left, b.left)
+      const overlapY = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)
+      // Tolerate sub-pixel box rounding, not real collisions.
+      if (overlapX > 1 && overlapY > 1) {
+        overlaps.push(
+          `"${a.text}" overlaps "${b.text}" by ${Math.round(overlapX)}x${Math.round(overlapY)}px`
+        )
+      }
+    }
+  }
+  expect(overlaps, 'footer nav links are separated').toEqual([])
+})
+
+test('footer is one column and adds no horizontal overflow at 320px', async ({ page }) => {
+  await open(page, 320)
+  await page.locator('footer').scrollIntoViewIfNeeded()
+
+  const layout = await page.evaluate(() => {
+    const nav = [...document.querySelectorAll('nav')].find(
+      (el) => (el.getAttribute('aria-label') ?? '').trim().toLowerCase() === 'footer navigation'
+    )
+    // The brand / Navigate / Elsewhere blocks share one grid; on phones it is
+    // a single column, so their boxes stack instead of sitting side by side.
+    const grid = nav?.parentElement?.parentElement
+    const sections = grid
+      ? [...grid.children].map((el) => {
+          const rect = el.getBoundingClientRect()
+          return { left: rect.left, top: rect.top, bottom: rect.bottom, width: rect.width }
+        })
+      : []
+    const footer = document.querySelector('footer')
+    return {
+      sectionCount: sections.filter((box) => box.width > 0).length,
+      sections,
+      footerRight: footer?.getBoundingClientRect().right ?? 0,
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+    }
+  })
+
+  expect(layout.sectionCount, 'footer sections are still mounted').toBeGreaterThanOrEqual(3)
+  expect(layout.scrollWidth, 'page-level overflow with the footer present').toBeLessThanOrEqual(
+    layout.innerWidth
+  )
+  expect(layout.footerRight, 'footer stays inside the viewport').toBeLessThanOrEqual(
+    layout.innerWidth + 1
+  )
+
+  const stacked = layout.sections.filter((box) => box.width > 0).sort((a, b) => a.top - b.top)
+  const lefts = stacked.map((box) => box.left)
+  expect(Math.max(...lefts) - Math.min(...lefts), 'one column on phones').toBeLessThanOrEqual(4)
+  for (let i = 1; i < stacked.length; i++) {
+    expect(stacked[i].top, 'footer sections stack vertically').toBeGreaterThanOrEqual(
+      stacked[i - 1].bottom - 2
+    )
+  }
+})
+
+test('head declares a cream light theme, canonical URL and Person JSON-LD', async ({ page }) => {
+  const response = await page.request.get('/')
+  expect(response.ok(), 'index.html is served').toBe(true)
+  const html = await response.text()
+
+  // Parse the raw response so attribute order, quoting and whitespace do not
+  // matter, and so this checks the document head rather than hydrated DOM.
+  const head = await page.evaluate((markup) => {
+    const doc = new DOMParser().parseFromString(markup, 'text/html')
+    const metaContent = (name: string) =>
+      [...doc.querySelectorAll('meta')]
+        .find((el) => (el.getAttribute('name') ?? '').trim().toLowerCase() === name)
+        ?.getAttribute('content') ?? ''
+    const canonical = [...doc.querySelectorAll('link')]
+      .find((el) =>
+        (el.getAttribute('rel') ?? '').toLowerCase().split(/\s+/).includes('canonical')
+      )
+      ?.getAttribute('href') ?? ''
+    const hasPerson = [...doc.querySelectorAll('script[type="application/ld+json"]')].some(
+      (el) => {
+        try {
+          const raw = (el.textContent ?? '')
+            .replace(/^\s*<!--[\s\S]*?-->/, '')
+            .replace(/,\s*([}\]])/g, '$1')
+          const data = JSON.parse(raw)
+          const types = Array.isArray(data?.['@type']) ? data['@type'] : [data?.['@type']]
+          return types.some(
+            (type: unknown) => typeof type === 'string' && type.toLowerCase() === 'person'
+          )
+        } catch {
+          return false
+        }
+      }
+    )
+    return {
+      theme: metaContent('theme-color').trim(),
+      scheme: metaContent('color-scheme').trim(),
+      canonical: canonical.trim(),
+      hasPerson,
+    }
+  }, html)
+
+  // Accept #rgb, #rrggbb or rgb()/rgba(), with slack for near-cream variants.
+  const hex = head.theme.match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i)
+  const expanded = hex
+    ? hex[1].length === 3
+      ? [...hex[1]].map((digit) => digit + digit).join('')
+      : hex[1]
+    : ''
+  const pairs = expanded.match(/.{2}/g) ?? []
+  const channels = hex
+    ? pairs.map((pair) => Number.parseInt(pair, 16))
+    : (head.theme.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number)
+  expect(channels.length, 'theme-color is a colour value').toBe(3)
+  const cream = [246, 243, 231]
+  cream.forEach((value, i) => {
+    expect(Math.abs(channels[i] - value), 'theme-color is cream').toBeLessThanOrEqual(12)
+  })
+  expect(head.scheme.toLowerCase(), 'color-scheme includes light').toContain('light')
+  expect(head.canonical, 'canonical URL is absolute').toMatch(/^https?:\/\/\S+$/)
+  expect(head.hasPerson, 'Person JSON-LD script').toBe(true)
+})

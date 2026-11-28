@@ -4,7 +4,6 @@ import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 import { profile, roles } from '@/data/site'
 import { asciiArt } from '@/lib/ascii'
 import { AsciiName } from './ui/AsciiName'
-import { AsciiHoverPanel } from './AsciiHoverPanel'
 import { AsciiGridField } from './AsciiGridField'
 import { ProfileCard } from './ProfileCard'
 import { Button } from './ui/Button'
@@ -100,10 +99,18 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             backgroundSize: '34px 34px',
           }}
         />
+        {/* The animated glyph field lives only in the right half on desktop,
+            fading out toward the name column so the ASCII name stays crisp.
+            Hidden entirely on phones where the name occupies full width. */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-40"
-          style={{ filter: 'grayscale(1) brightness(0)' }}
+          className="pointer-events-none absolute right-0 top-0 hidden h-full w-1/2 sm:block"
+          style={{
+            filter: 'grayscale(1) brightness(0)',
+            opacity: 0.18,
+            maskImage: 'linear-gradient(90deg, transparent, #000 45%)',
+            WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 45%)',
+          }}
         >
           <AsciiGridField />
         </div>
@@ -292,7 +299,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.85, duration: 0.8 }}
-            className="relative mt-8 w-full"
+            className="relative w-full"
           >
             <TerminalCard />
             <FloatTag
@@ -307,15 +314,6 @@ export function Hero({ ready = true }: { ready?: boolean }) {
               drift={['0 0 0px', '0 12px 0px', '0 0 0px']}
               text="[ AI / ML ]"
             />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.0, duration: 0.8 }}
-            className="hidden w-full sm:block"
-          >
-            <AsciiHoverPanel art={asciiArt.cpu} label="sys.status" />
           </motion.div>
         </motion.div>
       </motion.div>

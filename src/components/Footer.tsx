@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { profile } from '@/data/site'
 import { toAscii } from '@/lib/ascii'
-import { Marquee } from './ui/Marquee'
 import {
   ArrowUpRightIcon,
   GithubIcon,
@@ -11,6 +10,34 @@ import {
   LinkedinIcon,
   MailIcon,
 } from './ui/icons'
+
+/** Cream chip with a 2px ink border, hard shadow and a 44px tap target. */
+const chipClass =
+  'inline-flex min-h-11 items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#111] shadow-[2px_2px_0_#111] transition-colors duration-200 hover:bg-[#ffd400] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111] sm:text-xs'
+
+const keywords = [
+  'Let’s build something',
+  'AI / ML',
+  'Computer Vision',
+  'Full-Stack',
+  'Available for work',
+] as const
+
+function scrollBehavior(): ScrollBehavior {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ? 'auto'
+    : 'smooth'
+}
+
+/** native href stays the fallback; this only adds an offset smooth scroll. */
+function scrollToSection(id: string) {
+  const el = document.getElementById(id)
+  if (!el) return
+  window.scrollTo({
+    top: el.getBoundingClientRect().top + window.scrollY - 72,
+    behavior: scrollBehavior(),
+  })
+}
 
 export function Footer() {
   const footerRef = useRef<HTMLElement>(null)
@@ -41,11 +68,12 @@ export function Footer() {
     { name: 'Instagram', href: profile.links.instagram, icon: InstagramIcon },
     { name: 'Hugging Face', href: profile.links.huggingface, icon: HuggingFaceIcon },
     { name: 'Email', href: profile.links.email, icon: MailIcon },
-  ]
+  ] as const
 
   return (
     <footer
       ref={footerRef}
+      aria-label="Site footer"
       className="relative overflow-hidden border-t-2 border-[#111] bg-[#f1eee3] text-[#111]"
     >
       {/* Giant ASCII name */}
@@ -66,17 +94,28 @@ export function Footer() {
         </div>
       </div>
 
-      <Marquee
-        items={['Let’s build something', 'AI / ML', 'Computer Vision', 'Full-Stack', 'Available for work']}
-        className="border-y-2 border-[#111] bg-[#fbf9f2]/50 py-3"
-        itemClassName="px-6 font-mono text-sm font-bold uppercase tracking-[0.18em] text-[#111] transition-colors duration-300 hover:text-[#ff6b1a] sm:text-base"
-        separatorClassName="text-[10px] text-[#ff6b1a]"
-      />
+      {/* Static, wrapped keyword row — no ticker, no duplicated text. */}
+      <div className="border-y-2 border-[#111] bg-[#fbf9f2]/50 px-4 py-3">
+        <ul className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-2 gap-y-2 text-center sm:gap-x-3">
+          {keywords.map((keyword, i) => (
+            <li key={keyword} className="flex items-center gap-2 sm:gap-3">
+              <span className="rounded-sm border border-[#111] bg-[#fffdf5] px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#111] sm:text-[11px]">
+                {keyword}
+              </span>
+              {i < keywords.length - 1 && (
+                <span aria-hidden="true" className="font-mono text-[10px] leading-none text-[#a07800]">
+                  ◆
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
 
       <div className="mx-auto w-full max-w-7xl px-5 pb-[calc(2.5rem+env(safe-area-inset-bottom))] pt-12 sm:px-8">
-        <div className="grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-[1.4fr_1fr_1fr] md:gap-x-10 md:gap-y-0">
-          {/* Brand */}
-          <div className="col-span-2 md:col-span-1">
+        <div className="grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr] md:gap-x-10 md:gap-y-0">
+          {/* Brand — full width on phones, one column again from md. */}
+          <div className="min-w-0 sm:col-span-2 md:col-span-1">
             <div className="mb-3 flex items-center gap-3">
               <span className="grid h-9 w-9 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] shadow-[2px_2px_0_#111]">
                 <span className="font-mono text-sm font-bold text-[#ff6b1a]">CS</span>
@@ -90,7 +129,7 @@ export function Footer() {
                 </div>
               </div>
             </div>
-            <p className="max-w-sm text-[13px] leading-relaxed text-[#444]">
+            <p className="max-w-sm break-words text-[13px] leading-relaxed text-[#444]">
               Aspiring entrepreneur and AI generalist working across computer vision,
               deep learning and LLM tooling — shipping prototypes fast and products
               properly.
@@ -108,61 +147,75 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Nav */}
-          <div>
-            <h3 className="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#555]">
+          {/* Navigate — real anchors, so every section is crawlable. */}
+          <div className="min-w-0">
+            <h2 className="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#555]">
               Navigate
-            </h3>
-            <ul className="space-y-0.5">
-              {[
-                ['About', 'about'],
-                ['Builds', 'builds'],
-                ['Skills', 'skills'],
-                ['Work', 'work'],
-                ['Journey', 'journey'],
-                ['Posts', 'posts'],
-                ['GitHub', 'github'],
-                ['Contact', 'contact'],
-              ].map(([label, id]) => (
-                <li key={id}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const el = document.getElementById(id)
-                      if (el)
-                        window.scrollTo({
-                          top: el.getBoundingClientRect().top + window.scrollY - 72,
-                          behavior: 'smooth',
-                        })
-                    }}
-                    className="link-underline inline-flex min-h-10 items-center font-mono text-[12px] text-[#111] transition-colors hover:text-[#a07800]"
-                  >
-                    {label}
-                  </button>
-                </li>
-              ))}
-            </ul>
+            </h2>
+            <nav aria-label="Footer navigation">
+              <ul className="flex flex-wrap gap-2">
+                {(
+                  [
+                    ['About', 'about'],
+                    ['Builds', 'builds'],
+                    ['Skills', 'skills'],
+                    ['Work', 'work'],
+                    ['Journey', 'journey'],
+                    ['Posts', 'posts'],
+                    ['GitHub', 'github'],
+                    ['Contact', 'contact'],
+                  ] as const
+                ).map(([label, id]) => (
+                  <li key={id}>
+                    <a
+                      href={`#${id}`}
+                      onClick={(event) => {
+                        // Keep new-tab / modified clicks native; JS only
+                        // upgrades an ordinary click to an offset smooth scroll.
+                        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+                          return
+                        event.preventDefault()
+                        scrollToSection(id)
+                        if (window.location.hash !== `#${id}`)
+                          window.history.replaceState(null, '', `#${id}`)
+                      }}
+                      className={chipClass}
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
 
-          {/* Social */}
-          <div>
-            <h3 className="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#555]">
+          {/* Elsewhere — boxed chips that wrap on narrow screens. */}
+          <div className="min-w-0">
+            <h2 className="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#555]">
               Elsewhere
-            </h3>
-            <ul className="space-y-0.5">
+            </h2>
+            <ul className="flex flex-wrap gap-2">
               {links.map((l) => {
                 const Icon = l.icon
+                const external = !l.href.startsWith('mailto')
                 return (
                   <li key={l.name}>
                     <a
                       href={l.href}
-                      target={l.href.startsWith('mailto') ? undefined : '_blank'}
-                      rel="noreferrer noopener"
-                      className="group inline-flex min-h-10 max-w-full items-center gap-2 font-mono text-[12px] text-[#111] transition-colors hover:text-[#ff6b1a]"
+                      target={external ? '_blank' : undefined}
+                      rel={external ? 'noreferrer noopener' : undefined}
+                      aria-label={
+                        external
+                          ? `${l.name} — opens in a new tab`
+                          : `Email ${profile.name}`
+                      }
+                      className={`${chipClass} gap-2`}
                     >
-                      <Icon className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:text-[#a07800]" />
+                      <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       <span>{l.name}</span>
-                      <ArrowUpRightIcon className="hidden h-3 w-3 shrink-0 opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-60 sm:block" />
+                      {external && (
+                        <ArrowUpRightIcon className="h-3 w-3 shrink-0 opacity-60" />
+                      )}
                     </a>
                   </li>
                 )
@@ -196,6 +249,7 @@ export function Footer() {
 
 function BackToTop({ footerRef }: { footerRef: RefObject<HTMLElement | null> }) {
   const [show, setShow] = useState(false)
+  const reduceMotion = useReducedMotion()
 
   useEffect(() => {
     // Only surface the FAB once the footer is in view, so it can never sit
@@ -221,21 +275,21 @@ function BackToTop({ footerRef }: { footerRef: RefObject<HTMLElement | null> }) 
   return (
     <motion.button
       type="button"
-      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      onClick={() => window.scrollTo({ top: 0, behavior: scrollBehavior() })}
       initial={false}
       animate={{
         opacity: show ? 1 : 0,
         scale: show ? 1 : 0.7,
         pointerEvents: show ? 'auto' : 'none',
       }}
-      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: reduceMotion ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
       aria-label="Back to top"
       aria-hidden={!show}
       tabIndex={show ? 0 : -1}
       className="group fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-[calc(1.5rem+env(safe-area-inset-right))] z-[100] grid h-11 w-11 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[4px_4px_0_#111] transition-colors duration-300 hover:bg-[#ffd400] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111]"
     >
       <span className="absolute inset-0 rounded-md bg-[#ffd400]/0 blur-md transition-all duration-500 group-hover:bg-[#ffd400]/40" />
-      <svg viewBox="0 0 24 24" className="relative h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg viewBox="0 0 24 24" className="relative h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M12 19V5m-7 7 7-7 7 7" />
       </svg>
     </motion.button>
