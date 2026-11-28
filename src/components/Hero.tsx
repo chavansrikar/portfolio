@@ -293,7 +293,7 @@ function TerminalCard() {
   const lines = [
     { p: '~', t: 'whoami', o: 'chavan-srikar' },
     { p: '~', t: 'cat focus.txt', o: 'computer-vision | deep-learning | llm-tooling' },
-    { p: '~', t: 'ls ./projects', o: '21 repos · 12 stars' },
+    { p: '~', t: 'ls ./projects', o: '21 repos · 16 stars' },
     { p: '~', t: 'echo $STACK', o: 'Python · TypeScript · Java · Node.js' },
     { p: '~', t: 'python build.py --fast', o: '✔ prototype shipped' },
   ]

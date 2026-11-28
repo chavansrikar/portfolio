@@ -62,8 +62,8 @@ export const roles = [
 
 export const stats = [
   { value: 21, suffix: '', label: 'Public Repos', sub: 'on GitHub' },
-  { value: 12, suffix: '', label: 'Stars Earned', sub: 'across repos' },
-  { value: 7, suffix: '', label: 'Followers', sub: 'GitHub' },
+  { value: 16, suffix: '', label: 'Stars Earned', sub: 'across repos' },
+  { value: 8, suffix: '', label: 'Followers', sub: 'GitHub' },
   { value: 35, suffix: '+', label: 'Hackathon Tools', sub: 'curated & shipped' },
 ] as const
 
@@ -226,7 +226,7 @@ export const projects: Project[] = [
     year: '2026',
     url: nasaAward.repo,
     demo: nasaAward.live,
-    stars: 0,
+    stars: 4,
     ascii: '🌍',
     accent: 'from-sky-500/25 to-blue-600/10',
     metrics: [
@@ -238,7 +238,7 @@ export const projects: Project[] = [
   {
     slug: 'ngpme',
     title: 'NGPME — Prosthetic Mobility Enhancer',
-    tagline: 'Turn a phone video into a clinical-grade gait report',
+    tagline: 'Turn a phone video into a gait-analysis report',
     description:
       'A video-based gait analysis system that turns a plain smartphone video into biomechanical insight — pose landmarks, 18+ metrics, an LSTM classifier, an Isolation Forest anomaly detector and a single fall-risk score.',
     problem:
@@ -428,11 +428,11 @@ export const projects: Project[] = [
     title: 'Universal Error Explainer',
     tagline: 'Stack traces translated into plain language',
     description:
-      'A web-based platform that explains programming errors across Python, Java, C/C++, JavaScript and SQL with concise, beginner-friendly explanations and debugging tips.',
+      'A web-based platform that explains programming errors across Python, Java, C/C++, JavaScript and SQL, plus a general fallback, with concise, beginner-friendly explanations and debugging tips.',
     problem:
-      'Beginners get stuck on cryptic errors from five different languages with no single place to understand them.',
+      'Beginners get stuck on cryptic errors from Python, Java, C/C++, JavaScript, SQL or general programming, with no single place to understand them.',
     built:
-      'A Python web application with a curated error-pattern matching engine covering six languages, fully browser-accessible with no local setup required.',
+      'A Python web application with a curated error-pattern matching engine covering five languages plus a general fallback, fully browser-accessible with no local setup required.',
     why: 'Built for people who are still learning to read a stack trace.',
     stack: ['Python', 'Web', 'NLP Rules'],
     category: 'DevTools',
@@ -443,7 +443,7 @@ export const projects: Project[] = [
     ascii: '🐞',
     accent: 'from-rose-500/25 to-pink-600/10',
     metrics: [
-      { label: 'Languages', value: '6' },
+      { label: 'Languages', value: '5+' },
       { label: 'Access', value: 'Browser' },
       { label: 'Stars', value: '2' },
     ],
@@ -661,23 +661,24 @@ export const timeline: TimelineEntry[] = [
   },
   {
     period: '2025 — 2026',
-    title: 'Google for Developers',
-    org: 'Developer Program',
+    title: 'GeeksforGeeks Connect — Cloud & Serverless Session',
+    org: 'GfG Connect',
     location: 'Remote',
     points: [
-      'Practical work with cloud tooling, APIs and deployment pipelines.',
-      'Applied the AWS Lambda and cloud-computing track to real projects and demos.',
+      'An 8-minute 1:1 with GfG Expert Shivam Kumar Jha.',
+      'Discussed taking end-to-end projects to the cloud, including cloud deployment and AWS Lambda for ML models.',
+      'Framed around my AI/ML work and studies at Samskruti College.',
     ],
     type: 'work',
   },
   {
     period: '2025 — 2026',
-    title: 'Infosys Springboard — Deep Learning',
+    title: 'Infosys Springboard — Intro to Deep Learning',
     org: 'Infosys',
-    location: 'Virtual Internship',
+    location: 'Virtual',
     points: [
-      'Completed the Deep Learning certification track covering neural networks, training and evaluation.',
-      'Shipped the Nostromo Guard prototype for the Qubic Nostromo Launchpad hackathon track.',
+      'Completed Introduction to Deep Learning through Infosys Springboard.',
+      'Completed Introduction to AI on the same day.',
     ],
     type: 'certification',
   },
@@ -687,7 +688,7 @@ export const timeline: TimelineEntry[] = [
     org: 'Infosys Foundation',
     location: 'Remote',
     points: [
-      'Selected for the SkillUp skilling track focused on job-ready applied technology skills.',
+      'Selected for the SkillUp skills track focused on job-ready applied technology skills.',
     ],
     type: 'certification',
   },
@@ -715,12 +716,12 @@ export const timeline: TimelineEntry[] = [
   {
     period: '2025 — 2026',
     title: 'VBYLD 2026 — Viksit Bharat Young Leaders Dialogue',
-    org: 'Government of Telangana · Dept. of Youth Services',
-    location: 'Vidyas Nagar, Hyderabad',
+    org: 'VBYLD 2026 · State Level Championship',
+    location: 'Hyderabad, Telangana',
     points: [
-      'Participation certificate for the Viksit Bharat Challenge — Telangana, 19–20 December 2025.',
-      'Entered as an individual participant representing Yadadri Bhuvanagiri, with the theme #AatmanirbharBharat — how AI and ML can solve real-world challenges.',
-      'Presented the pitch to a panel at the state-level championship in Hyderabad; not selected for the national round.',
+      'Represented Yadadri Bhuvanagiri at the State Level Championship in Hyderabad.',
+      'Pitched #AatmanirbharBharat — AI and ML for real-world challenges.',
+      'Out of 13 participants in the theme, selected among 8 for the final interview round; reached the state-level final interview round (8 of 13) but was not selected for the national round.',
     ],
     type: 'achievement',
   },
@@ -764,29 +765,29 @@ export const achievements: Achievement[] = [
   },
   {
     title: 'VBYLD 2026 — Participation Certificate',
-    detail: 'Viksit Bharat Young Leaders Dialogue · Solo participant',
+    detail: 'State Level Championship · 8 of 13 in theme',
     emoji: '🏆',
     href: 'https://lnkd.in/p/d5VwF7Dm',
   },
   {
     title: 'My Bharat Budget Quest — 83%',
-    detail: 'MY Bharat · national-level quiz',
+    detail: 'MY Bharat · two national-level quizzes',
     emoji: '📊',
     href: 'https://www.linkedin.com/posts/chavansrikar_learningneverstops-mybharat-budget2026-activity-7424484938600615936-MoEO',
   },
   {
     title: 'Infosys Springboard',
-    detail: 'Deep Learning — Virtual Internship 2025',
+    detail: 'Intro to Deep Learning · 2025',
     emoji: '🧠',
   },
   {
     title: 'Infosys Foundation SkillUp',
-    detail: 'Centum Foundation skilling track',
+    detail: 'Centum Foundation skills track',
     emoji: '🌱',
   },
   {
-    title: 'Google for Developers',
-    detail: 'Developer program participant',
+    title: 'GfG Connect — Cloud Session',
+    detail: '1:1 on AWS Lambda & cloud deployment',
     emoji: '🔵',
   },
   {
@@ -827,20 +828,20 @@ const POST_LINKS: Record<string, string> = {
     'https://www.linkedin.com/posts/chavansrikar_geeksforgeeks-gfgconnect-awslambda-activity-7415405898216443905-EqSX',
   'Infosys Springboard — Deep Learning':
     'https://www.linkedin.com/posts/chavan-srikar-b394732bb_course-completion-certificate-from-infosys-activity-7334961888876736512-sK01',
-  'From State-Level to National Aspirations — My VBYLD 2026 Journey':
+  'From State-Level Presentations to National Aspirations — My VBYLD 2026 Journey!':
     'https://lnkd.in/p/d5VwF7Dm',
 }
 
 /** ASCII illustration per post, shown in the feed panel. */
 export const postArt: Record<string, string[]> = {
-  'From State-Level to National Aspirations — My VBYLD 2026 Journey': [
+  'From State-Level Presentations to National Aspirations — My VBYLD 2026 Journey!': [
     '      ╔═══════════╗',
     '   ╔══╣  ▄▄▄▄▄▄▄▄  ╠══╗',
     '   ║  ║  █ V B Y L D  ║  ║',
     '   ║  ╚══╤═══════╤══╝  ║',
     '   ║     │ 8 / 13 │     ║',
     '   ║  ╔══╧═══════╧══╗  ║',
-    '   ╚══╣   ★ SOLO   ╠══╝',
+    '   ╚══╣  ★ 8 / 13  ╠══╝',
     '      ╚═══════╤═════╝',
     '              ▼',
   ],
@@ -893,7 +894,7 @@ export const postArt: Record<string, string[]> = {
 
 /** Small single-character mark per post, shown in the feed list. */
 export const postGlyph: Record<string, string> = {
-  'From State-Level to National Aspirations — My VBYLD 2026 Journey': '★',
+  'From State-Level Presentations to National Aspirations — My VBYLD 2026 Journey!': '★',
   'My Bharat Budget Quest 2026': '$',
   'Moving from Localhost to the Cloud': '~',
   'Infosys Springboard — Deep Learning': '*',
@@ -903,9 +904,9 @@ export const postGlyph: Record<string, string> = {
 
 export const posts: Post[] = [
   {
-    title: 'From State-Level to National Aspirations — My VBYLD 2026 Journey',
+    title: 'From State-Level Presentations to National Aspirations — My VBYLD 2026 Journey!',
     excerpt:
-      'Representing Yadadri Bhuvanagiri at the Viksit Bharat Young Leaders Dialogue 2026 state championship in Hyderabad, as an individual participant. I pitched #AatmanirbharBharat — how AI and ML can solve real-world challenges. The state round was the end of the road; I was not selected for the national round in New Delhi.',
+      'Representing Yadadri Bhuvanagiri at the State Level Championship of the Viksit Bharat Young Leaders Dialogue 2026 in Hyderabad. I pitched #AatmanirbharBharat — AI and ML for real-world challenges. Out of 13 participants in the theme, I was selected among 8 for the final interview round; I reached the state-level final interview round (8 of 13) but was not selected for the national round.',
     tags: [
       '#VBYLD2026',
       '#AatmanirbharBharat',
@@ -915,8 +916,8 @@ export const posts: Post[] = [
       '#AIML',
     ],
     platform: 'LinkedIn',
-    date: 'Dec 2025',
-    url: POST_LINKS['From State-Level to National Aspirations — My VBYLD 2026 Journey'],
+    date: '2026',
+    url: POST_LINKS['From State-Level Presentations to National Aspirations — My VBYLD 2026 Journey!'],
   },
   {
     title: 'My Bharat Budget Quest 2026',
@@ -930,8 +931,8 @@ export const posts: Post[] = [
   {
     title: 'Moving from Localhost to the Cloud',
     excerpt:
-      'My 1:1 session with a GfG Expert. As an AI/ML student I know that building a model is only 50% of the work — the real challenge is making that model survive deployment, costs and real users.',
-    tags: ['#GeeksForGeeks', '#GfGConnect', '#AWSLambda', '#CloudComputing', '#AIML'],
+      'My 1:1 session with a GfG Expert. As an AI/ML student, I know that building a model is only 50% of the work — the real challenge is making that model accessible to the world.',
+    tags: ['#GeeksforGeeks', '#GfGConnect', '#AWSLambda', '#CloudComputing', '#AIML'],
     platform: 'LinkedIn',
     date: '2026',
     url: POST_LINKS['Moving from Localhost to the Cloud'],
@@ -939,8 +940,8 @@ export const posts: Post[] = [
   {
     title: 'Infosys Springboard — Deep Learning',
     excerpt:
-      'Feeling proud of my progress, and thankful to Infosys for making this journey free and valuable. A full Deep Learning track — neural networks, training, evaluation — and a confirmed virtual internship along the way.',
-    tags: ['#DeepLearning', '#InfosysSpringboard', '#NeuralNetworks', '#Internship2025'],
+      'Feeling proud of my progress and thankful to Infosys for making this journey free and valuable. Completed Introduction to Deep Learning and Introduction to AI on the same day through Infosys Springboard.',
+    tags: ['#DeepLearning', '#InfosysSpringboard', '#NeuralNetworks', '#CertificateEarned'],
     platform: 'LinkedIn',
     date: '2025',
     url: POST_LINKS['Infosys Springboard — Deep Learning'],
@@ -967,11 +968,11 @@ export const posts: Post[] = [
 
 /** VBYLD 2026 — state championship details. */
 export const myBharat = {
-  theme: 'Healthcare & Wellbeing',
-  role: 'Individual — solo participant',
+  theme: 'Aatmanirbhar Bharat — AI & ML for real-world challenges',
+  role: 'Represented Yadadri Bhuvanagiri',
   status: 'State level · not selected for the national round',
   programme: 'VBYLD 2026 — State Level Championship',
-  organiser: 'Government of Telangana · Dept. of Youth Services',
+  organiser: 'Viksit Bharat Young Leaders Dialogue 2026',
   initiative: 'Viksit Bharat Young Leaders Dialogue (VBYLD) 2026',
   district: 'Yadadri Bhuvanagiri',
   link: 'https://lnkd.in/p/d5VwF7Dm',
@@ -994,14 +995,14 @@ export const repoFallback: GitHubRepo[] = [
     name: "Be-An-Earth-System-Trend-Detective-Team-Ace-Azael",
     description: "",
     language: "TypeScript",
-    stars: 0,
+    stars: 4,
     forks: 0,
     html_url: "https://github.com/chavansrikar/Be-An-Earth-System-Trend-Detective-Team-Ace-Azael",
-    updated_at: "2026-11-14",
+    updated_at: "2026-11-19",
   },
   {
     name: "portfolio",
-    description: "The animated portfolio itself \u2014 React 19, Three-free ASCII motion engine.",
+    description: "Animated portfolio of Chavan Srikar — AI generalist & full-stack builder",
     language: "TypeScript",
     stars: 0,
     forks: 0,
@@ -1037,7 +1038,7 @@ export const repoFallback: GitHubRepo[] = [
   },
   {
     name: "Tools-For-Hackathon",
-    description: "A curated list of 35+ tools, frameworks and shortcuts for winning hackathons.",
+    description: "A curated list of 35+ tools to take a hackathon from pitch to deployment; README lists 60.",
     language: "None",
     stars: 4,
     forks: 0,
@@ -1046,7 +1047,7 @@ export const repoFallback: GitHubRepo[] = [
   },
   {
     name: "nexus",
-    description: "Experiments and scratch work.",
+    description: "Fork of karthikwho/nexus — on-device AI runtime (Android/Kotlin, llama.cpp)",
     language: "None",
     stars: 0,
     forks: 0,
@@ -1091,7 +1092,7 @@ export const repoFallback: GitHubRepo[] = [
   },
   {
     name: "python-dsa-journey",
-    description: "Personal data structures and algorithms practice journey.",
+    description: "I started learning Python with DSA on my own to gain practical knowledge beyond the theory",
     language: "Python",
     stars: 0,
     forks: 0,
@@ -1136,7 +1137,7 @@ export const repoFallback: GitHubRepo[] = [
   },
   {
     name: "universal-error-explainer-tool",
-    description: "Explains programming errors in plain language across six languages.",
+    description: "Web-based platform explaining errors across Python, Java, C/C++, JavaScript, SQL and general programming.",
     language: "Python",
     stars: 2,
     forks: 0,
@@ -1154,7 +1155,7 @@ export const repoFallback: GitHubRepo[] = [
   },
   {
     name: "project-on-voice-assistant",
-    description: "Omnix \u2014 a browser voice assistant built with the Web Speech API.",
+    description: "About omnix — browser voice assistant built with the Web Speech API.",
     language: "JavaScript",
     stars: 1,
     forks: 0,
@@ -1172,7 +1173,7 @@ export const repoFallback: GitHubRepo[] = [
   },
   {
     name: "crowd-density-prevention",
-    description: "Crowd density & stampede prevention with YOLOv8 and Streamlit.",
+    description: "Crowd Density & Stampede Prevention — Streamlit demo",
     language: "Python",
     stars: 1,
     forks: 0,

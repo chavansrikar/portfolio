@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { profile, repoFallback } from '@/data/site'
 import type { GitHubRepo } from '@/data/site'
-import { useMediaQuery } from '@/hooks/useMediaQuery'
+import { useMediaQuery, usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 import { Section } from './ui/Section'
 import { Reveal } from './ui/Reveal'
 import { ShowMore } from './ui/ShowMore'
@@ -18,6 +18,24 @@ const CACHE_KEY = 'srikar:gh-repos:v1'
 const CACHE_TTL = 6 * 60 * 60 * 1000
 const FETCH_TIMEOUT = 8000
 
+/** One small hard offset for every surface in this section. */
+const hardShadow = { boxShadow: '2px 2px 0 #111' } as const
+
+/** API `2026-11-19T17:24:33Z` and snapshot `2026-11-19` → `19 Nov 2026`. */
+function formatUpdated(value: string): string {
+  const parts = /^(\d{4})-(\d{2})-(\d{2})/.exec(value)
+  if (!parts) return ''
+  const [, year, month, day] = parts
+  const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)))
+  if (Number.isNaN(date.getTime())) return ''
+  return date.toLocaleDateString('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
+}
+
 type Source = 'live' | 'cached' | 'snapshot'
 
 export function Github() {
@@ -26,6 +44,7 @@ export function Github() {
   const [source, setSource] = useState<Source>('snapshot')
   const [showAll, setShowAll] = useState(false)
   const isWide = useMediaQuery('(min-width: 1024px)')
+  const reduced = usePrefersReducedMotion()
 
   useEffect(() => {
     let cancelled = false
@@ -135,17 +154,22 @@ export function Github() {
       description={`${repos.length} public repositories and ${totalStars} stars. Fetched live from the GitHub API, with a cached snapshot as fallback.`}
     >
       <Reveal>
-        <div className="mb-8 flex flex-wrap items-center gap-3">
+        <div className="mb-[var(--space-6)] flex flex-wrap items-center gap-[var(--space-3)]">
           <span
             role="status"
-            className={`inline-flex min-h-10 items-center gap-2 border-2 border-[#111] px-3 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#111] shadow-[3px_3px_0_#111] ${
+            style={hardShadow}
+            className={`inline-flex min-h-10 items-center gap-2 border-2 border-[#111] px-3 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111] ${
               source === 'live' ? 'bg-[#ffd400]' : 'bg-[#fbf9f2]'
             }`}
           >
             <span
               aria-hidden
-              className={`h-2 w-2 border-2 border-[#111] ${
-                source === 'live' ? 'bg-[#111]' : source === 'cached' ? 'bg-[#ffd400]' : 'bg-[#555]'
+              className={`h-2 w-2 shrink-0 rounded-full ${
+                source === 'live'
+                  ? 'bg-[#111]'
+                  : source === 'cached'
+                    ? 'bg-[#ffd400]'
+                    : 'bg-[#666]'
               }`}
             />
             {loading
@@ -161,7 +185,8 @@ export function Github() {
             href={profile.links.github}
             target="_blank"
             rel="noreferrer noopener"
-            className="inline-flex min-h-11 items-center gap-2 border-2 border-[#111] bg-[#fbf9f2] px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111] shadow-[3px_3px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#ffd400] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]"
+            style={hardShadow}
+            className="inline-flex min-h-11 items-center gap-2 border-2 border-[#111] bg-[#fbf9f2] px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111] transition-transform hover:-translate-y-0.5 hover:bg-[#ffd400] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]"
           >
             <GithubIcon className="h-3.5 w-3.5" />
             Open @chavansrikar
@@ -170,70 +195,64 @@ export function Github() {
         </div>
       </Reveal>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {/* One comfortable column on phones; three airy columns on desktop. */}
+      <div className="grid grid-cols-1 gap-[var(--space-4)] lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {loading
             ? Array.from({ length: 6 }).map((_, i) => <RepoSkeleton key={i} />)
-            : visible.map((repo, i) => (
-                <motion.a
-                  key={repo.name}
-                  href={repo.html_url}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ delay: i * 0.03, duration: 0.35 }}
-                  data-cursor="REPO"
-                  className="group flex h-full flex-col border-2 border-[#111] bg-[#fbf9f2] shadow-[3px_3px_0_#111] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]"
-                >
-                  <div className="flex flex-1 flex-col gap-3 p-4">
-                    {/* 1. marker + meta */}
-                    <div className="flex items-center gap-3">
-                      <span className="grid h-10 w-10 shrink-0 place-items-center border-2 border-[#111] bg-[#f1eee3]">
-                        <GithubIcon className="h-4 w-4" />
-                      </span>
-                      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111]">
-                        <span className="border-2 border-[#111] bg-[#fbf9f2] px-1.5 py-0.5">
-                          repo
-                        </span>
-                        <span className="font-mono text-[10px] font-normal uppercase tracking-[0.12em] text-[#444]">
-                          {repo.updated_at}
-                        </span>
-                      </div>
-                      <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0 text-[#111]/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            : visible.map((repo, i) => {
+                const updated = formatUpdated(repo.updated_at)
+                return (
+                  <motion.a
+                    key={repo.name}
+                    href={repo.html_url}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    aria-label={`Open ${repo.name} on GitHub`}
+                    initial={reduced ? false : { opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={
+                      reduced ? { duration: 0 } : { delay: i * 0.03, duration: 0.35 }
+                    }
+                    data-cursor="REPO"
+                    style={hardShadow}
+                    className="group flex min-h-[var(--space-12)] flex-col gap-[var(--space-2)] border-2 border-[#111] bg-[#fbf9f2] p-[var(--space-3)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400] sm:p-[var(--space-4)]"
+                  >
+                    {/* 1. repo name + outbound cue */}
+                    <div className="flex items-start gap-[var(--space-2)]">
+                      <h3 className="min-w-0 break-words font-mono text-[12.5px] font-bold leading-snug text-[#111]">
+                        {repo.name}
+                      </h3>
+                      <ArrowUpRightIcon className="ml-auto h-3.5 w-3.5 shrink-0 text-[#111]/50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </div>
 
-                    {/* 2. title */}
-                    <h3 className="break-words font-mono text-[12.5px] font-bold leading-snug text-[#111]">
-                      {repo.name}
-                    </h3>
-
-                    {/* 3–4. short description / full text */}
-                    <p className="text-[12.5px] leading-relaxed text-[#222]">
-                      {repo.description || 'No description provided.'}
+                    {/* 2. short description */}
+                    <p className="text-[12.5px] leading-relaxed text-[#333]">
+                      {repo.description || 'No description yet'}
                     </p>
 
-                    {/* 5. metrics */}
-                    <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 border-t-2 border-[#111] pt-3 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-[#111]">
-                      {repo.language && (
-                        <span className="inline-flex items-center gap-1.5">
-                          <span className="h-2.5 w-2.5 border-2 border-[#111] bg-[#111]" />
+                    {/* 3. language / stars / forks / friendly date */}
+                    <div className="flex flex-wrap items-center gap-x-[var(--space-3)] gap-y-[var(--space-1)] font-mono text-[10px] text-[#444]">
+                      {repo.language && repo.language !== 'None' && (
+                        <span className="inline-flex items-center gap-[var(--space-1)]">
+                          <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-[#111]" />
                           {repo.language}
                         </span>
                       )}
-                      <span className="inline-flex items-center gap-1">
+                      <span className="inline-flex items-center gap-[var(--space-1)]">
                         <StarIcon className="h-3 w-3" />
                         {repo.stars}
                       </span>
-                      <span className="inline-flex items-center gap-1">
+                      <span className="inline-flex items-center gap-[var(--space-1)]">
                         <ForkIcon className="h-3 w-3" />
                         {repo.forks}
                       </span>
+                      {updated && <span className="ml-auto whitespace-nowrap">{updated}</span>}
                     </div>
-                  </div>
-                </motion.a>
-              ))}
+                  </motion.a>
+                )
+              })}
         </AnimatePresence>
       </div>
 
@@ -242,13 +261,16 @@ export function Github() {
       )}
 
       <Reveal delay={0.15}>
-        <div className="mt-8 max-w-full overflow-x-auto border-2 border-[#111] bg-[#fbf9f2] p-4 shadow-[4px_4px_0_#111]">
+        <div
+          style={hardShadow}
+          className="mt-[var(--space-8)] max-w-full overflow-x-auto border-2 border-[#111] bg-[#fbf9f2] p-[var(--space-3)] sm:p-[var(--space-4)]"
+        >
           <pre className="ascii font-mono text-[10px] leading-relaxed sm:text-[11px]">
             {[
               '$ gh repo list chavansrikar --limit 6',
               ...repos.slice(0, 6).map((r) => `  ${r.name.padEnd(46)} ★${r.stars}  ${r.language ?? '-'}`),
               '$ gh api user --jq .followers',
-              '  7',
+              '  8',
               '$ gh api user --jq .public_repos',
               `  ${repos.length}`,
             ].join('\n')}
@@ -261,17 +283,16 @@ export function Github() {
 
 function RepoSkeleton() {
   return (
-    <div className="border-2 border-[#111] bg-[#fbf9f2] p-4 shadow-[3px_3px_0_#111]">
-      <div className="flex items-center gap-3">
-        <div className="h-10 w-10 shrink-0 animate-pulse border-2 border-[#111] bg-[#f1eee3]" />
-        <div className="h-2.5 w-2/3 animate-pulse bg-[#111]/25" />
-      </div>
-      <div className="mt-3 h-3 w-2/3 animate-pulse bg-[#111]/25" />
-      <div className="mt-3 h-2.5 w-full animate-pulse bg-[#111]/20" />
-      <div className="mt-2 h-2.5 w-4/5 animate-pulse bg-[#111]/20" />
-      <div className="mt-4 flex gap-3 border-t-2 border-[#111] pt-3">
-        <div className="h-2.5 w-14 animate-pulse bg-[#111]/20" />
-        <div className="h-2.5 w-8 animate-pulse bg-[#111]/20" />
+    <div
+      style={hardShadow}
+      className="flex min-h-[var(--space-12)] flex-col gap-[var(--space-2)] border-2 border-[#111] bg-[#fbf9f2] p-[var(--space-3)] sm:p-[var(--space-4)]"
+    >
+      <div className="h-3 w-2/3 animate-pulse bg-[#111]/20" />
+      <div className="h-2.5 w-full animate-pulse bg-[#111]/15" />
+      <div className="h-2.5 w-4/5 animate-pulse bg-[#111]/15" />
+      <div className="mt-[var(--space-1)] flex gap-[var(--space-3)]">
+        <div className="h-2 w-14 animate-pulse bg-[#111]/15" />
+        <div className="h-2 w-8 animate-pulse bg-[#111]/15" />
       </div>
     </div>
   )

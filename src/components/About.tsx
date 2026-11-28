@@ -235,7 +235,7 @@ export function About() {
       <RevealGroup className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {[
           { v: 21, s: '', l: 'Public repos', sub: 'shipped & public' },
-          { v: 12, s: '', l: 'GitHub stars', sub: 'earned on open source' },
+          { v: 16, s: '', l: 'GitHub stars', sub: 'earned on open source' },
           { v: 35, s: '+', l: 'Hackathon tools', sub: 'curated & shared' },
           { v: 1, s: 'st', l: 'NASA Space Apps', sub: 'Warangal · first place' },
         ].map((stat, index) => (
@@ -311,7 +311,7 @@ function RecognitionCard() {
         </h3>
         {/* 3. tagline */}
         <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#555]">
-          VBYLD 2026 · Govt. of Telangana, Youth Services
+          VBYLD 2026 · State Level Championship
         </p>
         {/* 4. note */}
         <p className="ascii text-[10px] uppercase">tap / hover → venue photo</p>
