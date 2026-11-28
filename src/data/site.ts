@@ -152,6 +152,45 @@ export const skills: Skill[] = [
   { name: 'Linux / Bash', level: 72, category: 'DevOps' },
 ]
 
+/** Short, factual notes shown when a skill tile is opened. */
+export const skillDetails: Record<string, string> = {
+  Python: 'My default for data work — preprocessing, training, service layers and Gradio or Streamlit interfaces.',
+  'TensorFlow / Keras': 'Trained the LSTM gait classifier in NGPME and the wheat-leaf image classifier.',
+  PyTorch: 'Used for model experiments and fine-tuning when a project needs a different training loop.',
+  'scikit-learn': 'Isolation Forest for gait anomaly detection, plus classical baselines and evaluation metrics.',
+  'LSTM / Time-Series': 'The sequence model behind NGPME’s gait-pattern classifier.',
+  'Isolation Forest': 'Flags irregular gait frames before they fold into the fall-risk score.',
+  'Pandas / NumPy': 'Every dataset starts here — cleaning NASA POWER records and deriving biomechanical features.',
+  'LLM Tool Orchestration': 'Wiring models, APIs and tools into end-to-end flows — the direction of my current product work.',
+  OpenCV: 'Frame pipeline for crowd-density monitoring and gait-video analysis.',
+  'MediaPipe Pose': 'Extracts 33 body landmarks from an ordinary phone video in NGPME.',
+  YOLOv8: 'Person detector behind Crowd Density & Stampede Prevention.',
+  'Image Processing': 'Crop, resize, threshold and compress frames before they reach a model.',
+  'ffmpeg / Video IO': 'Annotating gait videos and preparing clips for analysis.',
+  JavaScript: 'Browser interactions and Node services — from the voice assistant to this portfolio.',
+  Java: 'CSE coursework and the java-lab repository of programs and experiments.',
+  TypeScript: 'The default for new web work: sheaf, ShopLaunch, DocNudge and ATLAS Earth.',
+  SQL: 'Queries for SQLite and Postgres catalogues, orders and demo datasets.',
+  'C / C++': 'Foundational systems programming from my B.Tech coursework.',
+  'React / Next.js': 'App Router powers the AIML Dashers studio, DocNudge, sheaf and ShopLaunch.',
+  'Tailwind CSS': 'Fast, consistent UI across every recent product and this portfolio.',
+  Gradio: 'The interface layer for NGPME, Bharat Health Detective Care and several ML demos.',
+  Streamlit: 'Lightweight dashboards for CV apps such as crowd-density prevention.',
+  'HTML / CSS': 'Hand-built static sites, including the dependency-free Dasher Voice marketing page.',
+  'Framer Motion': 'The motion system here — reveals, modals, layout transitions and the scroll-progress glyph.',
+  'Node.js / Express': 'Express backend for the Omnix voice assistant and zero-dependency build scripts.',
+  SQLite: 'Local databases for Bharat Health Detective Care and the major project.',
+  SQLAlchemy: 'Service-layer ORM for the healthcare platform — no SQL in UI callbacks.',
+  Pydantic: 'Validation at the service boundary in the healthcare tooling.',
+  'Plotly / Matplotlib': 'Gait charts, biomechanics plots and Monte-Carlo risk graphs.',
+  'REST APIs': 'Wiring NASA POWER/GIBS, GitHub and product APIs into usable interfaces.',
+  'Git / GitHub': 'Daily workflow; all source, this portfolio and my profile README live on GitHub.',
+  Docker: 'Local Postgres and reproducible environments for platform work.',
+  'Hugging Face Spaces': 'Hosted public demos, including the NGPME gait-analysis app.',
+  'Vercel / Render': 'Deployment for sheaf, DocNudge, ShopLaunch, the studio and the voice assistant.',
+  'Linux / Bash': 'Local tooling, shell scripts and server setup.',
+}
+
 export type Project = {
   slug: string
   title: string

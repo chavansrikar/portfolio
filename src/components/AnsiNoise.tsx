@@ -2,16 +2,16 @@ import { useEffect, useRef } from 'react'
 import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 
 /**
- * ANSI palette — the classic 8/16 colour terminals, trimmed to the
- * magenta / cyan / blue / white set the reference uses.
+ * Monochrome phosphor ramp — several shades of one terminal green keep
+ * the ANSI photo textured without breaking the single-ink rule.
  */
 const ANSI = [
-  'rgba(255,0,170,',   // magenta
-  'rgba(0,229,255,',  // cyan
-  'rgba(90,60,220,',  // blue
-  'rgba(200,120,255,', // violet
-  'rgba(255,255,255,', // white
-  'rgba(0,160,120,',  // green
+  'rgba(116,255,176,',
+  'rgba(94,232,155,',
+  'rgba(140,255,190,',
+  'rgba(70,210,130,',
+  'rgba(200,255,220,',
+  'rgba(116,255,176,',
 ]
 
 /** Ordered-dither ramp — gives the noisy, blocky ANSI texture. */
@@ -311,7 +311,7 @@ export function AnsiNoise({
           className="absolute inset-0 opacity-70"
           style={{
             backgroundImage:
-              'repeating-linear-gradient(0deg, rgba(255,0,170,0.10) 0px, rgba(255,0,170,0.10) 1px, transparent 1px, transparent 4px)',
+              'repeating-linear-gradient(0deg, rgba(116,255,176,0.10) 0px, rgba(116,255,176,0.10) 1px, transparent 1px, transparent 4px)',
           }}
         />
       </div>

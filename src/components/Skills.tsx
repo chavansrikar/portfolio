@@ -6,12 +6,14 @@ import { Section } from './ui/Section'
 import { Reveal } from './ui/Reveal'
 import { SkillTile } from './ui/SkillTile'
 import { ShowMore } from './ui/ShowMore'
+import { SkillDetail } from './ui/SkillDetail'
 
 const INITIAL_VISIBLE = 12
 
 export function Skills() {
   const [cat, setCat] = useState<string>('All')
   const [showAll, setShowAll] = useState(false)
+  const [selected, setSelected] = useState<string | null>(null)
   const isWide = useMediaQuery('(min-width: 1024px)')
   const cats = ['All', ...skillCategories]
 
@@ -36,7 +38,7 @@ export function Skills() {
           A stack that <span className="text-gradient-static">actually ships</span>.
         </>
       }
-      description="Hover a tile. Everything else is noise."
+      description="Hover a tile, tap it for a short note on where I use it. Everything else is noise."
     >
       {/* Minimal filter */}
       <Reveal>
@@ -83,6 +85,7 @@ export function Skills() {
               label={s.name}
               category={s.category}
               index={i}
+              onOpen={() => setSelected(s.name)}
             />
           ))}
         </AnimatePresence>
@@ -104,6 +107,12 @@ export function Skills() {
           </pre>
         </div>
       </Reveal>
+
+      <AnimatePresence>
+        {selected && (
+          <SkillDetail key="skill-detail" name={selected} onClose={() => setSelected(null)} />
+        )}
+      </AnimatePresence>
     </Section>
   )
 }

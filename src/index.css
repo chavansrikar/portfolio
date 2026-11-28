@@ -67,6 +67,12 @@
   --color-pink-700: #0f766e;
 }
 
+/* One phosphor green for every glyph on the site. */
+:root {
+  --ascii-ink: #74ffb0;
+  --ascii-ink-rgb: 116 255 176;
+}
+
 @keyframes marquee {
   from {
     transform: translateX(0);
@@ -154,15 +160,15 @@
   }
   93% {
     transform: translate(-2px, 1px);
-    text-shadow: 2px 0 var(--color-cyan), -2px 0 var(--color-pink);
+    text-shadow: 2px 0 rgb(var(--ascii-ink-rgb) / 0.55), -2px 0 rgb(var(--ascii-ink-rgb) / 0.35);
   }
   95% {
     transform: translate(2px, -1px);
-    text-shadow: -2px 0 var(--color-cyan), 2px 0 var(--color-pink);
+    text-shadow: -2px 0 rgb(var(--ascii-ink-rgb) / 0.55), 2px 0 rgb(var(--ascii-ink-rgb) / 0.35);
   }
   97% {
     transform: translate(-1px, 0);
-    text-shadow: 1px 0 var(--color-pink);
+    text-shadow: 1px 0 rgb(var(--ascii-ink-rgb) / 0.45);
   }
 }
 @keyframes bob {
@@ -327,21 +333,21 @@
 }
 
 /**
- * The ASCII Motion look — solid glyphs with a teal extrusion behind them.
+ * The ASCII Motion look — solid glyphs with a phosphor extrusion behind them.
  * Reads as a chunky 3D offset without needing a second element.
  */
 @utility ascii-3d {
   text-shadow:
-    1px 1px 0 #2dd4bf,
-    2px 2px 0 #2dd4bf,
-    3px 3px 0 rgb(45 212 191 / 0.5),
-    4px 4px 0 rgb(45 212 191 / 0.24);
+    1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.8),
+    2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.6),
+    3px 3px 0 rgb(var(--ascii-ink-rgb) / 0.32),
+    4px 4px 0 rgb(var(--ascii-ink-rgb) / 0.14);
 }
 
 @utility ascii-3d-sm {
   text-shadow:
-    1px 1px 0 #2dd4bf,
-    2px 2px 0 rgb(45 212 191 / 0.3);
+    1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.7),
+    2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.25);
 }
 
 /**
@@ -357,36 +363,36 @@
   86%,
   100% {
     text-shadow:
-      1px 1px 0 #2dd4bf,
-      2px 2px 0 #2dd4bf,
-      3px 3px 0 rgb(45 212 191 / 0.5),
-      4px 4px 0 rgb(45 212 191 / 0.24);
+      1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.8),
+      2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.6),
+      3px 3px 0 rgb(var(--ascii-ink-rgb) / 0.32),
+      4px 4px 0 rgb(var(--ascii-ink-rgb) / 0.14);
   }
   88% {
     text-shadow:
-      -2px 0 #f472b6,
-      2px 0 #2dd4bf,
-      2px 2px 0 #2dd4bf;
+      -2px 0 rgb(var(--ascii-ink-rgb) / 0.9),
+      2px 0 rgb(var(--ascii-ink-rgb) / 0.55),
+      2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.4);
   }
   91% {
     text-shadow:
-      3px 0 #22d3ee,
-      -3px 0 #f472b6,
-      2px 2px 0 #2dd4bf;
+      3px 0 rgb(var(--ascii-ink-rgb) / 0.8),
+      -3px 0 rgb(var(--ascii-ink-rgb) / 0.45),
+      2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.6);
   }
   94% {
     text-shadow:
-      -1px 0 #f472b6,
-      1px 0 #22d3ee,
-      1px 1px 0 #2dd4bf,
-      2px 2px 0 #2dd4bf;
+      -1px 0 rgb(var(--ascii-ink-rgb) / 0.85),
+      1px 0 rgb(var(--ascii-ink-rgb) / 0.5),
+      1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.7),
+      2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.45);
   }
   97% {
     text-shadow:
-      1px 1px 0 #2dd4bf,
-      2px 2px 0 #2dd4bf,
-      3px 3px 0 rgb(45 212 191 / 0.5),
-      4px 4px 0 rgb(45 212 191 / 0.24);
+      1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.8),
+      2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.6),
+      3px 3px 0 rgb(var(--ascii-ink-rgb) / 0.32),
+      4px 4px 0 rgb(var(--ascii-ink-rgb) / 0.14);
   }
 }
 
@@ -415,7 +421,7 @@
 @utility glow-ring {
   box-shadow:
     0 0 0 1px rgb(255 255 255 / 0.06),
-    0 0 44px -12px color-mix(in oklab, var(--color-cyan) 55%, transparent);
+    0 0 44px -12px color-mix(in oklab, var(--ascii-ink) 55%, transparent);
 }
 
 @utility mask-fade-x {
@@ -576,7 +582,7 @@
   box-shadow:
     0 0 0 1px rgb(255 255 255 / 0.05),
     0 30px 70px -30px rgb(0 0 0 / 0.9),
-    0 0 60px -25px color-mix(in oklab, var(--color-cyan) 55%, transparent);
+    0 0 60px -25px color-mix(in oklab, var(--ascii-ink) 55%, transparent);
 }
 
 .shine {
@@ -757,6 +763,40 @@
 
 .skill-tile:active {
   transform: scale(0.96);
+}
+
+/* ------------------------------------------------------------
+   Pure monochrome ink: every ASCII glyph, art piece and finder uses
+   the same phosphor green. Unlayered rules intentionally win over the
+   coloured Tailwind utilities used as fallbacks in markup.
+------------------------------------------------------------ */
+.ascii,
+.ascii-3d,
+.ascii-3d-sm,
+.ascii-glitch,
+.ascii-rain,
+.ascii-fall,
+.ascii-wave,
+[data-ascii] {
+  color: var(--ascii-ink);
+}
+.ascii *,
+.ascii-3d *,
+.ascii-glitch *,
+[data-ascii] * {
+  color: inherit;
+}
+.ascii {
+  text-shadow: 0 0 10px rgb(var(--ascii-ink-rgb) / 0.28);
+}
+.ascii-3d,
+.ascii-3d-sm,
+.ascii-glitch {
+  text-shadow:
+    1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.8),
+    2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.6),
+    3px 3px 0 rgb(var(--ascii-ink-rgb) / 0.32),
+    4px 4px 0 rgb(var(--ascii-ink-rgb) / 0.14);
 }
 
 /* Custom cursor is desktop-only */

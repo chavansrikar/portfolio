@@ -47,7 +47,7 @@ function Typewriter({ words }: { words: readonly string[] }) {
   return (
     <span className="text-gradient-static">
       {text}
-      <span className="ml-0.5 inline-block animate-blink text-purple-400">▊</span>
+      <span className="ascii ml-0.5 inline-block animate-blink">▊</span>
     </span>
   )
 }

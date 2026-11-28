@@ -1,4 +1,10 @@
-import { useEffect, useRef, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react'
+import {
+  useEffect,
+  useRef,
+  type CSSProperties,
+  type MouseEvent as ReactMouseEvent,
+  type PointerEvent as ReactPointerEvent,
+} from 'react'
 import { motion, useInView } from 'framer-motion'
 import { logos, logoTone } from '@/data/logos'
 import { useInteractive } from '@/hooks/useInteractive'
@@ -7,6 +13,7 @@ type Props = {
   label: string
   category: string
   index: number
+  onOpen?: () => void
 }
 
 /** Monospace glyphs used for the cursor field and particle trail. */
@@ -31,12 +38,13 @@ type Particle = {
  * ASCII field + glyph trail is painted on a canvas above it — every character
  * reacting to the pointer's path.
  */
-export function SkillTile({ label, category, index }: Props) {
+export function SkillTile({ label, category, index, onOpen }: Props) {
   const ref = useRef<HTMLDivElement>(null)
-  const tileRef = useRef<HTMLDivElement>(null)
+  const tileRef = useRef<HTMLButtonElement>(null)
   const logoRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const pointer = useRef({ x: 0, y: 0, active: false })
+  const lastPointerType = useRef('mouse')
   const particles = useRef<Particle[]>([])
   const lastMove = useRef({ x: 0, y: 0 })
   const inView = useInView(ref, { once: true, margin: '-40px' })
@@ -73,7 +81,8 @@ export function SkillTile({ label, category, index }: Props) {
 
     const w = rect.width
     const h = rect.height
-    const color = brand
+    // ASCII ink is monochrome; the brand colour stays on the real logo only.
+    const color = '#74ffb0'
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     const spawn = (x: number, y: number, count: number, burst = false) => {
@@ -126,7 +135,7 @@ export function SkillTile({ label, category, index }: Props) {
               const wave = 1 - Math.abs(d - ring) / 24
               if (wave <= 0) continue
               ctx.globalAlpha = wave * (1 - sweep) * 0.85
-              ctx.fillStyle = (gx + gy) % 8 < 3 ? '#ffffff' : color
+              ctx.fillStyle = (gx + gy) % 8 < 3 ? '#d9ffe9' : color
               ctx.fillText(GLYPHS[(gx * 5 + gy * 7 + phase) % GLYPHS.length], gx, gy)
             }
           }
@@ -144,7 +153,7 @@ export function SkillTile({ label, category, index }: Props) {
             const alpha = (1 - d / radius) ** 1.6 * 0.9
             const char = GLYPHS[(gx * 7 + gy * 13 + t) % GLYPHS.length]
             ctx.globalAlpha = alpha
-            ctx.fillStyle = (gx * 3 + gy * 5) % 9 < 4 ? '#ffffff' : color
+            ctx.fillStyle = (gx * 3 + gy * 5) % 9 < 4 ? '#d9ffe9' : color
             ctx.fillText(char, gx, gy)
           }
         }
@@ -154,7 +163,7 @@ export function SkillTile({ label, category, index }: Props) {
         ctx.shadowColor = color
         ctx.shadowBlur = 8
         ctx.globalAlpha = 1
-        ctx.fillStyle = '#ffffff'
+        ctx.fillStyle = '#d9ffe9'
         ctx.font = '700 12px "JetBrains Mono", ui-monospace, monospace'
         ctx.fillText('+', p.x, p.y)
         ctx.restore()
@@ -192,7 +201,7 @@ export function SkillTile({ label, category, index }: Props) {
         q.vy = q.vy * 0.975 - 14 * dt
         const k = 1 - q.life / q.ttl
         ctx.globalAlpha = k * (q.bright ? 0.95 : 0.72)
-        ctx.fillStyle = q.bright ? '#ffffff' : color
+        ctx.fillStyle = q.bright ? '#d9ffe9' : color
         ctx.fillText(q.char, q.x, q.y)
       }
 
@@ -212,7 +221,7 @@ export function SkillTile({ label, category, index }: Props) {
     }
   }, [hovered, brand])
 
-  const setPointer = (e: ReactPointerEvent<HTMLDivElement>) => {
+  const setPointer = (e: ReactPointerEvent<HTMLButtonElement>) => {
     const rect = e.currentTarget.getBoundingClientRect()
     pointer.current = {
       x: e.clientX - rect.left,
@@ -221,7 +230,7 @@ export function SkillTile({ label, category, index }: Props) {
     }
   }
 
-  const magnet = (e: ReactPointerEvent<HTMLDivElement>) => {
+  const magnet = (e: ReactPointerEvent<HTMLButtonElement>) => {
     if (e.pointerType !== 'mouse') return
     const rect = e.currentTarget.getBoundingClientRect()
     const nx = (e.clientX - rect.left) / rect.width - 0.5
@@ -231,28 +240,43 @@ export function SkillTile({ label, category, index }: Props) {
     }
   }
 
-  const onEnter = (e: ReactPointerEvent<HTMLDivElement>) => {
+  const onEnter = (e: ReactPointerEvent<HTMLButtonElement>) => {
     setPointer(e)
     lastMove.current = { x: pointer.current.x, y: pointer.current.y }
     magnet(e)
     touch.handlers.onPointerEnter(e)
   }
 
-  const onLeave = (e: ReactPointerEvent<HTMLDivElement>) => {
+  const onLeave = (e: ReactPointerEvent<HTMLButtonElement>) => {
     pointer.current.active = false
     if (logoRef.current) logoRef.current.style.transform = ''
     touch.handlers.onPointerLeave(e)
   }
 
-  const onDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+  const onDown = (e: ReactPointerEvent<HTMLButtonElement>) => {
+    lastPointerType.current = e.pointerType
     setPointer(e)
     lastMove.current = { x: pointer.current.x, y: pointer.current.y }
     touch.handlers.onPointerDown(e)
   }
 
-  const onMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+  const onMove = (e: ReactPointerEvent<HTMLButtonElement>) => {
     setPointer(e)
     magnet(e)
+  }
+
+  const onClick = (e: ReactMouseEvent<HTMLButtonElement>) => {
+    // A touch tap toggles useInteractive's timed hover state. Opening the
+    // dialog should drop it right away so the canvas is not left lit behind
+    // the modal; real mouse hover is left untouched.
+    if (e.detail > 0 && lastPointerType.current !== 'mouse') {
+      touch.handlers.onPointerLeave({
+        pointerType: 'mouse',
+      } as unknown as ReactPointerEvent<HTMLButtonElement>)
+      pointer.current.active = false
+      if (logoRef.current) logoRef.current.style.transform = ''
+    }
+    onOpen?.()
   }
 
   return (
@@ -263,16 +287,20 @@ export function SkillTile({ label, category, index }: Props) {
       animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
       transition={{ delay: Math.min(index * 0.025, 0.3), duration: 0.45 }}
     >
-      <div
+      <button
+        type="button"
         ref={tileRef}
         {...touch.handlers}
         onPointerEnter={onEnter}
         onPointerLeave={onLeave}
         onPointerDown={onDown}
         onPointerMove={onMove}
+        onClick={onClick}
+        aria-label={onOpen ? `About ${label}` : undefined}
+        aria-haspopup={onOpen ? 'dialog' : undefined}
         data-cursor="none"
         style={{ '--brand': brand } as CSSProperties}
-        className="skill-tile relative grid aspect-square w-full place-items-center rounded-2xl border"
+        className="skill-tile relative grid aspect-square w-full place-items-center rounded-2xl border text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#74ffb0]"
       >
         {/* Brand bloom */}
         <div
@@ -285,7 +313,6 @@ export function SkillTile({ label, category, index }: Props) {
         <span
           aria-hidden
           className="ascii pointer-events-none absolute inset-0 z-10 text-[9px] leading-none opacity-0 transition-opacity duration-300 group-hover:opacity-60"
-          style={{ color: brand }}
         >
           <span className="absolute left-1.5 top-1">┌</span>
           <span className="absolute right-1.5 top-1">┐</span>
@@ -329,7 +356,15 @@ export function SkillTile({ label, category, index }: Props) {
           className="pointer-events-none absolute inset-0 z-20 h-full w-full rounded-2xl opacity-0 transition-opacity duration-200"
         />
 
-        </div>
+        {onOpen && (
+          <span
+            aria-hidden
+            className="ascii pointer-events-none absolute bottom-1 right-1.5 z-30 text-[10px] leading-none opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+          >
+            ?
+          </span>
+        )}
+      </button>
 
       {/* Label — wraps inside the tile width so rows stay aligned */}
       <div className="mt-2.5 flex w-full flex-col items-center">

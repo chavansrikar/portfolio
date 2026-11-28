@@ -177,19 +177,19 @@ export function AsciiBoot({ onDone }: Props) {
         }
         ctx.fillStyle =
           d.tone > 0.72
-            ? 'rgba(94,234,212,0.55)'
+            ? 'rgba(116,255,176,0.55)'
             : d.tone > 0.3
-              ? 'rgba(192,132,252,0.45)'
-              : 'rgba(139,92,246,0.28)'
+              ? 'rgba(116,255,176,0.45)'
+              : 'rgba(116,255,176,0.28)'
         ctx.fillText(d.ch, x, d.y)
       }
 
       // Slow horizontal scan band.
       const bandY = ((time / 18) % (h + 200)) - 100
       const grad = ctx.createLinearGradient(0, bandY, 0, bandY + 90)
-      grad.addColorStop(0, 'rgba(45,212,191,0)')
-      grad.addColorStop(0.5, 'rgba(45,212,191,0.06)')
-      grad.addColorStop(1, 'rgba(45,212,191,0)')
+      grad.addColorStop(0, 'rgba(116,255,176,0)')
+      grad.addColorStop(0.5, 'rgba(116,255,176,0.06)')
+      grad.addColorStop(1, 'rgba(116,255,176,0)')
       ctx.fillStyle = grad
       ctx.fillRect(0, bandY, w, 90)
     }
@@ -258,7 +258,7 @@ export function AsciiBoot({ onDone }: Props) {
         <div className="absolute bottom-5 left-5">chavansrikar@bhongir</div>
         <div className="absolute bottom-5 right-5 flex items-center gap-2">
           <span className="text-purple-300/70">v2.6</span>
-          <span className="animate-blink text-teal-300">▌</span>
+          <span className="ascii animate-blink">▌</span>
         </div>
       </div>
 
@@ -298,7 +298,7 @@ export function AsciiBoot({ onDone }: Props) {
             </span>
           </div>
 
-          <div className="relative overflow-hidden rounded-md border border-purple-400/20 bg-purple-500/[0.06] px-2 py-[7px]">
+          <div className="relative overflow-hidden rounded-md border border-[#74ffb0]/20 bg-[#74ffb0]/[0.06] px-2 py-[7px]">
             <div className="ascii text-[10px] leading-none tracking-[0.08em] text-purple-300/90 sm:text-[12px]">
               {bar}
             </div>

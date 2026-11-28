@@ -62,7 +62,7 @@ export function AnsiPhoto({ src, alt, className = '', cols = 72 }: Props) {
         ].map((c) => (
           <span
             key={c}
-            className={`absolute h-4 w-4 border-pink-400/80 transition-all duration-500 ${c}`}
+            className={`absolute h-4 w-4 border-[#74ffb0]/80 transition-all duration-500 ${c}`}
             style={{ opacity: touch.active ? 1 : 0 }}
           />
         ))}
@@ -70,7 +70,7 @@ export function AnsiPhoto({ src, alt, className = '', cols = 72 }: Props) {
 
       {/* Hover hint */}
       <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-end p-3">
-        <span className="ascii rounded-md border border-pink-400/30 bg-void/85 px-2 py-1 text-[9px] text-pink-300 opacity-0 backdrop-blur-sm transition-opacity duration-400 group-hover:opacity-100">
+        <span className="ascii rounded-md border border-[#74ffb0]/30 bg-void/85 px-2 py-1 text-[9px] text-[#74ffb0] opacity-0 backdrop-blur-sm transition-opacity duration-400 group-hover:opacity-100">
           ▓▒░ ascii ░▒▓
         </span>
       </div>

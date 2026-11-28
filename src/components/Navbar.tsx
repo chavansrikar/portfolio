@@ -8,7 +8,7 @@ import { Magnetic } from './ui/Magnetic'
 
 const ids = navLinks.map((l) => l.id)
 
-export function Navbar() {
+export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const active = useScrollSpy(ids)
@@ -36,7 +36,7 @@ export function Navbar() {
     const el = document.getElementById(id)
     if (el) {
       const top = el.getBoundingClientRect().top + window.scrollY - 72
-      window.scrollTo({ top, behavior: 'smooth' })
+      window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' })
     }
   }
 
@@ -52,7 +52,7 @@ export function Navbar() {
         <motion.span
           aria-hidden
           style={{ left: runnerX }}
-          className="pointer-events-none fixed top-0 z-[121] -translate-x-1/2 -translate-y-[3px] font-mono text-[10px] leading-none text-teal-300 [text-shadow:0_0_10px_rgba(45,212,191,0.85)]"
+          className="ascii pointer-events-none fixed top-0 z-[121] -translate-x-1/2 -translate-y-[3px] font-mono text-[10px] leading-none [text-shadow:0_0_10px_rgba(116,255,176,0.85)]"
         >
           ◆
         </motion.span>
@@ -73,7 +73,7 @@ export function Navbar() {
             aria-label="Back to top"
           >
             <span className="relative grid h-11 w-11 place-items-center rounded-lg bg-purple-500/15 ring-1 ring-purple-400/30 sm:h-10 sm:w-10">
-              <span className="ascii ascii-3d-sm font-mono text-sm font-bold text-purple-300">
+              <span className="ascii ascii-3d-sm font-mono text-sm font-bold">
                 CS
               </span>
               <span className="absolute inset-0 rounded-lg opacity-0 ring-2 ring-teal-400/50 transition-opacity duration-300 group-hover:opacity-100" />
@@ -139,6 +139,16 @@ export function Navbar() {
             </Magnetic>
 
             <button
+              onClick={onOpenPalette}
+              aria-label="Open command palette"
+              className="hidden h-11 items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-3 font-mono text-[10px] text-mist transition-colors hover:border-teal-400/45 hover:text-teal-300 xl:inline-flex"
+            >
+              <span aria-hidden className="ascii text-xs">⌘</span>
+              K
+            </button>
+
+            <button
+              id="nav-menu-button"
               onClick={() => setOpen((v) => !v)}
               aria-label={open ? 'Close menu' : 'Open menu'}
               aria-expanded={open}
@@ -210,6 +220,17 @@ export function Navbar() {
               </ul>
 
               <div className="border-t border-white/8 p-6">
+                <button
+                  onClick={() => {
+                    setOpen(false)
+                    onOpenPalette()
+                  }}
+                  className="mb-5 flex min-h-11 w-full items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 font-mono text-[11px] uppercase tracking-[0.14em] text-mist transition-colors hover:border-teal-400/40 hover:text-teal-300"
+                >
+                  <span aria-hidden className="ascii text-sm">⌘</span>
+                  Quick jump
+                  <span aria-hidden className="ml-auto text-purple-300/70">K</span>
+                </button>
                 <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.28em] text-mist">
                   Find me
                 </p>

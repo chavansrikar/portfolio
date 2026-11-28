@@ -6,6 +6,7 @@ import { AsciiBoot } from './components/AsciiBoot'
 import { Cursor } from './components/Cursor'
 import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
+import { CommandPalette } from './components/CommandPalette'
 import { Marquee } from './components/ui/Marquee'
 import { AsciiDivider } from './components/ui/AsciiDivider'
 import { marqueeItems } from './data/site'
@@ -31,6 +32,7 @@ const GLYPH_RAIL = [
 export default function App() {
   // Only run the boot sequence on a fresh visit — reloads skip straight
   // to the site. `?boot` forces it for demos.
+  const [paletteOpen, setPaletteOpen] = useState(false)
   const [loading, setLoading] = useState(() => {
     if (typeof window === 'undefined') return true
     try {
@@ -92,7 +94,12 @@ export default function App() {
       </AnimatePresence>
 
       <Cursor />
-      <Navbar />
+      <Navbar onOpenPalette={() => setPaletteOpen(true)} />
+      <CommandPalette
+        open={paletteOpen}
+        onOpen={() => setPaletteOpen(true)}
+        onClose={() => setPaletteOpen(false)}
+      />
 
       <main>
         <Hero ready={!loading} />

@@ -320,7 +320,7 @@ export function MissionLog() {
                   className="flex items-center gap-6 whitespace-nowrap font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#f1eee3] sm:text-[10px]"
                 >
                   {item}
-                  <span className="text-[#ffd400]">◆</span>
+                  <span className="ascii">◆</span>
                 </span>
               ))}
             </div>

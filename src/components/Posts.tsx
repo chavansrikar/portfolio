@@ -168,7 +168,7 @@ export function Posts() {
               ].map((c) => (
                 <span
                   key={c}
-                  className={`pointer-events-none absolute h-3.5 w-3.5 border-purple-400/35 ${c}`}
+                  className={`pointer-events-none absolute h-3.5 w-3.5 border-[#74ffb0]/35 ${c}`}
                 />
               ))}
 

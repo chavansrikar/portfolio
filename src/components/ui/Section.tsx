@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { Reveal } from './Reveal'
 import { ScrambleText } from './ScrambleText'
@@ -23,6 +23,27 @@ export function Section({
   children,
   className = '',
 }: Props) {
+  const [status, setStatus] = useState<'copied' | 'hash' | null>(null)
+  const copied = status === 'copied'
+
+  useEffect(() => {
+    if (!status) return
+    const timer = window.setTimeout(() => setStatus(null), 1600)
+    return () => window.clearTimeout(timer)
+  }, [status])
+
+  const copyLink = async () => {
+    const url = `${window.location.origin}${window.location.pathname}#${id}`
+    try {
+      await navigator.clipboard.writeText(url)
+      setStatus('copied')
+    } catch {
+      // Clipboard unavailable or denied: use the hash and report that instead.
+      window.location.hash = id
+      setStatus('hash')
+    }
+  }
+
   return (
     <section id={id} className={`relative scroll-mt-24 py-16 sm:py-24 lg:py-32 ${className}`}>
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
@@ -38,28 +59,50 @@ export function Section({
               ].map((c) => (
                 <span
                   key={c}
-                  className={`absolute h-3 w-3 border-purple-400/20 ${c}`}
+                  className={`absolute h-3 w-3 border-[#74ffb0]/20 ${c}`}
                 />
               ))}
             </div>
 
             <div className="flex items-center gap-4 sm:px-3">
-              <span className="ascii text-[10px] leading-none text-purple-400/50">
+              <span className="ascii text-[10px] leading-none text-[#74ffb0]/50">
                 ┌
               </span>
-              <span className="font-mono text-xs tracking-[0.3em] text-purple-400/80">
+              <span className="ascii font-mono text-xs tracking-[0.3em]">
                 <ScrambleText text={`[${index}]`} duration={520} />
               </span>
-              <span className="ascii text-[9px] leading-none tracking-[0.1em] text-teal-300/45">
+              <span className="ascii text-[9px] leading-none tracking-[0.1em] text-[#74ffb0]/45">
                 ▓▒░
               </span>
-              <span className="font-mono text-xs uppercase tracking-[0.3em] text-mist">
+              <span className="ascii font-mono text-xs uppercase tracking-[0.3em]">
                 <ScrambleText text={eyebrow} duration={620} />
               </span>
-              <span className="ml-auto hidden items-center gap-2 font-mono text-[9px] uppercase tracking-[0.2em] text-mist/40 sm:flex">
-                <span className="h-1 w-1 animate-blink rounded-full bg-teal-400" />
-                section.{index} · live
-              </span>
+              <div className="ml-auto flex items-center gap-2 sm:gap-3">
+                <button
+                  type="button"
+                  onClick={copyLink}
+                  aria-label={`Copy link to ${eyebrow} section`}
+                  title={`Copy link to ${eyebrow}`}
+                  className={`ascii grid h-10 w-10 place-items-center rounded-lg border font-mono text-[11px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#74ffb0] ${
+                    copied
+                      ? 'border-[#74ffb0]/50 bg-[#74ffb0]/10 text-[#74ffb0]'
+                      : 'border-white/10 text-mist/60 hover:border-[#74ffb0]/40'
+                  }`}
+                >
+                  <span aria-hidden>{copied ? '✓' : '#'}</span>
+                </button>
+                <span className="hidden items-center gap-2 font-mono text-[9px] uppercase tracking-[0.2em] text-mist/40 sm:flex">
+                  <span className="h-1 w-1 animate-blink rounded-full bg-[#74ffb0]" />
+                  section.{index} · live
+                </span>
+                <span className="sr-only" aria-live="polite">
+                  {status === 'copied'
+                    ? `Link to ${eyebrow} copied`
+                    : status === 'hash'
+                      ? `Link to ${eyebrow} added to the address bar`
+                      : ''}
+                </span>
+              </div>
             </div>
 
             {/* Masked heading reveal */}
@@ -83,13 +126,13 @@ export function Section({
 
             {/* Animated character rule */}
             <div aria-hidden className="mt-2 flex items-center gap-2 sm:px-3">
-              <span className="ascii text-[10px] leading-none text-purple-400/40">
+              <span className="ascii text-[10px] leading-none text-[#74ffb0]/40">
                 ╾
               </span>
               <div className="relative h-px flex-1 overflow-hidden bg-white/[0.07]">
-                <div className="ascii-rule-sweep absolute inset-y-0 w-24 bg-gradient-to-r from-transparent via-purple-400/80 to-transparent" />
+                <div className="ascii-rule-sweep absolute inset-y-0 w-24 bg-gradient-to-r from-transparent via-[#74ffb0]/80 to-transparent" />
               </div>
-              <span className="ascii text-[10px] leading-none text-teal-300/35">
+              <span className="ascii text-[10px] leading-none text-[#74ffb0]/35">
                 ╼
               </span>
             </div>

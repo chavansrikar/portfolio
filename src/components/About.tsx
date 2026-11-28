@@ -89,14 +89,14 @@ export function About() {
                   {profile.mission}
                 </p>
                 <div className="mt-4 flex flex-wrap items-center gap-2">
-                  <span className="ascii rounded-lg border border-purple-400/25 bg-purple-400/[0.07] px-2.5 py-1 text-[10px] text-purple-200">
+                  <span className="ascii rounded-lg border border-[#74ffb0]/25 bg-[#74ffb0]/[0.07] px-2.5 py-1 text-[10px] text-purple-200">
                     diploma · AIML ✓
                   </span>
                   <span className="ascii text-mist/40">→</span>
-                  <span className="ascii rounded-lg border border-violet-400/25 bg-violet-400/[0.07] px-2.5 py-1 text-[10px] text-violet-200">
+                  <span className="ascii rounded-lg border border-[#74ffb0]/25 bg-[#74ffb0]/[0.07] px-2.5 py-1 text-[10px] text-violet-200">
                     btech · CSE (lateral)
                   </span>
-                  <span className="ascii rounded-lg border border-teal-400/25 bg-teal-400/[0.07] px-2.5 py-1 text-[10px] text-teal-200">
+                  <span className="ascii rounded-lg border border-[#74ffb0]/25 bg-[#74ffb0]/[0.07] px-2.5 py-1 text-[10px] text-teal-200">
                     TG ECET · rank 1965
                   </span>
                 </div>

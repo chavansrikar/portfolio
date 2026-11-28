@@ -52,7 +52,33 @@ Other scripts:
 npm run build      # typecheck + production build into dist/
 npm run preview    # serve the production build locally
 npm run typecheck  # TypeScript only
+npm test           # unit tests (Vitest) — ASCII engine, assets, content data
+npm run test:e2e   # browser tests (Playwright) — responsive + interactions
+npm run test:all   # both suites
 ```
+
+The browser suite boots the dev server on port 4173 and checks five widths
+(320 → 1440px), show-more lists, the ⌘K palette, journey filters, skill
+dialogs, deep-link copy buttons and the mobile drawer. Install Chromium once
+with `npx playwright install chromium` if it is not already cached.
+
+---
+
+## Interactions
+
+- **⌘K / Ctrl+K** — command palette for sections, live builds and social links;
+  arrow keys and Enter work, Escape closes. Also reachable from the navbar and
+  the mobile drawer.
+- **Journey filters** — narrow the timeline to Education, Achievements,
+  Certifications or Experience.
+- **Skill tiles** — tap or click any tile for a short note on where that tool
+  is used, plus a familiarity bar.
+- **Section `#` glyph** — copies a deep link to that section.
+- All new UI respects `prefers-reduced-motion` and keeps 40px+ touch targets.
+
+Every ASCII glyph, divider, art piece and canvas-drawn character uses a single
+phosphor green (`#74ffb0`) on near-black, with green-only extrusion/glitch
+shadows — no second ink colour.
 
 ---
 

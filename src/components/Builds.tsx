@@ -82,7 +82,7 @@ function BuildCard({ build }: { build: Build }) {
         {/* ASCII corner frame, only while hovered */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-2.5 z-20 font-mono text-[10px] leading-none text-teal-300/50 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          className="ascii pointer-events-none absolute inset-2.5 z-20 font-mono text-[10px] leading-none opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         >
           <span className="absolute left-0 top-0">┌</span>
           <span className="absolute right-0 top-0">┐</span>

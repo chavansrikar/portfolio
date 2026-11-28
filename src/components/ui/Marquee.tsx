@@ -18,7 +18,7 @@ export function Marquee({
   className = '',
   separator = '◆',
   itemClassName = 'px-6 font-mono text-sm uppercase tracking-[0.18em] text-mist transition-colors duration-300 hover:text-purple-300 sm:text-base',
-  separatorClassName = 'text-[10px] text-teal-500/50',
+  separatorClassName = 'text-[10px] text-[#74ffb0]/50',
   speed,
 }: Props) {
   const row = (

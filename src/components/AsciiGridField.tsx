@@ -71,7 +71,7 @@ export function AsciiGridField() {
       bctx.font = `${CELL - 3}px 'JetBrains Mono', monospace`
       bctx.textBaseline = 'middle'
       bctx.textAlign = 'center'
-      bctx.fillStyle = 'rgba(167,139,250,0.24)'
+      bctx.fillStyle = 'rgba(116,255,176,0.24)'
       for (let y = 0; y < rows; y++) {
         for (let x = 0; x < cols; x++) {
           bctx.fillText('·', x * CELL + CELL / 2, y * CELL + CELL / 2)
@@ -133,8 +133,8 @@ export function AsciiGridField() {
         ctx.font = `${m.size}px 'JetBrains Mono', monospace`
         ctx.fillStyle =
           m.glyph === '×' || m.glyph === '+'
-            ? `rgba(94,234,212,${pulse * 0.55})`
-            : `rgba(192,132,252,${pulse * 0.6})`
+            ? `rgba(116,255,176,${pulse * 0.55})`
+            : `rgba(94,220,150,${pulse * 0.6})`
         ctx.fillText(m.glyph, m.x, m.y)
       }
 
@@ -156,8 +156,8 @@ export function AsciiGridField() {
             const ch = f > 0.66 ? '*' : '+'
             ctx.fillStyle =
               f > 0.66
-                ? `rgba(216,180,254,${0.35 + f * 0.6})`
-                : `rgba(45,212,191,${0.22 + f * 0.5})`
+                ? `rgba(190,255,215,${0.35 + f * 0.6})`
+                : `rgba(116,255,176,${0.22 + f * 0.5})`
             ctx.fillText(ch, x * CELL + CELL / 2, y * CELL + CELL / 2)
           }
         }
@@ -171,16 +171,16 @@ export function AsciiGridField() {
           trail.splice(i, 1)
           continue
         }
-        ctx.fillStyle = `rgba(167,139,250,${t.life * 0.75})`
+        ctx.fillStyle = `rgba(116,255,176,${t.life * 0.75})`
         ctx.fillText('*', t.x, t.y)
       }
 
       // --- traveling scan band ---
       const bandY = ((time / 30) % (h + 260)) - 130
       const grad = ctx.createLinearGradient(0, bandY, 0, bandY + 110)
-      grad.addColorStop(0, 'rgba(45,212,191,0)')
-      grad.addColorStop(0.5, 'rgba(45,212,191,0.035)')
-      grad.addColorStop(1, 'rgba(45,212,191,0)')
+      grad.addColorStop(0, 'rgba(116,255,176,0)')
+      grad.addColorStop(0.5, 'rgba(116,255,176,0.035)')
+      grad.addColorStop(1, 'rgba(116,255,176,0)')
       ctx.fillStyle = grad
       ctx.fillRect(0, bandY, w, 110)
     }
