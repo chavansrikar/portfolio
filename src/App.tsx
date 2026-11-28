@@ -7,7 +7,6 @@ import { Cursor } from './components/Cursor'
 import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
 import { CommandPalette } from './components/CommandPalette'
-import { Marquee } from './components/ui/Marquee'
 import { AsciiDivider } from './components/ui/AsciiDivider'
 import { marqueeItems } from './data/site'
 
@@ -23,11 +22,6 @@ const Posts = lazy(() => import('./components/Posts').then((m) => ({ default: m.
 const Github = lazy(() => import('./components/Github').then((m) => ({ default: m.Github })))
 const Contact = lazy(() => import('./components/Contact').then((m) => ({ default: m.Contact })))
 const Footer = lazy(() => import('./components/Footer').then((m) => ({ default: m.Footer })))
-
-const GLYPH_RAIL = [
-  '┌', '┐', '└', '┘', '├', '┤', '┬', '┴', '┼', '╭', '╮', '╰', '╯',
-  '█', '▓', '▒', '░', '+', '×', '·', '═', '║', '◉', '●', '○', '◆', '◇',
-]
 
 export default function App() {
   // Only run the boot sequence on a fresh visit — reloads skip straight
@@ -104,46 +98,44 @@ export default function App() {
       <main>
         <Hero ready={!loading} />
 
-        {/* Dual-speed ASCII ticker */}
-        <div className="relative border-y border-white/[0.07] bg-abyss/30">
-          <Marquee
-            items={marqueeItems}
-            separator="░"
-            className="py-3"
-            itemClassName="px-5 font-mono text-[11px] uppercase tracking-[0.18em] text-mist/85 opacity-40 transition-colors duration-300 hover:text-purple-300 sm:text-sm"
-            separatorClassName="text-[9px] text-teal-400/35 opacity-30"
-            speed={70}
-          />
-          <div className="border-t border-white/[0.045]">
-            <Marquee
-              reverse
-              items={GLYPH_RAIL}
-              separator="·"
-              className="py-1.5"
-              itemClassName="ascii px-2 text-[9px] leading-none text-mist/20 opacity-40"
-              separatorClassName="ascii text-[8px] leading-none text-purple-400/20 opacity-30"
-              speed={55}
-            />
-          </div>
+        {/* Static keyword strip — same keywords, no motion */}
+        <div
+          data-testid="keyword-strip"
+          className="border-y border-black/[0.06] bg-white/60 px-4 py-4 sm:px-6"
+        >
+          <ul className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:gap-x-3">
+            {marqueeItems.map((item, i) => (
+              <li key={item} className="flex items-center gap-2 sm:gap-3">
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0b7a3e]/70 sm:text-xs">
+                  {item}
+                </span>
+                {i < marqueeItems.length - 1 && (
+                  <span aria-hidden className="ascii text-[9px] leading-none text-[#0b7a3e]/30">
+                    ░
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
 
         <AsciiDivider index="01" label="ABOUT" />
 
         <Suspense fallback={<SectionFallback />}>
           <About />
-          <AsciiDivider index="02" label="MISSION LOG" reverse />
+          <AsciiDivider index="02" label="MISSION LOG" />
           <MissionLog />
           <AsciiDivider index="03" label="LATEST BUILDS" />
           <Builds />
-          <AsciiDivider index="04" label="TOOLKIT" reverse />
+          <AsciiDivider index="04" label="TOOLKIT" />
           <Skills />
           <AsciiDivider index="05" label="WORK" />
           <Projects />
-          <AsciiDivider index="06" label="JOURNEY" reverse />
+          <AsciiDivider index="06" label="JOURNEY" />
           <Journey />
           <AsciiDivider index="07" label="WRITING" />
           <Posts />
-          <AsciiDivider index="08" label="CODE" reverse />
+          <AsciiDivider index="08" label="CODE" />
           <Github />
           <AsciiDivider index="09" label="CONTACT" />
           <Contact />

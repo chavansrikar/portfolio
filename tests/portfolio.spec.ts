@@ -462,3 +462,69 @@ test('journey notes are open by default on mobile and collapse on click', async 
     })
     .toBe(true)
 })
+
+// ---------------------------------------------------------------------------
+// Static section rails: the dividers and keyword strip must be still content,
+// not scrolling marquees, while keeping their labels and narrow-screen layout.
+// ---------------------------------------------------------------------------
+
+test('desktop section dividers are static and still labelled', async ({ page }) => {
+  await open(page, 1440)
+
+  const dividers = page.getByTestId('section-divider')
+  expect(await dividers.count(), 'at least nine section dividers').toBeGreaterThanOrEqual(9)
+
+  // Check the roots and their contents: no animated layer may remain inside.
+  const animated = await dividers.evaluateAll((roots) =>
+    roots
+      .flatMap((root) => [root, ...root.querySelectorAll('*')])
+      .filter((node) => getComputedStyle(node).animationName !== 'none')
+      .map((node) => `${node.tagName.toLowerCase()}.${String(node.className)}`)
+  )
+  expect(animated, 'dividers have no CSS animation').toEqual([])
+
+  await expect(dividers.filter({ hasText: '[ 06 / JOURNEY ]' })).toHaveCount(1)
+})
+
+test('keyword strip is static and lists key skills', async ({ page }) => {
+  await open(page, 1440)
+
+  const strip = page.getByTestId('keyword-strip')
+  await expect(strip).toHaveCount(1)
+  await expect(strip).toBeVisible()
+  for (const word of ['Python', 'TypeScript', 'OpenCV', 'Pandas']) {
+    await expect(strip, `keyword strip includes ${word}`).toContainText(word)
+  }
+
+  const animated = await strip.evaluate((root) =>
+    [root, ...root.querySelectorAll('*')]
+      .filter((node) => getComputedStyle(node).animationName !== 'none')
+      .map((node) => `${node.tagName.toLowerCase()}.${String(node.className)}`)
+  )
+  expect(animated, 'keyword strip has no CSS animation').toEqual([])
+})
+
+test('static rails do not create horizontal overflow at 320px', async ({ page }) => {
+  await open(page, 320)
+
+  const dividers = page.getByTestId('section-divider')
+  await expect(page.getByTestId('keyword-strip')).toBeVisible()
+  expect(await dividers.count(), 'dividers remain mounted on phones').toBeGreaterThanOrEqual(9)
+
+  const layout = await page.evaluate(() => {
+    const rails = document.querySelectorAll<HTMLElement>(
+      '[data-testid="section-divider"], [data-testid="keyword-strip"]'
+    )
+    return {
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+      protruding: [...rails]
+        .filter((rail) => rail.getBoundingClientRect().right > window.innerWidth + 1)
+        .map((rail) => rail.dataset.testid ?? rail.tagName),
+    }
+  })
+  expect(layout.scrollWidth, 'no page-level overflow at 320px').toBeLessThanOrEqual(
+    layout.innerWidth
+  )
+  expect(layout.protruding, 'rails stay inside the viewport').toEqual([])
+})
