@@ -30,11 +30,7 @@ export function Projects() {
       eyebrow="Selected work"
       title={
         <>
-          Things I&apos;ve{' '}
-          <span className="box-decoration-clone bg-[#ffd400] px-1.5 py-0.5 text-[#111]">
-            built and shipped
-          </span>
-          .
+          Things I&apos;ve <span className="accent-underline">built and shipped</span>.
         </>
       }
       description="Ten of 21 public repos, with the ones that taught me the most up front."

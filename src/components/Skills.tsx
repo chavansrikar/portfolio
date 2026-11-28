@@ -47,11 +47,7 @@ export function Skills() {
       eyebrow="Toolkit"
       title={
         <>
-          A stack that{' '}
-          <span className="box-decoration-clone bg-[#ffd400] px-1.5 py-0.5 text-[#111]">
-            actually ships
-          </span>
-          .
+          A stack that <span className="accent-underline">actually ships</span>.
         </>
       }
       description="Hover a tile, tap it for a short note on where I use it. Everything else is noise."

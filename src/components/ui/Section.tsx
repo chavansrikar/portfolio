@@ -105,8 +105,9 @@ export function Section({
               </div>
             </div>
 
-            {/* Masked heading reveal */}
-            <div className="-my-0.5 overflow-hidden py-0.5">
+            {/* Masked heading reveal — extra bottom room keeps the accent
+                underline inside the clip without changing the layout. */}
+            <div className="-mt-0.5 -mb-3 overflow-hidden pt-0.5 pb-3">
               <motion.h2
                 className="section-shell__heading max-w-4xl font-bold leading-[1.2]! tracking-tight sm:px-3"
                 initial={reduced ? false : { y: '0.28em', opacity: 0 }}

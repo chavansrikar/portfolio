@@ -22,7 +22,7 @@ export function Posts() {
       eyebrow="Writing"
       title={
         <>
-          Notes from the <span className="box-decoration-clone bg-[#ffd400] px-1.5 py-0.5 text-[#111]">build</span>.
+          Notes from the <span className="accent-underline">build</span>.
         </>
       }
       description="Posts published on LinkedIn — field notes on the AI/ML track, the hackathon circuit and shipping things that matter."

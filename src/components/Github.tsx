@@ -129,11 +129,7 @@ export function Github() {
       eyebrow="Open source"
       title={
         <>
-          The{' '}
-          <span className="box-decoration-clone bg-[#ffd400] px-1.5 py-0.5 text-[#111]">
-            public record
-          </span>
-          , straight from the API.
+          The <span className="accent-underline">public record</span>, straight from the API.
         </>
       }
       description={`${repos.length} public repositories and ${totalStars} stars. Fetched live from the GitHub API, with a cached snapshot as fallback.`}

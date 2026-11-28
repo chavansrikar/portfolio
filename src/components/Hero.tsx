@@ -201,18 +201,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             transition={{ delay: 0.35, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-2xl text-4xl font-black leading-[1.15] tracking-[-0.035em] text-[#111] sm:text-5xl lg:text-[3.9rem]"
           >
-            I turn ideas into{' '}
-            <span className="relative inline-block box-decoration-clone bg-[#ffd400] px-1.5 py-0.5">
-              <span className="text-[#111]">prototypes</span>
-              <motion.span
-                aria-hidden
-                className="absolute -bottom-1 left-0 h-[2px] bg-[#111]"
-                initial={{ width: 0 }}
-                animate={{ width: '1.75rem' }}
-                transition={{ delay: 1.1, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              />
-            </span>
-            .
+            I turn ideas into <span className="accent-underline">prototypes</span>.
           </motion.h1>
 
           <motion.p

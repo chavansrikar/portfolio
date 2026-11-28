@@ -118,9 +118,7 @@ export function Contact() {
       title={
         <>
           Got a problem worth solving?{' '}
-          <span className="box-decoration-clone bg-[#ffd400] px-1.5 py-0.5 text-[#111]">
-            Let&apos;s build it.
-          </span>
+          <span className="accent-underline">Let&apos;s build it.</span>
         </>
       }
       description="Open to collaborations on AI/CV projects, hackathons, or anything that needs a working prototype to prove it's worth building."

@@ -271,6 +271,16 @@
   color: transparent;
 }
 
+/**
+ * Section-heading accents: plain ink text with a quiet yellow rule beneath.
+ * A border (not a filled box) wraps safely across two lines without ever
+ * colliding with the glyphs; no background, shadow or box decoration.
+ */
+@utility accent-underline {
+  border-bottom: 4px solid var(--ascii-accent);
+  padding-bottom: 0.08em;
+}
+
 @utility glass {
   background-color: var(--color-surface);
   border: 2px solid var(--color-chalk);

@@ -55,10 +55,7 @@ export function Journey() {
         title={
           <>
             Education, certifications and{' '}
-            <span className="box-decoration-clone bg-[#ffd400] px-1.5 py-0.5 text-[#111]">
-              the work in between
-            </span>
-            .
+            <span className="accent-underline">the work in between</span>.
           </>
         }
         description="A diploma in AI & Machine Learning, an engineering degree alongside it, and a habit of shipping on the side."

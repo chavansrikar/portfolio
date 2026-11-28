@@ -30,11 +30,7 @@ export function Builds() {
       eyebrow="Latest builds"
       title={
         <>
-          Shipping{' '}
-          <span className="box-decoration-clone bg-[#ffd400] px-1.5 py-0.5 text-[#111]">
-            products, not just demos
-          </span>
-          .
+          Shipping <span className="accent-underline">products, not just demos</span>.
         </>
       }
       description="The newest things out of the workshop — live tools, a small SaaS, client sites and the studio behind them."

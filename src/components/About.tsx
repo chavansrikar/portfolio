@@ -56,11 +56,7 @@ export function About() {
       eyebrow="About"
       title={
         <>
-          The{' '}
-          <span className="box-decoration-clone bg-[#ffd400] px-1.5 py-0.5 text-[#111]">
-            build-fast, harden-later
-          </span>{' '}
-          engineer.
+          The <span className="accent-underline">build-fast, harden-later</span> engineer.
         </>
       }
       description="Most of my work follows the same loop — get something running fast enough to see if the idea holds up, then go back and do it properly."
