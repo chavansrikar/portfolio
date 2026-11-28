@@ -161,8 +161,8 @@ export function AsciiBoot({ onDone }: Props) {
       if (time - last < 48) return
       last = time
 
-      // Fade the previous frame toward the light backdrop — cheap motion trails.
-      ctx.fillStyle = 'rgba(255,255,255,0.22)'
+      // Fade the previous frame toward the cream backdrop — cheap motion trails.
+      ctx.fillStyle = 'rgba(246,243,231,0.24)'
       ctx.fillRect(0, 0, w, h)
       ctx.font = "13px 'JetBrains Mono', monospace"
       ctx.textBaseline = 'top'
@@ -177,19 +177,19 @@ export function AsciiBoot({ onDone }: Props) {
         }
         ctx.fillStyle =
           d.tone > 0.72
-            ? 'rgba(11,122,62,0.28)'
+            ? 'rgba(11,11,11,0.34)'
             : d.tone > 0.3
-              ? 'rgba(11,122,62,0.24)'
-              : 'rgba(11,122,62,0.16)'
+              ? 'rgba(11,11,11,0.26)'
+              : 'rgba(40,40,40,0.18)'
         ctx.fillText(d.ch, x, d.y)
       }
 
       // Slow horizontal scan band.
       const bandY = ((time / 18) % (h + 200)) - 100
       const grad = ctx.createLinearGradient(0, bandY, 0, bandY + 90)
-      grad.addColorStop(0, 'rgba(11,122,62,0)')
-      grad.addColorStop(0.5, 'rgba(11,122,62,0.03)')
-      grad.addColorStop(1, 'rgba(11,122,62,0)')
+      grad.addColorStop(0, 'rgba(11,11,11,0)')
+      grad.addColorStop(0.5, 'rgba(11,11,11,0.04)')
+      grad.addColorStop(1, 'rgba(11,11,11,0)')
       ctx.fillStyle = grad
       ctx.fillRect(0, bandY, w, 90)
     }
@@ -219,7 +219,7 @@ export function AsciiBoot({ onDone }: Props) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-[200] overflow-hidden bg-white"
+      className="fixed inset-0 z-[200] overflow-hidden bg-[#f6f3e7]"
       initial={{ opacity: 1 }}
       animate={{ opacity: leaving ? 0 : 1 }}
       transition={{ duration: 0.42, ease: [0.76, 0, 0.24, 1] }}
@@ -241,23 +241,23 @@ export function AsciiBoot({ onDone }: Props) {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.88) 62%, #fff 100%)',
+            'radial-gradient(ellipse at center, rgba(246,243,231,0.58) 0%, rgba(246,243,231,0.9) 62%, #f6f3e7 100%)',
         }}
       />
 
       {/* Corner HUD */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 hidden p-5 font-mono text-[9px] uppercase tracking-[0.24em] text-slate-500 sm:block"
+        className="pointer-events-none absolute inset-0 hidden p-5 font-mono text-[9px] uppercase tracking-[0.24em] text-[#0b0b0b]/60 sm:block"
       >
         <div className="absolute left-5 top-5 flex items-center gap-2">
-          <span className="h-1.5 w-1.5 animate-blink rounded-full bg-[#0b7a3e]" />
+          <span className="h-1.5 w-1.5 animate-blink rounded-full bg-[#ffd400]" />
           sys.boot · ascii motion
         </div>
         <div className="absolute right-5 top-5">17.5100° n · 78.8800° e</div>
         <div className="absolute bottom-5 left-5">chavansrikar@bhongir</div>
         <div className="absolute bottom-5 right-5 flex items-center gap-2">
-          <span className="text-[#0b7a3e]/70">v2.6</span>
+          <span className="text-[#0b0b0b]/55">v2.6</span>
           <span className="ascii animate-blink">▌</span>
         </div>
       </div>
@@ -265,7 +265,7 @@ export function AsciiBoot({ onDone }: Props) {
       <div className="relative z-10 flex h-full flex-col items-center justify-center px-5 py-8">
         {/* ASCII wordmark — letters drop in one by one */}
         <div className="w-full max-w-[52rem]">
-          <div className="ascii ascii-3d mb-1 text-[#0b7a3e] sm:mb-2">
+          <div className="ascii ascii-3d mb-1 text-[#0b0b0b] sm:mb-2">
             <AsciiName
               text="CHAVAN"
               fontSize="clamp(6px, 3.1vw, 30px)"
@@ -276,7 +276,7 @@ export function AsciiBoot({ onDone }: Props) {
               from="-62vh"
             />
           </div>
-          <div className="ascii ascii-3d mb-5 text-[#0b7a3e] sm:mb-8">
+          <div className="ascii ascii-3d mb-5 text-[#0b0b0b] sm:mb-8">
             <AsciiName
               text="SRIKAR"
               fontSize="clamp(6px, 3.1vw, 30px)"
@@ -291,34 +291,37 @@ export function AsciiBoot({ onDone }: Props) {
 
         {/* Block progress */}
         <div className="w-full max-w-[22rem]">
-          <div className="mb-2 flex items-baseline justify-between font-mono text-[9px] uppercase tracking-[0.2em] text-slate-700">
+          <div className="mb-2 flex items-baseline justify-between font-mono text-[9px] uppercase tracking-[0.2em] text-[#0b0b0b]/75">
             <span className="truncate">{status}</span>
-            <span className="tabular-nums text-[#0b7a3e]">
+            <span className="tabular-nums text-[#0b0b0b]">
               {String(pct).padStart(3, '0')}%
             </span>
           </div>
 
-          <div className="relative overflow-hidden rounded-md border border-[#0b7a3e]/20 bg-[#0b7a3e]/[0.06] px-2 py-[7px]">
-            <div className="ascii text-[10px] leading-none tracking-[0.08em] text-[#0b7a3e]/90 sm:text-[12px]">
+          <div className="relative overflow-hidden rounded-md border border-black/25 bg-black/[0.04] px-2 py-[7px]">
+            <div
+              className="font-mono font-bold text-[10px] leading-none tracking-[0.08em] text-[#ffd400] sm:text-[12px]"
+              style={{ textShadow: '0 1px 0 rgba(11,11,11,0.45)' }}
+            >
               {bar}
             </div>
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-[#0b7a3e]/[0.035] to-transparent"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-[#ffd400]/[0.18] to-transparent"
               style={{ animation: 'shimmer 1.8s linear infinite', backgroundSize: '200% 100%' }}
             />
           </div>
 
           {/* Boot log */}
-          <div className="mt-4 hidden min-h-[5.5rem] font-mono text-[9.5px] leading-relaxed text-slate-600 sm:block">
+          <div className="mt-4 hidden min-h-[5.5rem] font-mono text-[9.5px] leading-relaxed text-[#0b0b0b]/70 sm:block">
             {visibleLog.map((l) => (
               <div key={l.text} className="boot-log">
                 {l.text}
               </div>
             ))}
           </div>
-          <div className="mt-3 flex items-center justify-center gap-2 font-mono text-[8.5px] uppercase tracking-[0.3em] text-slate-600 sm:hidden">
-            <span className="inline-block h-1 w-1 animate-blink rounded-full bg-[#0b7a3e]" />
+          <div className="mt-3 flex items-center justify-center gap-2 font-mono text-[8.5px] uppercase tracking-[0.3em] text-[#0b0b0b]/70 sm:hidden">
+            <span className="inline-block h-1 w-1 animate-blink rounded-full bg-[#ffd400]" />
             ascii motion
           </div>
         </div>
@@ -329,7 +332,7 @@ export function AsciiBoot({ onDone }: Props) {
         {Array.from({ length: 9 }).map((_, i) => (
           <motion.div
             key={i}
-            className="h-full flex-1 border-r border-[#0b7a3e]/[0.05]"
+            className="h-full flex-1 border-r border-black/[0.06]"
             initial={{ opacity: 0 }}
             animate={{ opacity: leaving ? 0 : 1 }}
             transition={{ duration: 0.6, delay: i * 0.03 }}

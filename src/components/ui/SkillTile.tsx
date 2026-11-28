@@ -80,8 +80,10 @@ export function SkillTile({ label, category, index, onOpen }: Props) {
 
     const w = rect.width
     const h = rect.height
-    // ASCII ink is monochrome; the brand colour stays on the real logo only.
-    const color = '#0b7a3e'
+    // ASCII ink is near-black with sparse yellow highlights; the real brand
+    // colour stays on the SVG logo only.
+    const color = '#0b0b0b'
+    const accent = '#ffd400'
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     const spawn = (x: number, y: number, count: number, burst = false) => {
@@ -112,6 +114,8 @@ export function SkillTile({ label, category, index, onOpen }: Props) {
     const sweepStart = performance.now()
     const origin = { x: p.x || w / 2, y: p.y || h / 2 }
 
+    const step = 12
+
     const tick = (now: number) => {
       const dt = Math.min((now - last) / 1000, 0.05)
       last = now
@@ -120,7 +124,6 @@ export function SkillTile({ label, category, index, onOpen }: Props) {
       ctx.textBaseline = 'middle'
       ctx.textAlign = 'center'
 
-      const step = 12
 
       // Enter ripple: a ring of ASCII expands from where the pointer landed.
       if (!reduced) {
@@ -134,7 +137,7 @@ export function SkillTile({ label, category, index, onOpen }: Props) {
               const wave = 1 - Math.abs(d - ring) / 24
               if (wave <= 0) continue
               ctx.globalAlpha = wave * (1 - sweep) * 0.5
-              ctx.fillStyle = (gx + gy) % 8 < 3 ? '#10964e' : color
+              ctx.fillStyle = (gx + gy) % 8 < 3 ? accent : color
               ctx.fillText(GLYPHS[(gx * 5 + gy * 7 + phase) % GLYPHS.length], gx, gy)
             }
           }
@@ -152,17 +155,17 @@ export function SkillTile({ label, category, index, onOpen }: Props) {
             const alpha = (1 - d / radius) ** 1.6 * 0.55
             const char = GLYPHS[(gx * 7 + gy * 13 + t) % GLYPHS.length]
             ctx.globalAlpha = alpha
-            ctx.fillStyle = (gx * 3 + gy * 5) % 9 < 4 ? '#10964e' : color
+            ctx.fillStyle = (gx * 3 + gy * 5) % 9 < 4 ? accent : color
             ctx.fillText(char, gx, gy)
           }
         }
 
-        // Cursor marker with a small brand glow.
+        // Cursor marker with a small yellow highlight glow.
         ctx.save()
-        ctx.shadowColor = color
+        ctx.shadowColor = accent
         ctx.shadowBlur = 4
         ctx.globalAlpha = 0.7
-        ctx.fillStyle = '#10964e'
+        ctx.fillStyle = accent
         ctx.font = '700 12px "JetBrains Mono", ui-monospace, monospace'
         ctx.fillText('+', p.x, p.y)
         ctx.restore()
@@ -200,7 +203,7 @@ export function SkillTile({ label, category, index, onOpen }: Props) {
         q.vy = q.vy * 0.975 - 14 * dt
         const k = 1 - q.life / q.ttl
         ctx.globalAlpha = k * (q.bright ? 0.6 : 0.45)
-        ctx.fillStyle = q.bright ? '#10964e' : color
+        ctx.fillStyle = q.bright ? accent : color
         ctx.fillText(q.char, q.x, q.y)
       }
 
@@ -210,8 +213,16 @@ export function SkillTile({ label, category, index, onOpen }: Props) {
 
     if (!reduced) raf = requestAnimationFrame(tick)
     else {
-      // Reduced motion: a single, static ASCII frame.
-      ctx.clearRect(0, 0, w, h)
+      // Reduced motion: paint one static ASCII frame, then stop.
+      ctx.fillStyle = color
+      for (let gx = step / 2; gx < w; gx += step) {
+        for (let gy = step / 2; gy < h; gy += step) {
+          ctx.fillStyle = (gx + gy) % 8 < 1 ? accent : color
+          ctx.globalAlpha = 0.5
+          ctx.fillText(GLYPHS[(gx * 5 + gy * 7) % GLYPHS.length], gx, gy)
+        }
+      }
+      ctx.globalAlpha = 1
     }
 
     return () => {
@@ -298,7 +309,7 @@ export function SkillTile({ label, category, index, onOpen }: Props) {
         aria-label={onOpen ? `About ${label}` : undefined}
         aria-haspopup={onOpen ? 'dialog' : undefined}
         data-cursor="none"
-        className="skill-tile relative grid aspect-square w-full place-items-center rounded-2xl border text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a3e]"
+        className="skill-tile relative grid aspect-square min-h-10 min-w-10 w-full place-items-center border-2 border-[#0b0b0b] bg-[#f6f3e7] text-left shadow-[3px_3px_0_0_#0b0b0b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0b0b]"
       >
         {/* ASCII corner marks */}
         <span
@@ -344,7 +355,7 @@ export function SkillTile({ label, category, index, onOpen }: Props) {
           aria-hidden
           width={2}
           height={2}
-          className="pointer-events-none absolute inset-0 z-20 h-full w-full rounded-2xl opacity-0 transition-opacity duration-200"
+          className="pointer-events-none absolute inset-0 z-20 h-full w-full opacity-0 transition-opacity duration-200"
         />
 
         {onOpen && (
@@ -359,10 +370,10 @@ export function SkillTile({ label, category, index, onOpen }: Props) {
 
       {/* Label — wraps inside the tile width so rows stay aligned */}
       <div className="mt-2.5 flex w-full flex-col items-center">
-        <span className="min-h-[2.4rem] w-full break-words text-center font-mono text-[9px] leading-[1.2] text-slate-600 transition-colors duration-300 group-hover:text-slate-900 sm:text-[10px]">
+        <span className="min-h-[2.4rem] w-full break-words text-center font-mono text-[9px] leading-[1.2] text-[#0b0b0b]/70 transition-colors duration-300 group-hover:text-[#0b0b0b] sm:text-[10px]">
           {label}
         </span>
-        <span className="mt-0.5 h-2.5 font-mono text-[8px] uppercase tracking-[0.14em] text-slate-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+        <span className="mt-0.5 h-2.5 font-mono text-[8px] uppercase tracking-[0.14em] text-[#0b0b0b]/45 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
           {category}
         </span>
       </div>

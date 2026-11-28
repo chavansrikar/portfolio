@@ -72,8 +72,8 @@ export function AsciiGridField() {
       bctx.font = `${CELL - 3}px 'JetBrains Mono', monospace`
       bctx.textBaseline = 'middle'
       bctx.textAlign = 'center'
-      // Quieter dot field on small screens (same green, lower alpha).
-      bctx.fillStyle = `rgba(11,122,62,${mobile ? 0.07 : 0.13})`
+      // Quieter dot field on small screens (same near-black ink, lower alpha).
+      bctx.fillStyle = `rgba(11,11,11,${mobile ? 0.07 : 0.13})`
       for (let y = 0; y < rows; y++) {
         for (let x = 0; x < cols; x++) {
           bctx.fillText('·', x * CELL + CELL / 2, y * CELL + CELL / 2)
@@ -139,7 +139,11 @@ export function AsciiGridField() {
 
         const pulse = 0.28 + 0.42 * (0.5 + 0.5 * Math.sin(time / 900 + m.phase))
         ctx.font = `${m.size}px 'JetBrains Mono', monospace`
-        ctx.fillStyle = `rgba(11,122,62,${pulse * (m.glyph === '×' || m.glyph === '+' ? 0.3 : 0.32)})`
+        // A few operators catch the yellow highlight; the rest stay ink-black.
+        ctx.fillStyle =
+          m.glyph === '×' || m.glyph === '+'
+            ? `rgba(255,212,0,${pulse * 0.42})`
+            : `rgba(11,11,11,${pulse * 0.32})`
         ctx.fillText(m.glyph, m.x, m.y)
       }
 
@@ -159,7 +163,10 @@ export function AsciiGridField() {
             if (d > gr) continue
             const f = 1 - d / gr
             const ch = f > 0.66 ? '*' : '+'
-            ctx.fillStyle = `rgba(11,122,62,${f > 0.66 ? 0.18 + f * 0.32 : 0.12 + f * 0.26})`
+            ctx.fillStyle =
+              f > 0.66
+                ? `rgba(255,212,0,${0.18 + f * 0.32})`
+                : `rgba(11,11,11,${0.12 + f * 0.26})`
             ctx.fillText(ch, x * CELL + CELL / 2, y * CELL + CELL / 2)
           }
         }
@@ -173,16 +180,16 @@ export function AsciiGridField() {
           trail.splice(i, 1)
           continue
         }
-        ctx.fillStyle = `rgba(11,122,62,${t.life * 0.42})`
+        ctx.fillStyle = `rgba(255,212,0,${t.life * 0.5})`
         ctx.fillText('*', t.x, t.y)
       }
 
       // --- traveling scan band ---
       const bandY = ((time / 30) % (h + 260)) - 130
       const grad = ctx.createLinearGradient(0, bandY, 0, bandY + 110)
-      grad.addColorStop(0, 'rgba(11,122,62,0)')
-      grad.addColorStop(0.5, 'rgba(11,122,62,0.02)')
-      grad.addColorStop(1, 'rgba(11,122,62,0)')
+      grad.addColorStop(0, 'rgba(255,212,0,0)')
+      grad.addColorStop(0.5, 'rgba(255,212,0,0.035)')
+      grad.addColorStop(1, 'rgba(255,212,0,0)')
       ctx.fillStyle = grad
       ctx.fillRect(0, bandY, w, 110)
     }

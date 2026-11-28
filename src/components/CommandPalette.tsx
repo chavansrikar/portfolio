@@ -231,10 +231,10 @@ export function CommandPalette({ open, onOpen, onClose }: Props) {
           aria-label="Command palette"
           data-dialog="command-palette"
         >
-          <div className="absolute inset-0 bg-slate-900/20 backdrop-blur-sm" />
+          <div className="absolute inset-0 bg-[#111]/45 backdrop-blur-sm" />
           <motion.div
             ref={panelRef}
-            className="relative h-fit max-h-[72vh] w-full max-w-xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl"
+            className="relative h-fit max-h-[72vh] w-full max-w-xl overflow-hidden border-2 border-[#111] bg-[#fbf9f2] shadow-[8px_8px_0_#111]"
             initial={{ opacity: 0, y: reduced ? 0 : -16, scale: reduced ? 1 : 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: reduced ? 0 : -10, scale: reduced ? 1 : 0.99 }}
@@ -242,15 +242,15 @@ export function CommandPalette({ open, onOpen, onClose }: Props) {
             onClick={(e) => e.stopPropagation()}
           >
             {/* ASCII frame */}
-            <div aria-hidden className="ascii pointer-events-none absolute inset-2 z-20 font-mono text-[10px] leading-none opacity-50">
+            <div aria-hidden className="ascii pointer-events-none absolute inset-2 z-20 font-mono text-[10px] leading-none opacity-60">
               <span className="absolute left-0 top-0">┌</span>
               <span className="absolute right-0 top-0">┐</span>
               <span className="absolute bottom-0 left-0">└</span>
               <span className="absolute bottom-0 right-0">┘</span>
             </div>
 
-            <div className="flex items-center gap-3 border-b border-slate-200 px-5 py-4">
-              <span aria-hidden className="ascii text-sm text-[#0b7a3e] opacity-70">&gt;</span>
+            <div className="flex items-center gap-3 border-b-2 border-[#111] bg-[#f1eee3] px-5 py-4">
+              <span aria-hidden className="ascii text-sm leading-none">&gt;</span>
               <input
                 ref={inputRef}
                 id="command-search"
@@ -267,7 +267,7 @@ export function CommandPalette({ open, onOpen, onClose }: Props) {
                 onKeyDown={onListKey}
                 aria-label="Search commands"
                 placeholder="jump to a section or open a link"
-                className="min-h-10 w-full bg-transparent font-mono text-[13px] text-slate-900 outline-none placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-[#0b7a3e]/35 sm:text-sm"
+                className="min-h-10 w-full border-2 border-[#111] bg-[#fbf9f2] px-2 font-mono text-[13px] text-[#111] outline-none placeholder:text-[#777] focus-visible:ring-2 focus-visible:ring-[#ffd400] sm:text-sm"
                 autoComplete="off"
                 spellCheck={false}
               />
@@ -275,7 +275,7 @@ export function CommandPalette({ open, onOpen, onClose }: Props) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close command palette"
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-slate-200 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a3e]"
+                className="grid h-10 w-10 shrink-0 place-items-center border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#ffd400] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]"
               >
                 <CloseIcon className="h-4 w-4" />
               </button>
@@ -286,7 +286,7 @@ export function CommandPalette({ open, onOpen, onClose }: Props) {
                 <div
                   role="option"
                   aria-selected={false}
-                  className="px-4 py-10 text-center font-mono text-[12px] text-slate-500"
+                  className="px-4 py-10 text-center font-mono text-[12px] uppercase tracking-[0.14em] text-[#444]"
                 >
                   no matches for “{query}”
                 </div>
@@ -302,32 +302,34 @@ export function CommandPalette({ open, onOpen, onClose }: Props) {
                   onMouseEnter={() => setActive(i)}
                   onKeyDown={onListKey}
                   onClick={() => run(c)}
-                  className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0b7a3e] ${
-                    i === active ? 'bg-[#0b7a3e]/[0.06] text-slate-900' : 'text-slate-600 hover:bg-slate-100'
+                  className={`flex min-h-11 w-full items-center gap-3 border-2 px-4 py-2.5 text-left transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400] ${
+                    i === active
+                      ? 'border-[#111] bg-[#ffd400] text-[#111] shadow-[2px_2px_0_#111]'
+                      : 'border-transparent text-[#111] hover:border-[#111] hover:bg-[#f1eee3]'
                   }`}
                 >
-                  <span aria-hidden className="ascii w-5 shrink-0 text-[12px] text-[#0b7a3e]/60">
+                  <span aria-hidden className="ascii w-5 shrink-0 text-[12px] leading-none">
                     {c.hint}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block break-words font-display text-[14px] font-semibold">
                       {c.label}
                     </span>
-                    <span className="block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
+                    <span className="block font-mono text-[9px] uppercase tracking-[0.16em] text-[#444]">
                       {c.group}
                     </span>
                   </span>
                   {i === active && (
-                    <span aria-hidden className="ascii text-[10px] text-[#0b7a3e]/60">↵</span>
+                    <span aria-hidden className="ascii text-[10px] leading-none">↵</span>
                   )}
                 </button>
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-slate-200 px-5 py-3 font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
-              <span className="ascii opacity-60">↑↓ move</span>
-              <span className="ascii opacity-60">↵ open</span>
-              <span className="ascii opacity-60">esc close</span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t-2 border-[#111] bg-[#f1eee3] px-5 py-3 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111]">
+              <span className="ascii opacity-70">↑↓ move</span>
+              <span className="ascii opacity-70">↵ open</span>
+              <span className="ascii opacity-70">esc close</span>
               <span className="ml-auto hidden sm:inline">⌘K / Ctrl+K</span>
             </div>
           </motion.div>

@@ -17,15 +17,15 @@ type Props = {
 }
 
 const base =
-  'group relative inline-flex min-h-11 items-center justify-center gap-2.5 overflow-hidden rounded-full px-6 py-3 text-sm font-semibold tracking-tight transition-all duration-300 sm:text-[15px]'
+  'group relative inline-flex min-h-11 items-center justify-center gap-2.5 overflow-hidden rounded-md px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] transition-all duration-300 sm:text-[12px]'
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-[color:var(--ascii-ink)] text-white shadow-[0_10px_40px_-12px_rgb(var(--ascii-ink-rgb)/0.45)] hover:bg-emerald-700 hover:shadow-[0_16px_54px_-10px_rgb(var(--ascii-ink-rgb)/0.6)] hover:-translate-y-0.5',
+    'border-2 border-[#111] bg-[#ffd400] text-[#111] shadow-[4px_4px_0_#111] hover:-translate-y-0.5 hover:bg-[#ffdf47] hover:shadow-[6px_6px_0_#111]',
   ghost:
-    'border border-black/12 bg-white/60 text-chalk backdrop-blur-md hover:border-emerald-600/50 hover:bg-emerald-500/10 hover:-translate-y-0.5',
+    'border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[4px_4px_0_#111] hover:-translate-y-0.5 hover:bg-[#ffd400] hover:shadow-[6px_6px_0_#111]',
   outline:
-    'border border-indigo-500/50 text-indigo-600 hover:border-indigo-600 hover:bg-indigo-500/10 hover:-translate-y-0.5',
+    'border-2 border-[#111] bg-[#f1eee3] text-[#111] shadow-[4px_4px_0_#111] hover:-translate-y-0.5 hover:bg-[#fbf9f2] hover:shadow-[6px_6px_0_#111]',
 }
 
 export function Button({
@@ -47,7 +47,7 @@ export function Button({
       <span className="relative z-10 flex items-center gap-2.5">{children}</span>
       <span
         aria-hidden
-        className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+        className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#fff4b8]/70 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
       />
     </>
   )

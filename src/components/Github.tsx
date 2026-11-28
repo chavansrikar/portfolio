@@ -5,7 +5,6 @@ import type { GitHubRepo } from '@/data/site'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { Section } from './ui/Section'
 import { Reveal } from './ui/Reveal'
-import { Button } from './ui/Button'
 import { ShowMore } from './ui/ShowMore'
 import {
   ArrowUpRightIcon,
@@ -17,18 +16,6 @@ import {
 const INITIAL_VISIBLE = 6
 const CACHE_KEY = 'srikar:gh-repos:v1'
 const CACHE_TTL = 6 * 60 * 60 * 1000
-
-const LANG_COLORS: Record<string, string> = {
-  Python: '#3572A5',
-  TypeScript: '#3178c6',
-  JavaScript: '#f1e05a',
-  Java: '#b07219',
-  Markdown: '#083fa1',
-  'C++': '#f34b7d',
-  C: '#555555',
-  HTML: '#e34c26',
-  CSS: '#563d7c',
-}
 
 export function Github() {
   const [repos, setRepos] = useState<GitHubRepo[]>(repoFallback)
@@ -130,7 +117,7 @@ export function Github() {
       title={
         <>
           The{' '}
-          <span className="text-chalk underline decoration-[#0b7a3e]/50 decoration-2 underline-offset-4">
+          <span className="bg-[#ffd400] px-1 text-[#111] shadow-[2px_2px_0_#111]">
             public record
           </span>
           , straight from the API.
@@ -141,29 +128,24 @@ export function Github() {
       <Reveal>
         <div className="mb-6 flex flex-wrap items-center gap-3">
           <span
-            className={`inline-flex min-h-10 items-center gap-2 rounded-full px-3 font-mono text-[10px] uppercase tracking-[0.16em] ${
-              live ? 'text-[#0b7a3e]/80' : 'text-mist'
+            className={`inline-flex min-h-10 items-center gap-2 border-2 border-[#111] px-3 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111] shadow-[2px_2px_0_#111] ${
+              live ? 'bg-[#ffd400]' : 'bg-[#fbf9f2]'
             }`}
           >
-            <span
-              className={`h-2 w-2 rounded-full ${
-                live ? 'bg-[#0b7a3e]/70' : 'bg-mist/60'
-              }`}
-            />
+            <span className={`h-2 w-2 border-2 border-[#111] ${live ? 'bg-[#111]' : 'bg-[#555]'}`} />
             {loading ? 'Syncing' : live ? 'Live API' : 'Cached snapshot'}
           </span>
 
-          <Button
+          <a
             href={profile.links.github}
             target="_blank"
             rel="noreferrer noopener"
-            variant="ghost"
-            className="!min-h-10 !px-4 !py-2 !text-[12px]"
+            className="inline-flex min-h-11 items-center gap-2 border-2 border-[#111] bg-[#fbf9f2] px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111] shadow-[3px_3px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#ffd400] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]"
           >
             <GithubIcon className="h-3.5 w-3.5" />
             Open @chavansrikar
-            <ArrowUpRightIcon className="h-3 w-3 opacity-60" />
-          </Button>
+            <ArrowUpRightIcon className="h-3 w-3" />
+          </a>
         </div>
       </Reveal>
 
@@ -182,28 +164,23 @@ export function Github() {
                   exit={{ opacity: 0 }}
                   transition={{ delay: i * 0.03, duration: 0.35 }}
                   data-cursor="REPO"
-                  className="glass flex flex-col gap-2 rounded-xl p-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a3e]"
+                  className="glass flex flex-col gap-2 border-2! border-[#111]! bg-[#fbf9f2]! p-4 shadow-[3px_3px_0_#111]! transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <span className="min-w-0 break-words font-mono text-[12.5px] font-semibold leading-snug text-chalk">
+                    <span className="min-w-0 break-words font-mono text-[12.5px] font-bold leading-snug text-[#111]">
                       {repo.name}
                     </span>
-                    <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0 text-mist/60" />
+                    <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0 text-[#111]/60" />
                   </div>
 
-                  <p className="text-[12.5px] leading-relaxed text-mist">
+                  <p className="text-[12.5px] leading-relaxed text-[#222]">
                     {repo.description || 'No description provided.'}
                   </p>
 
-                  <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px] text-mist/80">
+                  <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-[#111]">
                     {repo.language && (
                       <span className="inline-flex items-center gap-1.5">
-                        <span
-                          className="h-2.5 w-2.5 rounded-full"
-                          style={{
-                            backgroundColor: LANG_COLORS[repo.language] ?? '#8b93b0',
-                          }}
-                        />
+                        <span className="h-2.5 w-2.5 border-2 border-[#111] bg-[#111]" />
                         {repo.language}
                       </span>
                     )}
@@ -226,8 +203,8 @@ export function Github() {
       )}
 
       <Reveal delay={0.15}>
-        <div className="mt-8 max-w-full overflow-x-auto rounded-xl border border-black/10 bg-black/[0.025] p-4">
-          <pre className="ascii text-[9px] leading-relaxed text-[#0b7a3e] opacity-70 sm:text-[11px]">
+        <div className="mt-8 max-w-full overflow-x-auto border-2 border-[#111] bg-[#fbf9f2] p-4 shadow-[4px_4px_0_#111]">
+          <pre className="ascii font-mono text-[10px] leading-relaxed sm:text-[11px]">
             {[
               '$ gh repo list chavansrikar --limit 6',
               ...repos.slice(0, 6).map((r) => `  ${r.name.padEnd(46)} ★${r.stars}  ${r.language ?? '-'}`),
@@ -245,13 +222,13 @@ export function Github() {
 
 function RepoSkeleton() {
   return (
-    <div className="glass rounded-xl p-4">
-      <div className="mb-3 h-3 w-2/3 animate-pulse rounded bg-black/[0.08]" />
-      <div className="mb-2 h-2.5 w-full animate-pulse rounded bg-black/[0.05]" />
-      <div className="mb-4 h-2.5 w-4/5 animate-pulse rounded bg-black/[0.05]" />
+    <div className="border-2 border-[#111] bg-[#fbf9f2] p-4 shadow-[3px_3px_0_#111]">
+      <div className="mb-3 h-3 w-2/3 animate-pulse bg-[#111]/10" />
+      <div className="mb-2 h-2.5 w-full animate-pulse bg-[#111]/[0.07]" />
+      <div className="mb-4 h-2.5 w-4/5 animate-pulse bg-[#111]/[0.07]" />
       <div className="flex gap-3">
-        <div className="h-2.5 w-14 animate-pulse rounded bg-black/[0.05]" />
-        <div className="h-2.5 w-8 animate-pulse rounded bg-black/[0.05]" />
+        <div className="h-2.5 w-14 animate-pulse bg-[#111]/[0.07]" />
+        <div className="h-2.5 w-8 animate-pulse bg-[#111]/[0.07]" />
       </div>
     </div>
   )

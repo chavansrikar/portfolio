@@ -22,8 +22,8 @@ type Trail = { x: number; y: number; ch: string; life: number }
  * Profile photo that converts into live ASCII art under the cursor.
  *
  * - the photo desaturates and dims
- * - a canvas renders the image as coloured ASCII characters
- * - a bright scan bar sweeps down through the character grid
+ * - a canvas renders the image as near-black ASCII characters
+ * - a yellow scan bar sweeps down through the character grid
  * - characters spawn and decay in the cursor's wake
  */
 export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
@@ -135,12 +135,13 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
           const alpha = a * (0.22 + glow * 0.42)
 
           if (glow > 0.45) {
-            ctx.fillStyle = `rgba(11,122,62,${alpha})`
+            // The leading edge of the sweep is the one yellow highlight.
+            ctx.fillStyle = `rgba(255,212,0,${Math.min(1, alpha * 1.1)})`
           } else {
-            // Collapse the source pixels into one dark green ink, using
+            // Collapse the source pixels into one near-black ink, using
             // luminance only to modulate alpha within that single hue.
             const lum = (cell.r * 0.299 + cell.g * 0.587 + cell.b * 0.114) / 255
-            ctx.fillStyle = `rgba(11,122,62,${alpha * (0.45 + lum * 0.3)})`
+            ctx.fillStyle = `rgba(11,11,11,${alpha * (0.45 + lum * 0.3)})`
           }
           ctx.fillText(cell.ch, x * cellW, y * cellH)
         }
@@ -154,9 +155,9 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
           0,
           (sweep + 1.8) * cellH
         )
-        grad.addColorStop(0, 'rgba(11,122,62,0)')
-        grad.addColorStop(0.5, 'rgba(11,122,62,0.18)')
-        grad.addColorStop(1, 'rgba(11,122,62,0)')
+        grad.addColorStop(0, 'rgba(255,212,0,0)')
+        grad.addColorStop(0.5, 'rgba(255,212,0,0.28)')
+        grad.addColorStop(1, 'rgba(255,212,0,0)')
         ctx.fillStyle = grad
         ctx.fillRect(0, (sweep - 1.2) * cellH, w, cellH * 3)
       }
@@ -188,7 +189,7 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
         }
         const row = grid[t.y]
         if (!row || !row[t.x]) continue
-        ctx.fillStyle = `rgba(11,122,62,${t.life * 0.55})`
+        ctx.fillStyle = `rgba(255,212,0,${t.life * 0.55})`
         ctx.fillText(t.ch, t.x * cellW, t.y * cellH)
       }
 
@@ -306,7 +307,7 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
       <canvas
         ref={canvasRef}
         className="pointer-events-none absolute inset-0 h-full w-full opacity-0"
-        style={{ mixBlendMode: 'screen' }}
+        style={{ mixBlendMode: 'multiply' }}
       />
 
       {/* CRT scanlines */}
@@ -329,7 +330,7 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
         ].map((c) => (
           <span
             key={c}
-            className={`absolute h-5 w-5 border-[#0b7a3e]/50 transition-all duration-500 ${c}`}
+            className={`absolute h-5 w-5 border-black/50 transition-all duration-500 ${c}`}
             style={{ opacity: isActive ? 1 : 0 }}
           />
         ))}
@@ -340,10 +341,10 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
         className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between p-3 transition-opacity duration-400"
         style={{ opacity: isActive ? 1 : 0 }}
       >
-        <span className="ascii rounded-md border border-[#0b7a3e]/40 bg-white/85 px-2 py-1 text-[9px] text-[#0b7a3e] backdrop-blur-sm">
+        <span className="ascii rounded-md border border-black/45 bg-[#f6f3e7]/90 px-2 py-1 text-[9px] text-[#0b0b0b] backdrop-blur-sm">
           ▓▒░ ASCII MODE ░▒▓
         </span>
-        <span className="ascii rounded-md border border-black/10 bg-white/85 px-2 py-1 text-[9px] text-[#0b7a3e] backdrop-blur-sm">
+        <span className="ascii rounded-md border border-black/30 bg-[#f6f3e7]/90 px-2 py-1 text-[9px] text-[#0b0b0b] backdrop-blur-sm">
           {loaded ? 'rend 60fps' : 'load'}
         </span>
       </div>

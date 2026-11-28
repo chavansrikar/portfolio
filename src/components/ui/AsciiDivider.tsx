@@ -5,20 +5,20 @@ type Props = {
 
 /**
  * A quiet, static ASCII rule between sections. No marquee, no copies, no loop —
- * just a short glyph motif and the section index rendered as one hairline.
+ * just a short glyph motif and the section index on cream grid paper.
  */
 export function AsciiDivider({ index, label }: Props) {
   return (
     <div
       aria-hidden
       data-testid="section-divider"
-      className="relative z-10 border-t border-black/[0.06] bg-white/70 py-1 sm:py-[7px]"
+      className="relative z-10 border-t-2 border-[#111] bg-[#f1eee3] py-1.5 sm:py-2"
     >
       <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 sm:gap-x-4 sm:px-6">
-        <span className="ascii shrink-0 whitespace-pre text-[10px] leading-none text-[#0b7a3e]/30 opacity-40">
+        <span className="ascii shrink-0 whitespace-pre text-[10px] leading-none">
           ╞  ░▒▓ ────  ▓▒░  ╡
         </span>
-        <span className="ascii shrink-0 text-[9px] leading-none tracking-[0.14em] text-[#0b7a3e]/40 opacity-50">
+        <span className="ascii shrink-0 border-2 border-[#111] bg-[#ffd400] px-1.5 py-0.5 text-[9px] leading-none tracking-[0.1em]">
           [ {index} / {label} ]
         </span>
       </div>

@@ -37,23 +37,44 @@ test('has no horizontal overflow at phone, tablet and desktop widths', async ({ 
   }
 })
 
-test('every ASCII glyph uses one monochrome green ink', async ({ page }) => {
-  // The ink must stay a single dark green at both widths.
+test('every ASCII glyph uses one near-black ink, with the orange accents reserved', async ({
+  page,
+}) => {
+  // One ink family: near-black #0b0b0b everywhere, except the hero name and
+  // navbar monogram, which opt into the orange accent #ff6b1a.
   for (const width of [320, 1440]) {
     await open(page, width)
     const inks = await page.evaluate(() =>
       [...document.querySelectorAll<HTMLElement>('.ascii')]
         .filter((el) => el.textContent?.trim())
-        .map((el) => getComputedStyle(el).color)
+        .map((el) => ({
+          orange: !!el.closest('.ascii-orange'),
+          color: getComputedStyle(el).color,
+        }))
     )
     expect(inks.length, `glyph count at ${width}px`).toBeGreaterThan(20)
-    expect(new Set(inks), `monochrome ink at ${width}px`).toEqual(
-      new Set(['rgb(11, 122, 62)'])
-    )
+    for (const ink of inks) {
+      expect(ink.color, `ASCII ink at ${width}px`).toBe(
+        ink.orange ? 'rgb(255, 107, 26)' : 'rgb(11, 11, 11)'
+      )
+    }
   }
 })
 
-test('page has a white/light background and dark body text', async ({ page }) => {
+test('hero ASCII name and navbar monogram carry the orange accent', async ({ page }) => {
+  await open(page, 1440)
+  // The hero wrapper opts in with ascii-orange; the glyph row paints #ff6b1a.
+  const hero = page.locator('#home .ascii-orange').first()
+  const heroGlyphs = page.locator('#home .ascii.flex').first()
+  const monogram = page.locator('header button[aria-label="Back to top"] .ascii-orange').first()
+
+  await expect(hero).toHaveClass(/ascii-orange/)
+  await expect(heroGlyphs).toHaveCSS('color', 'rgb(255, 107, 26)')
+  await expect(monogram).toHaveClass(/ascii-orange/)
+  await expect(monogram).toHaveCSS('color', 'rgb(255, 107, 26)')
+})
+
+test('page has a cream paper background and dark body text', async ({ page }) => {
   await open(page, 1440)
   const theme = await page.evaluate(() => {
     const channels = (value: string) =>
@@ -70,7 +91,11 @@ test('page has a white/light background and dark body text', async ({ page }) =>
   })
   expect(theme.bg.length).toBe(3)
   expect(theme.text.length).toBe(3)
-  for (const channel of theme.bg) expect(channel).toBeGreaterThanOrEqual(245)
+  // NASA cream grid paper: #f6f3e7 = rgb(246, 243, 231).
+  const cream = [246, 243, 231]
+  theme.bg.forEach((channel, i) => {
+    expect(Math.abs(channel - cream[i]), 'cream background channel').toBeLessThanOrEqual(4)
+  })
   for (const channel of theme.text) expect(channel).toBeLessThanOrEqual(80)
 })
 

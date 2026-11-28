@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { navLinks, profile } from '@/data/site'
 import { useScrollSpy } from '@/hooks/useAnimation'
@@ -99,27 +99,27 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
 
   return (
     <>
-      {/* Scroll progress */}
+      {/* Scroll progress — yellow rail with an orange ASCII runner. */}
       <motion.div
-        className="fixed left-0 top-0 z-[120] h-[2px] w-full origin-left bg-[color:var(--ascii-ink)]/25"
+        className="fixed left-0 top-0 z-[120] h-[3px] w-full origin-left bg-[#ffd400]"
         style={{ scaleX: clampedProgress }}
       />
       {/* A single glyph rides the progress rail — visible on every viewport. */}
       {!reduced && (
         <motion.span
           aria-hidden
-          style={{ left: runnerX }}
-          className="ascii pointer-events-none fixed top-0 z-[121] -translate-x-1/2 -translate-y-[3px] font-mono text-[10px] leading-none opacity-70 [text-shadow:0_0_6px_rgb(var(--ascii-ink-rgb)/0.2)]"
+          style={{ left: runnerX, color: '#ff6b1a' }}
+          className="ascii pointer-events-none fixed top-0 z-[121] -translate-x-1/2 -translate-y-[3px] font-mono text-[10px] font-bold leading-none [text-shadow:0_0_6px_rgba(255,107,26,0.25)]"
         >
           ◆
         </motion.span>
       )}
 
       <header
-        className={`fixed inset-x-0 top-0 z-[110] transition-all duration-500 ${
+        className={`fixed inset-x-0 top-0 z-[110] border-b-2 border-[#111] transition-all duration-500 ${
           scrolled
-            ? 'border-b border-black/[0.08] bg-white/80 backdrop-blur-xl'
-            : 'border-b border-transparent'
+            ? 'bg-[#f1eee3]/95 shadow-[0_4px_0_rgba(17,17,17,0.08)] backdrop-blur-md'
+            : 'bg-[#f1eee3]/90'
         }`}
       >
         <nav className="mx-auto flex h-[68px] w-full max-w-7xl items-center justify-between px-5 sm:px-8">
@@ -129,20 +129,27 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
             className="group flex items-center gap-3"
             aria-label="Back to top"
           >
-            <span className="relative grid h-11 w-11 place-items-center rounded-lg bg-emerald-500/[0.06] ring-1 ring-emerald-600/[0.18] sm:h-10 sm:w-10">
+            <span className="relative grid h-11 w-11 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] shadow-[3px_3px_0_#111] sm:h-10 sm:w-10">
               <span
-                className="ascii font-mono text-sm font-bold"
-                style={{ textShadow: '1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.2)' }}
+                className="ascii-orange font-mono text-sm font-bold"
+                style={
+                  {
+                    color: '#ff6b1a',
+                    '--ascii-ink': '#ff6b1a',
+                    '--ascii-ink-rgb': '255 107 26',
+                    textShadow: '1px 1px 0 rgb(255 107 26 / 0.2)',
+                  } as CSSProperties
+                }
               >
                 CS
               </span>
-              <span className="absolute inset-0 rounded-lg opacity-0 ring-2 ring-indigo-400/30 transition-opacity duration-300 group-hover:opacity-100" />
+              <span className="absolute inset-0 rounded-md opacity-0 ring-2 ring-[#ffd400] transition-opacity duration-300 group-hover:opacity-100" />
             </span>
             <span className="hidden text-left leading-tight sm:block">
-              <span className="block font-display text-sm font-bold tracking-tight text-chalk">
+              <span className="block font-display text-sm font-bold tracking-tight text-[#111]">
                 {profile.name}
               </span>
-              <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-mist">
+              <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#555]">
                 AI Generalist
               </span>
             </span>
@@ -155,15 +162,17 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
                 <button
                   onClick={() => go(link.id)}
                   data-active={active === link.id}
-                  className={`link-underline relative inline-flex min-h-11 items-center rounded-lg px-2 py-2 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors duration-300 hover:text-chalk xl:px-3.5 xl:text-[12px] xl:tracking-[0.14em] ${
-                    active === link.id ? 'text-chalk' : 'text-mist'
+                  className={`relative inline-flex min-h-11 items-center rounded-md border-2 px-2 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.1em] transition-colors duration-300 hover:bg-[#ffd400]/40 xl:px-3.5 xl:text-[12px] xl:tracking-[0.14em] ${
+                    active === link.id
+                      ? 'border-[#111] bg-[#ffd400] text-[#111] shadow-[2px_2px_0_#111]'
+                      : 'border-transparent text-[#111]'
                   }`}
                 >
                   {link.label}
                   {active === link.id && (
                     <motion.span
                       layoutId="nav-dot"
-                      className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[color:var(--ascii-ink)]/80"
+                      className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#ff6b1a]"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -179,7 +188,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="GitHub profile"
-                className="hidden h-11 w-11 place-items-center rounded-xl border border-black/10 bg-white/60 text-mist transition-colors duration-300 hover:border-emerald-600/25 hover:text-[color:var(--ascii-ink)]/80 sm:grid"
+                className="hidden h-11 w-11 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111] transition-colors duration-300 hover:bg-[#ffd400] sm:grid"
               >
                 <GithubIcon className="h-4 w-4" />
               </a>
@@ -191,7 +200,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="LinkedIn profile"
-                className="hidden h-11 w-11 place-items-center rounded-xl border border-black/10 bg-white/60 text-mist transition-colors duration-300 hover:border-indigo-500/25 hover:text-indigo-600/80 sm:grid"
+                className="hidden h-11 w-11 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111] transition-colors duration-300 hover:bg-[#ffd400] sm:grid"
               >
                 <LinkedinIcon className="h-4 w-4" />
               </a>
@@ -200,9 +209,9 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
             <button
               onClick={onOpenPalette}
               aria-label="Open command palette"
-              className="hidden h-11 items-center gap-1.5 rounded-xl border border-black/10 bg-white/60 px-3 font-mono text-[10px] text-mist transition-colors hover:border-emerald-600/25 hover:text-[color:var(--ascii-ink)]/80 xl:inline-flex"
+              className="hidden h-11 items-center gap-1.5 rounded-md border-2 border-[#111] bg-[#fbf9f2] px-3 font-mono text-[10px] font-bold text-[#111] shadow-[2px_2px_0_#111] transition-colors hover:bg-[#ffd400] xl:inline-flex"
             >
-              <span aria-hidden className="ascii text-xs opacity-70">⌘</span>
+              <span aria-hidden className="ascii text-xs">⌘</span>
               K
             </button>
 
@@ -212,7 +221,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
               onClick={() => setOpen((v) => !v)}
               aria-label={open ? 'Close menu' : 'Open menu'}
               aria-expanded={open}
-              className="grid h-11 w-11 place-items-center rounded-xl border border-black/10 bg-white/70 text-chalk lg:hidden"
+              className="grid h-11 w-11 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[3px_3px_0_#111] lg:hidden"
             >
               {open ? <CloseIcon className="h-4.5 w-4.5" /> : <MenuIcon className="h-4.5 w-4.5" />}
             </button>
@@ -225,7 +234,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
         {open && (
           <>
             <motion.div
-              className="fixed inset-0 z-[105] bg-white/80 backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 z-[105] bg-[#111]/50 lg:hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -236,7 +245,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
               role="dialog"
               aria-modal="true"
               aria-label="Navigation menu"
-              className="fixed right-0 top-0 z-[108] flex h-full w-[min(20rem,86vw)] flex-col border-l border-black/10 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-2xl lg:hidden"
+              className="fixed right-0 top-0 z-[108] flex h-full w-[min(20rem,86vw)] flex-col border-l-2 border-[#111] bg-[#f1eee3] pb-[env(safe-area-inset-bottom)] lg:hidden"
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
@@ -244,15 +253,15 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
                 reduced ? { duration: 0 } : { type: 'spring', stiffness: 300, damping: 32 }
               }
             >
-              <div className="flex items-center justify-between border-b border-black/[0.08] px-6 py-5">
-                <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-mist">
+              <div className="flex items-center justify-between border-b-2 border-[#111] px-6 py-5">
+                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-[#111]">
                   Navigation
                 </span>
                 <button
                   type="button"
                   onClick={closeDrawer}
                   aria-label="Close menu"
-                  className="grid h-11 w-11 place-items-center rounded-lg border border-black/10 bg-white/60 text-mist"
+                  className="grid h-11 w-11 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111]"
                 >
                   <CloseIcon className="h-4 w-4" />
                 </button>
@@ -272,39 +281,39 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
                   >
                     <button
                       onClick={() => go(link.id)}
-                      className="group flex w-full items-center gap-4 rounded-xl px-4 py-3.5 text-left transition-colors duration-300 hover:bg-black/[0.04]"
+                      className="group flex w-full items-center gap-4 rounded-md px-4 py-3.5 text-left transition-colors duration-300 hover:bg-[#ffd400]/40"
                     >
-                      <span className="font-mono text-[10px] text-[color:var(--ascii-ink)]/70">
+                      <span className="font-mono text-[10px] font-bold text-[#ff6b1a]">
                         {String(i + 1).padStart(2, '0')}
                       </span>
-                      <span className="font-display text-lg font-semibold tracking-tight text-chalk">
+                      <span className="font-display text-lg font-semibold tracking-tight text-[#111]">
                         {link.label}
                         {active === link.id && (
                           <span
                             aria-hidden
-                            className="ml-2 inline-block h-1 w-1 rounded-full bg-[color:var(--ascii-ink)]/80 align-middle"
+                            className="ml-2 inline-block h-1 w-1 rounded-full bg-[#ffd400] align-middle"
                           />
                         )}
                       </span>
-                      <span className="ml-auto h-px w-0 bg-gradient-to-r from-[color:var(--ascii-ink)]/50 to-transparent transition-all duration-300 group-hover:w-10" />
+                      <span className="ml-auto h-px w-0 bg-gradient-to-r from-[#111]/50 to-transparent transition-all duration-300 group-hover:w-10" />
                     </button>
                   </motion.li>
                 ))}
               </ul>
 
-              <div className="border-t border-black/[0.08] p-6">
+              <div className="border-t-2 border-[#111] p-6">
                 <button
                   onClick={() => {
                     closeDrawer()
                     onOpenPalette()
                   }}
-                  className="mb-5 flex min-h-11 w-full items-center gap-3 rounded-xl border border-black/10 bg-white/60 px-4 font-mono text-[11px] uppercase tracking-[0.14em] text-mist transition-colors hover:border-emerald-600/25 hover:text-[color:var(--ascii-ink)]/80"
+                  className="mb-5 flex min-h-11 w-full items-center gap-3 rounded-md border-2 border-[#111] bg-[#fbf9f2] px-4 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#111] shadow-[3px_3px_0_#111] transition-colors hover:bg-[#ffd400]"
                 >
-                  <span aria-hidden className="ascii text-sm opacity-70">⌘</span>
+                  <span aria-hidden className="ascii text-sm">⌘</span>
                   Quick jump
-                  <span aria-hidden className="ml-auto text-[color:var(--ascii-ink)]/70">K</span>
+                  <span aria-hidden className="ml-auto font-bold text-[#ff6b1a]">K</span>
                 </button>
-                <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.28em] text-mist">
+                <p className="mb-4 font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-[#555]">
                   Find me
                 </p>
                 <div className="flex gap-3">
@@ -312,7 +321,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
                     href={profile.links.github}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="grid h-11 w-11 place-items-center rounded-xl border border-black/10 bg-white/60 text-mist transition-colors hover:text-[color:var(--ascii-ink)]/80"
+                    className="grid h-11 w-11 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111] transition-colors hover:bg-[#ffd400]"
                     aria-label="GitHub"
                   >
                     <GithubIcon className="h-4 w-4" />
@@ -321,7 +330,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
                     href={profile.links.linkedin}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="grid h-11 w-11 place-items-center rounded-xl border border-black/10 bg-white/60 text-mist transition-colors hover:text-indigo-600/80"
+                    className="grid h-11 w-11 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111] transition-colors hover:bg-[#ffd400]"
                     aria-label="LinkedIn"
                   >
                     <LinkedinIcon className="h-4 w-4" />

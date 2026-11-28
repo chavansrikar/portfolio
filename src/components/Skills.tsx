@@ -48,7 +48,7 @@ export function Skills() {
       title={
         <>
           A stack that{' '}
-          <span className="text-chalk underline decoration-[#0b7a3e]/50 decoration-2 underline-offset-4">
+          <span className="bg-[#ffd400] px-1 text-[#111] shadow-[2px_2px_0_#111]">
             actually ships
           </span>
           .
@@ -73,19 +73,21 @@ export function Skills() {
                   setShowAll(false)
                 }}
                 aria-pressed={cat === c}
-                className={`inline-flex min-h-10 shrink-0 items-center rounded-full border px-4 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a3e] ${
+                className={`inline-flex min-h-11 shrink-0 items-center border-2 border-[#111] px-4 font-mono text-[10px] font-bold uppercase tracking-[0.14em] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400] ${
                   cat === c
-                    ? 'border-[#0b7a3e]/30 bg-[#0b7a3e]/[0.06] text-chalk'
-                    : 'border-black/10 bg-white text-mist hover:border-[#0b7a3e]/25 hover:text-chalk'
+                    ? 'bg-[#ffd400] text-[#111] shadow-[2px_2px_0_#111]'
+                    : 'bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111] hover:bg-[#f1eee3]'
                 }`}
               >
                 {c}
               </button>
             ))}
           </div>
-          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.14em] text-mist/70">
-            <span>{filtered.length} tools</span>
-            <span className="h-1 w-1 rounded-full bg-mist/30" />
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111]">
+            <span className="border-2 border-[#111] bg-[#ffd400] px-1.5 py-0.5">
+              {filtered.length} tools
+            </span>
+            <span className="h-1 w-1 bg-[#111]/50" />
             <span>avg {avg}%</span>
           </div>
         </div>
@@ -95,12 +97,13 @@ export function Skills() {
       <motion.div layout className="space-y-10">
         {groups.map((group) => (
           <section key={group.category} aria-label={group.category}>
-            <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-black/10 pb-2.5">
-              <span className="ascii text-[10px] leading-none opacity-60">└</span>
-              <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-chalk">
+            <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-b-2 border-[#111] pb-2.5">
+              <span className="ascii text-[10px] leading-none" aria-hidden>└</span>
+              <span aria-hidden className="h-2.5 w-2.5 border-2 border-[#111] bg-[#ffd400]" />
+              <h3 className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#111]">
                 {group.category}
               </h3>
-              <span className="font-mono text-[10px] tabular-nums text-mist/70">
+              <span className="border-2 border-[#111] bg-[#fbf9f2] px-1.5 py-0.5 font-mono text-[9px] tabular-nums text-[#111]">
                 {String(group.items.length).padStart(2, '0')}
               </span>
             </div>
@@ -130,8 +133,8 @@ export function Skills() {
 
       {/* Single terminal line */}
       <Reveal delay={0.12}>
-        <div className="mt-14 border-t border-black/10 pt-6">
-          <pre className="overflow-x-auto font-mono text-[10px] leading-relaxed text-mist/70 sm:text-[11.5px]">
+        <div className="mt-14 border-t-2 border-[#111] pt-6">
+          <pre className="ascii overflow-x-auto border-2 border-[#111] bg-[#fbf9f2] p-3 font-mono text-[10px] leading-relaxed shadow-[3px_3px_0_#111] sm:text-[11px]">
             {[
               '$ stack --list',
               `  ${['python', 'typescript', 'mediapipe', 'tensorflow', 'next.js', 'opencv', 'yolov8', 'gradio', 'streamlit', 'sqlalchemy', 'node.js', 'scikit-learn', 'sanity', 'tailwind', 'sqlite', 'huggingface', 'docker', 'fastapi', 'plotly', 'pandas'].join(' · ')}`,

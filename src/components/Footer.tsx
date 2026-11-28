@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type RefObject } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react'
 import { motion } from 'framer-motion'
 import { profile } from '@/data/site'
 import { toAscii } from '@/lib/ascii'
@@ -44,12 +44,21 @@ export function Footer() {
   ]
 
   return (
-    <footer ref={footerRef} className="relative overflow-hidden border-t border-black/[0.08] bg-white/80">
+    <footer
+      ref={footerRef}
+      className="relative overflow-hidden border-t-2 border-[#111] bg-[#f1eee3] text-[#111]"
+    >
       {/* Giant ASCII name */}
-      <div className="pointer-events-none relative overflow-hidden py-8 opacity-[0.04]">
+      <div className="pointer-events-none relative overflow-hidden py-8 opacity-[0.05]">
         <div
           className="ascii whitespace-pre text-center text-[color:var(--ascii-ink)]"
-          style={{ fontSize: 'clamp(5px, 1.5vw, 14px)' }}
+          style={
+            {
+              fontSize: 'clamp(5px, 1.5vw, 14px)',
+              '--ascii-ink': '#111111',
+              '--ascii-ink-rgb': '17 17 17',
+            } as CSSProperties
+          }
         >
           {nameArt.map((l, i) => (
             <div key={i}>{l}</div>
@@ -59,7 +68,9 @@ export function Footer() {
 
       <Marquee
         items={['Let’s build something', 'AI / ML', 'Computer Vision', 'Full-Stack', 'Available for work']}
-        className="border-y border-black/[0.08] py-3"
+        className="border-y-2 border-[#111] bg-[#fbf9f2]/50 py-3"
+        itemClassName="px-6 font-mono text-sm font-bold uppercase tracking-[0.18em] text-[#111] transition-colors duration-300 hover:text-[#ff6b1a] sm:text-base"
+        separatorClassName="text-[10px] text-[#ff6b1a]"
       />
 
       <div className="mx-auto w-full max-w-7xl px-5 pb-[calc(2.5rem+env(safe-area-inset-bottom))] pt-12 sm:px-8">
@@ -67,36 +78,39 @@ export function Footer() {
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
             <div className="mb-3 flex items-center gap-3">
-              <span className="grid h-9 w-9 place-items-center rounded-lg bg-black/[0.04]">
-                <span className="font-mono text-sm font-bold text-[color:var(--ascii-ink)]/80">CS</span>
+              <span className="grid h-9 w-9 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] shadow-[2px_2px_0_#111]">
+                <span className="font-mono text-sm font-bold text-[#ff6b1a]">CS</span>
               </span>
               <div>
-                <div className="font-display text-base font-bold tracking-tight text-chalk">
+                <div className="font-display text-base font-bold tracking-tight text-[#111]">
                   {profile.name}
                 </div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-mist">
+                <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#555]">
                   {profile.role}
                 </div>
               </div>
             </div>
-            <p className="max-w-sm text-[13px] leading-relaxed text-mist/80">
+            <p className="max-w-sm text-[13px] leading-relaxed text-[#444]">
               Aspiring entrepreneur and AI generalist working across computer vision,
               deep learning and LLM tooling — shipping prototypes fast and products
               properly.
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[10px] text-mist/70">
+            <div
+              className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold uppercase text-[#555]"
+              style={{ '--ascii-ink-rgb': '255 212 0' } as CSSProperties}
+            >
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-[color:var(--ascii-ink)]/60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[color:var(--ascii-ink)]/80" />
+                <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full border border-[#111] bg-[#ffd400]/70" />
+                <span className="relative inline-flex h-2 w-2 rounded-full border border-[#111] bg-[#ffd400]" />
               </span>
               <span>Local time (IST)</span>
-              <span className="tabular-nums text-chalk">{time}</span>
+              <span className="tabular-nums text-[#111]">{time}</span>
             </div>
           </div>
 
           {/* Nav */}
           <div>
-            <h3 className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-mist">
+            <h3 className="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#555]">
               Navigate
             </h3>
             <ul className="space-y-0.5">
@@ -121,7 +135,7 @@ export function Footer() {
                           behavior: 'smooth',
                         })
                     }}
-                    className="link-underline inline-flex min-h-10 items-center font-mono text-[12px] text-mist transition-colors hover:text-chalk"
+                    className="link-underline inline-flex min-h-10 items-center font-mono text-[12px] text-[#111] transition-colors hover:text-[#a07800]"
                   >
                     {label}
                   </button>
@@ -132,7 +146,7 @@ export function Footer() {
 
           {/* Social */}
           <div>
-            <h3 className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-mist">
+            <h3 className="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#555]">
               Elsewhere
             </h3>
             <ul className="space-y-0.5">
@@ -144,9 +158,9 @@ export function Footer() {
                       href={l.href}
                       target={l.href.startsWith('mailto') ? undefined : '_blank'}
                       rel="noreferrer noopener"
-                      className="group inline-flex min-h-10 max-w-full items-center gap-2 font-mono text-[12px] text-mist transition-colors hover:text-chalk"
+                      className="group inline-flex min-h-10 max-w-full items-center gap-2 font-mono text-[12px] text-[#111] transition-colors hover:text-[#ff6b1a]"
                     >
-                      <Icon className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:text-[color:var(--ascii-ink)]/75" />
+                      <Icon className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:text-[#a07800]" />
                       <span>{l.name}</span>
                       <ArrowUpRightIcon className="hidden h-3 w-3 shrink-0 opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-60 sm:block" />
                     </a>
@@ -157,18 +171,18 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-black/[0.08] pt-6 sm:flex-row">
-          <p className="text-center font-mono text-[10px] text-mist/60 sm:text-left">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t-2 border-[#111] pt-6 sm:flex-row">
+          <p className="text-center font-mono text-[10px] text-[#555] sm:text-left">
             © {new Date().getFullYear()} {profile.name}. Built with React, Tailwind,
             Framer Motion &amp; anime.js.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <span className="font-mono text-[10px] text-mist/50">
+            <span className="font-mono text-[10px] text-[#555]">
               Made in Bhongir, India
             </span>
-            <span className="h-3 w-px bg-black/15" />
-            <span className="font-mono text-[10px] text-mist/50">
-              <span className="text-rose-600/70">♥</span> &amp; a lot of coffee
+            <span className="h-3 w-px bg-[#111]/30" />
+            <span className="font-mono text-[10px] text-[#555]">
+              <span className="text-[#ff6b1a]">♥</span> &amp; a lot of coffee
             </span>
           </div>
         </div>
@@ -218,9 +232,9 @@ function BackToTop({ footerRef }: { footerRef: RefObject<HTMLElement | null> }) 
       aria-label="Back to top"
       aria-hidden={!show}
       tabIndex={show ? 0 : -1}
-      className="group fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-[calc(1.5rem+env(safe-area-inset-right))] z-[100] grid h-11 w-11 place-items-center rounded-full border border-black/10 bg-white/95 text-mist shadow-[0_8px_30px_-10px_rgba(15,23,42,0.35)] backdrop-blur-md transition-colors duration-300 hover:border-emerald-600/30 hover:text-[color:var(--ascii-ink)]/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ascii-ink)]"
+      className="group fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-[calc(1.5rem+env(safe-area-inset-right))] z-[100] grid h-11 w-11 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[4px_4px_0_#111] transition-colors duration-300 hover:bg-[#ffd400] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111]"
     >
-      <span className="absolute inset-0 rounded-full bg-emerald-500/0 blur-md transition-all duration-500 group-hover:bg-emerald-500/10" />
+      <span className="absolute inset-0 rounded-md bg-[#ffd400]/0 blur-md transition-all duration-500 group-hover:bg-[#ffd400]/40" />
       <svg viewBox="0 0 24 24" className="relative h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 19V5m-7 7 7-7 7 7" />
       </svg>

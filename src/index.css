@@ -9,25 +9,28 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --font-display: 'Space Grotesk', 'Inter', sans-serif;
 
-  /* Clean paper base with ink for copy and a readable muted grey. */
-  --color-void: #ffffff;
-  --color-abyss: #f3f5f4;
-  --color-surface: #ffffff;
-  --color-surface-2: #eef2ef;
-  --color-line: #d9dfdb;
-  --color-mist: #4b5563;
-  --color-chalk: #101318;
+  /* Grid-paper cream with hard near-black ink and a readable muted charcoal. */
+  --color-void: #f6f3e7;
+  --color-abyss: #efeade;
+  --color-surface: #fffdf5;
+  --color-surface-2: #e2dcc8;
+  --color-line: #0b0b0b;
+  --color-mist: #33322d;
+  --color-chalk: #0b0b0b;
 
-  /* One monochrome ink: even the "accent" tokens resolve to the same green. */
-  --color-amber: #0b7a3e;
-  --color-coral: #0b7a3e;
-  --color-violet: #07512a;
-  --color-indigo: #096634;
-  --color-lime: #0b7a3e;
-  --color-teal: #0b7a3e;
+  /* Bright highlight used for hard-edged NASA-style accents. */
+  --color-highlight: #ffd400;
 
-  --color-cyan: #0b7a3e;
-  --color-pink: #096634;
+  /* One monochrome ink: every legacy "accent" resolves to the same ink. */
+  --color-amber: #0b0b0b;
+  --color-coral: #0b0b0b;
+  --color-violet: #0b0b0b;
+  --color-indigo: #0b0b0b;
+  --color-lime: #0b0b0b;
+  --color-teal: #0b0b0b;
+
+  --color-cyan: #0b0b0b;
+  --color-pink: #0b0b0b;
 
   --animate-marquee: marquee 42s linear infinite;
   --animate-marquee-rev: marquee-rev 42s linear infinite;
@@ -47,78 +50,90 @@
 
   /* Accent scales are the same ink at different strengths. Light steps are
      paper tints for fills; every text step starts at a readable ink value so
-     legacy accent utilities stay monochrome and legible on white. */
-  --color-cyan-50: #eef8f1;
-  --color-cyan-100: #d9f0e2;
-  --color-cyan-200: #a9dcc0;
-  --color-cyan-300: #0b7a3e;
-  --color-cyan-400: #0b7a3e;
-  --color-cyan-500: #0b7a3e;
-  --color-cyan-600: #096634;
-  --color-cyan-700: #07512a;
-  --color-cyan-800: #053d21;
-  --color-cyan-900: #032b18;
+     legacy accent utilities stay monochrome and legible on grid paper. */
+  --color-cyan-50: #f6f3e7;
+  --color-cyan-100: #efeade;
+  --color-cyan-200: #e2dcc8;
+  --color-cyan-300: #0b0b0b;
+  --color-cyan-400: #0b0b0b;
+  --color-cyan-500: #0b0b0b;
+  --color-cyan-600: #0b0b0b;
+  --color-cyan-700: #0b0b0b;
+  --color-cyan-800: #0b0b0b;
+  --color-cyan-900: #0b0b0b;
 
-  --color-pink-50: #eef8f1;
-  --color-pink-100: #d9f0e2;
-  --color-pink-200: #a9dcc0;
-  --color-pink-300: #0b7a3e;
-  --color-pink-400: #0b7a3e;
-  --color-pink-500: #0b7a3e;
-  --color-pink-600: #096634;
-  --color-pink-700: #07512a;
+  --color-pink-50: #f6f3e7;
+  --color-pink-100: #efeade;
+  --color-pink-200: #e2dcc8;
+  --color-pink-300: #0b0b0b;
+  --color-pink-400: #0b0b0b;
+  --color-pink-500: #0b0b0b;
+  --color-pink-600: #0b0b0b;
+  --color-pink-700: #0b0b0b;
 
-  --color-purple-100: #d9f0e2;
-  --color-purple-200: #a9dcc0;
-  --color-purple-300: #0b7a3e;
-  --color-purple-400: #0b7a3e;
-  --color-purple-500: #0b7a3e;
-  --color-purple-600: #096634;
-  --color-purple-700: #07512a;
+  --color-purple-100: #efeade;
+  --color-purple-200: #e2dcc8;
+  --color-purple-300: #0b0b0b;
+  --color-purple-400: #0b0b0b;
+  --color-purple-500: #0b0b0b;
+  --color-purple-600: #0b0b0b;
+  --color-purple-700: #0b0b0b;
 
-  --color-teal-200: #a9dcc0;
-  --color-teal-300: #0b7a3e;
-  --color-teal-400: #0b7a3e;
-  --color-teal-500: #0b7a3e;
-  --color-teal-600: #096634;
+  --color-teal-200: #e2dcc8;
+  --color-teal-300: #0b0b0b;
+  --color-teal-400: #0b0b0b;
+  --color-teal-500: #0b0b0b;
+  --color-teal-600: #0b0b0b;
 
-  --color-lime-200: #a9dcc0;
-  --color-lime-300: #0b7a3e;
-  --color-lime-400: #0b7a3e;
-  --color-lime-500: #0b7a3e;
-  --color-lime-600: #096634;
+  --color-lime-200: #e2dcc8;
+  --color-lime-300: #0b0b0b;
+  --color-lime-400: #0b0b0b;
+  --color-lime-500: #0b0b0b;
+  --color-lime-600: #0b0b0b;
 
-  --color-amber-300: #0b7a3e;
-  --color-amber-400: #0b7a3e;
-  --color-amber-500: #0b7a3e;
+  --color-amber-300: #0b0b0b;
+  --color-amber-400: #0b0b0b;
+  --color-amber-500: #0b0b0b;
 
-  --color-indigo-200: #a9dcc0;
-  --color-indigo-300: #0b7a3e;
-  --color-indigo-400: #0b7a3e;
-  --color-indigo-500: #0b7a3e;
-  --color-indigo-600: #096634;
+  --color-indigo-200: #e2dcc8;
+  --color-indigo-300: #0b0b0b;
+  --color-indigo-400: #0b0b0b;
+  --color-indigo-500: #0b0b0b;
+  --color-indigo-600: #0b0b0b;
 
-  --color-violet-500: #0b7a3e;
-  --color-violet-600: #096634;
-  --color-emerald-500: #0b7a3e;
-  --color-emerald-600: #096634;
-  --color-rose-300: #0b7a3e;
-  --color-rose-400: #0b7a3e;
-  --color-rose-500: #0b7a3e;
-  --color-rose-600: #096634;
-  --color-sky-500: #0b7a3e;
-  --color-sky-600: #096634;
-  --color-blue-600: #096634;
-  --color-orange-500: #0b7a3e;
-  --color-orange-600: #096634;
-  --color-yellow-500: #0b7a3e;
-  --color-green-600: #096634;
+  --color-violet-500: #0b0b0b;
+  --color-violet-600: #0b0b0b;
+  --color-emerald-500: #0b0b0b;
+  --color-emerald-600: #0b0b0b;
+  --color-rose-300: #0b0b0b;
+  --color-rose-400: #0b0b0b;
+  --color-rose-500: #0b0b0b;
+  --color-rose-600: #0b0b0b;
+  --color-sky-500: #0b0b0b;
+  --color-sky-600: #0b0b0b;
+  --color-blue-600: #0b0b0b;
+  --color-orange-500: #0b0b0b;
+  --color-orange-600: #0b0b0b;
+  --color-yellow-500: #ffd400;
+  --color-green-600: #0b0b0b;
 }
 
-/* One ink colour for every glyph on the site. */
+/* One ink colour for every glyph on the site, plus the paper grid. */
 :root {
-  --ascii-ink: #0b7a3e;
-  --ascii-ink-rgb: 11 122 62;
+  --ascii-ink: #0b0b0b;
+  --ascii-ink-rgb: 11 11 11;
+  --ascii-accent: #ffd400;
+  --grid-paper:
+    repeating-linear-gradient(
+      to right,
+      rgb(11 11 11 / 0.055) 0 1px,
+      transparent 1px 24px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgb(11 11 11 / 0.055) 0 1px,
+      transparent 1px 24px
+    );
 }
 
 @keyframes marquee {
@@ -208,15 +223,15 @@
   }
   93% {
     transform: translate(-2px, 1px);
-    text-shadow: 2px 0 rgb(var(--ascii-ink-rgb) / 0.55), -2px 0 rgb(var(--ascii-ink-rgb) / 0.35);
+    text-shadow: 2px 0 var(--ascii-accent), -2px 0 var(--ascii-ink);
   }
   95% {
     transform: translate(2px, -1px);
-    text-shadow: -2px 0 rgb(var(--ascii-ink-rgb) / 0.55), 2px 0 rgb(var(--ascii-ink-rgb) / 0.35);
+    text-shadow: -2px 0 var(--ascii-accent), 2px 0 var(--ascii-ink);
   }
   97% {
     transform: translate(-1px, 0);
-    text-shadow: 1px 0 rgb(var(--ascii-ink-rgb) / 0.45);
+    text-shadow: 1px 0 var(--ascii-accent);
   }
 }
 @keyframes bob {
@@ -251,11 +266,15 @@
     color-scheme: light;
     /* Wins over the static dark background shipped in index.html. */
     background-color: var(--color-void) !important;
+    background-image: var(--grid-paper);
+    background-position: 0 0;
   }
 
   body {
     margin: 0;
-    background-color: var(--color-void);
+    background-color: transparent;
+    background-image: var(--grid-paper);
+    background-position: 0 0;
     color: var(--color-chalk);
     font-family: var(--font-sans);
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'ss01';
@@ -265,7 +284,7 @@
   }
 
   ::selection {
-    background: rgb(var(--ascii-ink-rgb) / 0.16);
+    background: var(--ascii-accent);
     color: var(--color-chalk);
   }
 
@@ -274,7 +293,7 @@
     height: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: var(--color-void);
+    background: var(--color-abyss);
   }
   ::-webkit-scrollbar-thumb {
     background: var(--ascii-ink);
@@ -282,7 +301,7 @@
     border: 2px solid var(--color-void);
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #096634;
+    background: var(--ascii-accent);
   }
 
   h1,
@@ -318,13 +337,12 @@
    UTILITIES
    ============================================================ */
 @utility text-gradient {
+  /* Hard highlight band, no soft colour ramp. */
   background-image: linear-gradient(
     100deg,
-    var(--ascii-ink),
-    #096634 24%,
-    #07512a 52%,
-    #096634 76%,
-    var(--ascii-ink)
+    var(--ascii-ink) 0 38%,
+    var(--ascii-accent) 38% 50%,
+    var(--ascii-ink) 50% 100%
   );
   background-size: 250% auto;
   -webkit-background-clip: text;
@@ -334,7 +352,12 @@
 }
 
 @utility text-gradient-static {
-  background-image: linear-gradient(100deg, var(--ascii-ink), #096634 30%, #07512a 68%, #0b7a3e);
+  background-image: linear-gradient(
+    100deg,
+    var(--ascii-ink) 0 62%,
+    var(--ascii-accent) 62% 72%,
+    var(--ascii-ink) 72% 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -342,64 +365,56 @@
 
 @utility glow-amber {
   box-shadow:
-    0 0 0 1px rgb(var(--ascii-ink-rgb) / 0.08),
-    0 16px 40px -20px rgb(var(--ascii-ink-rgb) / 0.32);
+    0 0 0 2px var(--ascii-accent),
+    3px 3px 0 var(--ascii-ink);
 }
 
 @utility glass {
-  background: linear-gradient(160deg, rgb(255 255 255 / 0.94), rgb(243 245 244 / 0.82));
-  backdrop-filter: blur(18px) saturate(120%);
-  -webkit-backdrop-filter: blur(18px) saturate(120%);
-  border: 1px solid rgb(16 19 24 / 0.09);
-  box-shadow: 0 12px 36px -26px rgb(16 19 24 / 0.28);
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-chalk);
+  box-shadow: 3px 3px 0 var(--color-chalk);
 }
 
 @utility glass-strong {
-  background: linear-gradient(160deg, rgb(255 255 255 / 0.99), rgb(243 245 244 / 0.97));
-  backdrop-filter: blur(24px) saturate(130%);
-  -webkit-backdrop-filter: blur(24px) saturate(130%);
-  border: 1px solid rgb(16 19 24 / 0.11);
-  box-shadow: 0 24px 70px -30px rgb(16 19 24 / 0.32);
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-chalk);
+  box-shadow: 4px 4px 0 var(--color-chalk);
 }
 
 @utility grid-bg {
-  background-image:
-    radial-gradient(circle at 1px 1px, rgb(var(--ascii-ink-rgb) / 0.16) 1px, transparent 0),
-    radial-gradient(circle at 1px 1px, rgb(var(--ascii-ink-rgb) / 0.08) 1px, transparent 0);
-  background-size: 26px 26px, 26px 26px;
-  background-position: 0 0, 13px 13px;
+  background-image: var(--grid-paper);
+  background-size: 24px 24px;
+  background-position: 0 0;
 }
 
 @utility dot-bg {
   background-image: radial-gradient(
     circle at 1px 1px,
-    rgb(var(--ascii-ink-rgb) / 0.14) 1px,
-    transparent 0
+    var(--ascii-ink) 0 1px,
+    transparent 1px
   );
   background-size: 22px 22px;
 }
 
 /**
- * The ASCII Motion look — solid ink glyphs with a matching extrusion behind
- * them. Reads as a chunky 3D offset without needing a second element.
+ * Hard-edged ink glyphs with a yellow/black extrusion behind them. No blurred
+ * shadows: every offset is a crisp step, like a printed mission log.
  */
 @utility ascii-3d {
   text-shadow:
-    1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.22),
-    2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.14),
-    3px 3px 0 rgb(var(--ascii-ink-rgb) / 0.08),
-    4px 4px 0 rgb(var(--ascii-ink-rgb) / 0.04);
+    2px 2px 0 var(--ascii-accent),
+    4px 4px 0 var(--ascii-ink);
 }
 
 @utility ascii-3d-sm {
   text-shadow:
-    1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.2),
-    2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.08);
+    1px 1px 0 var(--ascii-accent),
+    2px 2px 0 var(--ascii-ink);
 }
 
 /**
- * Occasional ink split — the signature ASCII Motion glitch.
- * Pure CSS, so it costs nothing on the main thread.
+ * Occasional ink split — the signature ASCII Motion glitch, now in hard
+ * yellow/black offsets. Pure CSS, so it costs nothing on the main thread.
  */
 @utility ascii-glitch {
   animation: ascii-glitch 10s steps(1, end) infinite;
@@ -410,36 +425,32 @@
   86%,
   100% {
     text-shadow:
-      1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.22),
-      2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.14),
-      3px 3px 0 rgb(var(--ascii-ink-rgb) / 0.08),
-      4px 4px 0 rgb(var(--ascii-ink-rgb) / 0.04);
+      2px 2px 0 var(--ascii-accent),
+      4px 4px 0 var(--ascii-ink);
   }
   88% {
     text-shadow:
-      -2px 0 rgb(var(--ascii-ink-rgb) / 0.25),
-      2px 0 rgb(var(--ascii-ink-rgb) / 0.15),
-      2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.1);
+      -2px 0 var(--ascii-ink),
+      2px 0 var(--ascii-accent),
+      2px 2px 0 var(--ascii-ink);
   }
   91% {
     text-shadow:
-      3px 0 rgb(var(--ascii-ink-rgb) / 0.2),
-      -3px 0 rgb(var(--ascii-ink-rgb) / 0.12),
-      2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.15);
+      3px 0 var(--ascii-accent),
+      -3px 0 var(--ascii-ink),
+      2px 2px 0 var(--ascii-ink);
   }
   94% {
     text-shadow:
-      -1px 0 rgb(var(--ascii-ink-rgb) / 0.22),
-      1px 0 rgb(var(--ascii-ink-rgb) / 0.15),
-      1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.2),
-      2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.12);
+      -1px 0 var(--ascii-ink),
+      1px 0 var(--ascii-accent),
+      1px 1px 0 var(--ascii-accent),
+      2px 2px 0 var(--ascii-ink);
   }
   97% {
     text-shadow:
-      1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.22),
-      2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.14),
-      3px 3px 0 rgb(var(--ascii-ink-rgb) / 0.08),
-      4px 4px 0 rgb(var(--ascii-ink-rgb) / 0.04);
+      2px 2px 0 var(--ascii-accent),
+      4px 4px 0 var(--ascii-ink);
   }
 }
 
@@ -467,8 +478,8 @@
 
 @utility glow-ring {
   box-shadow:
-    0 0 0 1px rgb(var(--ascii-ink-rgb) / 0.1),
-    0 16px 46px -20px rgb(var(--ascii-ink-rgb) / 0.32);
+    0 0 0 2px var(--ascii-accent),
+    4px 4px 0 var(--ascii-ink);
 }
 
 @utility mask-fade-x {
@@ -512,17 +523,17 @@
   }
 }
 
-/* Section rule — an ink rune sweeping along a hairline. */
+/* Section rule — a hard yellow rune sweeping along a black hairline. */
 @keyframes rule-sweep {
   0% {
     left: -18%;
     opacity: 0;
   }
   12% {
-    opacity: 0.35;
+    opacity: 0.85;
   }
   88% {
-    opacity: 0.35;
+    opacity: 0.85;
   }
   100% {
     left: 102%;
@@ -534,7 +545,7 @@
   background-image: linear-gradient(
     90deg,
     transparent,
-    rgb(var(--ascii-ink-rgb) / 0.15),
+    var(--ascii-accent) 42% 58%,
     transparent
   );
 }
@@ -546,10 +557,10 @@
     opacity: 0;
   }
   20% {
-    opacity: 0.35;
+    opacity: 0.85;
   }
   80% {
-    opacity: 0.35;
+    opacity: 0.85;
   }
   to {
     transform: translateX(420%);
@@ -560,7 +571,7 @@ button > span[style*='show-more-scan'] {
   background-image: linear-gradient(
     90deg,
     transparent,
-    rgb(var(--ascii-ink-rgb) / 0.06),
+    var(--ascii-accent) 42% 58%,
     transparent
   );
 }
@@ -631,19 +642,94 @@ button > span[style*='show-more-scan'] {
 /* ============================================================
    COMPONENT STYLES
    ============================================================ */
+/* Shared primitives: cream fill, 2px hard ink border, hard offset
+   shadow. Unlayered so they win over the soft Tailwind fallbacks. */
+button,
+a[role='button'],
+[type='submit'] {
+  border: 2px solid var(--color-chalk);
+  background-color: var(--color-surface);
+  color: var(--color-chalk);
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 var(--color-chalk);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+button:hover:not(:disabled),
+a[role='button']:hover {
+  background-color: var(--ascii-accent);
+  box-shadow: 4px 4px 0 var(--color-chalk);
+}
+
+button:active:not(:disabled),
+a[role='button']:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--color-chalk);
+}
+
+button:disabled {
+  opacity: 0.55;
+  box-shadow: 2px 2px 0 var(--color-chalk);
+}
+
+input,
+textarea {
+  border: 2px solid var(--color-chalk);
+  background-color: var(--color-surface);
+  color: var(--color-chalk);
+  box-shadow: 3px 3px 0 var(--color-chalk);
+  font-family: var(--font-mono);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-mist);
+  opacity: 0.8;
+}
+
+/* Terminal panels read like printed report blocks, not neon screens. */
+.terminal,
+[data-terminal],
+pre:not(.ascii) {
+  border: 2px solid var(--color-chalk);
+  background-color: var(--color-surface);
+  box-shadow: 3px 3px 0 var(--color-chalk);
+}
+
+/* Static dividers: hard black rules, never translucent hairlines. */
+hr,
+[class~='border'],
+[class~='border-t'],
+[class~='border-b'],
+[class~='border-l'],
+[class~='border-r'],
+[class~='border-y'] {
+  border-color: var(--color-chalk);
+}
+
 .card-hover {
+  border-color: var(--color-chalk);
+  box-shadow: 3px 3px 0 var(--color-chalk);
   transition:
     transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.4s ease,
-    box-shadow 0.5s ease;
+    box-shadow 0.5s ease,
+    background-color 0.4s ease;
 }
 
 .card-hover:hover {
-  border-color: rgb(16 19 24 / 0.16);
+  border-color: var(--color-chalk);
+  background-color: var(--color-surface);
   box-shadow:
-    0 0 0 1px rgb(16 19 24 / 0.035),
-    0 26px 54px -28px rgb(16 19 24 / 0.3),
-    0 0 44px -24px rgb(var(--ascii-ink-rgb) / 0.32);
+    5px 5px 0 var(--color-chalk),
+    0 0 0 2px var(--ascii-accent);
 }
 
 .shine {
@@ -657,9 +743,7 @@ button > span[style*='show-more-scan'] {
   background: linear-gradient(
     115deg,
     transparent 30%,
-    rgb(var(--ascii-ink-rgb) / 0.05) 45%,
-    rgb(var(--ascii-ink-rgb) / 0.09) 50%,
-    rgb(var(--ascii-ink-rgb) / 0.05) 55%,
+    rgb(255 212 0 / 0.45) 48% 52%,
     transparent 70%
   );
   transform: translateX(-130%);
@@ -679,9 +763,9 @@ button > span[style*='show-more-scan'] {
   inset: 0;
   border-radius: inherit;
   background: radial-gradient(
-    340px circle at var(--mx, 50%) var(--my, 50%),
-    rgb(var(--ascii-ink-rgb) / 0.1),
-    transparent 70%
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(255 212 0 / 0.32) 0 55%,
+    transparent 56%
   );
   opacity: 0;
   transition: opacity 0.4s ease;
@@ -703,7 +787,7 @@ button > span[style*='show-more-scan'] {
   position: absolute;
   left: 0;
   bottom: -2px;
-  height: 1px;
+  height: 2px;
   width: 100%;
   background: var(--ascii-ink);
   transform: scaleX(0);
@@ -728,9 +812,9 @@ button > span[style*='show-more-scan'] {
   height: 25%;
   background: linear-gradient(
     180deg,
-    transparent,
-    rgb(var(--ascii-ink-rgb) / 0.06),
-    transparent
+    transparent 30%,
+    rgb(255 212 0 / 0.45) 48% 52%,
+    transparent 70%
   );
   animation: var(--animate-scan);
   pointer-events: none;
@@ -758,10 +842,9 @@ button > span[style*='show-more-scan'] {
   top: 0;
   background: linear-gradient(
     180deg,
-    transparent,
-    rgb(var(--ascii-ink-rgb) / 0.045) 45%,
-    rgb(var(--ascii-ink-rgb) / 0.05) 55%,
-    transparent
+    transparent 40%,
+    rgb(255 212 0 / 0.25) 48% 52%,
+    transparent 60%
   );
   animation: hero-scan 11s linear infinite;
   pointer-events: none;
@@ -775,18 +858,26 @@ button > span[style*='show-more-scan'] {
 }
 
 .glow-dot {
-  box-shadow: 0 0 0 0 rgb(var(--ascii-ink-rgb) / 0.45);
+  box-shadow:
+    0 0 0 2px var(--ascii-accent),
+    2px 2px 0 var(--ascii-ink);
   animation: glow-pulse 2.4s ease-out infinite;
 }
 @keyframes glow-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgb(var(--ascii-ink-rgb) / 0.45);
+    box-shadow:
+      0 0 0 0 var(--ascii-accent),
+      2px 2px 0 var(--ascii-ink);
   }
   70% {
-    box-shadow: 0 0 0 10px rgb(var(--ascii-ink-rgb) / 0);
+    box-shadow:
+      0 0 0 10px rgb(255 212 0 / 0),
+      2px 2px 0 var(--ascii-ink);
   }
   100% {
-    box-shadow: 0 0 0 0 rgb(var(--ascii-ink-rgb) / 0);
+    box-shadow:
+      0 0 0 0 rgb(255 212 0 / 0),
+      2px 2px 0 var(--ascii-ink);
   }
 }
 
@@ -798,13 +889,13 @@ button > span[style*='show-more-scan'] {
   scrollbar-width: none;
 }
 
-/* Ticker rails — hairline borders and paper fill, never bright neon lines. */
+/* Ticker rails — static hard black dividers on cream paper. */
 main > div.border-y {
-  border-color: rgb(16 19 24 / 0.09);
-  background-color: rgb(243 245 244 / 0.6);
+  border-color: var(--color-chalk);
+  background-color: var(--color-abyss);
 }
 main > div.border-y > div.border-t {
-  border-color: rgb(16 19 24 / 0.07);
+  border-color: var(--color-chalk);
 }
 
 /* ============================================================
@@ -865,29 +956,21 @@ main > div.border-y > div.border-t {
    SKILL TILES — real logos, quiet until the pointer arrives
    ============================================================ */
 .skill-tile {
-  border-color: rgb(16 19 24 / 0.1);
-  background:
-    radial-gradient(120% 100% at 50% 0%, rgb(255 255 255 / 0.95), transparent 68%),
-    rgb(243 245 244 / 0.85);
-  box-shadow: 0 2px 8px -6px rgb(16 19 24 / 0.25);
+  border: 2px solid var(--color-chalk);
+  background-color: var(--color-surface);
+  box-shadow: 3px 3px 0 var(--color-chalk);
   transition:
     transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.4s ease,
-    background 0.4s ease,
+    background-color 0.4s ease,
     box-shadow 0.4s ease;
 }
 
 .skill-tile:hover {
   transform: translateY(-3px);
-  border-color: color-mix(in oklab, var(--brand, var(--ascii-ink)) 55%, transparent);
-  background:
-    radial-gradient(
-      120% 100% at 50% 0%,
-      color-mix(in oklab, var(--brand, var(--ascii-ink)) 12%, transparent),
-      transparent 70%
-    ),
-    rgb(255 255 255 / 0.96);
-  box-shadow: 0 16px 38px -20px rgb(var(--ascii-ink-rgb) / 0.35);
+  border-color: var(--color-chalk);
+  background-color: var(--ascii-accent);
+  box-shadow: 4px 4px 0 var(--color-chalk);
 }
 
 .skill-tile:active {
@@ -895,9 +978,9 @@ main > div.border-y > div.border-t {
 }
 
 /* ------------------------------------------------------------
-   Pure monochrome ink: every ASCII glyph, art piece and finder uses
-   the same darker green. Unlayered rules intentionally win over the
-   coloured Tailwind utilities used as fallbacks in markup.
+   The single ink rule: every ASCII glyph, art piece and finder is
+   near-black. Unlayered, so it wins over the coloured Tailwind
+   utilities used as fallbacks in markup.
 ------------------------------------------------------------ */
 .ascii,
 .ascii-3d,
@@ -907,7 +990,8 @@ main > div.border-y > div.border-t {
 .ascii-fall,
 .ascii-wave,
 [data-ascii] {
-  color: var(--ascii-ink);
+  /* Literal value: local --ascii-ink overrides in markup must not change ink. */
+  color: rgb(11 11 11);
 }
 .ascii *,
 .ascii-3d *,
@@ -916,20 +1000,28 @@ main > div.border-y > div.border-t {
   color: inherit;
 }
 .ascii {
-  text-shadow: 0 0 8px rgb(var(--ascii-ink-rgb) / 0.06);
+  text-shadow: 1px 1px 0 var(--ascii-accent);
 }
 .ascii-3d,
 .ascii-glitch {
   text-shadow:
-    1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.22),
-    2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.14),
-    3px 3px 0 rgb(var(--ascii-ink-rgb) / 0.08),
-    4px 4px 0 rgb(var(--ascii-ink-rgb) / 0.04);
+    2px 2px 0 var(--ascii-accent),
+    4px 4px 0 var(--ascii-ink);
 }
 .ascii-3d-sm {
   text-shadow:
-    1px 1px 0 rgb(var(--ascii-ink-rgb) / 0.2),
-    2px 2px 0 rgb(var(--ascii-ink-rgb) / 0.08);
+    1px 1px 0 var(--ascii-accent),
+    2px 2px 0 var(--ascii-ink);
+}
+
+/* The hero name and navbar logo only — the one intentional orange glyph.
+   Placed after the ink rule so the marked elements win; nothing else does. */
+.ascii-orange,
+.ascii.ascii-orange,
+[data-ascii].ascii-orange,
+.ascii-orange .ascii,
+.ascii-orange [data-ascii] {
+  color: #ff6b1a;
 }
 
 /* Custom cursor is desktop-only */
@@ -950,16 +1042,13 @@ main > div.border-y > div.border-t {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  /* Static glyphs keep the same ink and a restrained, non-animated glow. */
+  /* Colour stays on the one ink rule above; only the offsets are frozen. */
   .ascii,
   .ascii-3d,
   .ascii-3d-sm,
   .ascii-glitch,
   [data-ascii] {
-    color: var(--ascii-ink);
-  }
-  .ascii {
-    text-shadow: 0 0 6px rgb(var(--ascii-ink-rgb) / 0.05);
+    text-shadow: 1px 1px 0 var(--ascii-accent);
   }
   .ascii-rule-sweep,
   button > span[style*='show-more-scan'] {
@@ -978,7 +1067,7 @@ main > div.border-y > div.border-t {
 @media (pointer: coarse) {
   button,
   a[role='button'] {
-    -webkit-tap-highlight-color: rgb(var(--ascii-ink-rgb) / 0.16);
+    -webkit-tap-highlight-color: rgb(255 212 0 / 0.35);
   }
 }
 

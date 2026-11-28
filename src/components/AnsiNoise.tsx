@@ -2,16 +2,17 @@ import { useEffect, useRef } from 'react'
 import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 
 /**
- * Monochrome dark-green ramp — one terminal ink, modulated only by alpha,
- * so the ANSI photo stays textured without breaking the single-ink rule.
+ * Near-black ink ramp with one yellow highlight slot — one ink family,
+ * modulated only by alpha, so the ANSI photo stays textured without
+ * breaking the single-ink rule.
  */
 const ANSI = [
-  'rgba(11,122,62,',
-  'rgba(11,122,62,',
-  'rgba(11,122,62,',
-  'rgba(11,122,62,',
-  'rgba(11,122,62,',
-  'rgba(11,122,62,',
+  'rgba(11,11,11,',
+  'rgba(11,11,11,',
+  'rgba(11,11,11,',
+  'rgba(11,11,11,',
+  'rgba(40,40,40,',
+  'rgba(255,212,0,',
 ]
 
 /** Ordered-dither ramp — gives the noisy, blocky ANSI texture. */
@@ -304,14 +305,14 @@ export function AnsiNoise({
   if (reduced) {
     return (
       <div
-        className={`relative overflow-hidden bg-white ${className}`}
+        className={`relative overflow-hidden bg-[#f6f3e7] ${className}`}
         aria-hidden
       >
         <div
           className="absolute inset-0 opacity-70"
           style={{
             backgroundImage:
-              'repeating-linear-gradient(0deg, rgba(11,122,62,0.10) 0px, rgba(11,122,62,0.10) 1px, transparent 1px, transparent 4px)',
+              'repeating-linear-gradient(0deg, rgba(11,11,11,0.12) 0px, rgba(11,11,11,0.12) 1px, transparent 1px, transparent 4px)',
           }}
         />
       </div>

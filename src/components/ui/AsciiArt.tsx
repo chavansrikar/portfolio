@@ -96,7 +96,7 @@ export function AsciiArt({
       {...touch.handlers}
       onPointerEnter={() => setHovered(true)}
       onPointerLeave={() => setHovered(false)}
-      className={`ascii whitespace-pre leading-[1.1] ${className}`}
+      className={`ascii whitespace-pre leading-[1.1] text-[#0b0b0b] ${className}`}
       style={{ fontSize: `${fontSize}px` }}
     >
       {display.map((line, i) => (

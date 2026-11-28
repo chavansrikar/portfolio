@@ -6,7 +6,6 @@ import { useMediaQuery, usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 import { Section } from './ui/Section'
 import { Reveal } from './ui/Reveal'
 import { TiltCard } from './ui/TiltCard'
-import { Button } from './ui/Button'
 import { ShowMore } from './ui/ShowMore'
 import { ArrowUpRightIcon, CloseIcon, ExternalLinkIcon, GithubIcon } from './ui/icons'
 
@@ -32,7 +31,7 @@ export function Projects() {
       title={
         <>
           Things I&apos;ve{' '}
-          <span className="text-chalk underline decoration-[#0b7a3e]/50 decoration-2 underline-offset-4">
+          <span className="bg-[#ffd400] px-1 text-[#111] shadow-[2px_2px_0_#111]">
             built and shipped
           </span>
           .
@@ -51,19 +50,19 @@ export function Projects() {
                 setShowAll(false)
               }}
               aria-pressed={filter === f}
-              className={`relative inline-flex min-h-10 shrink-0 items-center justify-center rounded-full px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a3e] ${
-                filter === f ? 'text-chalk' : 'text-mist hover:text-chalk'
+              className={`relative inline-flex min-h-11 shrink-0 items-center justify-center border-2 border-[#111] px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400] ${
+                filter === f ? 'text-[#111]' : 'text-[#111] hover:text-[#111]'
               }`}
             >
               {filter === f && (
                 <motion.span
                   layoutId="proj-pill"
-                  className="absolute inset-0 rounded-full border border-[#0b7a3e]/30 bg-[#0b7a3e]/[0.08]"
+                  className="absolute inset-0 border-2 border-[#111] bg-[#ffd400] shadow-[2px_2px_0_#111]"
                   transition={{ type: 'spring', stiffness: 350, damping: 32 }}
                 />
               )}
               {filter !== f && (
-                <span className="absolute inset-0 rounded-full border border-black/10 bg-white" />
+                <span className="absolute inset-0 border-2 border-[#111] bg-[#fbf9f2] shadow-[2px_2px_0_#111]" />
               )}
               <span className="relative z-10">{f}</span>
             </button>
@@ -102,7 +101,7 @@ export function Projects() {
 
 function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
   return (
-    <TiltCard max={7} className="h-full">
+    <TiltCard max={7} className="h-full" glare={false}>
       <article
         role="button"
         tabIndex={0}
@@ -118,12 +117,12 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
         aria-label={`Read case study: ${project.title}`}
         data-project-card={project.slug}
         data-cursor="VIEW"
-        className="glass card-hover group relative flex h-full flex-col overflow-hidden rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a3e] active:scale-[0.99]"
+        className="group relative flex h-full flex-col overflow-hidden border-2 border-[#111] bg-[#fbf9f2] shadow-[5px_5px_0_#111] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400] active:scale-[0.99]"
       >
-        {/* Animated ASCII corner frame — dark-green ink on the white card. */}
+        {/* ASCII corner frame, ink glyphs on the cream card. */}
         <div
           aria-hidden
-          className="ascii pointer-events-none absolute inset-2.5 z-20 font-mono text-[10px] leading-none opacity-0 transition-opacity duration-300 group-hover:opacity-50 group-focus-visible:opacity-50"
+          className="ascii pointer-events-none absolute inset-2.5 z-20 font-mono text-[10px] leading-none opacity-0 transition-opacity duration-300 group-hover:opacity-70 group-focus-visible:opacity-70"
         >
           <span className="absolute left-0 top-0">┌</span>
           <span className="absolute right-0 top-0">┐</span>
@@ -134,41 +133,43 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
         <div className="relative flex flex-1 flex-col gap-4 p-5 sm:p-6">
           {/* Icon → category / year */}
           <div className="flex items-center gap-3">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-black/10 bg-white text-xl transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
+            <span className="ascii grid h-11 w-11 shrink-0 place-items-center border-2 border-[#111] bg-[#ffd400] font-mono text-xl leading-none transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
               {project.ascii}
             </span>
             <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1">
-              <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#0b7a3e]/80">
+              <span className="inline-flex border-2 border-[#111] bg-[#ffd400] px-1.5 py-0.5 font-mono text-[8px] font-bold uppercase tracking-[0.16em] text-[#111]">
                 {project.category}
               </span>
-              <span className="h-1 w-1 rounded-full bg-mist/40" />
-              <span className="font-mono text-[9px] text-mist/70">{project.year}</span>
+              <span className="h-1 w-1 bg-[#111]/50" />
+              <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#444]">
+                {project.year}
+              </span>
             </div>
-            <ArrowUpRightIcon className="h-4 w-4 shrink-0 text-mist/60 transition-all duration-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0b7a3e]" />
+            <ArrowUpRightIcon className="h-4 w-4 shrink-0 text-[#111]/60 transition-all duration-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#111]" />
           </div>
 
           {/* Title → tagline */}
           <div>
-            <h3 className="break-words font-display text-base font-bold leading-snug tracking-tight text-chalk sm:text-lg">
+            <h3 className="break-words font-display text-base font-bold leading-snug tracking-tight text-[#111] sm:text-lg">
               {project.title}
             </h3>
-            <p className="mt-1.5 font-mono text-[11px] leading-relaxed text-chalk">
+            <p className="mt-1.5 font-mono text-[11px] font-bold uppercase leading-relaxed tracking-[0.1em] text-[#111]">
               {project.tagline}
             </p>
           </div>
 
           {/* Full description — never clamped, so mobile never cuts a sentence. */}
-          <p className="text-[13px] leading-relaxed text-mist">{project.description}</p>
+          <p className="text-[13px] leading-relaxed text-[#222]">{project.description}</p>
 
           {/* Metrics */}
           {project.metrics && (
-            <div className="grid grid-cols-3 gap-2 rounded-xl border border-black/10 bg-abyss/60 p-3">
+            <div className="grid grid-cols-3 gap-2 border-2 border-[#111] bg-[#f1eee3] p-3">
               {project.metrics.map((m) => (
                 <div key={m.label} className="text-center">
-                  <div className="font-display text-[13px] font-bold text-chalk">
+                  <div className="font-display text-[13px] font-bold text-[#111]">
                     {m.value}
                   </div>
-                  <div className="mt-0.5 font-mono text-[8px] uppercase leading-tight tracking-[0.1em] text-mist/80">
+                  <div className="mt-0.5 font-mono text-[8px] uppercase leading-tight tracking-[0.1em] text-[#111]">
                     {m.label}
                   </div>
                 </div>
@@ -181,13 +182,13 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
             {project.stack.slice(0, 5).map((s) => (
               <span
                 key={s}
-                className="rounded-md border border-black/10 bg-black/[0.03] px-2 py-0.5 font-mono text-[9px] text-mist transition-colors duration-300 group-hover:border-[#0b7a3e]/20 group-hover:text-chalk"
+                className="border-2 border-[#111] bg-[#f1eee3] px-2 py-0.5 font-mono text-[9px] uppercase text-[#111] transition-colors duration-300 group-hover:bg-[#ffd400]"
               >
                 {s}
               </span>
             ))}
             {project.stack.length > 5 && (
-              <span className="rounded-md border border-black/10 px-2 py-0.5 font-mono text-[9px] text-mist/70">
+              <span className="border-2 border-[#111] px-2 py-0.5 font-mono text-[9px] text-[#111]">
                 +{project.stack.length - 5}
               </span>
             )}
@@ -195,8 +196,8 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
         </div>
 
         {/* Actions */}
-        <div className="relative mt-auto flex items-center justify-between gap-3 border-t border-black/10 px-5 py-3.5 sm:px-6">
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-mist/80 transition-colors duration-300 group-hover:text-[#0b7a3e]/75">
+        <div className="relative mt-auto flex items-center justify-between gap-3 border-t-2 border-[#111] px-5 py-3.5 sm:px-6">
+          <span className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111]">
             Read case study
           </span>
           <div className="flex items-center gap-2">
@@ -207,7 +208,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
                 rel="noreferrer noopener"
                 onClick={(e) => e.stopPropagation()}
                 aria-label={`Open live demo of ${project.title}`}
-                className="grid h-10 w-10 place-items-center rounded-lg border border-black/10 text-mist transition-all duration-300 hover:border-[#0b7a3e]/30 hover:bg-[#0b7a3e]/[0.04] hover:text-[#0b7a3e]/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a3e]"
+                className="grid h-10 w-10 place-items-center border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#ffd400] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]"
               >
                 <ExternalLinkIcon className="h-3.5 w-3.5" />
               </a>
@@ -219,7 +220,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
                 rel="noreferrer noopener"
                 onClick={(e) => e.stopPropagation()}
                 aria-label={`Open GitHub repo for ${project.title}`}
-                className="grid h-10 w-10 place-items-center rounded-lg border border-black/10 text-mist transition-all duration-300 hover:border-[#0b7a3e]/30 hover:bg-[#0b7a3e]/[0.04] hover:text-[#0b7a3e]/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a3e]"
+                className="grid h-10 w-10 place-items-center border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#ffd400] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]"
               >
                 <GithubIcon className="h-3.5 w-3.5" />
               </a>
@@ -324,46 +325,48 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
       aria-labelledby="project-modal-title"
       data-dialog="project"
     >
-      <div className="absolute inset-0 bg-black/40 backdrop-blur-md" />
+      <div className="absolute inset-0 bg-[#111]/45 backdrop-blur-sm" />
 
       <motion.div
-        className="glass-strong relative z-10 my-auto w-full max-w-3xl overflow-hidden rounded-2xl"
+        className="relative z-10 my-auto w-full max-w-3xl overflow-hidden border-2 border-[#111] bg-[#fbf9f2] shadow-[8px_8px_0_#111]"
         initial={{ opacity: 0, y: reduced ? 0 : 40, scale: reduced ? 1 : 0.95 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: reduced ? 0 : 20, scale: reduced ? 1 : 0.97 }}
         transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 260, damping: 26 }}
         onClick={(e) => e.stopPropagation()}
       >
-        <div
-          className={`pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-br ${project.accent} opacity-20 blur-2xl`}
-        />
+        {/* Mission-strip accent */}
+        <div className="h-2 border-b-2 border-[#111] bg-[#ffd400]" />
 
-        <div className="relative flex items-start gap-3 border-b border-black/10 p-4 pr-14 sm:gap-4 sm:p-6 sm:pr-6">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-black/10 bg-white text-xl sm:h-12 sm:w-12 sm:text-2xl">
+        <div className="relative flex items-start gap-3 border-b-2 border-[#111] p-4 pr-14 sm:gap-4 sm:p-6 sm:pr-6">
+          <span className="ascii grid h-10 w-10 shrink-0 place-items-center border-2 border-[#111] bg-[#ffd400] font-mono text-xl leading-none sm:h-12 sm:w-12 sm:text-2xl">
             {project.ascii}
           </span>
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#0b7a3e]/80">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex border-2 border-[#111] bg-[#ffd400] px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111]">
                 {project.category}
               </span>
-              <span className="h-1 w-1 rounded-full bg-mist/40" />
-              <span className="font-mono text-[10px] text-mist/70">{project.year}</span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#444]">
+                {project.year}
+              </span>
             </div>
             <h3
               id="project-modal-title"
-              className="mt-1 font-display text-base font-bold leading-snug tracking-tight text-chalk sm:text-2xl"
+              className="mt-2 font-display text-base font-bold leading-snug tracking-tight text-[#111] sm:text-2xl"
             >
               {project.title}
             </h3>
-            <p className="mt-1 font-mono text-[11px] text-chalk">{project.tagline}</p>
+            <p className="mt-1 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#111]">
+              {project.tagline}
+            </p>
           </div>
           <button
             ref={closeRef}
             type="button"
             onClick={close}
             aria-label="Close case study"
-            className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-xl border border-black/10 text-mist transition-colors hover:bg-black/[0.05] hover:text-[#0b7a3e]/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a3e] sm:right-5 sm:top-5 sm:h-11 sm:w-11"
+            className="absolute right-3 top-3 grid h-10 w-10 place-items-center border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#ffd400] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400] sm:right-5 sm:top-5 sm:h-11 sm:w-11"
           >
             ✕
           </button>
@@ -375,12 +378,12 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
               {project.metrics.map((m) => (
                 <div
                   key={m.label}
-                  className="rounded-xl border border-black/10 bg-black/[0.03] p-3 text-center"
+                  className="border-2 border-[#111] bg-[#f1eee3] p-3 text-center shadow-[2px_2px_0_#111]"
                 >
-                  <div className="font-display text-lg font-bold text-chalk">
+                  <div className="font-display text-lg font-bold text-[#111]">
                     {m.value}
                   </div>
-                  <div className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-mist/80">
+                  <div className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#111]">
                     {m.label}
                   </div>
                 </div>
@@ -388,19 +391,19 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             </div>
           )}
 
-          <Block label="The problem" body={project.problem} accent="text-[#0b7a3e]/70" />
-          <Block label="What I built" body={project.built} accent="text-[#096634]/65" />
-          <Block label="Why it matters" body={project.why} accent="text-[#07512a]/60" />
+          <Block label="The problem" body={project.problem} accent="text-[#111]" />
+          <Block label="What I built" body={project.built} accent="text-[#111]" />
+          <Block label="Why it matters" body={project.why} accent="text-[#111]" />
 
           <div>
-            <h4 className="mb-2.5 font-mono text-[10px] uppercase tracking-[0.24em] text-mist">
+            <h4 className="mb-2.5 inline-flex border-2 border-[#111] bg-[#ffd400] px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#111]">
               Stack
             </h4>
-            <div className="flex flex-wrap gap-2">
+            <div className="mt-2 flex flex-wrap gap-2">
               {project.stack.map((s) => (
                 <span
                   key={s}
-                  className="rounded-lg border border-[#0b7a3e]/25 bg-transparent px-2.5 py-1 font-mono text-[11px] text-chalk"
+                  className="border-2 border-[#111] bg-[#f1eee3] px-2.5 py-1 font-mono text-[10px] uppercase text-[#111]"
                 >
                   {s}
                 </span>
@@ -410,21 +413,26 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
 
           <div className="flex flex-wrap gap-3 pt-1">
             {project.url && (
-              <Button href={project.url} target="_blank" rel="noreferrer noopener">
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="inline-flex min-h-11 items-center gap-2 border-2 border-[#111] bg-[#ffd400] px-4 py-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111] shadow-[3px_3px_0_#111] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]"
+              >
                 <GithubIcon className="h-4 w-4" />
                 View source
-              </Button>
+              </a>
             )}
             {project.demo && (
-              <Button
+              <a
                 href={project.demo}
                 target="_blank"
                 rel="noreferrer noopener"
-                variant="ghost"
+                className="inline-flex min-h-11 items-center gap-2 border-2 border-[#111] bg-[#fbf9f2] px-4 py-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111] shadow-[3px_3px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#f1eee3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]"
               >
                 <ExternalLinkIcon className="h-4 w-4" />
                 Live demo
-              </Button>
+              </a>
             )}
           </div>
         </div>
@@ -438,7 +446,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           close()
         }}
         aria-label="Close case study"
-        className="fixed bottom-5 right-5 z-[140] grid h-12 w-12 place-items-center rounded-full border border-black/10 bg-white text-chalk shadow-lg transition-colors hover:border-[#0b7a3e]/30 hover:text-[#0b7a3e]/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a3e] sm:hidden"
+        className="fixed bottom-5 right-5 z-[140] grid h-12 w-12 place-items-center border-2 border-[#111] bg-[#ffd400] text-[#111] shadow-[3px_3px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#fbf9f2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400] sm:hidden"
       >
         <CloseIcon className="h-5 w-5" />
       </button>
@@ -457,10 +465,10 @@ function Block({
 }) {
   return (
     <div>
-      <h4 className={`mb-2 font-mono text-[10px] uppercase tracking-[0.24em] ${accent}`}>
+      <h4 className={`mb-2 font-mono text-[10px] font-bold uppercase tracking-[0.24em] ${accent}`}>
         {label}
       </h4>
-      <p className="text-[13.5px] leading-relaxed text-mist sm:text-sm">{body}</p>
+      <p className="text-[13.5px] leading-relaxed text-[#222] sm:text-sm">{body}</p>
     </div>
   )
 }
