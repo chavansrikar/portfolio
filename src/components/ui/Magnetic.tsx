@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
-import { useIsDesktop } from '@/hooks/useMediaQuery'
+import { useIsDesktop, usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 
 type Props = {
   children: ReactNode
@@ -16,11 +16,16 @@ type Props = {
 export function Magnetic({ children, className = '', strength = 0.32, radius = 1 }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const isDesktop = useIsDesktop()
+  const reduced = usePrefersReducedMotion()
 
   useEffect(() => {
-    if (!isDesktop) return
     const el = ref.current
     if (!el) return
+    if (!isDesktop || reduced) {
+      // Manual style writes survive a MotionConfig change, so clear explicitly.
+      el.style.transform = ''
+      return
+    }
 
     let raf = 0
     let tx = 0
@@ -64,7 +69,7 @@ export function Magnetic({ children, className = '', strength = 0.32, radius = 1
       el.removeEventListener('pointerleave', onLeave)
       if (raf) cancelAnimationFrame(raf)
     }
-  }, [isDesktop, strength, radius])
+  }, [isDesktop, reduced, strength, radius])
 
   return (
     <div ref={ref} className={`will-change-transform ${className}`}>

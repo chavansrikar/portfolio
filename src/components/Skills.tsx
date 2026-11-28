@@ -48,7 +48,7 @@ export function Skills() {
       title={
         <>
           A stack that{' '}
-          <span className="bg-[#ffd400] px-1 text-[#111] shadow-[2px_2px_0_#111]">
+          <span className="box-decoration-clone bg-[#ffd400] px-1.5 py-0.5 text-[#111]">
             actually ships
           </span>
           .
@@ -75,8 +75,8 @@ export function Skills() {
                 aria-pressed={cat === c}
                 className={`inline-flex min-h-11 shrink-0 items-center border-2 border-[#111] px-4 font-mono text-[10px] font-bold uppercase tracking-[0.14em] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400] ${
                   cat === c
-                    ? 'bg-[#ffd400] text-[#111] shadow-[2px_2px_0_#111]'
-                    : 'bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111] hover:bg-[#f1eee3]'
+                    ? 'bg-[#ffd400] text-[#111] shadow-[3px_3px_0_#111]'
+                    : 'bg-[#fbf9f2] text-[#111] shadow-[3px_3px_0_#111] hover:bg-[#f1eee3]'
                 }`}
               >
                 {c}

@@ -35,9 +35,6 @@ export function ProfileCard() {
 
   return (
     <div className="relative mx-auto w-full max-w-[18rem] sm:max-w-[19rem] lg:max-w-[21rem]">
-      {/* Halo */}
-      <div className="pointer-events-none absolute -inset-8 rounded-full bg-gradient-to-br from-[#ffd400]/25 via-[#ffd400]/10 to-[#ff6b1a]/15 blur-3xl" />
-
       {/* Orbit ring */}
       <div className="pointer-events-none absolute -inset-4 rounded-xl border-2 border-dashed border-[#111]/25 animate-spin-slower" />
 

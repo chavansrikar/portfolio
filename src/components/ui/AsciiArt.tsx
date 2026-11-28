@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useInteractive } from '@/hooks/useInteractive'
+import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 
 type Props = {
   art: string[]
@@ -16,7 +17,8 @@ const GLITCH = '!<>-_\\/[]{}—=+*^?#░▒▓█▄▀'
  *
  * On mount (and whenever `trigger` changes) the glyphs scramble and
  * re-settle into the target art. Hovering keeps a low-grade shimmer
- * running so the piece never feels static.
+ * running so the piece never feels static. Reduced-motion users get the
+ * settled art immediately — no rAF scramble, shimmer or wave animation.
  */
 export function AsciiArt({
   art,
@@ -28,12 +30,16 @@ export function AsciiArt({
   const [hovered, setHovered] = useState(false)
   const raf = useRef(0)
   const touch = useInteractive({ duration: 2400 })
+  const reduced = usePrefersReducedMotion()
   const isActive = hovered || touch.active
 
   useEffect(() => {
-    let frame = 0
-    let cancelled = false
+    if (reduced) {
+      setDisplay(art)
+      return
+    }
 
+    let frame = 0
     const tick = () => {
       frame++
       // Scramble hard for a moment, then ease back to the real art.
@@ -61,17 +67,13 @@ export function AsciiArt({
     }
 
     raf.current = requestAnimationFrame(tick)
-    return () => {
-      cancelled = true
-      cancelAnimationFrame(raf.current)
-      void cancelled
-    }
-  }, [art, trigger])
+    return () => cancelAnimationFrame(raf.current)
+  }, [art, trigger, reduced])
 
   // Idle shimmer while hovered or tapped.
   useEffect(() => {
-    if (!isActive) return
-    let raf = 0
+    if (!isActive || reduced) return
+    let shimmerRaf = 0
     const tick = () => {
       setDisplay(
         art.map((line) =>
@@ -85,11 +87,11 @@ export function AsciiArt({
             .join('')
         )
       )
-      raf = requestAnimationFrame(tick)
+      shimmerRaf = requestAnimationFrame(tick)
     }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [isActive, art])
+    shimmerRaf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(shimmerRaf)
+  }, [isActive, art, reduced])
 
   return (
     <pre
@@ -102,10 +104,14 @@ export function AsciiArt({
       {display.map((line, i) => (
         <span
           key={i}
-          className="block will-change-transform"
-          style={{
-            animation: `ascii-wave ${4.2 + (i % 3) * 0.5}s ease-in-out ${i * 0.1}s infinite`,
-          }}
+          className={`block ${reduced ? '' : 'will-change-transform'}`}
+          style={
+            reduced
+              ? undefined
+              : {
+                  animation: `ascii-wave ${4.2 + (i % 3) * 0.5}s ease-in-out ${i * 0.1}s infinite`,
+                }
+          }
         >
           {line}
         </span>

@@ -66,7 +66,7 @@ test('hero ASCII name and navbar monogram carry the orange accent', async ({ pag
   // The hero wrapper opts in with ascii-orange; the glyph row paints #ff6b1a.
   const hero = page.locator('#home .ascii-orange').first()
   const heroGlyphs = page.locator('#home .ascii.flex').first()
-  const monogram = page.locator('header button[aria-label="Back to top"] .ascii-orange').first()
+  const monogram = page.locator('header a[aria-label="Back to top"] .ascii-orange').first()
 
   await expect(hero).toHaveClass(/ascii-orange/)
   await expect(heroGlyphs).toHaveCSS('color', 'rgb(255, 107, 26)')
@@ -103,12 +103,12 @@ test('mobile show-more controls reveal the full lists', async ({ page }) => {
   await open(page, 390, 844)
   expect(await page.locator('#builds article').count()).toBe(4)
   expect(await page.locator('#work article').count()).toBe(6)
-  expect(await page.locator('#github a.glass').count()).toBe(6)
+  expect(await page.locator('#github a[href^="https://github.com/chavansrikar/"]').count()).toBe(6)
 
   for (const [label, selector, total] of [
     [/show 2 builds/i, '#builds article', 6],
     [/show 4 projects/i, '#work article', 10],
-    [/show 6 repos/i, '#github a.glass', 12],
+    [/show 6 repos/i, '#github a[href^="https://github.com/chavansrikar/"]', 12],
   ] as const) {
     const button = page.getByRole('button', { name: label })
     await button.scrollIntoViewIfNeeded()
@@ -333,7 +333,7 @@ async function settleReveals(page: Page) {
 
 /** Elements that are decorative or deliberately scrollable are not prose. */
 const DECORATIVE =
-  'pre, .ascii, .no-scrollbar, .overflow-x-auto, [aria-hidden="true"], [hidden], script, style'
+  'pre, .ascii, .no-scrollbar, .overflow-x-auto, .sr-only, [aria-hidden="true"], [hidden], script, style'
 
 // Meaningful text nodes called out in the redesign brief: section headings,
 // paragraphs, card descriptions, list items and journey notes entries.
@@ -772,4 +772,137 @@ test('head declares a cream light theme, canonical URL and Person JSON-LD', asyn
   expect(head.scheme.toLowerCase(), 'color-scheme includes light').toContain('light')
   expect(head.canonical, 'canonical URL is absolute').toMatch(/^https?:\/\/\S+$/)
   expect(head.hasPerson, 'Person JSON-LD script').toBe(true)
+})
+
+// ---------------------------------------------------------------------------
+// Metadata / SEO fixes: crawlable navbar links, accessible contact errors,
+// collision-free footer FAB and no leftover phosphor-green ink.
+// ---------------------------------------------------------------------------
+
+test('primary navbar links are anchors with fragment hrefs that update the hash', async ({
+  page,
+}) => {
+  await open(page, 1440)
+  const links = page.locator('header nav ul a[href^="#"]')
+  const items = await links.evaluateAll((els) =>
+    els.map((el) => ({
+      tag: el.tagName,
+      href: (el.getAttribute('href') ?? '').trim(),
+    }))
+  )
+  expect(items.length, 'at least nine primary navbar links').toBeGreaterThanOrEqual(9)
+  for (const item of items) {
+    expect(item.tag, 'navbar link is a real anchor').toBe('A')
+    expect(item.href, 'navbar link targets a section').toMatch(/^#[\w-]+$/)
+  }
+
+  const about = page.locator('header nav ul a[href="#about"]').first()
+  await expect(about).toBeVisible()
+  await about.click()
+  await expect(page).toHaveURL(/#about$/)
+})
+
+test('footer back-to-top button does not cover copyright or status text at 375px', async ({
+  page,
+}) => {
+  await open(page, 375)
+  const fab = page.locator('footer button[aria-label="Back to top"]')
+  await expect(fab).toHaveCount(1)
+  await page.locator('footer').scrollIntoViewIfNeeded()
+  await expect
+    .poll(() => fab.evaluate((el) => Number(getComputedStyle(el).opacity)))
+    .toBe(1)
+
+  const layout = await page.evaluate(() => {
+    const button = document.querySelector<HTMLElement>('footer button[aria-label="Back to top"]')!
+    const box = button.getBoundingClientRect()
+    const blocks = [...document.querySelectorAll<HTMLElement>('footer p, footer span')]
+      .filter((el) => /©|made in bhongir|coffee/i.test(el.textContent ?? ''))
+      .filter((el) => !button.contains(el) && el.getClientRects().length > 0)
+      .map((el) => {
+        const rect = el.getBoundingClientRect()
+        return {
+          text: (el.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 48),
+          left: rect.left,
+          right: rect.right,
+          top: rect.top,
+          bottom: rect.bottom,
+        }
+      })
+    return {
+      fab: { left: box.left, right: box.right, top: box.top, bottom: box.bottom },
+      blocks,
+    }
+  })
+
+  expect(layout.fab, 'back-to-top button is rendered').toBeTruthy()
+  expect(layout.blocks.length, 'copyright and status text is present').toBeGreaterThanOrEqual(2)
+  const fabBox = layout.fab
+  for (const block of layout.blocks) {
+    const overlapX = Math.min(fabBox.right, block.right) - Math.max(fabBox.left, block.left)
+    const overlapY = Math.min(fabBox.bottom, block.bottom) - Math.max(fabBox.top, block.top)
+    expect(
+      overlapX > 1 && overlapY > 1,
+      `"${block.text}" is clear of the back-to-top button`
+    ).toBe(false)
+  }
+})
+
+test('empty contact submit exposes role=alert errors and marks fields invalid', async ({
+  page,
+}) => {
+  await open(page, 390)
+  const form = page.locator('#contact form')
+  await form.scrollIntoViewIfNeeded()
+  await form.getByRole('button', { name: /send message/i }).click()
+
+  const alerts = form.locator('[role="alert"]')
+  expect(await alerts.count(), 'one alert per empty field').toBeGreaterThanOrEqual(3)
+  await expect(alerts.first()).toBeVisible()
+
+  const fields = await form.locator('input, textarea').evaluateAll((els) =>
+    els.map((el) => {
+      const id = (el.getAttribute('aria-describedby') ?? '').trim()
+      const described = id ? document.getElementById(id) : null
+      return {
+        invalid: el.getAttribute('aria-invalid'),
+        describedBy: id,
+        role: described?.getAttribute('role') ?? '',
+        message: (described?.textContent ?? '').trim(),
+      }
+    })
+  )
+  expect(fields.length, 'name, email and message fields').toBeGreaterThanOrEqual(3)
+  for (const field of fields) {
+    expect(field.invalid, 'empty field is marked invalid').toBe('true')
+    expect(field.describedBy, 'field points at its error').not.toBe('')
+    expect(field.role, 'error is announced as an alert').toBe('alert')
+    expect(field.message.length, 'error text is present').toBeGreaterThan(0)
+  }
+})
+
+test('no legacy phosphor-green token remains in computed styles', async ({ page }) => {
+  await open(page, 1440)
+  await settleReveals(page)
+
+  const legacy = await page.evaluate(() => {
+    const hits: string[] = []
+    const legacyToken = /#74ffb0|rgba?\(\s*116[\s,]+255[\s,]+176\b/i
+    const scan = (label: string, style: CSSStyleDeclaration) => {
+      for (let i = 0; i < style.length; i++) {
+        const property = style[i]
+        if (legacyToken.test(style.getPropertyValue(property))) hits.push(`${label} ${property}`)
+      }
+    }
+    for (const el of document.querySelectorAll('*')) {
+      const label = el.tagName.toLowerCase()
+      scan(label, getComputedStyle(el))
+      for (const pseudo of ['::before', '::after']) {
+        const style = getComputedStyle(el, pseudo)
+        if (style.content !== 'none' && style.content !== 'normal') scan(`${label}${pseudo}`, style)
+      }
+    }
+    return hits
+  })
+  expect(legacy, 'rgb(116, 255, 176) is absent from rendered styles').toEqual([])
 })

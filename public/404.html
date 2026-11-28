@@ -3,20 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f3e7" />
+    <meta name="color-scheme" content="light" />
+    <meta name="robots" content="noindex" />
     <title>404 — Chavan Srikar</title>
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap');
-
       :root {
-        --void: #07060b;
-        --amber: #fbbf24;
-        --coral: #fb7185;
-        --violet: #a855f7;
-        --mist: #a09bb8;
+        --paper: #f6f3e7;
+        --surface: #fffdf5;
+        --ink: #0b0b0b;
+        --muted: #33322d;
+        --accent: #ffd400;
       }
 
       * {
         box-sizing: border-box;
+      }
+
+      html {
+        background: var(--paper);
       }
 
       body {
@@ -24,112 +29,125 @@
         min-height: 100vh;
         display: grid;
         place-items: center;
-        background: var(--void);
-        color: #f2eefb;
-        font-family: 'Space Grotesk', system-ui, sans-serif;
-        overflow: hidden;
+        padding: 2rem 1.25rem;
+        background-color: var(--paper);
+        background-image:
+          repeating-linear-gradient(to right, rgb(11 11 11 / 0.055) 0 1px, transparent 1px 24px),
+          repeating-linear-gradient(to bottom, rgb(11 11 11 / 0.055) 0 1px, transparent 1px 24px);
+        color: var(--ink);
+        /* System stacks only: this fallback page makes no external requests. */
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       }
 
-      .wrap {
+      .card {
+        width: min(100%, 34rem);
+        padding: clamp(1.5rem, 5vw, 2.5rem);
+        border: 2px solid var(--ink);
+        border-radius: 12px;
+        background: var(--surface);
+        box-shadow: 6px 6px 0 var(--ink);
         text-align: center;
-        padding: 2rem;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        margin: 0 0 1.5rem;
+        padding: 0.35rem 0.65rem;
+        border: 2px solid var(--ink);
+        background: var(--accent);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
       }
 
       .ascii {
-        font-family: 'JetBrains Mono', monospace;
+        max-width: 100%;
+        margin: 0;
+        overflow-x: auto;
+        color: var(--ink);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: clamp(9px, 3.4vw, 24px);
         font-weight: 700;
-        line-height: 1;
-        white-space: pre;
-        font-size: clamp(6px, 2.1vw, 20px);
-        background: linear-gradient(100deg, var(--amber), var(--coral) 30%, var(--violet) 70%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-        filter: drop-shadow(0 0 22px rgba(251, 191, 36, 0.35));
+        line-height: 1.1;
+        text-shadow: 2px 2px 0 var(--accent);
       }
 
       h1 {
-        margin: 1.6rem 0 0.6rem;
-        font-size: clamp(1.6rem, 5vw, 3rem);
+        margin: 1.5rem 0 0.5rem;
+        font-size: clamp(1.5rem, 5vw, 2.25rem);
         letter-spacing: -0.03em;
       }
 
-      p {
-        margin: 0 0 2rem;
-        color: var(--mist);
-        font-family: 'JetBrains Mono', monospace;
+      .note {
+        margin: 0 0 1.75rem;
+        color: var(--muted);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         font-size: 0.85rem;
+        line-height: 1.6;
       }
 
       a {
         display: inline-flex;
         align-items: center;
         gap: 0.5rem;
-        padding: 0.85rem 1.8rem;
-        border-radius: 999px;
-        background: linear-gradient(100deg, var(--amber), var(--coral));
-        color: var(--void);
+        min-height: 44px;
+        padding: 0.7rem 1.4rem;
+        border: 2px solid var(--ink);
+        border-radius: 6px;
+        background: var(--accent);
+        box-shadow: 3px 3px 0 var(--ink);
+        color: var(--ink);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.8rem;
         font-weight: 700;
         text-decoration: none;
-        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s;
       }
 
-      a:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 14px 40px -12px rgba(251, 191, 36, 0.7);
+      a:hover,
+      a:focus-visible {
+        box-shadow: 5px 5px 0 var(--ink);
+        transform: translate(-2px, -2px);
       }
 
-      .grid {
-        position: fixed;
-        inset: 0;
-        background-image:
-          linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-        background-size: 64px 64px;
-        mask-image: radial-gradient(ellipse at center, #000 5%, transparent 70%);
-        pointer-events: none;
+      a:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
       }
 
-      .glow {
-        position: fixed;
-        width: 40rem;
-        height: 40rem;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(168, 85, 247, 0.22), transparent 62%);
-        filter: blur(90px);
-        pointer-events: none;
+      @media (prefers-reduced-motion: no-preference) {
+        a {
+          transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
       }
     </style>
   </head>
   <body>
-    <div class="grid"></div>
-    <div class="glow" style="top: -12rem; left: -10rem"></div>
-    <div class="glow" style="bottom: -14rem; right: -12rem; background: radial-gradient(circle, rgba(251,191,36,0.18), transparent 62%)"></div>
-
-    <div class="wrap">
-      <div class="ascii" id="art"></div>
+    <main class="card">
+      <p class="eyebrow">Signal lost · 404</p>
+      <pre class="ascii" id="art" aria-hidden="true"></pre>
       <h1>Route not found.</h1>
-      <p>$ 404 · this path does not compile</p>
+      <p class="note">This path isn’t part of the mission. Head back to the portfolio.</p>
       <a href="/">← Back to the portfolio</a>
-    </div>
+    </main>
 
     <script>
+      // Block-font 404, drawn with the same monospace ink as the rest of the site.
       const FONT = {
         '4': ['█▀▀█', ' █ █', ' █ █', ' █ █', '█▀▀█'],
         '0': [' ▄▀▄ ', '█▀ ▀█', '█   █', '█▄▄█', ' ▀▀▀ '],
-        ' ': ['   ', '   ', '   ', '   ', '   '],
       }
-      const text = '404'
       const rows = ['', '', '', '', '']
-      for (const ch of text) {
-        const g = FONT[ch]
-        for (let r = 0; r < 5; r++) rows[r] += g[r] + ' '
+      for (const ch of '404') {
+        const glyph = FONT[ch]
+        for (let r = 0; r < rows.length; r++) rows[r] += glyph[r] + ' '
       }
       document.getElementById('art').textContent = rows.join('\n')
 
-      // Works for both user pages (/repo/) and project pages (/repo/portfolio/)
-      const path = window.location.pathname.replace(/\/404\.html$/, '')
-      document.querySelector('a').setAttribute('href', path || '/')
+      // Works for both user pages (/404.html) and project pages (/portfolio/404.html).
+      const home = window.location.pathname.replace(/\/404\.html$/, '') || '/'
+      document.querySelector('.card a').setAttribute('href', home)
     </script>
   </body>
 </html>

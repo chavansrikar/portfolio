@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { focusAreas, profile } from '@/data/site'
 import { asset } from '@/lib/assets'
 import { AnsiPhoto } from './AnsiPhoto'
@@ -56,7 +57,7 @@ export function About() {
       title={
         <>
           The{' '}
-          <span className="bg-[#ffd400] px-1 text-[#111] shadow-[2px_2px_0_#111]">
+          <span className="box-decoration-clone bg-[#ffd400] px-1.5 py-0.5 text-[#111]">
             build-fast, harden-later
           </span>{' '}
           engineer.
@@ -106,7 +107,7 @@ export function About() {
             </blockquote>
 
             {/* Focus areas */}
-            <RevealGroup className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2">
+            <RevealGroup className="grid grid-cols-1 gap-3 min-[340px]:grid-cols-2">
               {focusAreas.map((area) => {
                 const Icon = ICONS[area.icon as keyof typeof ICONS]
                 return (
@@ -230,35 +231,36 @@ export function About() {
   )
 }
 
-/** VBYLD card: the venue photo reveals on hover, or on tap via useInteractive. */
+/** VBYLD card: the venue photo reveals on hover, tap, or the toggle button. */
 function RecognitionCard() {
   const touch = useInteractive({ duration: 3200 })
-  const reveal = touch.active
+  const [pinned, setPinned] = useState(false)
+  const reveal = touch.active || pinned
 
   return (
-    <div
-      {...touch.handlers}
-      data-cursor="TAP"
-      className="group flex h-full flex-col overflow-hidden border-2 border-[#111] bg-[#fbf9f2] shadow-[5px_5px_0_#111]"
-    >
-      <div className="relative aspect-[4/5] w-full overflow-hidden border-b-2 border-[#111]">
-        {/* Certificate (default) */}
+    <div className="group flex h-full flex-col overflow-hidden border-2 border-[#111] bg-[#fbf9f2] shadow-[5px_5px_0_#111]">
+      <div
+        {...touch.handlers}
+        data-cursor="TAP"
+        className="relative aspect-[4/5] w-full overflow-hidden border-b-2 border-[#111]"
+      >
+        {/* Certificate (default) — hidden from screen readers while faded out. */}
         <img
           src={asset('/my-bharat-post.webp')}
           alt="Viksit Bharat Young Leaders Dialogue 2026 — state championship participation certificate"
           loading="lazy"
-          className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${
-            reveal ? 'opacity-0' : 'group-hover:opacity-0'
-          }`}
+          aria-hidden={reveal}
+          className="absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700"
+          style={{ opacity: reveal ? 0 : 1 }}
         />
-        {/* The event — revealed on hover or tap */}
+        {/* The event — revealed on hover, tap or toggle. */}
         <img
           src={asset('/my-bharat-event.webp')}
           alt="VBYLD 2026 state championship venue with fellow participants"
           loading="lazy"
-          className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${
-            reveal ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-          }`}
+          aria-hidden={!reveal}
+          className="absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700"
+          style={{ opacity: reveal ? 1 : 0 }}
         />
       </div>
 
@@ -269,20 +271,33 @@ function RecognitionCard() {
         <h3 className="mt-2 font-display text-sm font-bold leading-tight tracking-tight text-[#111]">
           Participation Certificate
         </h3>
-        <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#444]">
+        <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#555]">
           VBYLD 2026 · Govt. of Telangana, Youth Services
         </p>
         <p className="ascii mt-2 text-[10px] uppercase">tap / hover → venue photo</p>
-        <a
-          href="https://lnkd.in/p/d5VwF7Dm"
-          target="_blank"
-          rel="noreferrer noopener"
-          data-cursor="OPEN"
-          className="mt-3 inline-flex min-h-10 items-center gap-1.5 border-2 border-[#111] bg-[#f1eee3] px-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#111] shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#ffd400] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]"
-        >
-          View certificate on LinkedIn
-          <ArrowUpRightIcon className="h-3 w-3" aria-hidden />
-        </a>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setPinned((v) => !v)}
+            aria-pressed={reveal}
+            className="inline-flex min-h-10 items-center gap-1.5 border-2 border-[#111] bg-[#fbf9f2] px-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#111] shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#ffd400] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]"
+          >
+            <span aria-hidden className="ascii text-[10px] leading-none">
+              {reveal ? '◀' : '→'}
+            </span>
+            {reveal ? 'Show certificate' : 'Show venue photo'}
+          </button>
+          <a
+            href="https://lnkd.in/p/d5VwF7Dm"
+            target="_blank"
+            rel="noreferrer noopener"
+            data-cursor="OPEN"
+            className="inline-flex min-h-10 items-center gap-1.5 border-2 border-[#111] bg-[#f1eee3] px-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#111] shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#ffd400] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]"
+          >
+            View certificate on LinkedIn
+            <ArrowUpRightIcon className="h-3 w-3" aria-hidden />
+          </a>
+        </div>
       </div>
     </div>
   )

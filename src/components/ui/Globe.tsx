@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { asset } from '@/lib/assets'
-import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 
 const TEXTURE = asset('/earth/blue-marble.jpg')
 
@@ -134,7 +133,8 @@ type Props = {
 
 /**
  * Lightweight WebGL globe textured with NASA Blue Marble — the same imagery
- * ATLAS Earth uses on its Globe tab. Drag to turn, auto-spins when idle.
+ * ATLAS Earth uses on its Globe tab. Drag or use the arrow keys to turn it;
+ * frames are drawn on demand, so there is no idle rAF loop.
  * No three.js, no network calls after the texture loads.
  */
 export function Globe({ className = '' }: Props) {
@@ -142,7 +142,7 @@ export function Globe({ className = '' }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const markerRef = useRef<HTMLDivElement>(null)
   const resetRef = useRef<() => void>(() => {})
-  const reduced = usePrefersReducedMotion()
+  const rotateRef = useRef<(yawDelta: number, pitchDelta: number) => void>(() => {})
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
@@ -281,12 +281,9 @@ export function Globe({ className = '' }: Props) {
     let pointerId = -1
     let lastPointerX = 0
     let lastPointerY = 0
-    let lastInteraction = performance.now()
     let width = 1
     let height = 1
     let aspect = 1
-    let raf = 0
-    let visible = true
 
     const image = new Image()
     image.decoding = 'async'
@@ -363,25 +360,6 @@ export function Globe({ className = '' }: Props) {
       drawing = false
     }
 
-    let last = performance.now()
-    const frame = (now: number) => {
-      raf = 0
-      const dt = Math.min(0.05, (now - last) / 1000)
-      last = now
-      if (!dragging && !reduced && now - lastInteraction > 1600) {
-        yaw += dt * 0.07
-      }
-      draw()
-      if (visible) raf = requestAnimationFrame(frame)
-    }
-
-    const start = () => {
-      if (!raf && visible) {
-        last = performance.now()
-        raf = requestAnimationFrame(frame)
-      }
-    }
-
     const onResize = () => {
       resize()
       draw()
@@ -393,7 +371,6 @@ export function Globe({ className = '' }: Props) {
       pointerId = event.pointerId
       lastPointerX = event.clientX
       lastPointerY = event.clientY
-      lastInteraction = performance.now()
       canvas.setPointerCapture(event.pointerId)
       canvas.style.cursor = 'grabbing'
       event.preventDefault()
@@ -405,14 +382,13 @@ export function Globe({ className = '' }: Props) {
       pitch = clamp(pitch + (event.clientY - lastPointerY) * 0.005, -1.1, 1.1)
       lastPointerX = event.clientX
       lastPointerY = event.clientY
-      lastInteraction = performance.now()
+      draw()
     }
 
     const onPointerUp = (event: PointerEvent) => {
       if (event.pointerId !== pointerId) return
       dragging = false
       pointerId = -1
-      lastInteraction = performance.now()
       canvas.style.cursor = 'grab'
       if (canvas.hasPointerCapture(event.pointerId)) {
         canvas.releasePointerCapture(event.pointerId)
@@ -422,49 +398,32 @@ export function Globe({ className = '' }: Props) {
     const reset = () => {
       yaw = INITIAL_YAW
       pitch = INITIAL_PITCH
-      lastInteraction = performance.now()
+      draw()
     }
     resetRef.current = reset
 
+    // Keyboard users get the same rotation without a continuous redraw loop.
+    rotateRef.current = (yawDelta, pitchDelta) => {
+      yaw += yawDelta
+      pitch = clamp(pitch + pitchDelta, -1.1, 1.1)
+      draw()
+    }
+
     resize()
     draw()
-    start()
 
     const resizeObserver = new ResizeObserver(onResize)
     resizeObserver.observe(host)
 
-    const intersectionObserver = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting
-        if (visible) start()
-        else if (raf) {
-          cancelAnimationFrame(raf)
-          raf = 0
-        }
-      },
-      { threshold: 0.05 }
-    )
-    intersectionObserver.observe(host)
-
-    const onVisibility = () => {
-      visible = document.visibilityState === 'visible'
-      if (visible) start()
-      else if (raf) {
-        cancelAnimationFrame(raf)
-        raf = 0
-      }
-    }
-    document.addEventListener('visibilitychange', onVisibility)
     canvas.addEventListener('pointerdown', onPointerDown)
     canvas.addEventListener('pointermove', onPointerMove)
     canvas.addEventListener('pointerup', onPointerUp)
     canvas.addEventListener('pointercancel', onPointerUp)
 
     return () => {
-      if (raf) cancelAnimationFrame(raf)
       resizeObserver.disconnect()
-      intersectionObserver.disconnect()
-      document.removeEventListener('visibilitychange', onVisibility)
+      rotateRef.current = () => {}
+      resetRef.current = () => {}
       canvas.removeEventListener('pointerdown', onPointerDown)
       canvas.removeEventListener('pointermove', onPointerMove)
       canvas.removeEventListener('pointerup', onPointerUp)
@@ -476,15 +435,30 @@ export function Globe({ className = '' }: Props) {
       gl.deleteProgram(program)
       image.onload = null
     }
-  }, [reduced])
+  }, [])
 
   return (
     <div
       ref={hostRef}
       role="group"
       aria-label="Interactive 3D globe of Earth with NASA Blue Marble imagery"
-      className={`relative h-full w-full overflow-hidden bg-[#05070f] ${className}`}
+      aria-describedby="globe-instructions"
+      tabIndex={0}
+      onKeyDown={(event) => {
+        const step = 0.14
+        if (event.key === 'ArrowLeft') rotateRef.current(-step, 0)
+        else if (event.key === 'ArrowRight') rotateRef.current(step, 0)
+        else if (event.key === 'ArrowUp') rotateRef.current(0, -step)
+        else if (event.key === 'ArrowDown') rotateRef.current(0, step)
+        else return
+        event.preventDefault()
+      }}
+      className={`relative h-full w-full overflow-hidden bg-[#05070f] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400] ${className}`}
     >
+      <p id="globe-instructions" className="sr-only">
+        Use the left and right arrow keys to turn the globe, and the up and down arrow keys
+        to tilt it. Use the reset button to return to the view of India.
+      </p>
       {/* starfield */}
       <div
         aria-hidden
@@ -514,7 +488,7 @@ export function Globe({ className = '' }: Props) {
         <canvas
           ref={canvasRef}
           aria-hidden
-          className="absolute inset-0 h-full w-full cursor-grab touch-none active:cursor-grabbing"
+          className="absolute inset-0 h-full w-full cursor-grab touch-pan-y active:cursor-grabbing"
         />
       )}
 

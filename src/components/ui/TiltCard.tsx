@@ -1,6 +1,6 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
-import { useIsDesktop } from '@/hooks/useMediaQuery'
+import { useIsDesktop, usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 
 type Props = {
   children: ReactNode
@@ -15,9 +15,22 @@ type Props = {
 export function TiltCard({ children, className = '', max = 9, glare = true }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const isDesktop = useIsDesktop()
+  const reduced = usePrefersReducedMotion()
+
+  // The tilt is written straight to style properties, so reset it by hand
+  // when reduced motion is turned on at runtime.
+  useEffect(() => {
+    if (!reduced) return
+    const el = ref.current
+    if (!el) return
+    el.style.setProperty('--rx', '0deg')
+    el.style.setProperty('--ry', '0deg')
+    el.style.setProperty('--gx', '50%')
+    el.style.setProperty('--gy', '50%')
+  }, [reduced])
 
   const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDesktop) return
+    if (!isDesktop || reduced) return
     const el = ref.current
     if (!el) return
     const rect = el.getBoundingClientRect()

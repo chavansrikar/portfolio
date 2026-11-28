@@ -20,9 +20,9 @@ GitHub profile (`github.com/chavansrikar`) and LinkedIn profile
 | **Anime.js** | Every counter, reveal, cross-fade and hover tween runs through `anime.js` v4. |
 | **Framer Motion** | Scroll-linked reveals, layout animations, spring physics and 3D tilt. |
 | **Lenis** | Smooth inertial scrolling. |
-| **Canvas backgrounds** | A drifting particle constellation with mouse repulsion, plus a scrolling ASCII rain. |
+| **ASCII grid field** | A dot-grid canvas in the hero: ambient glyphs drift and brighten around the cursor, capped at 30fps and disabled under reduced motion. |
 | **Live GitHub feed** | The open-source section fetches the GitHub REST API at runtime and falls back to a bundled snapshot when offline. |
-| **Theme** | ASCII Motion palette — pure black canvas, purple glyphs with a teal extrusion shadow, dot-matrix grid. |
+| **Theme** | NASA-style cream grid paper (`#f6f3e7`), near-black ink (`#0b0b0b`) and hard-edged yellow accents (`#ffd400`); orange (`#ff6b1a`) is reserved for the hero name and navbar logo. |
 | **Mobile-first** | Every hover effect also works on touch via tap. 44 px tap targets, 16 px inputs (no iOS zoom), safe-area insets, landscape handling, lighter canvases on phones. |
 | **Accessibility** | Semantic landmarks, focus-visible rings, `prefers-reduced-motion` support, ARIA labels and a keyboard-friendly mobile drawer. |
 
@@ -57,10 +57,11 @@ npm run test:e2e   # browser tests (Playwright) — responsive + interactions
 npm run test:all   # both suites
 ```
 
-The browser suite boots the dev server on port 4173 and checks five widths
-(320 → 1440px), show-more lists, the ⌘K palette, journey filters, skill
-dialogs, deep-link copy buttons and the mobile drawer. Install Chromium once
-with `npx playwright install chromium` if it is not already cached.
+The browser suite boots the dev server on port 4273 (configured in
+`playwright.config.ts`) and checks five widths (320 → 1440px), show-more
+lists, the ⌘K palette, journey filters, skill dialogs, deep-link copy buttons
+and the mobile drawer. Install Chromium once with
+`npx playwright install chromium` if it is not already cached.
 
 ---
 
@@ -76,13 +77,14 @@ with `npx playwright install chromium` if it is not already cached.
 - **Section `#` glyph** — copies a deep link to that section.
 - All new UI respects `prefers-reduced-motion` and keeps 40px+ touch targets.
 
-Every ASCII glyph, divider, art piece and canvas-drawn character uses a single
-phosphor green (`#74ffb0`) on near-black, with green-only extrusion/glitch
-shadows — no second ink colour.
+The palette is NASA-style grid paper: cream (`#f6f3e7`) with a subtle CSS
+repeating-line grid, near-black ink (`#0b0b0b`) for text, glyphs, borders and
+hard shadows, and yellow (`#ffd400`) for highlights. Orange (`#ff6b1a`) is used
+only for the hero name and the navbar monogram. No phosphor green, purple or
+teal ink remains, and the paper grid needs no image files or network calls.
 
-The page sits on an ambient, macOS Sonoma-inspired wallpaper built from pure
-CSS gradient ribbons and blobs — no image files, no network calls. It drifts
-slowly when motion is allowed and stays still under `prefers-reduced-motion`.
+Motion is opt-in: the glyph field and reveals respect `prefers-reduced-motion`
+and hold still when it is enabled.
 
 ---
 
@@ -141,26 +143,32 @@ Every push to `main` triggers a fresh deploy — the live URL stays
 
 ```
 portfolio/
+├── index.html              # head metadata + Person JSON-LD
 ├── public/
 │   ├── avatar.jpg          # square crop (social / fallback)
-│   ├── profile-full.jpg    # main portrait (3:4)
-│   ├── portrait-alt.jpg    # outdoor shot used in the About section
+│   ├── profile-full.jpg    # main portrait (3:4, also .webp)
+│   ├── portrait-alt.jpg    # outdoor shot used in the About section (also .webp)
 │   ├── og-image.jpg        # social share card
-│   ├── 404.html            # GitHub Pages fallback
+│   ├── 404.html            # cream grid-paper GitHub Pages fallback
+│   ├── robots.txt
+│   ├── sitemap.xml         # canonical root URL only
 │   └── favicon.svg
 ├── src/
 │   ├── data/site.ts        # ALL content — edit this to update the site
 │   ├── lib/ascii.ts        # ASCII block font + decorative art
+│   ├── fonts.css           # self-hosted Inter / JetBrains Mono / Space Grotesk
+│   ├── index.css           # cream grid-paper tokens + custom utilities
 │   ├── hooks/
 │   ├── components/
+│   │   ├── Hero / About / MissionLog / Builds / Skills / Projects / Journey / Posts / Github / Contact / Footer
+│   │   ├── Navbar.tsx / CommandPalette.tsx / AsciiBoot.tsx
 │   │   ├── AsciiPortrait.tsx   # photo → ASCII on hover
-│   │   ├── AsciiHoverPanel.tsx # glitching ASCII panels
-│   │   ├── AsciiRain.tsx       # matrix rain canvas
-│   │   ├── ParticleField.tsx   # constellation canvas
+│   │   ├── AnsiPhoto.tsx / AnsiNoise.tsx  # sampled photo in About
+│   │   ├── AsciiGridField.tsx  # hero dot-grid canvas
 │   │   ├── ProfileCard.tsx     # portrait + orbit tags
-│   │   ├── Hero / About / Skills / Projects / Journey / Github / Contact / Footer
 │   │   └── ui/                 # Button, Marquee, TiltCard, Counter, Section, …
-│   └── index.css          # design tokens + custom utilities
+│   └── main.tsx
+├── tests/portfolio.spec.ts # Playwright end-to-end suite
 └── .github/workflows/deploy.yml
 ```
 
@@ -172,9 +180,10 @@ Everything editable lives in **`src/data/site.ts`** — profile, roles, stats,
 skills, projects, timeline, achievements and the GitHub fallback snapshot.
 No component edits are needed for routine updates.
 
-To swap the profile photo, replace `public/avatar.jpg` (square) and
-`public/profile-full.jpg` (3:4 portrait). The ASCII portrait effect reads
-whatever image is in place, so it needs no code change.
+To swap the profile photo, replace `public/avatar.jpg` (square) and both
+`public/profile-full.jpg` / `public/profile-full.webp` (3:4 portrait, the .webp
+is preloaded in `index.html`). The ASCII portrait effect reads whatever image
+is in place, so it needs no code change.
 
 ---
 

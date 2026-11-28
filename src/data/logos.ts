@@ -10,9 +10,10 @@ export type Logo = {
 }
 
 /**
- * Keep every real brand mark legible on the near-black canvas.
- * Colours that are already bright pass through untouched; near-black or
- * very dark marks are lifted in HSL so the hue survives the lift.
+ * Keep every real brand mark legible on the cream tile canvas.
+ * Brand colours that already have contrast pass through untouched. Marks
+ * that would vanish (pure black, or very light yellows/cyans) are darkened
+ * in HSL so the hue survives on #fbf9f2 instead of being lifted to near-white.
  */
 export function logoTone(hex: string): string {
   const match = /^#?([0-9a-f]{6})$/i.exec(hex)
@@ -22,14 +23,19 @@ export function logoTone(hex: string): string {
   const r = ((n >> 16) & 255) / 255
   const g = ((n >> 8) & 255) / 255
   const b = (n & 255) / 255
+
+  const channel = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
+  const luminance = 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b)
+  // Approximate luminance of the #fbf9f2 tile background.
+  const contrast = (0.93 + 0.05) / (luminance + 0.05)
+  if (contrast >= 3) return hex
+
   const max = Math.max(r, g, b)
   const min = Math.min(r, g, b)
-  const l = (max + min) / 2
-
-  if (max === 0) return '#e8e8e8'
-  if (l >= 0.52) return hex
+  if (max === 0) return '#111111'
 
   const d = max - min
+  const l = (max + min) / 2
   const s = l > 0.5 ? d / (2 - max - min) : d / (max + min)
   let h = 0
   if (d !== 0) {
@@ -38,8 +44,8 @@ export function logoTone(hex: string): string {
     else h = ((r - g) / d + 4) / 6
   }
 
-  const sat = s > 0.12 ? Math.max(s, 0.62) : 0
-  const light = 0.6
+  const sat = s > 0.12 ? Math.max(s, 0.55) : 0
+  const light = 0.32
   const hue = (p: number, q: number, t: number) => {
     let x = t
     if (x < 0) x += 1

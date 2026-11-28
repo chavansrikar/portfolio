@@ -22,7 +22,7 @@ export function Posts() {
       eyebrow="Writing"
       title={
         <>
-          Notes from the <span className="bg-[#ffd400] px-1 text-[#111] shadow-[2px_2px_0_#111]">build</span>.
+          Notes from the <span className="box-decoration-clone bg-[#ffd400] px-1.5 py-0.5 text-[#111]">build</span>.
         </>
       }
       description="Posts published on LinkedIn — field notes on the AI/ML track, the hackathon circuit and shipping things that matter."
@@ -41,7 +41,7 @@ export function Posts() {
                   className={`flex min-h-14 w-full items-center gap-3 border-2 border-[#111] px-3.5 py-3 text-left transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400] ${
                     active === i
                       ? 'bg-[#ffd400] text-[#111] shadow-[3px_3px_0_#111]'
-                      : 'bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111] hover:bg-[#f1eee3]'
+                      : 'bg-[#fbf9f2] text-[#111] shadow-[3px_3px_0_#111] hover:bg-[#f1eee3]'
                   }`}
                 >
                   <span

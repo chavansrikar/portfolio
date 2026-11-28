@@ -55,7 +55,7 @@ export function Journey() {
         title={
           <>
             Education, certifications and{' '}
-            <span className="bg-[#ffd400] px-1 text-[#111] shadow-[2px_2px_0_#111]">
+            <span className="box-decoration-clone bg-[#ffd400] px-1.5 py-0.5 text-[#111]">
               the work in between
             </span>
             .
@@ -219,33 +219,50 @@ export function Journey() {
           </div>
 
           <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3">
-            {achievements.map((a, i) => (
-              <motion.div
-                key={a.title}
-                initial={reduced ? false : { opacity: 0, y: 20, rotateX: -12 }}
-                whileInView={reduced ? undefined : { opacity: 1, y: 0, rotateX: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{
+            {achievements.map((a, i) => {
+              const badgeProps = {
+                initial: reduced ? false : { opacity: 0, y: 20, rotateX: -12 },
+                whileInView: reduced ? undefined : { opacity: 1, y: 0, rotateX: 0 },
+                viewport: { once: true, margin: '-40px' },
+                transition: {
                   delay: reduced ? 0 : i * 0.07,
                   duration: reduced ? 0 : 0.55,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                whileHover={reduced ? undefined : { scale: 1.03, y: -4 }}
-                className="flex items-center gap-3 border-2 border-[#111] bg-[#fbf9f2] px-3 py-3 shadow-[3px_3px_0_#111] sm:gap-3.5 sm:px-4 sm:py-3.5"
-              >
-                <span className="grid h-9 w-9 shrink-0 place-items-center border-2 border-[#111] bg-[#f1eee3] text-lg transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6 sm:h-10 sm:w-10 sm:text-xl">
-                  {a.emoji}
-                </span>
-                <div className="min-w-0">
-                  <div className="break-words font-display text-[12px] font-semibold uppercase leading-snug tracking-tight text-[#111] sm:text-[13.5px]">
-                    {a.title}
+                  ease: [0.22, 1, 0.36, 1] as const,
+                },
+                whileHover: reduced ? undefined : { scale: 1.03, y: -4 },
+                className:
+                  'flex items-center gap-3 border-2 border-[#111] bg-[#fbf9f2] px-3 py-3 shadow-[3px_3px_0_#111] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400] sm:gap-3.5 sm:px-4 sm:py-3.5',
+              }
+              const content = (
+                <>
+                  <span className="grid h-9 w-9 shrink-0 place-items-center border-2 border-[#111] bg-[#f1eee3] text-lg transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6 sm:h-10 sm:w-10 sm:text-xl">
+                    {a.emoji}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="break-words font-display text-[12px] font-semibold uppercase leading-snug tracking-tight text-[#111] sm:text-[13.5px]">
+                      {a.title}
+                    </div>
+                    <div className="mt-0.5 break-words font-mono text-[10px] leading-snug text-[#444] sm:text-[11px]">
+                      {a.detail}
+                    </div>
                   </div>
-                  <div className="mt-0.5 break-words font-mono text-[8.5px] leading-snug text-[#444] sm:text-[10px]">
-                    {a.detail}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+                </>
+              )
+              return a.href ? (
+                <motion.a
+                  key={a.title}
+                  {...badgeProps}
+                  href={a.href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  data-cursor="OPEN"
+                >
+                  {content}
+                </motion.a>
+              ) : (
+                <motion.div key={a.title} {...badgeProps}>{content}</motion.div>
+              )
+            })}
           </div>
         </div>
         </Reveal>

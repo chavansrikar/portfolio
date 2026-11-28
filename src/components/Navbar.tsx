@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
 import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { navLinks, profile } from '@/data/site'
 import { useScrollSpy } from '@/hooks/useAnimation'
@@ -10,7 +10,6 @@ const ids = navLinks.map((l) => l.id)
 
 export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
   const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
   const drawerRef = useRef<HTMLElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const active = useScrollSpy(ids)
@@ -22,13 +21,6 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
   // even if the spring overshoots at either end.
   const clampedProgress = useTransform(progress, (v) => Math.min(1, Math.max(0, v)))
   const runnerX = useTransform(clampedProgress, (v) => `${v * 100}%`)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
@@ -88,18 +80,27 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
     if (button && button.getClientRects().length > 0) button.focus()
   }
 
-  const go = (id: string) => {
-    closeDrawer()
+  const scrollToSection = (id: string) => {
     const el = document.getElementById(id)
-    if (el) {
-      const top = el.getBoundingClientRect().top + window.scrollY - 72
-      window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' })
-    }
+    if (!el) return
+    const top = el.getBoundingClientRect().top + window.scrollY - 72
+    window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' })
+  }
+
+  // Real hrefs remain crawlable and keep modified clicks native; an ordinary
+  // left-click is upgraded to an offset smooth scroll plus a hash update.
+  const handleNavClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+      return
+    event.preventDefault()
+    if (open) closeDrawer()
+    scrollToSection(id)
+    if (window.location.hash !== `#${id}`) window.history.replaceState(null, '', `#${id}`)
   }
 
   return (
     <>
-      {/* Scroll progress — yellow rail with an orange ASCII runner. */}
+      {/* Scroll progress — yellow rail with an ink-yellow ASCII runner. */}
       <motion.div
         className="fixed left-0 top-0 z-[120] h-[3px] w-full origin-left bg-[#ffd400]"
         style={{ scaleX: clampedProgress }}
@@ -108,24 +109,22 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
       {!reduced && (
         <motion.span
           aria-hidden
-          style={{ left: runnerX, color: '#ff6b1a' }}
-          className="ascii pointer-events-none fixed top-0 z-[121] -translate-x-1/2 -translate-y-[3px] font-mono text-[10px] font-bold leading-none [text-shadow:0_0_6px_rgba(255,107,26,0.25)]"
+          style={{ left: runnerX, color: '#a07800' }}
+          className="ascii pointer-events-none fixed top-0 z-[121] -translate-x-1/2 -translate-y-[3px] font-mono text-[10px] font-bold leading-none"
         >
           ◆
         </motion.span>
       )}
 
-      <header
-        className={`fixed inset-x-0 top-0 z-[110] border-b-2 border-[#111] transition-all duration-500 ${
-          scrolled
-            ? 'bg-[#f1eee3]/95 shadow-[0_4px_0_rgba(17,17,17,0.08)] backdrop-blur-md'
-            : 'bg-[#f1eee3]/90'
-        }`}
-      >
-        <nav className="mx-auto flex h-[68px] w-full max-w-7xl items-center justify-between px-5 sm:px-8">
+      <header className="fixed inset-x-0 top-0 z-[110] border-b-2 border-[#111] bg-[#f1eee3]">
+        <nav
+          aria-label="Primary"
+          className="mx-auto flex h-[68px] w-full max-w-7xl items-center justify-between px-5 sm:px-8"
+        >
           {/* Logo */}
-          <button
-            onClick={() => go('home')}
+          <a
+            href="#home"
+            onClick={(event) => handleNavClick(event, 'home')}
             className="group flex items-center gap-3"
             aria-label="Back to top"
           >
@@ -153,14 +152,15 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
                 AI Generalist
               </span>
             </span>
-          </button>
+          </a>
 
           {/* Desktop links */}
           <ul className="hidden items-center gap-1 lg:flex">
             {navLinks.map((link) => (
               <li key={link.id}>
-                <button
-                  onClick={() => go(link.id)}
+                <a
+                  href={`#${link.id}`}
+                  onClick={(event) => handleNavClick(event, link.id)}
                   data-active={active === link.id}
                   className={`relative inline-flex min-h-11 items-center rounded-md border-2 px-2 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.1em] transition-colors duration-300 hover:bg-[#ffd400]/40 xl:px-3.5 xl:text-[12px] xl:tracking-[0.14em] ${
                     active === link.id
@@ -172,11 +172,11 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
                   {active === link.id && (
                     <motion.span
                       layoutId="nav-dot"
-                      className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#ff6b1a]"
+                      className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#111]"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
-                </button>
+                </a>
               </li>
             ))}
           </ul>
@@ -234,7 +234,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
         {open && (
           <>
             <motion.div
-              className="fixed inset-0 z-[105] bg-[#111]/50 lg:hidden"
+              className="fixed inset-0 z-[125] bg-[#111]/50 lg:hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -245,7 +245,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
               role="dialog"
               aria-modal="true"
               aria-label="Navigation menu"
-              className="fixed right-0 top-0 z-[108] flex h-full w-[min(20rem,86vw)] flex-col border-l-2 border-[#111] bg-[#f1eee3] pb-[env(safe-area-inset-bottom)] lg:hidden"
+              className="fixed right-0 top-0 z-[128] flex h-full w-[min(20rem,86vw)] flex-col border-l-2 border-[#111] bg-[#f1eee3] pb-[env(safe-area-inset-bottom)] lg:hidden"
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
@@ -279,11 +279,12 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
                         : { delay: 0.06 + i * 0.05, ease: [0.22, 1, 0.36, 1] }
                     }
                   >
-                    <button
-                      onClick={() => go(link.id)}
+                    <a
+                      href={`#${link.id}`}
+                      onClick={(event) => handleNavClick(event, link.id)}
                       className="group flex w-full items-center gap-4 rounded-md px-4 py-3.5 text-left transition-colors duration-300 hover:bg-[#ffd400]/40"
                     >
-                      <span className="font-mono text-[10px] font-bold text-[#ff6b1a]">
+                      <span className="font-mono text-[10px] font-bold text-[#a07800]">
                         {String(i + 1).padStart(2, '0')}
                       </span>
                       <span className="font-display text-lg font-semibold tracking-tight text-[#111]">
@@ -296,7 +297,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
                         )}
                       </span>
                       <span className="ml-auto h-px w-0 bg-gradient-to-r from-[#111]/50 to-transparent transition-all duration-300 group-hover:w-10" />
-                    </button>
+                    </a>
                   </motion.li>
                 ))}
               </ul>
@@ -311,7 +312,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
                 >
                   <span aria-hidden className="ascii text-sm">⌘</span>
                   Quick jump
-                  <span aria-hidden className="ml-auto font-bold text-[#ff6b1a]">K</span>
+                  <span aria-hidden className="ml-auto font-bold text-[#a07800]">K</span>
                 </button>
                 <p className="mb-4 font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-[#555]">
                   Find me

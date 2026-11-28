@@ -2,8 +2,8 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import Lenis from 'lenis'
 import { AnimatePresence, motion } from 'framer-motion'
 
+import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 import { AsciiBoot } from './components/AsciiBoot'
-import { Cursor } from './components/Cursor'
 import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
 import { CommandPalette } from './components/CommandPalette'
@@ -87,7 +87,6 @@ export default function App() {
         {loading && <AsciiBoot onDone={finishBoot} />}
       </AnimatePresence>
 
-      <Cursor />
       <Navbar onOpenPalette={() => setPaletteOpen(true)} />
       <CommandPalette
         open={paletteOpen}
@@ -106,11 +105,11 @@ export default function App() {
           <ul className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:gap-x-3">
             {marqueeItems.map((item, i) => (
               <li key={item} className="flex items-center gap-2 sm:gap-3">
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0b7a3e]/70 sm:text-xs">
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#111]/70 sm:text-xs">
                   {item}
                 </span>
                 {i < marqueeItems.length - 1 && (
-                  <span aria-hidden className="ascii text-[9px] leading-none text-[#0b7a3e]/30">
+                  <span aria-hidden className="ascii text-[9px] leading-none text-[#111]/50">
                     ░
                   </span>
                 )}
@@ -150,17 +149,18 @@ export default function App() {
 }
 
 function SectionFallback() {
+  const reduced = usePrefersReducedMotion()
   return (
     <div className="grid min-h-[40vh] place-items-center">
       <motion.div
-        animate={{ opacity: [0.25, 1, 0.25] }}
-        transition={{ duration: 1.4, repeat: Infinity }}
+        animate={reduced ? undefined : { opacity: [0.25, 1, 0.25] }}
+        transition={reduced ? undefined : { duration: 1.4, repeat: Infinity }}
         className="flex flex-col items-center gap-2"
       >
-        <span className="ascii text-[11px] tracking-[0.16em] text-purple-300/60">
+        <span className="ascii text-[11px] tracking-[0.16em] text-[#111]/60">
           ▓▓▓▒▒░░░
         </span>
-        <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-mist/40">
+        <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-[#111]/40">
           mounting modules
         </span>
       </motion.div>

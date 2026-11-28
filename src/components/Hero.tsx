@@ -118,10 +118,6 @@ export function Hero({ ready = true }: { ready?: boolean }) {
           style={artStyle}
           className="absolute -left-32 top-[-10%] h-[34rem] w-[34rem] rounded-full bg-[#ffd400]/25 blur-[130px]"
         />
-        <motion.div
-          style={artStyle}
-          className="absolute -right-24 top-[18%] h-[30rem] w-[30rem] rounded-full bg-[#ff6b1a]/15 blur-[130px]"
-        />
         <div className="absolute bottom-[-12%] left-1/3 h-[26rem] w-[26rem] rounded-full bg-[#ffd400]/10 blur-[130px]" />
         <div className="absolute inset-0 noise opacity-[0.08] mix-blend-overlay" />
 
@@ -203,10 +199,10 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-2xl text-4xl font-black leading-[1.03] tracking-[-0.035em] text-[#111] sm:text-5xl lg:text-[3.9rem]"
+            className="max-w-2xl text-4xl font-black leading-[1.15] tracking-[-0.035em] text-[#111] sm:text-5xl lg:text-[3.9rem]"
           >
             I turn ideas into{' '}
-            <span className="relative inline-block bg-[#ffd400] px-1.5 pb-0.5 shadow-[4px_4px_0_#111]">
+            <span className="relative inline-block box-decoration-clone bg-[#ffd400] px-1.5 py-0.5">
               <span className="text-[#111]">prototypes</span>
               <motion.span
                 aria-hidden
@@ -239,7 +235,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             transition={{ delay: 0.62, duration: 0.8 }}
             className="mt-7 flex items-center gap-2 font-mono text-sm sm:text-base"
           >
-            <span className="font-bold text-[#ff6b1a]">&gt;</span>
+            <span className="font-bold text-[#a07800]">&gt;</span>
             <Typewriter words={roles} />
           </motion.div>
 
@@ -250,7 +246,23 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             className="mt-9 flex flex-wrap items-center gap-3"
           >
             <Magnetic strength={0.28}>
-              <Button href="#builds" onClick={() => scrollToSection('builds')}>
+              <Button
+                href="#builds"
+                onClick={(event) => {
+                  if (
+                    event.button !== 0 ||
+                    event.metaKey ||
+                    event.ctrlKey ||
+                    event.shiftKey ||
+                    event.altKey
+                  )
+                    return
+                  event.preventDefault()
+                  scrollToSection('builds')
+                  if (window.location.hash !== '#builds')
+                    window.history.replaceState(null, '', '#builds')
+                }}
+              >
                 <SparklesIcon className="h-4 w-4" />
                 See latest builds
               </Button>
@@ -302,70 +314,10 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             className="relative w-full"
           >
             <TerminalCard />
-            <FloatTag
-              className="-right-2 -top-5 sm:-right-6"
-              delay={1.0}
-              drift={['0 0 0px', '0 -12px 0px', '0 0 0px']}
-              text="// vibe coder"
-            />
-            <FloatTag
-              className="-bottom-5 -left-2 sm:-left-6"
-              delay={1.12}
-              drift={['0 0 0px', '0 12px 0px', '0 0 0px']}
-              text="[ AI / ML ]"
-            />
           </motion.div>
         </motion.div>
       </motion.div>
-
-      {/* Scroll cue */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.15 }}
-        className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex"
-      >
-        <span className="font-mono text-[9px] font-bold uppercase tracking-[0.3em] text-[#444]">
-          Scroll
-        </span>
-        <motion.div
-          animate={{ y: [0, 7, 0], opacity: [0.9, 0.25, 0.9] }}
-          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          className="h-9 w-[22px] rounded-full border-2 border-[#111] p-1"
-        >
-          <span className="block h-1.5 w-1.5 rounded-full bg-[#ffd400]" />
-        </motion.div>
-      </motion.div>
     </section>
-  )
-}
-
-function FloatTag({
-  className,
-  text,
-  delay,
-  drift,
-}: {
-  className: string
-  text: string
-  delay: number
-  drift: [string, string, string]
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.8 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ delay, duration: 0.6 }}
-      className={`absolute z-20 ${className}`}
-    >
-      <motion.div
-        animate={{ y: drift }}
-        transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-        className="ascii border-2 border-[#111] bg-[#fbf9f2] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#111] shadow-[3px_3px_0_#111]"
-      >
-        {text}
-      </motion.div>
-    </motion.div>
   )
 }
 
@@ -379,7 +331,7 @@ function TerminalCard() {
   ]
 
   return (
-    <div className="scanline relative overflow-hidden border-2 border-[#111] bg-[#fbf9f2] shadow-[6px_6px_0_#111]">
+    <div className="scanline relative overflow-hidden border-2 border-[#111] bg-[#fbf9f2] shadow-[4px_4px_0_#111]">
       <div className="flex items-center gap-1.5 border-b-2 border-[#111] px-4 py-3">
         <span className="h-2.5 w-2.5 rounded-full border border-[#111] bg-[#ff5f57]" />
         <span className="h-2.5 w-2.5 rounded-full border border-[#111] bg-[#ffd400]" />
@@ -423,10 +375,10 @@ function TerminalCard() {
 
 function scrollToSection(id: string) {
   const el = document.getElementById(id)
-  if (el) {
-    window.scrollTo({
-      top: el.getBoundingClientRect().top + window.scrollY - 72,
-      behavior: 'smooth',
-    })
-  }
+  if (!el) return
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({
+    top: el.getBoundingClientRect().top + window.scrollY - 72,
+    behavior: reduced ? 'auto' : 'smooth',
+  })
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { profile } from '@/data/site'
 import { Section } from './ui/Section'
@@ -17,42 +17,32 @@ import {
   SparklesIcon,
 } from './ui/icons'
 
-type Status = 'idle' | 'sending' | 'sent' | 'error'
+type Status = 'idle' | 'sending' | 'opening'
 
 const SOCIALS = [
   {
     name: 'GitHub',
     href: profile.links.github,
     icon: GithubIcon,
-    color: 'hover:text-cyan-300',
-    ring: 'hover:border-cyan-400/50',
-    glow: 'rgba(34,211,238,0.35)',
   },
   {
     name: 'LinkedIn',
     href: profile.links.linkedin,
     icon: LinkedinIcon,
-    color: 'hover:text-indigo-300',
-    ring: 'hover:border-indigo-400/50',
-    glow: 'rgba(129,140,248,0.35)',
   },
   {
     name: 'Instagram',
     href: profile.links.instagram,
     icon: InstagramIcon,
-    color: 'hover:text-pink-300',
-    ring: 'hover:border-pink-400/50',
-    glow: 'rgba(244,114,182,0.35)',
   },
   {
     name: 'Hugging Face',
     href: profile.links.huggingface,
     icon: HuggingFaceIcon,
-    color: 'hover:text-purple-300',
-    ring: 'hover:border-purple-400/50',
-    glow: 'rgba(251,191,36,0.35)',
   },
 ]
+
+const CARD = 'rounded-md border-2 border-[#111] bg-[#fbf9f2] shadow-[3px_3px_0_#111]'
 
 export function Contact() {
   const [status, setStatus] = useState<Status>('idle')
@@ -60,10 +50,9 @@ export function Contact() {
   const copied = copyStatus === 'copied'
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [errors, setErrors] = useState<Record<string, string>>({})
-  const formRef = useRef<HTMLFormElement>(null)
 
   useEffect(() => {
-    if (status !== 'sent') return
+    if (status !== 'opening') return
     const t = setTimeout(() => setStatus('idle'), 6000)
     return () => clearTimeout(t)
   }, [status])
@@ -94,7 +83,7 @@ export function Contact() {
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
 
     setTimeout(() => {
-      setStatus('sent')
+      setStatus('opening')
       setForm({ name: '', email: '', message: '' })
     }, 900)
   }
@@ -117,7 +106,9 @@ export function Contact() {
   }
 
   const field =
-    'w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-base text-chalk placeholder:text-mist/50 outline-none transition-all duration-300 focus:border-purple-400/60 focus:bg-purple-500/[0.05] focus:shadow-[0_0_0_3px_rgba(168,85,247,0.15)] sm:text-sm'
+    'w-full rounded-md border-2 border-[#111] bg-[#fbf9f2] px-4 py-3.5 text-base text-[#111] placeholder:text-[#555] outline-none transition-colors focus:bg-[#fff4b8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400] sm:text-sm'
+
+  const errorText = 'mt-1.5 inline-block bg-[#ffd400] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#111]'
 
   return (
     <Section
@@ -127,7 +118,9 @@ export function Contact() {
       title={
         <>
           Got a problem worth solving?{' '}
-          <span className="text-gradient-static">Let&apos;s build it.</span>
+          <span className="box-decoration-clone bg-[#ffd400] px-1.5 py-0.5 text-[#111]">
+            Let&apos;s build it.
+          </span>
         </>
       }
       description="Open to collaborations on AI/CV projects, hackathons, or anything that needs a working prototype to prove it's worth building."
@@ -136,21 +129,21 @@ export function Contact() {
         {/* Left — contact details */}
         <Reveal>
           <div className="flex h-full flex-col gap-5">
-            <div className="glass card-hover relative overflow-hidden rounded-2xl p-6">
-              <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-cyan-500/15 blur-2xl" />
-              <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.24em] text-mist">
+            <div className={`${CARD} relative overflow-hidden p-6`}>
+              <span aria-hidden className="absolute right-0 top-0 h-1.5 w-16 bg-[#ffd400]" />
+              <p className="mb-1 font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-[#555]">
                 Direct line
               </p>
               <button
                 type="button"
                 onClick={copyEmail}
                 aria-label={`Copy email address ${profile.email}, or open your mail app`}
-                className="group mt-1 flex min-h-11 w-full items-center gap-3 text-left"
+                className="group mt-1 flex min-h-11 w-full items-center gap-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]"
               >
-                <span className="min-w-0 break-words font-display text-lg font-bold tracking-tight text-chalk transition-colors group-hover:text-cyan-300 sm:text-xl">
+                <span className="min-w-0 break-words font-display text-lg font-bold tracking-tight text-[#111] transition-colors group-hover:text-[#111] sm:text-xl">
                   {profile.email}
                 </span>
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-white/10 text-mist transition-all duration-300 group-hover:border-cyan-400/40 group-hover:text-cyan-300">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md border-2 border-[#111] bg-[#f1eee3] text-[#111] transition-colors group-hover:bg-[#ffd400]">
                   {copied ? <CheckIcon className="h-3.5 w-3.5" /> : <CopyIcon className="h-3.5 w-3.5" />}
                 </span>
               </button>
@@ -160,7 +153,7 @@ export function Contact() {
                     initial={{ opacity: 0, y: -6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    className="mt-2 font-mono text-[10px] text-lime-300"
+                    className="mt-2 inline-block bg-[#ffd400] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#111]"
                   >
                     {copied ? '✓ Copied to clipboard' : '↗ Clipboard unavailable — opening mail app'}
                   </motion.p>
@@ -176,8 +169,8 @@ export function Contact() {
               </span>
             </div>
 
-            <div className="glass card-hover rounded-2xl p-6">
-              <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.24em] text-mist">
+            <div className={`${CARD} p-6`}>
+              <p className="mb-4 font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-[#555]">
                 Find me online
               </p>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -194,19 +187,16 @@ export function Contact() {
                       viewport={{ once: true }}
                       transition={{ delay: i * 0.08, duration: 0.5 }}
                       whileHover={{ scale: 1.04, y: -3 }}
-                      className={`group flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-3 transition-all duration-300 ${s.ring}`}
-                      style={{ transition: 'all .3s' }}
+                      className={`group flex items-center gap-3 px-3.5 py-3 transition-colors hover:bg-[#ffd400] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400] ${CARD}`}
                     >
-                      <span
-                        className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/[0.05] text-mist transition-all duration-300 group-hover:text-chalk ${s.color}`}
-                      >
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md border-2 border-[#111] bg-[#f1eee3] text-[#111] transition-colors group-hover:bg-[#fbf9f2]">
                         <Icon className="h-4 w-4" />
                       </span>
                       <span className="min-w-0">
-                        <span className="block truncate font-mono text-[11px] text-chalk">
+                        <span className="block truncate font-mono text-[11px] font-bold text-[#111]">
                           {s.name}
                         </span>
-                        <span className="block truncate font-mono text-[9px] text-mist/60">
+                        <span className="block truncate font-mono text-[10px] text-[#555]">
                           /{profile.handle}
                         </span>
                       </span>
@@ -218,8 +208,8 @@ export function Contact() {
 
             {/* ASCII promo */}
             <Reveal delay={0.12}>
-              <div className="glass relative overflow-hidden rounded-2xl p-6">
-                <pre className="ascii overflow-x-auto text-[9px] leading-relaxed text-cyan-300/70 sm:text-[10px]">
+              <div className={`${CARD} relative overflow-hidden p-6`}>
+                <pre className="ascii overflow-x-auto text-[10px] leading-relaxed text-[#111] sm:text-[11px]">
                   {[
                     '  ┌────────────────────────────┐',
                     '  │  got a problem worth       │',
@@ -229,8 +219,8 @@ export function Contact() {
                     '  └────────────────────────────┘',
                   ].join('\n')}
                 </pre>
-                <div className="mt-4 flex items-center gap-2 font-mono text-[10px] text-mist/70">
-                  <SparklesIcon className="h-3.5 w-3.5 text-cyan-400/70" />
+                <div className="mt-4 flex items-center gap-2 font-mono text-[10px] text-[#555]">
+                  <SparklesIcon className="h-3.5 w-3.5 text-[#111]" />
                   <span>
                     Based in {profile.location} · {profile.company}
                   </span>
@@ -242,26 +232,21 @@ export function Contact() {
 
         {/* Right — form */}
         <Reveal delay={0.1}>
-          <form
-            ref={formRef}
-            onSubmit={submit}
-            noValidate
-            className="glass relative h-full overflow-hidden rounded-2xl p-6 sm:p-8"
-          >
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent" />
+          <form onSubmit={submit} noValidate className={`${CARD} relative h-full overflow-hidden p-6 sm:p-8`}>
+            <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-[#ffd400]" />
 
             <div className="mb-6 flex items-center gap-2.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-              <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.2em] text-mist/70">
+              <span className="h-2.5 w-2.5 rounded-full border-2 border-[#111] bg-[#ff5f57]" />
+              <span className="h-2.5 w-2.5 rounded-full border-2 border-[#111] bg-[#febc2e]" />
+              <span className="h-2.5 w-2.5 rounded-full border-2 border-[#111] bg-[#28c840]" />
+              <span className="ml-2 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#555]">
                 new-message.sh
               </span>
             </div>
 
             <div className="space-y-4">
               <div>
-                <label htmlFor="name" className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.2em] text-mist">
+                <label htmlFor="name" className="mb-1.5 block font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#555]">
                   Your name
                 </label>
                 <input
@@ -270,15 +255,17 @@ export function Contact() {
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="Ada Lovelace"
+                  aria-invalid={!!errors.name}
+                  aria-describedby={errors.name ? 'name-error' : undefined}
                   className={field}
                 />
                 {errors.name && (
-                  <p className="mt-1.5 font-mono text-[10px] text-rose-400">{errors.name}</p>
+                  <p id="name-error" role="alert" className={errorText}>{errors.name}</p>
                 )}
               </div>
 
               <div>
-                <label htmlFor="email" className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.2em] text-mist">
+                <label htmlFor="email" className="mb-1.5 block font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#555]">
                   Email
                 </label>
                 <input
@@ -287,15 +274,17 @@ export function Contact() {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="you@company.com"
+                  aria-invalid={!!errors.email}
+                  aria-describedby={errors.email ? 'email-error' : undefined}
                   className={field}
                 />
                 {errors.email && (
-                  <p className="mt-1.5 font-mono text-[10px] text-rose-400">{errors.email}</p>
+                  <p id="email-error" role="alert" className={errorText}>{errors.email}</p>
                 )}
               </div>
 
               <div>
-                <label htmlFor="message" className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.2em] text-mist">
+                <label htmlFor="message" className="mb-1.5 block font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#555]">
                   Message
                 </label>
                 <textarea
@@ -304,10 +293,12 @@ export function Contact() {
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                   placeholder="Tell me about the idea, the deadline and the data you have…"
+                  aria-invalid={!!errors.message}
+                  aria-describedby={errors.message ? 'message-error' : undefined}
                   className={`${field} resize-none`}
                 />
                 {errors.message && (
-                  <p className="mt-1.5 font-mono text-[10px] text-rose-400">{errors.message}</p>
+                  <p id="message-error" role="alert" className={errorText}>{errors.message}</p>
                 )}
               </div>
 
@@ -316,13 +307,13 @@ export function Contact() {
                   <Button type="submit" className="!px-7">
                     {status === 'sending' ? (
                       <>
-                        <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-void/30 border-t-void" />
+                        <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#111]/30 border-t-[#111]" />
                         Sending…
                       </>
-                    ) : status === 'sent' ? (
+                    ) : status === 'opening' ? (
                       <>
-                        <CheckIcon className="h-4 w-4" />
-                        Sent
+                        <MailIcon className="h-4 w-4" />
+                        Opening your mail app…
                       </>
                     ) : (
                       <>
@@ -340,16 +331,17 @@ export function Contact() {
               </div>
 
               <AnimatePresence>
-                {status === 'sent' && (
+                {status === 'opening' && (
                   <motion.div
                     initial={{ opacity: 0, y: -8, height: 0 }}
                     animate={{ opacity: 1, y: 0, height: 'auto' }}
                     exit={{ opacity: 0, height: 0 }}
+                    role="status"
                     className="overflow-hidden"
                   >
-                    <div className="flex items-center gap-2.5 rounded-xl border border-lime-400/25 bg-lime-400/[0.07] px-4 py-3">
-                      <CheckIcon className="h-4 w-4 shrink-0 text-lime-400" />
-                      <p className="text-[12.5px] text-lime-200/90">
+                    <div className="flex items-center gap-2.5 rounded-md border-2 border-[#111] bg-[#ffd400]/25 px-4 py-3">
+                      <CheckIcon className="h-4 w-4 shrink-0 text-[#111]" />
+                      <p className="text-[12.5px] text-[#111]">
                         Your mail client should have opened. If not, email me directly
                         at{' '}
                         <a

@@ -241,7 +241,12 @@ export function SkillTile({ label, category, index, onOpen }: Props) {
   }
 
   const magnet = (e: ReactPointerEvent<HTMLButtonElement>) => {
-    if (e.pointerType !== 'mouse') return
+    if (
+      e.pointerType !== 'mouse' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return
+    }
     const rect = e.currentTarget.getBoundingClientRect()
     const nx = (e.clientX - rect.left) / rect.width - 0.5
     const ny = (e.clientY - rect.top) / rect.height - 0.5
@@ -373,7 +378,7 @@ export function SkillTile({ label, category, index, onOpen }: Props) {
         <span className="min-h-[2.4rem] w-full break-words text-center font-mono text-[9px] leading-[1.2] text-[#0b0b0b]/70 transition-colors duration-300 group-hover:text-[#0b0b0b] sm:text-[10px]">
           {label}
         </span>
-        <span className="mt-0.5 h-2.5 font-mono text-[8px] uppercase tracking-[0.14em] text-[#0b0b0b]/45 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+        <span className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#0b0b0b]/70 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
           {category}
         </span>
       </div>

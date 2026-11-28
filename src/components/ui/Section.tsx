@@ -65,19 +65,6 @@ export function Section({
       <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8">
         <Reveal>
           <div className="section-shell__header relative flex flex-col gap-4 sm:gap-5">
-            {/* Hard black corner brackets with a single yellow mark (desktop only). */}
-            <div aria-hidden className="pointer-events-none absolute inset-0 hidden sm:block">
-              {[
-                'left-0 top-0 border-l-2 border-t-2',
-                'right-0 top-0 border-r-2 border-t-2',
-                'left-0 bottom-0 border-l-2 border-b-2',
-                'right-0 bottom-0 border-r-2 border-b-2',
-              ].map((c) => (
-                <span key={c} className={`absolute h-3 w-3 border-[#111] ${c}`} />
-              ))}
-              <span className="absolute -right-1 -top-1 h-2.5 w-2.5 border-2 border-[#111] bg-[#ffd400]" />
-            </div>
-
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:flex-nowrap sm:gap-x-4 sm:px-3">
               <span className="inline-flex items-center gap-2 border-2 border-[#111] bg-[#fbf9f2] px-2.5 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.18em] shadow-[2px_2px_0_#111] sm:text-[10px]">
                 <span
@@ -86,9 +73,7 @@ export function Section({
                 >
                   ✳
                 </span>
-                <span aria-hidden className="ascii text-[10px] leading-none">┌</span>
                 <ScrambleText text={`[${index}]`} duration={520} />
-                <span aria-hidden className="ascii text-[9px] leading-none">▓▒░</span>
                 <ScrambleText text={eyebrow} duration={620} />
               </span>
 
@@ -121,9 +106,9 @@ export function Section({
             </div>
 
             {/* Masked heading reveal */}
-            <div className="overflow-hidden">
+            <div className="-my-0.5 overflow-hidden py-0.5">
               <motion.h2
-                className="section-shell__heading max-w-4xl font-bold tracking-tight sm:px-3"
+                className="section-shell__heading max-w-4xl font-bold leading-[1.2]! tracking-tight sm:px-3"
                 initial={reduced ? false : { y: '0.28em', opacity: 0 }}
                 whileInView={reduced ? undefined : { y: 0, opacity: 1 }}
                 viewport={{ once: true, margin: '-60px' }}

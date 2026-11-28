@@ -16,11 +16,14 @@ import {
 const INITIAL_VISIBLE = 6
 const CACHE_KEY = 'srikar:gh-repos:v1'
 const CACHE_TTL = 6 * 60 * 60 * 1000
+const FETCH_TIMEOUT = 8000
+
+type Source = 'live' | 'cached' | 'snapshot'
 
 export function Github() {
   const [repos, setRepos] = useState<GitHubRepo[]>(repoFallback)
   const [loading, setLoading] = useState(true)
-  const [live, setLive] = useState(false)
+  const [source, setSource] = useState<Source>('snapshot')
   const [showAll, setShowAll] = useState(false)
   const isWide = useMediaQuery('(min-width: 1024px)')
 
@@ -40,7 +43,7 @@ export function Github() {
           Date.now() - cached.at < CACHE_TTL
         ) {
           setRepos(cached.repos)
-          setLive(true)
+          setSource('cached')
           setLoading(false)
           return
         }
@@ -49,11 +52,18 @@ export function Github() {
       /* storage unavailable */
     }
 
+    // Abort a stalled request so the bundled snapshot appears promptly.
+    const controller = new AbortController()
+    const timeout = window.setTimeout(() => controller.abort(), FETCH_TIMEOUT)
+
     const load = async () => {
       try {
         const res = await fetch(
           'https://api.github.com/users/chavansrikar/repos?per_page=100&sort=updated',
-          { headers: { Accept: 'application/vnd.github+json' } }
+          {
+            headers: { Accept: 'application/vnd.github+json' },
+            signal: controller.signal,
+          }
         )
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
         // The REST API uses stargazers_count / forks_count; normalize to the
@@ -80,7 +90,7 @@ export function Github() {
             updated_at: r.updated_at,
           }))
           setRepos(mapped)
-          setLive(true)
+          setSource('live')
           try {
             localStorage.setItem(
               CACHE_KEY,
@@ -91,9 +101,10 @@ export function Github() {
           }
         }
       } catch {
-        // Keep the bundled snapshot if the network is unavailable.
-        if (!cancelled) setLive(false)
+        // Keep the bundled snapshot if the network is unavailable or aborted.
+        if (!cancelled) setSource('snapshot')
       } finally {
+        window.clearTimeout(timeout)
         if (!cancelled) setLoading(false)
       }
     }
@@ -101,6 +112,8 @@ export function Github() {
     load()
     return () => {
       cancelled = true
+      controller.abort()
+      window.clearTimeout(timeout)
     }
   }, [])
 
@@ -117,7 +130,7 @@ export function Github() {
       title={
         <>
           The{' '}
-          <span className="bg-[#ffd400] px-1 text-[#111] shadow-[2px_2px_0_#111]">
+          <span className="box-decoration-clone bg-[#ffd400] px-1.5 py-0.5 text-[#111]">
             public record
           </span>
           , straight from the API.
@@ -128,12 +141,24 @@ export function Github() {
       <Reveal>
         <div className="mb-6 flex flex-wrap items-center gap-3">
           <span
-            className={`inline-flex min-h-10 items-center gap-2 border-2 border-[#111] px-3 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111] shadow-[2px_2px_0_#111] ${
-              live ? 'bg-[#ffd400]' : 'bg-[#fbf9f2]'
+            role="status"
+            className={`inline-flex min-h-10 items-center gap-2 border-2 border-[#111] px-3 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#111] shadow-[3px_3px_0_#111] ${
+              source === 'live' ? 'bg-[#ffd400]' : 'bg-[#fbf9f2]'
             }`}
           >
-            <span className={`h-2 w-2 border-2 border-[#111] ${live ? 'bg-[#111]' : 'bg-[#555]'}`} />
-            {loading ? 'Syncing' : live ? 'Live API' : 'Cached snapshot'}
+            <span
+              aria-hidden
+              className={`h-2 w-2 border-2 border-[#111] ${
+                source === 'live' ? 'bg-[#111]' : source === 'cached' ? 'bg-[#ffd400]' : 'bg-[#555]'
+              }`}
+            />
+            {loading
+              ? 'Syncing'
+              : source === 'live'
+                ? 'Live API'
+                : source === 'cached'
+                  ? 'Cached snapshot'
+                  : 'Bundled snapshot'}
           </span>
 
           <a
@@ -164,7 +189,7 @@ export function Github() {
                   exit={{ opacity: 0 }}
                   transition={{ delay: i * 0.03, duration: 0.35 }}
                   data-cursor="REPO"
-                  className="glass flex flex-col gap-2 border-2! border-[#111]! bg-[#fbf9f2]! p-4 shadow-[3px_3px_0_#111]! transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]"
+                  className="flex flex-col gap-2 rounded-md border-2 border-[#111] bg-[#fbf9f2] p-4 shadow-[3px_3px_0_#111] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <span className="min-w-0 break-words font-mono text-[12.5px] font-bold leading-snug text-[#111]">
@@ -222,13 +247,13 @@ export function Github() {
 
 function RepoSkeleton() {
   return (
-    <div className="border-2 border-[#111] bg-[#fbf9f2] p-4 shadow-[3px_3px_0_#111]">
-      <div className="mb-3 h-3 w-2/3 animate-pulse bg-[#111]/10" />
-      <div className="mb-2 h-2.5 w-full animate-pulse bg-[#111]/[0.07]" />
-      <div className="mb-4 h-2.5 w-4/5 animate-pulse bg-[#111]/[0.07]" />
+    <div className="rounded-md border-2 border-[#111] bg-[#fbf9f2] p-4 shadow-[3px_3px_0_#111]">
+      <div className="mb-3 h-3 w-2/3 animate-pulse bg-[#111]/25" />
+      <div className="mb-2 h-2.5 w-full animate-pulse bg-[#111]/20" />
+      <div className="mb-4 h-2.5 w-4/5 animate-pulse bg-[#111]/20" />
       <div className="flex gap-3">
-        <div className="h-2.5 w-14 animate-pulse bg-[#111]/[0.07]" />
-        <div className="h-2.5 w-8 animate-pulse bg-[#111]/[0.07]" />
+        <div className="h-2.5 w-14 animate-pulse bg-[#111]/20" />
+        <div className="h-2.5 w-8 animate-pulse bg-[#111]/20" />
       </div>
     </div>
   )

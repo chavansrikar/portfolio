@@ -61,13 +61,13 @@ export function MissionLog() {
           {...reveal}
           className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#111] pb-4"
         >
-          <span className="inline-flex items-center gap-2 border-2 border-[#111] bg-[#fbf9f2] px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.2em] sm:text-[10px]">
-            <span className="grid h-4 w-4 place-items-center bg-[#111] text-[8px] text-[#ffd400]">
+          <span className="inline-flex items-center gap-2 border-2 border-[#111] bg-[#fbf9f2] px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] sm:text-[11px]">
+            <span className="grid h-4 w-4 place-items-center bg-[#111] text-[10px] text-[#ffd400]">
               ✳
             </span>
             // Mission log · 002
           </span>
-          <div className="flex flex-wrap items-center gap-2 font-mono text-[8px] font-bold uppercase tracking-[0.16em] sm:text-[9px]">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] sm:text-[11px]">
             <span className="border-2 border-[#111] bg-[#fbf9f2] px-2 py-1">
               NASA Space Apps 2026
             </span>
@@ -83,7 +83,7 @@ export function MissionLog() {
         <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10">
           {/* Report */}
           <motion.div {...reveal}>
-            <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-[#555] sm:text-[10px]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#555] sm:text-[11px]">
               // Team Ace Azael · ATLAS Earth
             </p>
 
@@ -114,14 +114,14 @@ export function MissionLog() {
                 <span className="h-2 w-2 rounded-full border border-[#111] bg-[#ff5f57]" />
                 <span className="h-2 w-2 rounded-full border border-[#111] bg-[#febc2e]" />
                 <span className="h-2 w-2 rounded-full border border-[#111] bg-[#28c840]" />
-                <span className="ml-2 truncate font-mono text-[8px] uppercase tracking-[0.18em] text-[#666] sm:text-[9px]">
+                <span className="ml-2 truncate font-mono text-[10px] uppercase tracking-[0.18em] text-[#555] sm:text-[11px]">
                   atlas@nasa:~/warangal
                 </span>
               </div>
               <div className="space-y-1 px-3 py-2.5 font-mono text-[10px] leading-relaxed sm:px-4 sm:py-3 sm:text-[11.5px]">
                 {CONSOLE.map((line) => (
                   <p key={line.cmd} className="flex flex-wrap gap-x-2">
-                    <span className="text-[#888]">~</span>
+                    <span className="text-[#555]">~</span>
                     <span className="font-bold text-[#111]">{line.cmd}</span>
                     <span className="text-[#b3006b]">→</span>
                     <span className={line.hot ? 'bg-[#ffd400]/60 px-1' : 'text-[#333]'}>
@@ -129,8 +129,8 @@ export function MissionLog() {
                     </span>
                   </p>
                 ))}
-                <p className="flex items-center gap-2 pt-0.5 text-[#666]">
-                  <span className="text-[#888]">~</span>
+                <p className="flex items-center gap-2 pt-0.5 text-[#555]">
+                  <span className="text-[#555]">~</span>
                   <span className="inline-block h-3 w-1.5 animate-blink bg-[#111]" />
                 </p>
               </div>
@@ -142,7 +142,7 @@ export function MissionLog() {
                 href={nasaAward.live}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="group inline-flex min-h-11 items-center justify-center gap-2 border-2 border-[#111] bg-[#111] px-4 py-3 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#ffd400] shadow-[4px_4px_0_#ffd400] transition-transform hover:-translate-y-0.5 sm:text-[11px]"
+                className="group inline-flex min-h-11 items-center justify-center gap-2 border-2 border-[#111] bg-[#111] px-4 py-3 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#ffd400] shadow-[4px_4px_0_#111] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400] sm:text-[11px]"
               >
                 Open ATLAS Earth
                 <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -181,10 +181,10 @@ export function MissionLog() {
                   <div className="font-display text-2xl font-black leading-none sm:text-3xl">
                     {stat.v}
                   </div>
-                  <div className="mt-1 font-mono text-[8px] font-bold uppercase tracking-[0.14em] sm:text-[9px]">
+                  <div className="mt-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] sm:text-[11px]">
                     {stat.l}
                   </div>
-                  <div className="mt-0.5 font-mono text-[7px] uppercase tracking-[0.08em] text-[#777] sm:text-[8px]">
+                  <div className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[#555] sm:text-[11px]">
                     {stat.s}
                   </div>
                 </div>
@@ -196,30 +196,30 @@ export function MissionLog() {
           <motion.div {...reveal} transition={{ ...reveal.transition, delay: 0.1 }}>
             <div className="border-2 border-[#111] bg-[#fbf9f2] shadow-[6px_6px_0_#111]">
               {/* tab strip */}
-              <div className="grid grid-cols-3 border-b-2 border-[#111] font-mono text-[8px] font-bold uppercase tracking-[0.14em] sm:text-[9px]">
-                <span className="border-r-2 border-[#111] px-2 py-2 text-center text-[#888]">
+              <div className="grid grid-cols-3 border-b-2 border-[#111] font-mono text-[10px] font-bold uppercase tracking-[0.14em] sm:text-[11px]">
+                <span className="border-r-2 border-[#111] px-2 py-2 text-center text-[#555]">
                   Trends
                 </span>
                 <span className="border-r-2 border-[#111] bg-[#ffd400] px-2 py-2 text-center">
                   Globe ●
                 </span>
-                <span className="px-2 py-2 text-center text-[#888]">Data</span>
+                <span className="px-2 py-2 text-center text-[#555]">Data</span>
               </div>
 
               <div className="relative aspect-square sm:aspect-[4/3] lg:aspect-square">
                 <Globe />
-                <div className="pointer-events-none absolute left-3 top-3 font-mono text-[7px] uppercase tracking-[0.18em] text-white/55 sm:text-[8px]">
+                <div className="pointer-events-none absolute left-3 top-3 font-mono text-[10px] uppercase tracking-[0.18em] text-white/70 sm:text-[11px]">
                   ATLAS · GLOBE TAB
                 </div>
-                <div className="pointer-events-none absolute bottom-3 left-3 font-mono text-[7px] uppercase tracking-[0.16em] text-white/60 sm:text-[8px]">
+                <div className="pointer-events-none absolute bottom-3 left-3 font-mono text-[10px] uppercase tracking-[0.16em] text-white/70 sm:text-[11px]">
                   <span className="text-[#ffd400]">◉</span> Warangal · 17.97°N 79.59°E
                 </div>
-                <div className="pointer-events-none absolute bottom-3 right-3 font-mono text-[7px] uppercase tracking-[0.16em] text-white/40 sm:text-[8px]">
+                <div className="pointer-events-none absolute bottom-3 right-3 font-mono text-[10px] uppercase tracking-[0.16em] text-white/60 sm:text-[11px]">
                   Drag to turn
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t-2 border-[#111] px-3 py-2 font-mono text-[8px] uppercase tracking-[0.14em] text-[#444] sm:text-[9px]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t-2 border-[#111] px-3 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#444] sm:text-[11px]">
                 <span>NASA Blue Marble</span>
                 <span className="flex items-center gap-1.5">
                   <span className="h-1.5 w-1.5 animate-blink rounded-full bg-[#111]" />
@@ -228,7 +228,7 @@ export function MissionLog() {
               </div>
             </div>
 
-            <p className="mt-3 font-mono text-[8px] uppercase leading-relaxed tracking-[0.12em] text-[#666] sm:text-[9px]">
+            <p className="mt-3 font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-[#555] sm:text-[11px]">
               The same NASA Blue Marble globe from ATLAS Earth&apos;s Globe tab, rendered
               live in the portfolio. Imagery: NASA.
             </p>
@@ -245,10 +245,10 @@ export function MissionLog() {
             className="group block border-2 border-[#111] bg-[#fbf9f2] p-2 shadow-[6px_6px_0_#111] transition-transform hover:-translate-y-0.5"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#111] px-2 pb-2">
-              <span className="font-mono text-[8px] font-bold uppercase tracking-[0.16em] sm:text-[9px]">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] sm:text-[11px]">
                 Certificate of appreciation
               </span>
-              <span className="bg-[#ffd400] px-1.5 py-0.5 font-mono text-[8px] font-bold uppercase tracking-[0.14em] shadow-[2px_2px_0_#111] sm:text-[9px]">
+              <span className="bg-[#ffd400] px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] shadow-[2px_2px_0_#111] sm:text-[11px]">
                 First place
               </span>
             </div>
@@ -260,10 +260,10 @@ export function MissionLog() {
               height={900}
               loading="lazy"
               decoding="async"
-              alt="NASA Space Apps Challenge 2026 Warangal certificate of appreciation awarded to Ace Azazel for first place with Be An Earth System Trend Detective"
+              alt="NASA Space Apps Challenge 2026 Warangal certificate of appreciation awarded to Ace Azael for first place with Be An Earth System Trend Detective"
               className="mt-2 w-full border border-[#111] object-cover"
             />
-            <div className="flex flex-wrap items-center justify-between gap-2 px-2 pt-2 font-mono text-[7px] uppercase tracking-[0.12em] text-[#666] sm:text-[8px]">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-2 pt-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#555] sm:text-[11px]">
               <span>NASA Space Apps 2026 · Warangal · 14–15 Nov 2026</span>
               <span className="inline-flex items-center gap-1 text-[#111] underline decoration-2 underline-offset-2">
                 View full certificate
@@ -281,49 +281,45 @@ export function MissionLog() {
               <h3 className="font-display text-base font-black uppercase tracking-tight sm:text-lg">
                 What ATLAS does
               </h3>
-              <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-[#777]">
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#555]">
                 The detective
               </span>
             </div>
             <ul className="mt-3 divide-y divide-[#111]/15 border-y border-[#111]/15">
               {MISSION.map((m) => (
                 <li key={m.id} className="flex gap-3 py-2.5">
-                  <span className="mt-0.5 font-mono text-[9px] font-bold text-[#b3006b]">
+                  <span className="mt-0.5 font-mono text-[10px] font-bold text-[#b3006b]">
                     {m.id}
                   </span>
                   <div className="min-w-0">
                     <p className="font-display text-[12.5px] font-bold leading-tight">
                       {m.label}
                     </p>
-                    <p className="mt-0.5 font-mono text-[8.5px] leading-relaxed text-[#555] sm:text-[9.5px]">
+                    <p className="mt-0.5 font-mono text-[10px] leading-relaxed text-[#555] sm:text-[11px]">
                       {m.text}
                     </p>
                   </div>
                 </li>
               ))}
             </ul>
-            <div className="mt-3 bg-[#111] px-3 py-2 font-mono text-[8px] uppercase tracking-[0.12em] text-[#ffd400] sm:text-[9px]">
+            <div className="mt-3 bg-[#111] px-3 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#ffd400] sm:text-[11px]">
               NASA POWER · NASA GIBS · NASA EONET · USGS · ECCC
             </div>
           </motion.div>
         </div>
       </div>
 
-      {/* Ticker */}
-      <div className="relative border-t-2 border-[#111] bg-[#111] py-2.5">
-        <div className="flex w-max animate-marquee items-center gap-6 pr-6">
-          {[0, 1].map((copy) => (
-            <div key={copy} className="flex items-center gap-6" aria-hidden={copy === 1}>
-              {TICKER.map((item) => (
-                <span
-                  key={`${copy}-${item}`}
-                  className="flex items-center gap-6 whitespace-nowrap font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#f1eee3] sm:text-[10px]"
-                >
-                  {item}
-                  <span className="ascii">◆</span>
-                </span>
-              ))}
-            </div>
+      {/* Static capability rail — no marquee, matching the static dividers. */}
+      <div className="relative border-t-2 border-[#111] bg-[#111] px-4 py-2.5 sm:px-6">
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+          {TICKER.map((item) => (
+            <span
+              key={item}
+              className="flex items-center gap-6 whitespace-nowrap font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#f1eee3] sm:text-[11px]"
+            >
+              {item}
+              <span aria-hidden className="text-[#ffd400]">◆</span>
+            </span>
           ))}
         </div>
       </div>

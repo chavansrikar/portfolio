@@ -12,9 +12,9 @@ import { ArrowUpRightIcon, GithubIcon, ExternalLinkIcon } from './ui/icons'
 const INITIAL_VISIBLE = 4
 
 const STATUS_STYLE: Record<Build['status'], string> = {
-  Live: 'border-2 border-[#111] bg-[#ffd400] text-[#111] shadow-[2px_2px_0_#111]',
-  Beta: 'border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111]',
-  Building: 'border-2 border-[#111] bg-[#f1eee3] text-[#444] shadow-[2px_2px_0_#111]',
+  Live: 'border-2 border-[#111] bg-[#ffd400] text-[#111] shadow-[3px_3px_0_#111]',
+  Beta: 'border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[3px_3px_0_#111]',
+  Building: 'border-2 border-[#111] bg-[#fbf9f2] text-[#555] shadow-[3px_3px_0_#111]',
 }
 
 export function Builds() {
@@ -31,7 +31,7 @@ export function Builds() {
       title={
         <>
           Shipping{' '}
-          <span className="bg-[#ffd400] px-1 text-[#111] shadow-[2px_2px_0_#111]">
+          <span className="box-decoration-clone bg-[#ffd400] px-1.5 py-0.5 text-[#111]">
             products, not just demos
           </span>
           .
@@ -43,7 +43,7 @@ export function Builds() {
         <div className="mb-8 flex flex-wrap items-center gap-x-3 gap-y-1 border-y-2 border-[#111] bg-[#fbf9f2] px-3 py-3.5 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111] shadow-[3px_3px_0_#111] sm:text-[10px]">
           <span aria-hidden>$</span>
           <span>ls ./builds --sort=recent</span>
-          <span className="ml-auto border-2 border-[#111] bg-[#ffd400] px-1.5 py-0.5 shadow-[2px_2px_0_#111]">
+          <span className="ml-auto border-2 border-[#111] bg-[#ffd400] px-1.5 py-0.5 shadow-[3px_3px_0_#111]">
             {String(visible.length).padStart(2, '0')} / {String(recentBuilds.length).padStart(2, '0')}
           </span>
         </div>

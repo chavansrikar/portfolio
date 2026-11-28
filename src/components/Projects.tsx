@@ -7,7 +7,7 @@ import { Section } from './ui/Section'
 import { Reveal } from './ui/Reveal'
 import { TiltCard } from './ui/TiltCard'
 import { ShowMore } from './ui/ShowMore'
-import { ArrowUpRightIcon, CloseIcon, ExternalLinkIcon, GithubIcon } from './ui/icons'
+import { ArrowUpRightIcon, ExternalLinkIcon, GithubIcon } from './ui/icons'
 
 const FILTERS = ['All', 'AI / ML', 'Computer Vision', 'Full-Stack', 'Blockchain', 'DevTools'] as const
 const INITIAL_VISIBLE = 6
@@ -31,7 +31,7 @@ export function Projects() {
       title={
         <>
           Things I&apos;ve{' '}
-          <span className="bg-[#ffd400] px-1 text-[#111] shadow-[2px_2px_0_#111]">
+          <span className="box-decoration-clone bg-[#ffd400] px-1.5 py-0.5 text-[#111]">
             built and shipped
           </span>
           .
@@ -328,7 +328,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
       <div className="absolute inset-0 bg-[#111]/45 backdrop-blur-sm" />
 
       <motion.div
-        className="relative z-10 my-auto w-full max-w-3xl overflow-hidden border-2 border-[#111] bg-[#fbf9f2] shadow-[8px_8px_0_#111]"
+        className="relative z-10 my-auto w-full max-w-3xl border-2 border-[#111] bg-[#fbf9f2] shadow-[8px_8px_0_#111]"
         initial={{ opacity: 0, y: reduced ? 0 : 40, scale: reduced ? 1 : 0.95 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: reduced ? 0 : 20, scale: reduced ? 1 : 0.97 }}
@@ -338,7 +338,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         {/* Mission-strip accent */}
         <div className="h-2 border-b-2 border-[#111] bg-[#ffd400]" />
 
-        <div className="relative flex items-start gap-3 border-b-2 border-[#111] p-4 pr-14 sm:gap-4 sm:p-6 sm:pr-6">
+        <div className="sticky top-0 z-20 flex items-start gap-3 border-b-2 border-[#111] bg-[#fbf9f2] p-4 pr-14 sm:gap-4 sm:p-6 sm:pr-6">
           <span className="ascii grid h-10 w-10 shrink-0 place-items-center border-2 border-[#111] bg-[#ffd400] font-mono text-xl leading-none sm:h-12 sm:w-12 sm:text-2xl">
             {project.ascii}
           </span>
@@ -351,12 +351,12 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
                 {project.year}
               </span>
             </div>
-            <h3
+            <h2
               id="project-modal-title"
               className="mt-2 font-display text-base font-bold leading-snug tracking-tight text-[#111] sm:text-2xl"
             >
               {project.title}
-            </h3>
+            </h2>
             <p className="mt-1 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#111]">
               {project.tagline}
             </p>
@@ -372,7 +372,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           </button>
         </div>
 
-        <div className="relative space-y-6 p-4 pb-20 sm:p-6 sm:pb-6">
+        <div className="relative space-y-6 p-4 sm:p-6">
           {project.metrics && (
             <div className="grid grid-cols-3 gap-3">
               {project.metrics.map((m) => (
@@ -437,19 +437,6 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           </div>
         </div>
       </motion.div>
-
-      {/* Long case studies scroll on phones — keep a thumb-reachable exit. */}
-      <button
-        type="button"
-        onClick={(e) => {
-          e.stopPropagation()
-          close()
-        }}
-        aria-label="Close case study"
-        className="fixed bottom-5 right-5 z-[140] grid h-12 w-12 place-items-center border-2 border-[#111] bg-[#ffd400] text-[#111] shadow-[3px_3px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#fbf9f2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400] sm:hidden"
-      >
-        <CloseIcon className="h-5 w-5" />
-      </button>
     </motion.div>
   )
 }

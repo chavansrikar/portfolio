@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { profile } from '@/data/site'
-import { toAscii } from '@/lib/ascii'
 import {
   ArrowUpRightIcon,
   GithubIcon,
@@ -13,7 +12,7 @@ import {
 
 /** Cream chip with a 2px ink border, hard shadow and a 44px tap target. */
 const chipClass =
-  'inline-flex min-h-11 items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#111] shadow-[2px_2px_0_#111] transition-colors duration-200 hover:bg-[#ffd400] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111] sm:text-xs'
+  'inline-flex min-h-11 items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] px-2 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[#111] shadow-[2px_2px_0_#111] transition-colors duration-200 hover:bg-[#ffd400] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111] sm:px-3 sm:text-xs'
 
 const keywords = [
   'Let’s build something',
@@ -60,8 +59,6 @@ export function Footer() {
     return () => clearInterval(id)
   }, [])
 
-  const nameArt = toAscii(profile.name)
-
   const links = [
     { name: 'GitHub', href: profile.links.github, icon: GithubIcon },
     { name: 'LinkedIn', href: profile.links.linkedin, icon: LinkedinIcon },
@@ -76,24 +73,6 @@ export function Footer() {
       aria-label="Site footer"
       className="relative overflow-hidden border-t-2 border-[#111] bg-[#f1eee3] text-[#111]"
     >
-      {/* Giant ASCII name */}
-      <div className="pointer-events-none relative overflow-hidden py-8 opacity-[0.05]">
-        <div
-          className="ascii whitespace-pre text-center text-[color:var(--ascii-ink)]"
-          style={
-            {
-              fontSize: 'clamp(5px, 1.5vw, 14px)',
-              '--ascii-ink': '#111111',
-              '--ascii-ink-rgb': '17 17 17',
-            } as CSSProperties
-          }
-        >
-          {nameArt.map((l, i) => (
-            <div key={i}>{l}</div>
-          ))}
-        </div>
-      </div>
-
       {/* Static, wrapped keyword row — no ticker, no duplicated text. */}
       <div className="border-y-2 border-[#111] bg-[#fbf9f2]/50 px-4 py-3">
         <ul className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-2 gap-y-2 text-center sm:gap-x-3">
@@ -112,13 +91,13 @@ export function Footer() {
         </ul>
       </div>
 
-      <div className="mx-auto w-full max-w-7xl px-5 pb-[calc(2.5rem+env(safe-area-inset-bottom))] pt-12 sm:px-8">
+      <div className="mx-auto w-full max-w-7xl px-5 pb-[calc(4.5rem+env(safe-area-inset-bottom))] pt-12 sm:px-8">
         <div className="grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr] md:gap-x-10 md:gap-y-0">
           {/* Brand — full width on phones, one column again from md. */}
           <div className="min-w-0 sm:col-span-2 md:col-span-1">
             <div className="mb-3 flex items-center gap-3">
               <span className="grid h-9 w-9 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] shadow-[2px_2px_0_#111]">
-                <span className="font-mono text-sm font-bold text-[#ff6b1a]">CS</span>
+                <span className="font-mono text-sm font-bold text-[#111]">CS</span>
               </span>
               <div>
                 <div className="font-display text-base font-bold tracking-tight text-[#111]">
@@ -229,13 +208,13 @@ export function Footer() {
             © {new Date().getFullYear()} {profile.name}. Built with React, Tailwind,
             Framer Motion &amp; anime.js.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 pr-16 text-center sm:justify-end sm:pr-0 sm:text-right">
             <span className="font-mono text-[10px] text-[#555]">
               Made in Bhongir, India
             </span>
-            <span className="h-3 w-px bg-[#111]/30" />
+            <span aria-hidden className="h-3 w-px bg-[#111]/30" />
             <span className="font-mono text-[10px] text-[#555]">
-              <span className="text-[#ff6b1a]">♥</span> &amp; a lot of coffee
+              <span className="text-[#a07800]">♥</span> &amp; a lot of coffee
             </span>
           </div>
         </div>

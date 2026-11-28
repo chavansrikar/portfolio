@@ -33,20 +33,11 @@
   --color-pink: #0b0b0b;
 
   --animate-marquee: marquee 42s linear infinite;
-  --animate-marquee-rev: marquee-rev 42s linear infinite;
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-float-slow: float 11s ease-in-out infinite;
-  --animate-spin-slow: spin 22s linear infinite;
   --animate-spin-slower: spin 46s linear infinite reverse;
   --animate-pulse-ring: pulse-ring 3.2s ease-out infinite;
   --animate-blink: blink 1.05s step-end infinite;
   --animate-shimmer: shimmer 3.4s linear infinite;
-  --animate-gradient: gradient-shift 8s ease infinite;
   --animate-scan: scan 7s linear infinite;
-  --animate-ticker: ticker 26s linear infinite;
-  --animate-glitch: glitch 3.6s steps(2, end) infinite;
-  --animate-bob: bob 4.5s ease-in-out infinite;
-  --animate-dash: dash 3s linear infinite;
 
   /* Accent scales are the same ink at different strengths. Light steps are
      paper tints for fills; every text step starts at a readable ink value so
@@ -144,23 +135,6 @@
     transform: translateX(-50%);
   }
 }
-@keyframes marquee-rev {
-  from {
-    transform: translateX(-50%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-18px) rotate(2deg);
-  }
-}
 @keyframes pulse-ring {
   0% {
     transform: scale(0.85);
@@ -189,63 +163,12 @@
     background-position: 200% center;
   }
 }
-@keyframes gradient-shift {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
 @keyframes scan {
   0% {
     transform: translateY(-100%);
   }
   100% {
     transform: translateY(400%);
-  }
-}
-@keyframes ticker {
-  0% {
-    transform: translateY(0);
-  }
-  100% {
-    transform: translateY(-50%);
-  }
-}
-@keyframes glitch {
-  0%,
-  92%,
-  100% {
-    transform: translate(0);
-    text-shadow: none;
-  }
-  93% {
-    transform: translate(-2px, 1px);
-    text-shadow: 2px 0 var(--ascii-accent), -2px 0 var(--ascii-ink);
-  }
-  95% {
-    transform: translate(2px, -1px);
-    text-shadow: -2px 0 var(--ascii-accent), 2px 0 var(--ascii-ink);
-  }
-  97% {
-    transform: translate(-1px, 0);
-    text-shadow: 1px 0 var(--ascii-accent);
-  }
-}
-@keyframes bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-@keyframes dash {
-  to {
-    stroke-dashoffset: -1000;
   }
 }
 
@@ -336,21 +259,6 @@
 /* ============================================================
    UTILITIES
    ============================================================ */
-@utility text-gradient {
-  /* Hard highlight band, no soft colour ramp. */
-  background-image: linear-gradient(
-    100deg,
-    var(--ascii-ink) 0 38%,
-    var(--ascii-accent) 38% 50%,
-    var(--ascii-ink) 50% 100%
-  );
-  background-size: 250% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: var(--animate-gradient);
-}
-
 @utility text-gradient-static {
   background-image: linear-gradient(
     100deg,
@@ -363,37 +271,16 @@
   color: transparent;
 }
 
-@utility glow-amber {
-  box-shadow:
-    0 0 0 2px var(--ascii-accent),
-    3px 3px 0 var(--ascii-ink);
-}
-
 @utility glass {
   background-color: var(--color-surface);
   border: 2px solid var(--color-chalk);
   box-shadow: 3px 3px 0 var(--color-chalk);
 }
 
-@utility glass-strong {
-  background-color: var(--color-surface);
-  border: 2px solid var(--color-chalk);
-  box-shadow: 4px 4px 0 var(--color-chalk);
-}
-
 @utility grid-bg {
   background-image: var(--grid-paper);
   background-size: 24px 24px;
   background-position: 0 0;
-}
-
-@utility dot-bg {
-  background-image: radial-gradient(
-    circle at 1px 1px,
-    var(--ascii-ink) 0 1px,
-    transparent 1px
-  );
-  background-size: 22px 22px;
 }
 
 /**
@@ -482,11 +369,6 @@
     4px 4px 0 var(--ascii-ink);
 }
 
-@utility mask-fade-x {
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-}
-
 /* ============================================================
    ASCII ART
    ============================================================ */
@@ -508,19 +390,6 @@
   font-weight: 500;
   font-size: 12px;
   letter-spacing: 0.5px;
-}
-
-@keyframes asciiLineIn {
-  from {
-    opacity: 0;
-    transform: translateX(-14px);
-    filter: blur(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-    filter: blur(0);
-  }
 }
 
 /* Section rule — a hard yellow rune sweeping along a black hairline. */
@@ -625,41 +494,29 @@ button > span[style*='show-more-scan'] {
   text-orientation: mixed;
 }
 
-/* Slow pulse for ASCII frame glyphs. */
-@keyframes glyph-pulse {
-  0%,
-  100% {
-    opacity: 0.25;
-  }
-  50% {
-    opacity: 0.8;
-  }
-}
-.glyph-pulse {
-  animation: glyph-pulse 3.4s ease-in-out infinite;
-}
-
 /* ============================================================
    COMPONENT STYLES
    ============================================================ */
 /* Shared primitives: cream fill, 2px hard ink border, hard offset
-   shadow. Unlayered so they win over the soft Tailwind fallbacks. */
-button,
-a[role='button'],
-[type='submit'] {
-  border: 2px solid var(--color-chalk);
-  background-color: var(--color-surface);
-  color: var(--color-chalk);
-  border-radius: 4px;
-  box-shadow: 3px 3px 0 var(--color-chalk);
-  font-family: var(--font-mono);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    background-color 0.2s ease;
+   shadow. In @layer base so Tailwind utilities can override them. */
+@layer base {
+  button,
+  a[role='button'],
+  [type='submit'] {
+    border: 2px solid var(--color-chalk);
+    background-color: var(--color-surface);
+    color: var(--color-chalk);
+    border-radius: 4px;
+    box-shadow: 3px 3px 0 var(--color-chalk);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+  }
 }
 
 button:hover:not(:disabled),
@@ -1022,14 +879,6 @@ main > div.border-y > div.border-t {
 .ascii-orange .ascii,
 .ascii-orange [data-ascii] {
   color: #ff6b1a;
-}
-
-/* Custom cursor is desktop-only */
-@media (hover: none), (pointer: coarse) {
-  .cursor-none,
-  .cursor-none * {
-    cursor: auto !important;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

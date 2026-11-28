@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react'
+import type { MouseEvent, ReactNode } from 'react'
 
 type Variant = 'primary' | 'ghost' | 'outline'
 
 type Props = {
   children: ReactNode
   href?: string
-  onClick?: () => void
+  onClick?: (event: MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => void
   variant?: Variant
   className?: string
   target?: string
@@ -16,16 +16,16 @@ type Props = {
   dataCursor?: string
 }
 
+// Self-contained styling: the button/anchor look no longer depends on any
+// global element rule. Every variant shares the 2px ink border, 3px hard
+// shadow, mono caps and 44px minimum tap height.
 const base =
-  'group relative inline-flex min-h-11 items-center justify-center gap-2.5 overflow-hidden rounded-md px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] transition-all duration-300 sm:text-[12px]'
+  'group relative inline-flex min-h-11 items-center justify-center gap-2.5 overflow-hidden rounded-md border-2 border-[#111] px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#111] shadow-[3px_3px_0_#111] transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111] disabled:pointer-events-none disabled:opacity-50 sm:text-[12px]'
 
 const variants: Record<Variant, string> = {
-  primary:
-    'border-2 border-[#111] bg-[#ffd400] text-[#111] shadow-[4px_4px_0_#111] hover:-translate-y-0.5 hover:bg-[#ffdf47] hover:shadow-[6px_6px_0_#111]',
-  ghost:
-    'border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[4px_4px_0_#111] hover:-translate-y-0.5 hover:bg-[#ffd400] hover:shadow-[6px_6px_0_#111]',
-  outline:
-    'border-2 border-[#111] bg-[#f1eee3] text-[#111] shadow-[4px_4px_0_#111] hover:-translate-y-0.5 hover:bg-[#fbf9f2] hover:shadow-[6px_6px_0_#111]',
+  primary: 'bg-[#ffd400] hover:-translate-y-0.5 hover:bg-[#ffdf47]',
+  ghost: 'bg-[#fbf9f2] hover:-translate-y-0.5 hover:bg-[#ffd400]',
+  outline: 'bg-[#f1eee3] hover:-translate-y-0.5 hover:bg-[#fbf9f2]',
 }
 
 export function Button({
