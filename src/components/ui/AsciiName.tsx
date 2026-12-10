@@ -1,6 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import type { CSSProperties } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import type { CSSProperties, KeyboardEvent } from 'react'
 import { toAscii } from '@/lib/ascii'
+import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 
 type Props = {
   text: string
@@ -52,6 +53,9 @@ export function AsciiName({
   const rowRef = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState(min)
   const [fitTick, setFitTick] = useState(0)
+  const reduced = usePrefersReducedMotion()
+  const waveRef = useRef<{ revert: () => void } | null>(null)
+  const waveRunRef = useRef(0)
   const lines = toAscii(text)
 
   // toAscii emits 6 columns per character (5 glyph columns + 1 spacer).
@@ -130,9 +134,73 @@ export function AsciiName({
     return () => cancelAnimationFrame(raf)
   }, [size, min, fontSize, fitTick])
 
+  // A short, centre-out wave on click/tap. anime.js is loaded on demand so it
+  // stays in the lazy `anime` chunk; no timer exists outside of a wave.
+  const replayWave = useCallback(() => {
+    if (!play || reduced) return
+    const row = rowRef.current
+    if (!row) return
+    const letters = Array.from(row.querySelectorAll<HTMLElement>('.ascii-fall'))
+    if (!letters.length) return
+
+    // Stop any in-flight wave and any import that has not started one yet.
+    waveRunRef.current += 1
+    const run = waveRunRef.current
+    waveRef.current?.revert()
+    waveRef.current = null
+
+    // `ascii-fall` uses `animation-fill-mode: both`, so its finished transform
+    // would otherwise outrank the inline transform anime.js writes. Neutralise
+    // it once — by interaction time the drop-in has already settled.
+    for (const letter of letters) letter.style.animation = 'none'
+
+    const start = async () => {
+      const { createTimeline, stagger } = await import('animejs')
+      if (run !== waveRunRef.current) return
+      const timeline = createTimeline({
+        onComplete: () => {
+          if (run === waveRunRef.current) waveRef.current = null
+        },
+      })
+      timeline.add(
+        letters,
+        {
+          scale: [1, 1.12, 1],
+          rotate: [-3, 3, 0],
+          duration: 360,
+          ease: 'inOut(2)',
+        },
+        stagger(45, { grid: [1, letters.length], from: 'center' }),
+      )
+      waveRef.current = timeline
+    }
+    void start()
+  }, [play, reduced])
+
+  useEffect(
+    () => () => {
+      waveRunRef.current += 1
+      waveRef.current?.revert()
+      waveRef.current = null
+    },
+    [],
+  )
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      replayWave()
+    }
+  }
+
   return (
     <div
       ref={wrapRef}
+      role="button"
+      tabIndex={0}
+      aria-label="Replay name animation"
+      onClick={replayWave}
+      onKeyDown={handleKeyDown}
       className={`relative w-full max-w-full min-w-0 ${clip ? 'overflow-hidden' : ''} ${className}`}
     >
       {/* Invisible metric ruler — one full glyph row at 100px. */}

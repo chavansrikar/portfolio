@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { Reveal } from './Reveal'
 import { ScrambleText } from './ScrambleText'
@@ -27,12 +27,49 @@ export function Section({
   const [status, setStatus] = useState<'copied' | 'hash' | null>(null)
   const copied = status === 'copied'
   const reduced = usePrefersReducedMotion()
+  const headerRef = useRef<HTMLDivElement>(null)
+  const ruleLineRef = useRef<SVGLineElement>(null)
 
   useEffect(() => {
     if (!status) return
     const timer = window.setTimeout(() => setStatus(null), 1600)
     return () => window.clearTimeout(timer)
   }, [status])
+
+  // One short draw per section, triggered when its header scrolls into view.
+  // anime.js v4: createDrawable + onScroll autoplay; `repeat: false` is the
+  // once-only equivalent. The faint ink base stays visible at all times.
+  useEffect(() => {
+    if (reduced) return
+    const header = headerRef.current
+    const line = ruleLineRef.current
+    if (!header || !line) return
+
+    let cancelled = false
+    let animation: { revert: () => void } | undefined
+
+    const run = async () => {
+      const { animate, createDrawable, onScroll } = await import('animejs')
+      if (cancelled || !header.isConnected || !line.isConnected) return
+
+      const [drawable] = createDrawable(line, 0, 0)
+      const observer = onScroll({ target: header, repeat: false })
+      animation = animate(drawable, {
+        draw: ['0 0', '0 1'],
+        duration: 900,
+        ease: 'inOutQuad',
+        autoplay: observer,
+      })
+    }
+    run()
+
+    return () => {
+      cancelled = true
+      // revert() also detaches the linked scroll observer, so no rAF/scroll
+      // work survives the unmount.
+      animation?.revert()
+    }
+  }, [reduced])
 
   const copyLink = async () => {
     const url = `${window.location.origin}${window.location.pathname}#${id}`
@@ -69,7 +106,7 @@ export function Section({
             description, static rule. Every row shares the same left edge and
             the same flex gap, so no decorative glyph is needed to align them.
           */}
-          <div className="section-shell__header relative">
+          <div ref={headerRef} className="section-shell__header relative">
             <div className="section-shell__meta flex flex-wrap items-center gap-[var(--space-2)] sm:flex-nowrap sm:gap-[var(--space-3)]">
               <span className="ui-chip shrink-0 whitespace-nowrap border-2 bg-[#fbf9f2] font-mono text-[9px] uppercase tracking-[0.18em] text-[#111] sm:text-[10px]">
                 <ScrambleText text={`[${index}]`} duration={520} />
@@ -116,8 +153,36 @@ export function Section({
 
             {description && <p className="section-shell__body max-w-2xl">{description}</p>}
 
-            {/* Static ink rule — no end glyphs, no sweep, no marquee. */}
-            <div aria-hidden className="section-shell__rule" />
+            {/*
+              Ink rule: a faint full-width line is always drawn (no layout
+              shift, no blank rule), while a #111 line draws left-to-right
+              once when the header enters the viewport. Reduced motion leaves
+              the animated line fully drawn from the first paint.
+            */}
+            <div
+              aria-hidden
+              className="section-shell__rule relative overflow-hidden"
+              style={{ backgroundColor: 'rgba(17, 17, 17, 0.16)' }}
+            >
+              <svg
+                aria-hidden
+                className="absolute inset-0 h-full w-full"
+                width="100%"
+                height="2"
+                preserveAspectRatio="none"
+              >
+                <line
+                  ref={ruleLineRef}
+                  x1="0"
+                  y1="1"
+                  x2="100%"
+                  y2="1"
+                  stroke="#111"
+                  strokeWidth="2"
+                  strokeDasharray={reduced ? undefined : '0 2000'}
+                />
+              </svg>
+            </div>
           </div>
         </Reveal>
         {children}
