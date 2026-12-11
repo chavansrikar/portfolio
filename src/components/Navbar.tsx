@@ -4,6 +4,7 @@ import { navLinks, profile } from '@/data/site'
 import { useScrollSpy } from '@/hooks/useAnimation'
 import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 import { CloseIcon, GithubIcon, LinkedinIcon, MenuIcon } from './ui/icons'
+import { ThemeToggle } from './ui/ThemeToggle'
 import { Magnetic } from './ui/Magnetic'
 
 const ids = navLinks.map((l) => l.id)
@@ -208,6 +209,8 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
                 <LinkedinIcon className="h-4 w-4" />
               </a>
             </Magnetic>
+
+            <ThemeToggle />
 
             <button
               onClick={onOpenPalette}

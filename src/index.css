@@ -853,8 +853,10 @@ main > div.border-y > div.border-t {
 }
 
 .section-shell__heading {
-  font-size: 1.875rem;
-  line-height: 1.15;
+  font-size: 2rem;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   color: var(--color-chalk);
 }
 
@@ -867,7 +869,7 @@ main > div.border-y > div.border-t {
 /* The only rule in the header: flat ink, no end glyphs, no motion. */
 .section-shell__rule {
   width: 100%;
-  height: 2px;
+  height: 3px;
   background-color: var(--color-chalk);
 }
 
@@ -880,8 +882,8 @@ main > div.border-y > div.border-t {
     margin-bottom: var(--space-8);
   }
   .section-shell__heading {
-    font-size: 3rem;
-    line-height: 1.05;
+    font-size: 3.25rem;
+    line-height: 1.02;
   }
   .section-shell__body {
     font-size: 1.125rem;
@@ -896,7 +898,7 @@ main > div.border-y > div.border-t {
     margin-bottom: var(--space-12);
   }
   .section-shell__heading {
-    font-size: 3.75rem;
+    font-size: 4rem;
   }
 }
 
@@ -1022,4 +1024,115 @@ html.lenis body {
 }
 .lenis.lenis-stopped {
   overflow: hidden;
+}
+
+/* ------------------------------------------------------------
+   THEME SWITCHER — Terminal (secondary) theme.
+   Paper is the default; these overrides repaint the hardcoded
+   cream/ink utilities without changing markup or content.
+------------------------------------------------------------ */
+[data-theme='terminal'] {
+  --ascii-ink: #74ffb0;
+  --ascii-ink-rgb: 116 255 176;
+  --color-void: #07080b;
+  --color-abyss: #0b0d12;
+  --color-surface: #10131a;
+  --color-chalk: #e8ecf0;
+  --color-mist: #9aa3b2;
+  color-scheme: dark;
+}
+
+html[data-theme='terminal'],
+html[data-theme='terminal'] body {
+  background-color: #07080b !important;
+  color: #e8ecf0 !important;
+}
+
+[data-theme='terminal'] .bg-\[\#fbf9f2\],
+[data-theme='terminal'] .bg-\[\#f1eee3\],
+[data-theme='terminal'] .bg-\[\#fffdf5\],
+[data-theme='terminal'] .bg-white\/60,
+[data-theme='terminal'] .bg-white\/70,
+[data-theme='terminal'] .bg-white\/80,
+[data-theme='terminal'] .bg-white\/90 {
+  background-color: #10131a !important;
+}
+
+[data-theme='terminal'] .text-\[\#111\],
+[data-theme='terminal'] .text-\[\#222\],
+[data-theme='terminal'] .text-\[\#0b0b0b\],
+[data-theme='terminal'] .text-\[\#33322d\] {
+  color: #e8ecf0 !important;
+}
+
+[data-theme='terminal'] .text-\[\#444\],
+[data-theme='terminal'] .text-\[\#555\],
+[data-theme='terminal'] .text-\[\#666\],
+[data-theme='terminal'] .text-\[\#777\],
+[data-theme='terminal'] .text-\[\#888\] {
+  color: #9aa3b2 !important;
+}
+
+[data-theme='terminal'] .border-\[\#111\],
+[data-theme='terminal'] .border-black\/\[0\.06\],
+[data-theme='terminal'] .border-black\/\[0\.08\],
+[data-theme='terminal'] .border-black\/\[0\.10\] {
+  border-color: #2b3040 !important;
+}
+
+[data-theme='terminal'] [class*='shadow-['],
+[data-theme='terminal'] [style*='box-shadow'] {
+  box-shadow: 3px 3px 0 rgb(0 0 0 / 0.65) !important;
+}
+
+/* Keep ink on yellow buttons legible. */
+[data-theme='terminal'] .bg-\[\#ffd400\] .text-\[\#111\],
+[data-theme='terminal'] .bg-\[\#ffd400\].text-\[\#111\] {
+  color: #0b0b0b !important;
+}
+
+/* ASCII becomes phosphor green; the name and monogram stay orange. */
+[data-theme='terminal'] .ascii,
+[data-theme='terminal'] .ascii-3d,
+[data-theme='terminal'] .ascii-3d-sm,
+[data-theme='terminal'] .ascii-glitch,
+[data-theme='terminal'] .ascii-rain,
+[data-theme='terminal'] .ascii-fall,
+[data-theme='terminal'] .ascii-wave,
+[data-theme='terminal'] [data-ascii] {
+  color: #74ffb0 !important;
+}
+[data-theme='terminal'] .ascii *,
+[data-theme='terminal'] .ascii-3d *,
+[data-theme='terminal'] .ascii-glitch * {
+  color: inherit !important;
+}
+[data-theme='terminal'] .ascii-orange,
+[data-theme='terminal'] .ascii.ascii-orange,
+[data-theme='terminal'] .ascii-orange .ascii {
+  color: #ff6b1a !important;
+}
+
+/* Hide the paper-era yellow ambient blobs so the dark canvas stays clean. */
+[data-theme='terminal'] .bg-\[\#ffd400\]\/25,
+[data-theme='terminal'] .bg-\[\#ffd400\]\/10 {
+  opacity: 0 !important;
+}
+
+[data-theme='terminal'] .section-shell__rule {
+  background-color: #74ffb0 !important;
+}
+[data-theme='terminal'] .section-shell__heading {
+  color: #e8ecf0 !important;
+}
+[data-theme='terminal'] .section-shell__body {
+  color: #9aa3b2 !important;
+}
+
+/* Small gradient scrims over the portrait become dark in terminal mode. */
+[data-theme='terminal'] .from-\[\#fbf9f2\] {
+  --tw-gradient-from: #07080b !important;
+}
+[data-theme='terminal'] .via-\[\#fbf9f2\]\/10 {
+  --tw-gradient-via: rgb(7 8 11 / 0.2) !important;
 }

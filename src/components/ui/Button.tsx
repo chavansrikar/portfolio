@@ -1,4 +1,5 @@
-import type { MouseEvent, ReactNode } from 'react'
+import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react'
+import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 
 type Variant = 'primary' | 'ghost' | 'outline'
 
@@ -44,6 +45,33 @@ export function Button({
   dataCursor,
 }: Props) {
   const cls = `${chipBase} ${variants[variant]} ${className}`
+  const anchorRef = useRef<HTMLAnchorElement>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const animationRef = useRef<{ revert: () => void } | null>(null)
+  const reduced = usePrefersReducedMotion()
+
+  const spring = () => {
+    if (reduced || !window.matchMedia('(hover: hover)').matches) return
+    void import('animejs')
+      .then(({ animate }) => {
+        const target = anchorRef.current ?? buttonRef.current
+        if (!target) return
+        animationRef.current?.revert()
+        animationRef.current = animate(target, {
+          scale: [1, 1.04, 1],
+          duration: 420,
+          ease: 'outElastic(1, .7)',
+        })
+      })
+      .catch(() => {})
+  }
+
+  useEffect(
+    () => () => {
+      animationRef.current?.revert()
+    },
+    []
+  )
 
   const inner = (
     <>
@@ -64,6 +92,8 @@ export function Button({
         aria-label={ariaLabel}
         className={cls}
         onClick={onClick}
+        onPointerEnter={spring}
+        ref={anchorRef}
         data-cursor={dataCursor}
       >
         {inner}
@@ -77,6 +107,8 @@ export function Button({
       onClick={onClick}
       aria-label={ariaLabel}
       className={cls}
+      onPointerEnter={spring}
+      ref={buttonRef}
       data-cursor={dataCursor}
     >
       {inner}

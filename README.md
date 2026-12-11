@@ -83,8 +83,13 @@ hard shadows, and yellow (`#ffd400`) for highlights. Orange (`#ff6b1a`) is used
 only for the hero name and the navbar monogram. No phosphor green, purple or
 teal ink remains, and the paper grid needs no image files or network calls.
 
-Motion is opt-in: the glyph field and reveals respect `prefers-reduced-motion`
-and hold still when it is enabled.
+A compact **theme switcher** in the navbar toggles between two looks:
+- **Paper** (default) — the richer NASA grid-paper theme above.
+- **Terminal** — near-black canvas, dark panels, light ink and phosphor-green
+  ASCII. The choice is stored in `localStorage` and applied before paint.
+
+Motion is opt-in: anime.js name waves, the four-side profile wrap, card hovers
+and scroll-drawn rules all skip themselves under `prefers-reduced-motion`.
 
 ---
 

@@ -6,6 +6,7 @@ import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 import { AsciiBoot } from './components/AsciiBoot'
 import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
+import { Impact } from './components/Impact'
 import { CommandPalette } from './components/CommandPalette'
 import { AsciiDivider } from './components/ui/AsciiDivider'
 import { marqueeItems } from './data/site'
@@ -96,6 +97,7 @@ export default function App() {
 
       <main>
         <Hero ready={!loading} />
+        <Impact />
 
         {/* Static keyword strip — same keywords, no motion */}
         <div

@@ -906,3 +906,33 @@ test('no legacy phosphor-green token remains in computed styles', async ({ page 
   })
   expect(legacy, 'rgb(116, 255, 176) is absent from rendered styles').toEqual([])
 })
+
+test('theme switcher toggles paper and terminal and persists the choice', async ({ page }) => {
+  await page.goto('/')
+  await page.evaluate(() => localStorage.removeItem('portfolio-theme'))
+  await open(page, 1440)
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'paper')
+  const toggle = page.getByRole('button', { name: /theme/i }).first()
+  await expect(toggle).toBeVisible()
+
+  await toggle.click()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'terminal')
+  expect(await page.evaluate(() => localStorage.getItem('portfolio-theme'))).toBe('terminal')
+
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'terminal')
+  await page.getByRole('button', { name: /theme/i }).first().click()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'paper')
+})
+
+test('impact section showcases verified achievements without overflow', async ({ page }) => {
+  await open(page, 320)
+  const impact = page.locator('#impact')
+  await expect(impact).toBeVisible()
+  await expect(impact).toContainText('1st')
+  await expect(impact).toContainText('8 / 13')
+  await expect(impact).toContainText('83%')
+  await expect(impact).toContainText('NASA Space Apps 2026')
+  const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
+  expect(fits).toBe(true)
+})
