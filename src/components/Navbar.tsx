@@ -9,6 +9,23 @@ import { Magnetic } from './ui/Magnetic'
 
 const ids = navLinks.map((l) => l.id)
 
+// The desktop header shows the primary route set; the rest of the sections
+// remain reachable from the mobile drawer and Ctrl+K palette. Keeping the row
+// short prevents the action chips (theme, GitHub, LinkedIn) from overflowing
+// the 1280px container on standard laptop widths.
+const desktopIds = new Set([
+  'home',
+  'about',
+  'nasa',
+  'piano',
+  'builds',
+  'skills',
+  'work',
+  'journey',
+  'contact',
+])
+const desktopLinks = navLinks.filter((link) => desktopIds.has(link.id))
+
 export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
   const [open, setOpen] = useState(false)
   const drawerRef = useRef<HTMLElement>(null)
@@ -150,7 +167,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
                 {profile.name}
               </span>
               <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#555]">
-                AI Generalist
+                AI-Native Engineer
               </span>
             </span>
           </a>
@@ -159,7 +176,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
               transparent 2px border on every link keeps the active chip from
               shifting its neighbours when it lights up. */}
           <ul className="hidden items-center gap-1 lg:flex xl:gap-1.5">
-            {navLinks.map((link) => (
+            {desktopLinks.map((link) => (
               <li key={link.id} className="shrink-0">
                 <a
                   href={`#${link.id}`}

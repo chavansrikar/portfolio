@@ -8,22 +8,24 @@ export const profile = {
   firstName: 'Chavan',
   lastName: 'Srikar',
   handle: 'chavansrikar',
-  role: 'AI Generalist & Full-Stack Builder',
-  tagline: 'I turn ideas into prototypes.',
+  role: 'AI-Native Software Engineer',
+  tagline: 'Building intelligent software, exploring hardware, turning ideas into working systems.',
   location: 'Bhongir, Telangana, India',
   company: 'AIML Dashers',
   email: 'chavansrikar@gmail.com',
-  bio: `Aspiring entrepreneur and AI generalist based in India, working across computer
-    vision, deep learning, LLM tooling and scalable systems. I "vibe code" — when the data
-    or APIs already exist, I can get a working prototype up fast, then do the real work of
-    making it accurate and robust. I'm building toward e-commerce products that solve
-    everyday problems. First place at NASA Space Apps 2026 (Warangal) with ATLAS Earth.`,
-  summary: `Get something running fast enough to test the idea, then go back and do it properly —
-    real preprocessing, model tuning, clean outputs, a UI someone else could use.`,
+  bio: `B.Tech Computer Science & Engineering student building at the intersection of
+    software, AI and hardware. I frame the problem first, research what already exists,
+    architect a solution, build it and debug it — using AI agents to move faster without
+    treating generated code as the finished engineering. My work spans computer vision,
+    LLM tooling, full-stack systems and browser-based audio software. First place at
+    NASA Space Apps 2026 (Warangal) with ATLAS Earth.`,
+  summary: `Get a working system in front of the problem early, then do the engineering:
+    understand the fundamentals, validate against real data and edge cases, and make it
+    something another person can actually use.`,
   mission: `AI & ML diploma, then lateral entry into B.Tech CSE at ACE Engineering College
     (TG ECET rank 1965) — I wanted to understand the hardware and infrastructure beneath
-    the models. Build things that hold up, and put them to work for Bharat and
-    Viksit Bharat 2047.`,
+    the models, not just the code on top. Build things that hold up, and put them to work
+    for Bharat and Viksit Bharat 2047.`,
   links: {
     github: 'https://github.com/chavansrikar',
     linkedin: 'https://www.linkedin.com/in/chavansrikar/',
@@ -51,14 +53,107 @@ export const nasaAward = {
 } as const
 
 export const roles = [
-  'AI / ML Engineer',
-  'Computer Vision Dev',
-  'Deep Learning Explorer',
-  'LLM Tool Orchestrator',
-  'Full-Stack Builder',
-  'Aspiring Entrepreneur',
-  'Vibe Coder',
+  'AI-native engineer',
+  'Systems & full-stack builder',
+  'Agentic workflow explorer',
+  'Computer-vision practitioner',
+  'Hardware-curious CSE student',
+  'Open-source practitioner',
 ] as const
+
+/** The principles that govern how I work — AI accelerates, judgment decides. */
+export const engineeringPhilosophy = [
+  {
+    id: '01',
+    title: 'Build to understand',
+    body: 'I learn a technology by making something with it. A working system exposes the assumptions that documentation and tutorials hide.',
+  },
+  {
+    id: '02',
+    title: 'Experiment before assuming',
+    body: 'Try the smallest honest test first. Data, a quick prototype or a failing case beats an opinion about what should work.',
+  },
+  {
+    id: '03',
+    title: 'Fundamentals over generated code',
+    body: 'I read and debug what agents produce. Understanding the data path, the state model and the failure modes is the job — not accepting the first output.',
+  },
+  {
+    id: '04',
+    title: 'AI agents accelerate the loop',
+    body: 'I use coding agents for scaffolding, exploration, refactors and tedious checks. They compress implementation time; I still own architecture, validation and decisions.',
+  },
+  {
+    id: '05',
+    title: 'Real systems, real constraints',
+    body: 'Latency, missing data, edge cases, deployment and the person on the other side of the interface are part of the problem — not an afterthought.',
+  },
+  {
+    id: '06',
+    title: 'Software, AI and hardware together',
+    body: 'I am deliberately studying the layer beneath the model — computer architecture, embedded systems and physical computing — so software decisions respect the machine they run on.',
+  },
+] as const
+
+/** Where AI agents actually fit in my engineering workflow. */
+export const aiWorkflow = [
+  {
+    id: '01',
+    title: 'Frame & research',
+    human: 'Define the problem, users, constraints and what "done" means.',
+    ai: 'Summarise existing approaches and APIs; surface options to evaluate.',
+  },
+  {
+    id: '02',
+    title: 'Architect',
+    human: 'Choose boundaries, data flow, state model and failure handling.',
+    ai: 'Draft alternatives and describe trade-offs I then verify.',
+  },
+  {
+    id: '03',
+    title: 'Implement',
+    human: 'Review, understand and correct every line that ships.',
+    ai: 'Generate scaffolding, boilerplate, tests and repetitive refactors.',
+  },
+  {
+    id: '04',
+    title: 'Debug & validate',
+    human: 'Reproduce, reason about root cause, decide what is correct.',
+    ai: 'Explain errors, suggest hypotheses and widen the test net.',
+  },
+  {
+    id: '05',
+    title: 'Ship & iterate',
+    human: 'Own the deployment, watch real behaviour, close the loop.',
+    ai: 'Automate checks, docs and release chores under review.',
+  },
+] as const
+
+/** Technologies split by honest relationship: shipped, studying, curious about. */
+export const technicalInterests = {
+  implemented: [
+    { name: 'AI-assisted development', detail: 'Coding agents for scaffolding, debugging and iteration across most of these builds.' },
+    { name: 'LLM tool orchestration', detail: 'Model/API pipelines wrapped in usable Gradio, Streamlit and web interfaces.' },
+    { name: 'Computer vision', detail: 'MediaPipe pose, YOLOv8 detection and OpenCV frame pipelines on real footage.' },
+    { name: 'Full-stack TypeScript', detail: 'React, Next.js, Node and REST APIs from database to deployed UI.' },
+    { name: 'Web Audio & synthesis', detail: 'PianoLab: oscillators, envelopes, scheduling and a look-ahead metronome in the browser.' },
+    { name: 'Data & service layers', detail: 'SQLite/Postgres, SQLAlchemy, Pydantic and validation at the boundary.' },
+    { name: 'Deployment automation', detail: 'Vercel, Hugging Face Spaces, Render and GitHub Actions.' },
+  ],
+  learning: [
+    { name: 'Multi-agent systems', detail: 'Coordinating specialised agents with clear roles and human checkpoints.' },
+    { name: 'Local LLM experimentation', detail: 'Running and evaluating open models locally; understanding inference trade-offs.' },
+    { name: 'Embedded systems & IoT', detail: 'Building the fundamentals to connect software to physical devices.' },
+    { name: 'Distributed architecture', detail: 'Queues, services and consistency beyond a single process.' },
+    { name: 'Hardware architecture', detail: 'Computer organisation and the infrastructure beneath the model layer.' },
+  ],
+  exploring: [
+    { name: 'Agentic developer infrastructure', detail: 'Tooling where agents and humans share a reliable engineering workflow.' },
+    { name: 'Hardware–software integration', detail: 'Physical computing, sensors and real-time input as a systems problem.' },
+    { name: 'Edge & on-device AI', detail: 'Smaller models running close to the data and the user.' },
+    { name: 'Emerging computing', detail: 'New runtimes, interfaces and interaction models worth hands-on experiments.' },
+  ],
+} as const
 
 export const stats = [
   { value: 21, suffix: '', label: 'Public Repos', sub: 'on GitHub' },
@@ -69,24 +164,24 @@ export const stats = [
 
 export const focusAreas = [
   {
+    title: 'AI-Native Engineering',
+    icon: 'sparkles',
+    desc: 'AI agents inside the engineering loop — with human architecture, review and validation.',
+  },
+  {
     title: 'Computer Vision',
     icon: 'camera',
     desc: 'Pose estimation, object detection and video analysis that run end-to-end on real footage.',
   },
   {
-    title: 'Deep Learning',
-    icon: 'brain',
-    desc: 'LSTM sequence models, anomaly detection and image classification pipelines.',
-  },
-  {
-    title: 'LLM Orchestration',
-    icon: 'sparkles',
-    desc: 'Wiring models, APIs and tools together into end-to-end AI products.',
-  },
-  {
-    title: 'Full-Stack Products',
+    title: 'Systems & Full-Stack',
     icon: 'layers',
     desc: 'From local SQLite databases to deployed web apps someone else can actually use.',
+  },
+  {
+    title: 'Hardware & Embedded',
+    icon: 'brain',
+    desc: 'Computer architecture, embedded fundamentals and the physical layer beneath the model.',
   },
 ] as const
 
@@ -187,6 +282,9 @@ export const skillDetails: Record<string, string> = {
   'Linux / Bash': 'Local tooling, shell scripts and server setup.',
 }
 
+export type CaseStudyBlock = { label: string; body: string }
+export type CaseStudy = { summary: string; blocks: CaseStudyBlock[] }
+
 export type Project = {
   slug: string
   title: string
@@ -196,7 +294,7 @@ export type Project = {
   built: string
   why: string
   stack: string[]
-  category: 'AI / ML' | 'Computer Vision' | 'Full-Stack' | 'DevTools' | 'Blockchain'
+  category: 'AI / ML' | 'Computer Vision' | 'Full-Stack' | 'DevTools' | 'Blockchain' | 'Hardware / Audio'
   featured: boolean
   year: string
   url?: string
@@ -205,9 +303,86 @@ export type Project = {
   ascii: string
   accent: string
   metrics?: { label: string; value: string }[]
+  caseStudy?: CaseStudy
+}
+
+/**
+ * PianoLab — verified from github.com/chavansrikar/pianolab.
+ * It is a browser instrument: there is no custom electronics in the repository,
+ * so the "hardware" angle is the physical input/output boundary, not a BOM.
+ */
+const pianoDetail: CaseStudy = {
+  summary:
+    'A piano built from scratch in the browser — synthesis, timing, input, visualisation and learning tools — assembled through an AI-native engineering loop. No audio files, no dependencies, no build step.',
+  blocks: [
+    {
+      label: 'Problem & motivation',
+      body: 'A piano should be playable the moment you open a tab: no installation, no accounts, no sample library. The interesting engineering problem was making a generated instrument feel immediate — low-latency sound, notes that land in the right place visually, and practice tools that do not fight the player.',
+    },
+    {
+      label: 'Interface / hardware boundary',
+      body: 'There are no custom electronics in the repository. The physical interface is the machine the browser runs on: a computer keyboard, mouse or touchscreen for input and the device’s audio output for sound. That boundary mattered — keyboard geometry, key-repeat, touch focus and audio autoplay rules all had to be handled in software.',
+    },
+    {
+      label: 'Software architecture',
+      body: 'Three dependency-free files: index.html (structure), styles.css (themes, layout and key rendering) and app.js (audio engine, input, learning modes, recorder, settings). The AudioContext is created on the first user gesture with latencyHint: "interactive". Every scheduled event reads one audio clock; a single animation loop drives falling notes and key highlights from that same clock.',
+    },
+    {
+      label: 'Input & output',
+      body: 'Input: a contiguous keyboard mapping from C4 (A W S E D F T G Y H U J K O L P ; \' [ ]), click or drag for glissando, touch, sustain on Space, and octave shift. Output: six live-generated instruments — acoustic piano, electric piano, warm synth, organ, music box and plucked strings — plus a recorder and a live equalizer.',
+    },
+    {
+      label: 'AI-assisted workflow',
+      body: 'AI coding agents helped draft the first engine and UI passes, explain Web Audio timing behaviour and catch scheduling mistakes. Every change was reviewed in the source, run in a browser and checked by ear: agents compressed implementation time, but decisions about timing, input behaviour and correctness stayed human.',
+    },
+    {
+      label: 'Challenges & lessons',
+      body: 'Browser autoplay policy meant the audio context could only start on a real gesture. Timer throttling made setTimeout unreliable for music, so note playback and the metronome moved onto the audio clock with a look-ahead scheduler. Keeping visual notes aligned with sound, and keeping learning targets in sync when the octave changes, were the two bugs that taught the most.',
+    },
+  ],
+}
+
+export const pianoCaseStudy = {
+  title: 'PianoLab — built from scratch',
+  eyebrow: 'Featured engineering experiment',
+  year: '2025 — 2026',
+  repo: 'https://github.com/chavansrikar/pianolab',
+  stack: ['JavaScript', 'Web Audio API', 'Audio-clock scheduling', 'CSS', 'Static hosting'],
+  metrics: [
+    { label: 'Audio files', value: '0' },
+    { label: 'Dependencies', value: '0' },
+    { label: 'Instruments', value: '6' },
+  ],
+  ...pianoDetail,
 }
 
 export const projects: Project[] = [
+  {
+    slug: 'pianolab',
+    title: 'PianoLab — a browser piano built from scratch',
+    tagline: 'An AI-native synthesis, timing and interaction experiment',
+    description:
+      'A complete piano in three dependency-free files: six live-synthesised instruments, audio-clock-accurate playback, a falling-note visualiser, a recorder and structured practice modes — built iteratively with AI agents and validated in the browser.',
+    problem:
+      'Make an instrument that works instantly in any browser with no audio assets, while keeping sound and visuals perfectly aligned under real-world browser timing constraints.',
+    built:
+      'An AudioContext created on the first gesture with interactive latency, all music scheduled on the audio clock, a single animation loop for visuals, a look-ahead metronome, keyboard/touch input with sustain and octave shift, six synth voices, a recorder and learn/practice modes with remappable keys and saved settings.',
+    why:
+      'It is a compact systems project: timing, state, input, synthesis and UI all have to agree. It is also a concrete example of using AI agents to accelerate implementation without handing over engineering judgment.',
+    stack: ['JavaScript', 'Web Audio API', 'CSS', 'Audio scheduling', 'Static hosting'],
+    category: 'Hardware / Audio',
+    featured: true,
+    year: '2026',
+    url: pianoCaseStudy.repo,
+    ascii: '♫',
+    accent: 'from-amber-500/25 to-orange-600/10',
+    metrics: [
+      { label: 'Audio files', value: '0' },
+      { label: 'Dependencies', value: '0' },
+      { label: 'Instruments', value: '6' },
+    ],
+    caseStudy: pianoDetail,
+  },
   {
     slug: 'atlas-earth',
     title: 'ATLAS Earth — Be An Earth System Trend Detective',
@@ -648,6 +823,18 @@ export const timeline: TimelineEntry[] = [
     type: 'achievement',
   },
   {
+    period: '2025 — 2026',
+    title: 'PianoLab — a piano built from scratch',
+    org: 'Independent engineering experiment',
+    location: 'Browser / Web Audio',
+    points: [
+      'Built a dependency-free browser piano: six synthesised instruments, audio-clock scheduling, a look-ahead metronome, a recorder and practice modes.',
+      'Used AI agents for first passes and debugging, then reviewed and validated every change in the browser and by ear.',
+      'Lesson: browser timer throttling makes setTimeout unreliable for music — timing has to live on the audio clock, with visuals driven from that same source.',
+    ],
+    type: 'achievement',
+  },
+  {
     period: '2023 — 2026',
     title: 'AI & ML Diploma',
     org: 'Samskruti College, Ghatkesar',
@@ -1002,7 +1189,7 @@ export const repoFallback: GitHubRepo[] = [
   },
   {
     name: "portfolio",
-    description: "Animated portfolio of Chavan Srikar — AI generalist & full-stack builder",
+    description: "Portfolio of Chavan Srikar — AI-Native Software Engineer",
     language: "TypeScript",
     stars: 0,
     forks: 0,
@@ -1185,9 +1372,12 @@ export const repoFallback: GitHubRepo[] = [
 export const navLinks = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
+  { id: 'philosophy', label: 'Philosophy' },
   { id: 'nasa', label: 'NASA' },
+  { id: 'piano', label: 'PianoLab' },
   { id: 'builds', label: 'Builds' },
   { id: 'skills', label: 'Skills' },
+  { id: 'exploration', label: 'Exploration' },
   { id: 'work', label: 'Work' },
   { id: 'journey', label: 'Journey' },
   { id: 'posts', label: 'Posts' },
@@ -1196,6 +1386,8 @@ export const navLinks = [
 ] as const
 
 export const marqueeItems = [
+  'AI-Native Engineering',
+  'Agentic Workflows',
   'Python',
   'TypeScript',
   'MediaPipe',
@@ -1203,6 +1395,7 @@ export const marqueeItems = [
   'Next.js',
   'OpenCV',
   'YOLOv8',
+  'Web Audio',
   'Gradio',
   'Streamlit',
   'SQLAlchemy',
@@ -1213,7 +1406,7 @@ export const marqueeItems = [
   'SQLite',
   'Hugging Face',
   'Docker',
-  'FastAPI',
+  'Embedded Curiosity',
   'Plotly',
   'Pandas',
 ]

@@ -180,7 +180,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             transition={{ delay: 0.35, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-2xl text-4xl font-black leading-[1.15] tracking-[-0.035em] text-[#111] sm:text-5xl lg:text-[3.9rem]"
           >
-            I turn ideas into <span className="accent-underline">prototypes</span>.
+            AI-Native <span className="accent-underline">Software Engineer</span>.
           </motion.h1>
 
           <motion.p
@@ -189,12 +189,10 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             transition={{ delay: 0.5, duration: 0.8 }}
             className="max-w-xl text-base leading-relaxed text-[#333] sm:text-lg"
           >
-            Aspiring entrepreneur and AI generalist turning{' '}
-            <span className="font-semibold text-[#111]">real-world problems</span> into working
-            products across <span className="font-semibold text-[#111]">computer vision</span>,{' '}
-            <span className="font-semibold text-[#111]">deep learning</span> and{' '}
-            <span className="font-semibold text-[#111]">LLM tooling</span> — shipping solutions,
-            not slideware.
+            Building intelligent software, exploring hardware and turning ideas into working
+            systems. I frame the problem, architect a solution, build and debug it — using{' '}
+            <span className="font-semibold text-[#111]">AI agents</span> to accelerate the loop,
+            not to replace engineering judgment.
           </motion.p>
 
           <motion.div
@@ -250,6 +248,28 @@ export function Hero({ ready = true }: { ready?: boolean }) {
           </motion.div>
 
           <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.82, duration: 0.8 }}
+            className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#444]"
+          >
+            <a
+              href="#piano"
+              className="inline-flex items-center gap-1.5 border-b-2 border-[#111] pb-0.5 text-[#111] transition-colors hover:text-[#a07800] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffd400]"
+            >
+              <span aria-hidden className="ascii text-[#a07800]">♫</span>
+              Featured → PianoLab
+            </a>
+            <a
+              href="#philosophy"
+              className="inline-flex items-center gap-1.5 border-b-2 border-[#111] pb-0.5 text-[#111] transition-colors hover:text-[#a07800] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffd400]"
+            >
+              <span aria-hidden className="ascii text-[#a07800]">›</span>
+              How I engineer
+            </a>
+          </motion.div>
+
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.9, duration: 0.8 }}
@@ -263,6 +283,22 @@ export function Hero({ ready = true }: { ready?: boolean }) {
               <span className="h-1 w-1 rounded-full bg-[#ffd400]" />
               {profile.company}
             </span>
+            <a
+              href={profile.links.linkedin}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="inline-flex items-center gap-1.5 border-b-2 border-[#111] pb-0.5 transition-colors hover:text-[#a07800] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffd400]"
+            >
+              LinkedIn
+              <ArrowRightIcon className="h-3 w-3" aria-hidden />
+            </a>
+            <a
+              href={profile.links.email}
+              className="inline-flex items-center gap-1.5 border-b-2 border-[#111] pb-0.5 transition-colors hover:text-[#a07800] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffd400]"
+            >
+              Email
+              <ArrowRightIcon className="h-3 w-3" aria-hidden />
+            </a>
           </motion.div>
         </div>
 
@@ -291,11 +327,11 @@ export function Hero({ ready = true }: { ready?: boolean }) {
 
 function TerminalCard() {
   const lines = [
-    { p: '~', t: 'whoami', o: 'chavan-srikar' },
-    { p: '~', t: 'cat focus.txt', o: 'computer-vision | deep-learning | llm-tooling' },
-    { p: '~', t: 'ls ./projects', o: '21 repos · 16 stars' },
-    { p: '~', t: 'echo $STACK', o: 'Python · TypeScript · Java · Node.js' },
-    { p: '~', t: 'python build.py --fast', o: '✔ prototype shipped' },
+    { p: '~', t: 'whoami', o: 'ai-native-software-engineer' },
+    { p: '~', t: 'cat focus.txt', o: 'agentic-systems | vision | full-stack | audio' },
+    { p: '~', t: 'ls ./experiments', o: 'pianolab · atlas-earth · ngpme' },
+    { p: '~', t: 'echo $WORKFLOW', o: 'frame → architect → build → validate' },
+    { p: '~', t: 'git commit -m "build to understand"', o: '✔ system shipped' },
   ]
 
   return (

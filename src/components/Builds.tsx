@@ -26,7 +26,7 @@ export function Builds() {
   return (
     <Section
       id="builds"
-      index="03"
+      index="05"
       eyebrow="Latest builds"
       title={
         <>

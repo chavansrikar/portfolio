@@ -123,7 +123,7 @@ export function Contact() {
   return (
     <Section
       id="contact"
-      index="09"
+      index="12"
       eyebrow="Contact"
       title={
         <>
@@ -131,7 +131,7 @@ export function Contact() {
           <span className="accent-underline">Let&apos;s build it.</span>
         </>
       }
-      description="Open to collaborations on AI/CV projects, hackathons, or anything that needs a working prototype to prove it's worth building."
+      description="Open to collaborations on AI-native systems, computer vision, audio software and hardware-adjacent experiments — anything that needs a careful engineer and a working solution."
     >
       {/* MotionConfig keeps every reveal and status transition calm when the
           visitor prefers reduced motion, without changing the resting layout. */}

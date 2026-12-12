@@ -12,11 +12,20 @@ import { AsciiDivider } from './components/ui/AsciiDivider'
 import { marqueeItems } from './data/site'
 
 const About = lazy(() => import('./components/About').then((m) => ({ default: m.About })))
+const Philosophy = lazy(() =>
+  import('./components/Philosophy').then((m) => ({ default: m.Philosophy }))
+)
 const MissionLog = lazy(() =>
   import('./components/MissionLog').then((m) => ({ default: m.MissionLog }))
 )
+const PianoFeature = lazy(() =>
+  import('./components/PianoFeature').then((m) => ({ default: m.PianoFeature }))
+)
 const Builds = lazy(() => import('./components/Builds').then((m) => ({ default: m.Builds })))
 const Skills = lazy(() => import('./components/Skills').then((m) => ({ default: m.Skills })))
+const Exploration = lazy(() =>
+  import('./components/Exploration').then((m) => ({ default: m.Exploration }))
+)
 const Projects = lazy(() => import('./components/Projects').then((m) => ({ default: m.Projects })))
 const Journey = lazy(() => import('./components/Journey').then((m) => ({ default: m.Journey })))
 const Posts = lazy(() => import('./components/Posts').then((m) => ({ default: m.Posts })))
@@ -124,21 +133,27 @@ export default function App() {
 
         <Suspense fallback={<SectionFallback />}>
           <About />
-          <AsciiDivider index="02" label="MISSION LOG" />
+          <AsciiDivider index="02" label="PHILOSOPHY" />
+          <Philosophy />
+          <AsciiDivider index="03" label="MISSION LOG" />
           <MissionLog />
-          <AsciiDivider index="03" label="LATEST BUILDS" />
+          <AsciiDivider index="04" label="PIANOLAB" />
+          <PianoFeature />
+          <AsciiDivider index="05" label="LATEST BUILDS" />
           <Builds />
-          <AsciiDivider index="04" label="TOOLKIT" />
+          <AsciiDivider index="06" label="TOOLKIT" />
           <Skills />
-          <AsciiDivider index="05" label="WORK" />
+          <AsciiDivider index="07" label="EXPLORATION" />
+          <Exploration />
+          <AsciiDivider index="08" label="WORK" />
           <Projects />
-          <AsciiDivider index="06" label="JOURNEY" />
+          <AsciiDivider index="09" label="JOURNEY" />
           <Journey />
-          <AsciiDivider index="07" label="WRITING" />
+          <AsciiDivider index="10" label="WRITING" />
           <Posts />
-          <AsciiDivider index="08" label="CODE" />
+          <AsciiDivider index="11" label="CODE" />
           <Github />
-          <AsciiDivider index="09" label="CONTACT" />
+          <AsciiDivider index="12" label="CONTACT" />
           <Contact />
         </Suspense>
       </main>

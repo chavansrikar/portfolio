@@ -109,9 +109,9 @@ export function Footer() {
               </div>
             </div>
             <p className="max-w-sm break-words text-[13px] leading-relaxed text-[#444]">
-              Aspiring entrepreneur and AI generalist working across computer vision,
-              deep learning and LLM tooling — shipping prototypes fast and products
-              properly.
+              AI-Native Software Engineer building intelligent software, exploring
+              hardware and turning ideas into working systems — with the fundamentals
+              in view.
             </p>
             <div
               className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold uppercase text-[#555]"

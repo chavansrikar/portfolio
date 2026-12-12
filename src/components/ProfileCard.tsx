@@ -110,7 +110,7 @@ export function ProfileCard() {
           {/* Photo with ASCII hover */}
           <AsciiPortrait
             src={asset('/profile-full.webp')}
-            alt={`${profile.name}, AI generalist and full-stack builder`}
+            alt={`${profile.name}, AI-Native Software Engineer`}
             className="aspect-[3/4] w-full"
             cols={48}
           />

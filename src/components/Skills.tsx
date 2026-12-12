@@ -24,10 +24,6 @@ export function Skills() {
   const visible = isWide || showAll ? filtered : filtered.slice(0, INITIAL_VISIBLE)
   const remaining = filtered.length - visible.length
 
-  const avg = Math.round(
-    filtered.reduce((sum, s) => sum + s.level, 0) / (filtered.length || 1)
-  )
-
   // Group the tools that are currently visible. The tile's own category label
   // is hover-only, so an explicit heading makes each group readable at a glance.
   const groups: { category: string; items: { skill: Skill; index: number }[] }[] = []
@@ -43,7 +39,7 @@ export function Skills() {
   return (
     <Section
       id="skills"
-      index="04"
+      index="06"
       eyebrow="Toolkit"
       title={
         <>
@@ -85,7 +81,7 @@ export function Skills() {
             </span>
             <span className="h-1 w-1 bg-[#111]/50" />
             <span className="font-mono text-[10px] font-normal uppercase tracking-[0.12em] text-[#444]">
-              avg {avg}%
+              project-driven · no self-scores
             </span>
           </div>
         </div>

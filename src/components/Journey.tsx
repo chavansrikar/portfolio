@@ -51,7 +51,7 @@ export function Journey() {
     <MotionConfig reducedMotion="user">
       <Section
         id="journey"
-        index="06"
+        index="09"
         eyebrow="Journey"
         title={
           <>

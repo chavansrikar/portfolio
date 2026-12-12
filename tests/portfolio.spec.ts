@@ -107,7 +107,7 @@ test('mobile show-more controls reveal the full lists', async ({ page }) => {
 
   for (const [label, selector, total] of [
     [/show 2 builds/i, '#builds article', 6],
-    [/show 4 projects/i, '#work article', 10],
+    [/show 5 projects/i, '#work article', 11],
     [/show 6 repos/i, '#github a[href^="https://github.com/chavansrikar/"]', 12],
   ] as const) {
     const button = page.getByRole('button', { name: label })
@@ -152,14 +152,14 @@ test('the command palette keeps focus inside its dialog', async ({ page }) => {
 test('journey filters narrow the timeline and restore it', async ({ page }) => {
   await open(page, 1440)
   await page.locator('#journey').scrollIntoViewIfNeeded()
-  await expect(page.getByTestId('timeline-card')).toHaveCount(11)
+  await expect(page.getByTestId('timeline-card')).toHaveCount(12)
 
   await page.getByRole('button', { name: 'Achievements' }).click()
-  await expect(page.getByTestId('timeline-card')).toHaveCount(6)
+  await expect(page.getByTestId('timeline-card')).toHaveCount(7)
   await expect(page.getByTestId('timeline-card').first()).toContainText('NASA Space Apps')
 
   await page.locator('#journey').getByRole('button', { name: 'All', exact: true }).click()
-  await expect(page.getByTestId('timeline-card')).toHaveCount(11)
+  await expect(page.getByTestId('timeline-card')).toHaveCount(12)
 })
 
 test('skill tiles open a detail dialog that Escape closes', async ({ page }) => {
@@ -508,7 +508,7 @@ test('desktop section dividers are static and still labelled', async ({ page }) 
   )
   expect(animated, 'dividers have no CSS animation').toEqual([])
 
-  await expect(dividers.filter({ hasText: '[ 06 / JOURNEY ]' })).toHaveCount(1)
+  await expect(dividers.filter({ hasText: '[ 09 / JOURNEY ]' })).toHaveCount(1)
 })
 
 test('keyword strip is static and lists key skills', async ({ page }) => {

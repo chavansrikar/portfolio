@@ -1,8 +1,10 @@
 # Chavan Srikar — Portfolio
 
-An animated, fully responsive developer portfolio built from the public
-GitHub profile (`github.com/chavansrikar`) and LinkedIn profile
-(`linkedin.com/in/chavansrikar`).
+An animated, fully responsive portfolio for **Chavan Srikar — AI-Native Software
+Engineer**. Built from verified public GitHub and LinkedIn activity, with content
+centralised in `src/data/site.ts`. Sections cover the engineering philosophy and
+AI-native workflow, NASA Space Apps work, a PianoLab case study, builds, toolkit,
+tiered technical interests, selected work, journey, writing, code and contact.
 
 **Live site:** https://chavansrikar.github.io/portfolio/
 

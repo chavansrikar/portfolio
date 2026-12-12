@@ -24,23 +24,23 @@ const ICONS = {
 const BUILD_LOOP = [
   {
     n: '01',
-    title: 'Rapid Idea Validation',
-    desc: 'A minimal inference demo in Gradio or Streamlit to prove the concept actually works.',
+    title: 'Frame the problem',
+    desc: 'Who is affected, what the constraints are, and what "working" actually means.',
   },
   {
     n: '02',
-    title: 'Model & UX Improvement',
-    desc: 'Real preprocessing, fine-tuning, annotated outputs — charts, videos, scored results.',
+    title: 'Research & architect',
+    desc: 'Compare what already exists, then choose boundaries, data flow and failure handling.',
   },
   {
     n: '03',
-    title: 'Productionize',
-    desc: 'Containerize, add tests, wire up the database and auth as the product demands.',
+    title: 'Build with agents, review by hand',
+    desc: 'AI accelerates scaffolding and debugging; I read, understand and correct what ships.',
   },
   {
     n: '04',
-    title: 'Iterate',
-    desc: 'Refine against real data and real users, then tighten the metrics that matter.',
+    title: 'Validate against reality',
+    desc: 'Real data, edge cases, latency and a person using the thing — then iterate.',
   },
 ]
 
@@ -52,10 +52,10 @@ export function About() {
       eyebrow="About"
       title={
         <>
-          The <span className="accent-underline">build-fast, harden-later</span> engineer.
+          An engineer who <span className="accent-underline">builds to understand</span>.
         </>
       }
-      description="Get it running fast to test the idea, then go back and build it properly."
+      description="From AI-assisted experiments to deployed systems — with the fundamentals always in view."
     >
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
         {/* Bio, mission and focus areas */}
@@ -121,9 +121,8 @@ export function About() {
 
             <blockquote className="border-l-4 border-[#111] bg-[#fbf9f2] px-4 py-3.5 shadow-[2px_2px_0_#111]">
               <p className="font-display text-base font-medium leading-relaxed text-[#111] sm:text-lg">
-                “For a well-scoped problem with the models, APIs or data in place, I
-                can take it to a clickable prototype fast — then iterate toward
-                accuracy, robustness and something that holds up in the real world.”
+                “AI agents help me move faster from idea to working system. Knowing
+                why that system works — and where it breaks — is the part I own.”
               </p>
             </blockquote>
 

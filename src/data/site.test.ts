@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import {
+  aiWorkflow,
+  engineeringPhilosophy,
   navLinks,
+  pianoCaseStudy,
   projects,
   recentBuilds,
   skillCategories,
   skillDetails,
   skills,
+  technicalInterests,
   timeline,
 } from './site'
 
@@ -36,9 +40,26 @@ describe('portfolio content invariants', () => {
   it('has a nav target for every section, including builds', () => {
     const ids = navLinks.map((link) => link.id)
     expect(new Set(ids).size).toBe(ids.length)
-    expect(ids).toContain('builds')
-    expect(ids).toContain('journey')
-    expect(ids).toContain('contact')
+    for (const id of ['philosophy', 'piano', 'builds', 'exploration', 'journey', 'contact']) {
+      expect(ids).toContain(id)
+    }
+  })
+
+  it('documents PianoLab without inventing hardware', () => {
+    const piano = projects.find((p) => p.slug === 'pianolab')
+    expect(piano?.featured).toBe(true)
+    expect(piano?.caseStudy?.blocks.length).toBeGreaterThanOrEqual(6)
+    expect(piano?.caseStudy?.blocks.map((b) => b.label)).toContain('Interface / hardware boundary')
+    expect(piano?.url).toBe(pianoCaseStudy.repo)
+    expect(pianoCaseStudy.repo).toMatch(/^https:\/\/github\.com\/chavansrikar\/pianolab$/)
+  })
+
+  it('keeps philosophy, workflow and interest tiers complete', () => {
+    expect(engineeringPhilosophy.length).toBeGreaterThanOrEqual(6)
+    expect(aiWorkflow.length).toBeGreaterThanOrEqual(5)
+    for (const tier of ['implemented', 'learning', 'exploring'] as const) {
+      expect(technicalInterests[tier].length).toBeGreaterThan(0)
+    }
   })
 
   it('documents every skill in the detail map', () => {

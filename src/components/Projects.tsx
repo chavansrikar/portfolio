@@ -9,7 +9,15 @@ import { TiltCard } from './ui/TiltCard'
 import { ShowMore } from './ui/ShowMore'
 import { ArrowUpRightIcon, ExternalLinkIcon, GithubIcon } from './ui/icons'
 
-const FILTERS = ['All', 'AI / ML', 'Computer Vision', 'Full-Stack', 'Blockchain', 'DevTools'] as const
+const FILTERS = [
+  'All',
+  'AI / ML',
+  'Computer Vision',
+  'Full-Stack',
+  'Hardware / Audio',
+  'Blockchain',
+  'DevTools',
+] as const
 const INITIAL_VISIBLE = 6
 
 export function Projects() {
@@ -26,14 +34,14 @@ export function Projects() {
   return (
     <Section
       id="work"
-      index="05"
+      index="08"
       eyebrow="Selected work"
       title={
         <>
           Things I&apos;ve <span className="accent-underline">built and shipped</span>.
         </>
       }
-      description="Ten of 21 public repos, with the ones that taught me the most up front."
+      description="Eleven builds, with the systems that taught me the most up front."
     >
       {/* Filters — one tidy row of equal-height chips. */}
       <Reveal>
@@ -369,6 +377,33 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           <Block label="The problem" body={project.problem} accent="text-[#111]" />
           <Block label="What I built" body={project.built} accent="text-[#111]" />
           <Block label="Why it matters" body={project.why} accent="text-[#111]" />
+
+          {project.caseStudy && (
+            <div className="space-y-4 border-t-2 border-[#111] pt-5">
+              <h4 className="inline-flex border-2 border-[#111] bg-[#fbf9f2] px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#111]">
+                Engineering case file
+              </h4>
+              <p className="text-[13.5px] leading-relaxed text-[#222] sm:text-sm">
+                {project.caseStudy.summary}
+              </p>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {project.caseStudy.blocks.map((block, i) => (
+                  <div
+                    key={block.label}
+                    className="border-2 border-[#111] bg-[#f1eee3] p-3 shadow-[2px_2px_0_#111]"
+                  >
+                    <p className="flex items-center gap-2 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111]">
+                      <span className="border-2 border-[#111] bg-[#fbf9f2] px-1 py-0.5">
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                      {block.label}
+                    </p>
+                    <p className="mt-2 text-[12.5px] leading-relaxed text-[#222]">{block.body}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {project.metrics && (
             <div className="grid grid-cols-3 gap-2 border-2 border-[#111] bg-[#f1eee3] p-3">
