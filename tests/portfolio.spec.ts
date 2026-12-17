@@ -81,6 +81,17 @@ test('hero ASCII name and navbar monogram carry the crab accent', async ({ page 
   await expect(page.locator('#home .hero-scan')).toHaveCount(0)
 })
 
+test('profile card is the portrait only, without overlay copy or social chips', async ({ page }) => {
+  await open(page, 1440)
+  const card = page.locator('#home [data-annotate="profile-card"]')
+  await expect(card.locator('img')).toBeVisible()
+  await expect(card.locator('a')).toHaveCount(0)
+  // Only the decorative ASCII frame remains; no name, role or status text.
+  for (const text of ['online · bhongir', 'Chavan Srikar', 'AI-Native Software Engineer']) {
+    await expect(card, `profile card has no "${text}" overlay`).not.toContainText(text)
+  }
+})
+
 test('page has a cream paper background and dark body text', async ({ page }) => {
   await open(page, 1440)
   const theme = await page.evaluate(() => {

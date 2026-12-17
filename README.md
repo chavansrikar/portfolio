@@ -176,7 +176,7 @@ portfolio/
 │   │   ├── AsciiPortrait.tsx   # photo → ASCII on hover
 │   │   ├── AnsiPhoto.tsx / AnsiNoise.tsx  # sampled photo in About
 │   │   ├── AsciiGridField.tsx  # hero dot-grid canvas
-│   │   ├── ProfileCard.tsx     # portrait + orbit tags
+│   │   ├── ProfileCard.tsx     # passport portrait card
 │   │   └── ui/                 # Button, Marquee, TiltCard, Counter, Section, …
 │   └── main.tsx
 ├── tests/portfolio.spec.ts # Playwright end-to-end suite
