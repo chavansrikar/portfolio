@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  alsoNoted,
   award,
   facts,
   journey,
@@ -41,7 +42,6 @@ describe('portfolio content invariants', () => {
   it('gives every flagship project a live link, description and result', () => {
     for (const project of projects) {
       expect(isWebUrl(project.live), `${project.slug} live link`).toBe(true)
-      expect(project.lead.length, `${project.slug} pitch`).toBeGreaterThan(20)
       expect(project.liveLabel.length, `${project.slug} live label`).toBeGreaterThan(0)
       expect(project.visualLabel.length, `${project.slug} visual label`).toBeGreaterThan(10)
       expect(project.result.length, `${project.slug} result`).toBeGreaterThan(0)
@@ -94,7 +94,7 @@ describe('portfolio content invariants', () => {
     expect(new Set(serviceIds).size).toBe(serviceIds.length)
     for (const service of services) {
       expect(['browser', 'spark', 'chart']).toContain(service.icon)
-      expect(service.text.length).toBeGreaterThan(20)
+      expect(service.tags.length).toBeGreaterThan(0)
     }
 
     expect(principles.length).toBe(3)
@@ -113,12 +113,12 @@ describe('portfolio content invariants', () => {
     expect(isWebUrl(award.live)).toBe(true)
     expect(isWebUrl(award.repo)).toBe(true)
 
-    expect(award.event).toContain('Warangal')
-    expect(journey.length).toBeGreaterThanOrEqual(3)
+    expect(journey.length).toBeGreaterThanOrEqual(5)
     const keys = journey.map((entry) => `${entry.period}::${entry.title}`)
     expect(new Set(keys).size).toBe(keys.length)
     for (const entry of journey) {
       expect(entry.detail.length, `${entry.title} detail`).toBeGreaterThan(10)
     }
+    expect(alsoNoted.length).toBeGreaterThan(20)
   })
 })

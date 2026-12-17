@@ -35,9 +35,9 @@ touch. All content is centralised in `src/data/site.ts`.
 | Hero | Portrait first, then one-line pitch, short intro, award chip and two next steps. |
 | Stats strip | Four plain-language numbers (NASA win, live products, GitHub projects, tools shared). |
 | Services | Three cards: websites & web apps, AI tools, data made easy. |
-| Selected work | Five flagship projects with bespoke CSS/HTML visuals, a one-line pitch, outcome and stack tags — including **FoilSim-RS**, a Rust → WebAssembly airfoil wind tunnel — plus six more projects. |
-| About | Short bio, quick facts, three working principles and a four-group toolbox (including Rust and WebAssembly). |
-| Recognition | NASA Space Apps 2026 first place, certificate image, key details and a short education and leadership timeline. |
+| Selected work | Five flagship projects with bespoke CSS/HTML visuals — including **FoilSim-RS**, a Rust → WebAssembly airfoil wind tunnel — plus six more projects. |
+| About | Bio, quick facts, three working principles and a four-group toolbox (including Rust and WebAssembly). |
+| Recognition | NASA Space Apps 2026 first place, certificate image, journey timeline and other notes. |
 | Contact | Direct email with a copy button, what to include in a message, and four social links. |
 | Footer | Minimal sign-off and back-to-top link. |
 
@@ -179,8 +179,8 @@ portfolio/
 ## Updating the content
 
 Everything editable lives in **`src/data/site.ts`** — profile, links, stats,
-services, flagship projects, more projects, facts, principles, toolbox, award
-and journey. No component edits are needed for routine updates.
+services, flagship projects, more projects, facts, principles, toolbox, award,
+journey and footer notes. No component edits are needed for routine updates.
 
 - **Portrait** — replace `public/portrait-alt.webp` (it is preloaded in
   `index.html` as `portrait-alt.webp`).

@@ -20,6 +20,14 @@
   gap: 0.75rem;
 }
 
+.site-footer__tagline {
+  max-width: 40ch;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
 .site-footer__nav ul {
   display: flex;
   flex-wrap: wrap;

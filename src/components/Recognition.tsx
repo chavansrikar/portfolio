@@ -1,4 +1,4 @@
-import { award, journey } from '@/data/site'
+import { alsoNoted, award, journey } from '@/data/site'
 import { asset } from '@/lib/assets'
 import { ArrowUpRightIcon } from './Icons'
 
@@ -45,6 +45,7 @@ export function Recognition() {
               <h2 id="recognition-title" className="section-head__title">
                 {award.title}
               </h2>
+              <p className="section-head__text">{award.body}</p>
             </header>
 
             <dl className="recognition__meta">
@@ -92,8 +93,9 @@ export function Recognition() {
         </div>
 
         <div className="journey">
-          <div className="subhead">
+          <div className="subhead subhead--dark">
             <h3 className="subhead__title">The road so far</h3>
+            <p className="subhead__text">A short timeline of study, teams and things shipped.</p>
           </div>
 
           <ol className="journey__list">
@@ -105,6 +107,10 @@ export function Recognition() {
               </li>
             ))}
           </ol>
+
+          <p className="recognition__also">
+            <span>Also noted</span> {alsoNoted}
+          </p>
         </div>
       </div>
     </section>

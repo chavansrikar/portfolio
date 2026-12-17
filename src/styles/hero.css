@@ -234,6 +234,15 @@
   line-height: 1.35;
 }
 
+.stats__detail {
+  color: var(--cream-muted);
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.07em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
 @media (min-width: 760px) {
   .stats__grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));

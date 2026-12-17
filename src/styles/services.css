@@ -65,6 +65,25 @@
   text-wrap: pretty;
 }
 
+.service__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+  list-style: none;
+}
+
+.service__tags li {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
 @media (min-width: 760px) {
   .services__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -16,10 +16,27 @@ export function About() {
           <div className="about__story">
             <p className="about__lead">
               I&apos;m Chavan Srikar, a software developer and AI engineer from Bhongir, Telangana.
+              I studied AI &amp; Machine Learning at Samskruti College and I&apos;m now completing
+              my B.Tech in Computer Science at ACE Engineering College.
             </p>
             <p>
-              I build websites, online tools and AI features for small businesses, clinics and
-              teams, and run my studio, AIML Dashers.
+              I work with small businesses, clinics and teams to build websites, online tools and
+              AI features that solve a real problem. I also run{' '}
+              <a href={profile.links.studio} target="_blank" rel="noopener noreferrer">
+                AIML Dashers
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              , my studio for product and client work, and share free tools for other builders on
+              GitHub.
+            </p>
+            <p>
+              I enjoy the whole journey: understanding the problem, designing something clear,
+              writing the code and shipping it where people can actually use it. Most of all, I
+              like making technology feel easy — no confusing menus, no unnecessary steps.
+            </p>
+            <p>
+              Away from the keyboard, I&apos;m often out on my bicycle or taking part in student
+              and leadership events across Telangana.
             </p>
 
             <div className="about__links">
@@ -61,12 +78,17 @@ export function About() {
                 </div>
               ))}
             </dl>
+            <p className="about__note">
+              <span className="status-dot" aria-hidden="true" />
+              Currently taking on new projects and collaborations.
+            </p>
           </aside>
         </div>
 
         <div className="about__block">
           <div className="subhead">
             <h3 className="subhead__title">How I work</h3>
+            <p className="subhead__text">Three habits that shape every project.</p>
           </div>
           <ol className="principles">
             {principles.map((principle) => (
@@ -84,6 +106,9 @@ export function About() {
         <div className="about__block">
           <div className="subhead">
             <h3 className="subhead__title">Tools I use</h3>
+            <p className="subhead__text">
+              Chosen for the job at hand — not because they are trendy.
+            </p>
           </div>
           <div className="toolbox">
             {toolbox.map((group) => (

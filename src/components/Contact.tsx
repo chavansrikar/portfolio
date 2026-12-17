@@ -5,7 +5,7 @@ import { ArrowUpRightIcon, CheckIcon, CopyIcon, MailIcon } from './Icons'
 type CopyState = 'idle' | 'copied' | 'error'
 
 const statusCopy: Record<CopyState, string> = {
-  idle: '',
+  idle: 'Copy puts my email address on your clipboard.',
   copied: 'Email address copied to clipboard.',
   error: 'Could not copy automatically — please use the email link instead.',
 }
@@ -54,7 +54,8 @@ export function Contact() {
             Have a problem worth solving?
           </h2>
           <p className="section-head__text">
-            Tell me what you want to build or fix. Email is the fastest way to reach me.
+            Tell me what you want to build or fix. Email is the fastest way to reach me — no forms,
+            no middlemen.
           </p>
         </header>
 
@@ -64,6 +65,9 @@ export function Contact() {
             <a className="contact__email" href={profile.links.email}>
               {profile.email}
             </a>
+            <p className="contact__hint">
+              This goes straight to my inbox. I read every message myself.
+            </p>
 
             <div className="contact__actions">
               <button type="button" className="btn btn--primary" onClick={copyEmail}>
@@ -85,7 +89,11 @@ export function Contact() {
             <div className="contact__block">
               <h3 className="contact__subtitle">What to include</h3>
               <p className="contact__text">
-                A sentence about your idea, who it is for and when you need it.
+                A sentence about your idea, who it is for and when you would like it ready.
+                That&apos;s enough to start the conversation.
+              </p>
+              <p className="contact__meta">
+                {profile.availability} · {profile.location}
               </p>
             </div>
 
