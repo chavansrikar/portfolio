@@ -52,11 +52,6 @@ export const annotations: Record<string, Annotation> = {
     conveys:
       'A real face and a live identity readout. The passport portrait turns into ASCII on hover — the same person, rendered through the tools I work with — with a quiet status line beneath it.',
   },
-  'hero-terminal': {
-    title: 'Hero terminal',
-    conveys:
-      'A one-glance proof of how I think: whoami, focus, experiments, workflow, ship. The terminal metaphor says “engineer” before the longer copy does.',
-  },
   'keyword-strip': {
     title: 'Keyword strip',
     conveys:

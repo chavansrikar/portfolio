@@ -747,35 +747,6 @@ hr,
   z-index: 2;
 }
 
-/* Slow ink band drifting down the hero. */
-@keyframes hero-scan {
-  0% {
-    transform: translateY(-30vh);
-    opacity: 0;
-  }
-  8% {
-    opacity: 1;
-  }
-  92% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(105vh);
-    opacity: 0;
-  }
-}
-.hero-scan {
-  top: 0;
-  background: linear-gradient(
-    180deg,
-    transparent 40%,
-    rgb(226 70 47 / 0.25) 48% 52%,
-    transparent 60%
-  );
-  animation: hero-scan 11s linear infinite;
-  pointer-events: none;
-}
-
 .perspective {
   perspective: 1200px;
 }

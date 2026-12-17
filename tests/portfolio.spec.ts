@@ -74,6 +74,11 @@ test('hero ASCII name and navbar monogram carry the crab accent', async ({ page 
   await expect(heroGlyphs).toHaveCSS('color', 'rgb(191, 54, 32)')
   await expect(monogram).toHaveClass(/ascii-orange/)
   await expect(monogram).toHaveCSS('color', 'rgb(191, 54, 32)')
+  // The hero terminal card, availability badge and scan-line animation are gone.
+  await expect(page.locator('#home [data-annotate="hero-terminal"]')).toHaveCount(0)
+  await expect(page.locator('#home')).not.toContainText('srikar@ai')
+  await expect(page.locator('#home')).not.toContainText(/available for collaborations/i)
+  await expect(page.locator('#home .hero-scan')).toHaveCount(0)
 })
 
 test('page has a cream paper background and dark body text', async ({ page }) => {
@@ -1010,7 +1015,11 @@ test('edit mode explains every feature and persists inline text edits', async ({
   ])
   const exported = JSON.parse(readFileSync((await download.path()) ?? '', 'utf8'))
   expect(exported.features.hero.direction).toBe(direction)
-  expect(exported.features.hero.fields['1.0.2'].text).toBe('AI-Native Engineer Edited')
+  expect(
+    Object.values(exported.features.hero.fields).some(
+      (field) => (field as { text?: string }).text === 'AI-Native Engineer Edited'
+    )
+  ).toBe(true)
 
   // Both drafts are reapplied on the next visit.
   await page.reload()

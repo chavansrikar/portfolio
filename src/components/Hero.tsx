@@ -5,9 +5,8 @@
  * with agents and validates like an engineer. The passport portrait makes
  * it personal; the ASCII name makes it playful and crafted.
  *
- * Contains the availability badge, ASCII name wave, typewriter roles,
- * primary CTAs, passport profile card, terminal self-portrait and the
- * cursor-reactive glyph field.
+ * Contains the ASCII name wave, typewriter roles, primary CTAs, passport
+ * profile card and the cursor-reactive glyph field.
  */
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
@@ -134,9 +133,6 @@ export function Hero({ ready = true }: { ready?: boolean }) {
         <div className="absolute bottom-[-12%] left-1/3 h-[26rem] w-[26rem] rounded-full bg-[#e2462f]/10 blur-[130px]" />
         <div className="absolute inset-0 noise opacity-[0.08] mix-blend-overlay" />
 
-        {/* Periodic CRT scan band */}
-        <div className="hero-scan absolute inset-x-0 h-28" />
-
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#f1eee3]" />
       </div>
 
@@ -144,24 +140,8 @@ export function Hero({ ready = true }: { ready?: boolean }) {
         style={heroStyle}
         className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.35fr_1fr] lg:gap-8"
       >
-        {/* Left column — one 24px rhythm from badge through meta. */}
+        {/* Left column — one 24px rhythm. */}
         <div className="flex min-w-0 flex-col items-start gap-6">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            style={{ '--ascii-ink-rgb': '226 70 47' } as CSSProperties}
-            className="inline-flex items-center gap-2.5 border-2 border-[#111] bg-[#fbf9f2] px-4 py-2 shadow-[3px_3px_0_#111]"
-          >
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full border border-[#111] bg-[#e2462f]/60" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full border border-[#111] bg-[#e2462f]" />
-            </span>
-            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-[#111] sm:text-[11px]">
-              Available for collaborations
-            </span>
-          </motion.div>
-
           {/* ASCII name — each letter drops in after the boot screen clears.
               The extrusion is kept as a quiet inline shadow instead of the
               louder layered 3D/glitch utilities. `ascii-orange` is the hook
@@ -316,7 +296,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
           </motion.div>
         </div>
 
-        {/* Right column — profile photo (ASCII on hover) + terminal */}
+        {/* Right column — profile photo (ASCII on hover) */}
         <motion.div
           initial={{ opacity: 0, scale: 0.94, y: 30 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -324,73 +304,9 @@ export function Hero({ ready = true }: { ready?: boolean }) {
           className="relative mx-auto flex w-full min-w-0 max-w-md flex-col items-center gap-6 lg:max-w-none"
         >
           <ProfileCard />
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.85, duration: 0.8 }}
-            className="relative w-full"
-          >
-            <TerminalCard />
-          </motion.div>
         </motion.div>
       </motion.div>
     </section>
-  )
-}
-
-function TerminalCard() {
-  const lines = [
-    { p: '~', t: 'whoami', o: 'ai-native-software-engineer' },
-    { p: '~', t: 'cat focus.txt', o: 'agentic-systems | vision | full-stack | audio' },
-    { p: '~', t: 'ls ./experiments', o: 'pianolab · atlas-earth · ngpme' },
-    { p: '~', t: 'echo $WORKFLOW', o: 'frame → architect → build → validate' },
-    { p: '~', t: 'git commit -m "build to understand"', o: '✔ system shipped' },
-  ]
-
-  return (
-    <div
-      data-annotate="hero-terminal"
-      className="scanline relative overflow-hidden border-2 border-[#111] bg-[#fbf9f2] shadow-[4px_4px_0_#111]"
-    >
-      <div className="flex items-center gap-1.5 border-b-2 border-[#111] px-4 py-3 sm:px-5">
-        <span className="h-2.5 w-2.5 rounded-full border border-[#111] bg-[#ff5f57]" />
-        <span className="h-2.5 w-2.5 rounded-full border border-[#111] bg-[#e2462f]" />
-        <span className="h-2.5 w-2.5 rounded-full border border-[#111] bg-[#28c840]" />
-        <span className="ml-2 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#555]">
-          srikar@ai — zsh
-        </span>
-      </div>
-
-      <div className="space-y-2.5 px-4 py-5 font-mono text-[11px] leading-relaxed sm:px-5 sm:text-[12.5px]">
-        {lines.map((l, i) => (
-          <motion.div
-            key={l.t}
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.85 + i * 0.10, duration: 0.4 }}
-            className="flex flex-wrap gap-x-2"
-          >
-            <span className="font-bold text-[#111]">{l.p}</span>
-            <span className="font-bold text-[#111]">{l.t}</span>
-            <span className="text-[#942513]">→</span>
-            <span
-              className={
-                i === lines.length - 1
-                  ? 'bg-[#e2462f] px-1 font-bold text-[#111]'
-                  : 'text-[#333]'
-              }
-            >
-              {l.o}
-            </span>
-          </motion.div>
-        ))}
-        <div className="flex gap-2 pt-1">
-          <span className="font-bold text-[#111]">❯</span>
-          <span className="inline-block h-4 w-2 animate-blink bg-[#111]" />
-        </div>
-      </div>
-    </div>
   )
 }
 
