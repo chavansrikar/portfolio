@@ -30,7 +30,7 @@ type Props = {
 // border, 3px hard shadow, mono caps and a 44px minimum tap height — so
 // primary and ghost differ only in their resting fill.
 const chipBase =
-  'group relative inline-flex min-h-11 shrink-0 items-center justify-center gap-2 overflow-hidden rounded-md border-2 border-[#111] px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#111] shadow-[3px_3px_0_#111] transition-[background-color,transform] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111] disabled:pointer-events-none disabled:opacity-50 sm:text-[12px]'
+  'group relative inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 overflow-hidden rounded-md border-2 border-[#111] px-2.5 py-2 font-mono text-[9px] font-bold uppercase tracking-[0.08em] text-[#111] shadow-[2px_2px_0_#111] transition-[background-color,transform] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111] disabled:pointer-events-none disabled:opacity-50 sm:min-h-11 sm:gap-2 sm:px-5 sm:py-2.5 sm:text-[12px] sm:tracking-[0.14em] sm:shadow-[3px_3px_0_#111]'
 
 const hoverLift = 'hover:-translate-y-0.5'
 
@@ -83,7 +83,7 @@ export function Button({
 
   const inner = (
     <>
-      <span className="relative z-10 flex items-center gap-2">{children}</span>
+      <span className="relative z-10 flex items-center gap-1 sm:gap-2">{children}</span>
       <span
         aria-hidden
         className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#ffd6c9]/70 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"

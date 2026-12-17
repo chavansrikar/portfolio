@@ -158,14 +158,14 @@ export function Contact() {
                   type="button"
                   onClick={copyEmail}
                   aria-label={`Copy email address ${profile.email}, or open your mail app`}
-                  className={`${BOX} group mt-4 flex min-h-11 w-full items-center justify-between gap-3 p-4 text-left transition-colors hover:bg-[#f1eee3] ${FOCUS}`}
+                  className={`${BOX} group mt-4 flex min-h-11 w-full items-center justify-between gap-2 p-3 text-left transition-colors hover:bg-[#f1eee3] sm:gap-3 sm:p-4 ${FOCUS}`}
                   style={BOX_STYLE}
                 >
-                  <span className="min-w-0 break-all font-display text-lg font-bold leading-tight tracking-tight text-[#111] sm:text-xl">
+                  <span className="min-w-0 break-all font-display text-[clamp(0.8rem,4.1vw,1.125rem)] font-bold leading-tight tracking-tight text-[#111] sm:text-xl">
                     {profile.email}
                   </span>
                   <span
-                    className="grid min-h-10 min-w-10 shrink-0 place-items-center rounded border-2 border-[#111] bg-[#f1eee3] text-[#111] transition-colors group-hover:bg-[#e2462f]"
+                    className="grid min-h-9 min-w-9 shrink-0 place-items-center rounded border-2 border-[#111] bg-[#f1eee3] text-[#111] transition-colors group-hover:bg-[#e2462f] sm:min-h-10 sm:min-w-10"
                     style={BOX_STYLE}
                   >
                     {copied ? (

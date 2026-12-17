@@ -1117,3 +1117,232 @@ test('edit mode explains every feature and persists inline text edits', async ({
   await page.goto('/')
   await expect(page.locator('[data-edit-ui]')).toHaveCount(0)
 })
+
+// ---------------------------------------------------------------------------
+// Share preview metadata and mobile responsiveness polish.
+// ---------------------------------------------------------------------------
+
+test('share preview metadata is complete and matches the 1200×630 card', async ({ page }) => {
+  const response = await page.request.get('/')
+  expect(response.ok(), 'index.html is served').toBe(true)
+  const html = await response.text()
+  expect(html, 'stale og-image references are gone').not.toContain('og-image')
+
+  const meta = await page.evaluate((markup) => {
+    const doc = new DOMParser().parseFromString(markup, 'text/html')
+    const content = (selector: string) =>
+      doc.querySelector(selector)?.getAttribute('content')?.trim() ?? ''
+    return {
+      description: content('meta[name="description"]'),
+      ogDescription: content('meta[property="og:description"]'),
+      twitterDescription: content('meta[name="twitter:description"]'),
+      ogImage: content('meta[property="og:image"]'),
+      ogImageSecure: content('meta[property="og:image:secure_url"]'),
+      ogImageType: content('meta[property="og:image:type"]'),
+      ogImageWidth: content('meta[property="og:image:width"]'),
+      ogImageHeight: content('meta[property="og:image:height"]'),
+      ogImageAlt: content('meta[property="og:image:alt"]'),
+      twitterImage: content('meta[name="twitter:image"]'),
+      twitterImageAlt: content('meta[name="twitter:image:alt"]'),
+      twitterCard: content('meta[name="twitter:card"]'),
+    }
+  }, html)
+
+  // One clear, complete sentence shared by every description slot.
+  expect(meta.description.length).toBeGreaterThan(40)
+  expect(meta.description.length).toBeLessThanOrEqual(125)
+  expect(meta.ogDescription).toBe(meta.description)
+  expect(meta.twitterDescription).toBe(meta.description)
+
+  const cardUrl = 'https://chavansrikar.github.io/portfolio/og-card.jpg'
+  expect(meta.ogImage).toBe(cardUrl)
+  expect(meta.ogImageSecure).toBe(cardUrl)
+  expect(meta.twitterImage).toBe(cardUrl)
+  expect(meta.ogImageType).toBe('image/jpeg')
+  expect(meta.ogImageWidth).toBe('1200')
+  expect(meta.ogImageHeight).toBe('630')
+  expect(meta.ogImageAlt.length).toBeGreaterThan(10)
+  expect(meta.twitterImageAlt).toBe(meta.ogImageAlt)
+  expect(meta.twitterCard).toBe('summary_large_image')
+
+  // The card file itself is a real 1200×630 JPEG.
+  const bytes = readFileSync('public/og-card.jpg')
+  expect(bytes[0], 'JPEG start marker').toBe(0xff)
+  expect(bytes[1], 'JPEG start marker').toBe(0xd8)
+  let offset = 2
+  let size: [number, number] | null = null
+  while (offset + 9 < bytes.length) {
+    if (bytes[offset] !== 0xff) {
+      offset += 1
+      continue
+    }
+    const marker = bytes[offset + 1]
+    if (marker >= 0xc0 && marker <= 0xc3) {
+      size = [bytes.readUInt16BE(offset + 7), bytes.readUInt16BE(offset + 5)]
+      break
+    }
+    if (marker === 0xd8 || marker === 0xd9) {
+      offset += 2
+      continue
+    }
+    const length = bytes.readUInt16BE(offset + 2)
+    if (length < 2) break
+    offset += 2 + length
+  }
+  expect(size, 'og-card.jpg dimensions').toEqual([1200, 630])
+})
+
+test('mobile hero keeps the portrait and full pixel name on the first screen', async ({ page }) => {
+  for (const [width, height] of [
+    [320, 568],
+    [375, 667],
+    [390, 844],
+  ] as const) {
+    await open(page, width, height)
+    const geo = await page.evaluate(() => {
+      const rect = (selector: string) => {
+        const el = document.querySelector(selector)
+        if (!el) return null
+        const r = el.getBoundingClientRect()
+        return {
+          left: r.left,
+          right: r.right,
+          top: r.top,
+          bottom: r.bottom,
+          width: r.width,
+          height: r.height,
+        }
+      }
+      const row = document.querySelector<HTMLElement>('#home .ascii.flex')
+      const wrap = row?.parentElement
+      const last = row?.lastElementChild
+      return {
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth,
+        heading: rect('#home h1'),
+        card: rect('#home [data-annotate="profile-card"]'),
+        name: rect('#home [data-annotate="hero-name"]'),
+        fits: !!(
+          row &&
+          wrap &&
+          last &&
+          last.getBoundingClientRect().right <= wrap.getBoundingClientRect().right + 0.5
+        ),
+      }
+    })
+
+    expect(geo.scrollWidth, `no overflow at ${width}px`).toBeLessThanOrEqual(geo.innerWidth)
+    expect(geo.card, `portrait exists at ${width}px`).toBeTruthy()
+    expect(geo.name, `name exists at ${width}px`).toBeTruthy()
+    expect(geo.card!.top, `portrait starts on screen at ${width}px`).toBeGreaterThanOrEqual(0)
+    expect(geo.card!.bottom, `portrait bottom is on screen at ${width}px`).toBeLessThanOrEqual(height)
+    expect(geo.name!.top, `name starts on screen at ${width}px`).toBeGreaterThanOrEqual(0)
+    expect(geo.name!.bottom, `name bottom is on screen at ${width}px`).toBeLessThanOrEqual(height)
+    expect(geo.name!.width, `name scales to the column at ${width}px`).toBeGreaterThan(80)
+    expect(geo.fits, `name fits its column at ${width}px`).toBe(true)
+    // Compact two-column hero: the portrait sits beside the headline.
+    expect(
+      geo.card!.left,
+      `portrait sits in the right column at ${width}px`
+    ).toBeGreaterThanOrEqual(geo.heading!.right - 1)
+
+    await expect(page.locator('#home [data-annotate="profile-card"]')).toBeVisible()
+    await expect(page.locator('#home [data-annotate="hero-name"]')).toBeVisible()
+  }
+})
+
+test('mobile filters, about cards and terminals resize inside narrow screens', async ({ page }) => {
+  for (const width of [320, 375]) {
+    await open(page, width, 667)
+    const layout = await page.evaluate(() => {
+      const vw = window.innerWidth
+      const filters = ['work', 'skills', 'journey'].map((id) => {
+        const section = document.getElementById(id)!
+        const buttons = [...section.querySelectorAll<HTMLButtonElement>('button[aria-pressed]')]
+        const group = buttons[0]?.parentElement
+        return {
+          id,
+          wrap: group ? getComputedStyle(group).flexWrap : '',
+          count: buttons.length,
+          inside: buttons.every((b) => {
+            const r = b.getBoundingClientRect()
+            return r.left >= -1 && r.right <= vw + 1
+          }),
+          overflow: group ? group.scrollWidth > group.clientWidth + 1 : true,
+        }
+      })
+
+      const emailSpan = document
+        .querySelector<HTMLElement>('#contact button[aria-label^="Copy email address"]')
+        ?.querySelector<HTMLElement>(':scope > span')
+      const emailRect = emailSpan?.getBoundingClientRect()
+      const emailStyle = emailSpan ? getComputedStyle(emailSpan) : null
+      const aboutCards = [
+        ...document.querySelectorAll<HTMLElement>(
+          '[data-annotate="vbyld"], [data-annotate="about-photo"]'
+        ),
+      ].map((el) => {
+        const r = el.getBoundingClientRect()
+        return { left: r.left, right: r.right, width: r.width }
+      })
+      const photo = document.querySelector<HTMLElement>('[data-annotate="about-photo"] img')
+      const photoOverlay = photo?.parentElement?.querySelector<HTMLElement>(':scope > [aria-hidden]')
+      const githubTerminal = document.querySelector<HTMLElement>('#github pre')?.parentElement
+      const skillsTerminal = document.querySelector<HTMLElement>('#skills pre')
+
+      return {
+        filters,
+        email:
+          emailSpan && emailRect && emailStyle
+            ? {
+                oneLine: emailRect.height <= parseFloat(emailStyle.fontSize) * 1.4,
+                fits: emailSpan.scrollWidth <= emailSpan.clientWidth + 1,
+                inside: emailRect.left >= 0 && emailRect.right <= vw + 1,
+              }
+            : null,
+        aboutCards,
+        photoOverlayOpacity: photoOverlay ? getComputedStyle(photoOverlay).opacity : 'missing',
+        githubTerminal: githubTerminal
+          ? githubTerminal.scrollWidth <= githubTerminal.clientWidth + 1
+          : false,
+        skillsTerminal: skillsTerminal
+          ? skillsTerminal.scrollWidth <= skillsTerminal.clientWidth + 1
+          : false,
+      }
+    })
+
+    for (const filter of layout.filters) {
+      expect(filter.count, `${filter.id} filters exist at ${width}px`).toBeGreaterThan(2)
+      expect(filter.wrap, `${filter.id} filters wrap at ${width}px`).toBe('wrap')
+      expect(filter.inside, `${filter.id} filters stay on screen at ${width}px`).toBe(true)
+      expect(filter.overflow, `${filter.id} filters do not scroll sideways at ${width}px`).toBe(
+        false
+      )
+    }
+
+    expect(layout.email, `email card exists at ${width}px`).toBeTruthy()
+    expect(layout.email!.oneLine, `email stays on one line at ${width}px`).toBe(true)
+    expect(layout.email!.fits, `email fits its row at ${width}px`).toBe(true)
+    expect(layout.email!.inside, `email stays on screen at ${width}px`).toBe(true)
+
+    expect(layout.aboutCards.length, `about visual cards at ${width}px`).toBe(2)
+    for (const card of layout.aboutCards) {
+      expect(card.left, `about card inside left edge at ${width}px`).toBeGreaterThanOrEqual(-1)
+      expect(card.right, `about card inside right edge at ${width}px`).toBeLessThanOrEqual(
+        width + 1
+      )
+    }
+    expect(layout.aboutCards[0].width, `about cards share width at ${width}px`).toBeCloseTo(
+      layout.aboutCards[1].width,
+      0
+    )
+    expect(layout.aboutCards[1].left, `about cards stack at ${width}px`).toBeCloseTo(
+      layout.aboutCards[0].left,
+      0
+    )
+    // Under reduced motion the ANSI overlay stays hidden at rest, so the photo is crisp.
+    expect(layout.photoOverlayOpacity, `photo overlay hidden at rest at ${width}px`).toBe('0')
+    expect(layout.githubTerminal, `github terminal fits at ${width}px`).toBe(true)
+    expect(layout.skillsTerminal, `skills terminal fits at ${width}px`).toBe(true)
+  }
+})

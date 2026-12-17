@@ -52,9 +52,9 @@ export function Projects() {
       }
       description="Eleven builds, with the systems that taught me the most up front."
     >
-      {/* Filters — one tidy row of equal-height chips. */}
+      {/* Filters — equal-height chips that wrap on narrow screens. */}
       <Reveal>
-        <div className="no-scrollbar mb-8 flex items-center gap-2 overflow-x-auto pb-2">
+        <div className="mb-8 flex flex-wrap items-center gap-2">
           {FILTERS.map((f) => (
             <button
               key={f}
@@ -64,7 +64,7 @@ export function Projects() {
                 setShowAll(false)
               }}
               aria-pressed={filter === f}
-              className="relative inline-flex min-h-11 shrink-0 items-center justify-center border-2 border-[#111] px-4 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f]"
+              className="relative inline-flex min-h-10 shrink-0 items-center justify-center border-2 border-[#111] px-3 font-mono text-[9px] font-bold uppercase tracking-[0.08em] text-[#111] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f] sm:min-h-11 sm:px-4 sm:text-[10px] sm:tracking-[0.14em]"
             >
               {filter === f && (
                 <motion.span

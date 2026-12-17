@@ -313,6 +313,7 @@ export function AnsiNoise({
     return (
       <div
         className={`relative overflow-hidden bg-[#f6f3e7] ${className}`}
+        style={hoverOnly ? { opacity: active ? 1 : 0, transition: 'opacity 300ms' } : undefined}
         aria-hidden
       >
         <div

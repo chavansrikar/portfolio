@@ -103,7 +103,7 @@ export function Footer() {
       <div className="mx-auto w-full max-w-7xl px-5 pb-[calc(4.5rem+env(safe-area-inset-bottom))] pt-12 sm:px-8">
         <div className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-[1.4fr_1fr_1fr]">
           {/* Brand — one tidy column on phones, first of three from md. */}
-          <div className="min-w-0">
+          <div className="min-w-0 pr-16 md:pr-0">
             <div className="mb-3 flex items-center gap-3">
               <span className="grid h-9 w-9 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] shadow-[2px_2px_0_#111]">
                 <span className="font-mono text-sm font-bold text-[#111]">CS</span>

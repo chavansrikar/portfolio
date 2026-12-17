@@ -71,7 +71,7 @@ export function Journey() {
       >
         <Reveal>
           <div
-            className="no-scrollbar mb-8 flex items-center gap-2 overflow-x-auto pb-2"
+            className="mb-8 flex flex-wrap items-center gap-2"
             role="group"
             aria-label="Filter journey entries"
           >
@@ -81,7 +81,7 @@ export function Journey() {
                 type="button"
                 onClick={() => setFilter(f.value)}
                 aria-pressed={filter === f.value}
-                className={`inline-flex min-h-11 shrink-0 items-center border-2 border-[#111] px-4 font-mono text-[10px] font-bold uppercase tracking-[0.14em] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f] ${
+                className={`inline-flex min-h-10 shrink-0 items-center border-2 border-[#111] px-3 font-mono text-[9px] font-bold uppercase tracking-[0.08em] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f] sm:min-h-11 sm:px-4 sm:text-[10px] sm:tracking-[0.14em] ${
                   filter === f.value
                     ? 'bg-[#e2462f] text-[#111] shadow-[3px_3px_0_#111]'
                     : 'bg-[#fbf9f2] text-[#111] shadow-[3px_3px_0_#111] hover:bg-[#f1eee3]'

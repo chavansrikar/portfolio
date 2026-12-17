@@ -114,7 +114,7 @@ export function ProfileCard() {
       >
         <div
           ref={frameRef}
-          className="preserve-3d relative overflow-hidden rounded-md border-2 border-[#111] bg-[#fbf9f2] shadow-[6px_6px_0_#111]"
+          className="preserve-3d relative overflow-hidden rounded-md border-2 border-[#111] bg-[#fbf9f2] shadow-[4px_4px_0_#111] sm:shadow-[6px_6px_0_#111]"
         >
           {/* Photo with particle-galaxy hover */}
           <NovaPortrait

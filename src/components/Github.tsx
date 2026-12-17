@@ -272,12 +272,30 @@ export function Github() {
       <Reveal delay={0.15}>
         <div
           style={hardShadow}
-          className="mt-[var(--space-8)] max-w-full overflow-x-auto border-2 border-[#111] bg-[#fbf9f2] p-[var(--space-3)] sm:p-[var(--space-4)]"
+          className="mt-[var(--space-8)] max-w-full border-2 border-[#111] bg-[#fbf9f2] p-[var(--space-3)] sm:p-[var(--space-4)]"
         >
-          <pre className="ascii font-mono text-[10px] leading-relaxed sm:text-[11px]">
+          <pre
+            className="ascii font-mono text-[9px] sm:text-[10px] lg:text-[11px]"
+            style={{ lineHeight: 1.55 }}
+          >
+            {'$ gh repo list chavansrikar --limit 6'}
+          </pre>
+          <div
+            className="font-mono text-[9px] font-bold text-[#0b0b0b] sm:text-[10px] lg:text-[11px]"
+            style={{ lineHeight: 1.55 }}
+          >
+            {repos.slice(0, 6).map((r) => (
+              <div key={r.name} className="flex items-baseline justify-between gap-2">
+                <span className="min-w-0 whitespace-pre-wrap break-all">{`  ${r.name}`}</span>
+                <span className="shrink-0 whitespace-pre">{`★${r.stars}  ${r.language ?? '-'}`}</span>
+              </div>
+            ))}
+          </div>
+          <pre
+            className="ascii font-mono text-[9px] sm:text-[10px] lg:text-[11px]"
+            style={{ lineHeight: 1.55 }}
+          >
             {[
-              '$ gh repo list chavansrikar --limit 6',
-              ...repos.slice(0, 6).map((r) => `  ${r.name.padEnd(46)} ★${r.stars}  ${r.language ?? '-'}`),
               '$ gh api user --jq .followers',
               '  8',
               '$ gh api user --jq .public_repos',

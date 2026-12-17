@@ -96,7 +96,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
       data-annotate="hero"
       ref={ref}
       style={inkStyle}
-      className="relative flex min-h-[100svh] items-center overflow-hidden bg-[#f1eee3] pt-28 pb-20 text-[#111] sm:pt-32"
+      className="relative flex min-h-[100svh] items-center overflow-hidden bg-[#f1eee3] pt-[82px] pb-6 text-[#111] sm:pt-32 sm:pb-20"
     >
       {/* Background layers */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
@@ -139,15 +139,15 @@ export function Hero({ ready = true }: { ready?: boolean }) {
 
       <motion.div
         style={heroStyle}
-        className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.35fr_1fr] lg:gap-8"
+        className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] items-center gap-x-3 px-4 sm:gap-x-6 sm:px-8 lg:grid-cols-[1.35fr_1fr] lg:gap-8"
       >
         {/* Left column — one 24px rhythm. */}
-        <div className="flex min-w-0 flex-col items-start gap-6">
+        <div className="flex min-w-0 flex-col items-start gap-2.5 sm:gap-4 lg:gap-6">
           <motion.h1
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-2xl text-4xl font-black leading-[1.15] tracking-[-0.035em] text-[#111] sm:text-5xl lg:text-[3.9rem]"
+            className="max-w-2xl text-[clamp(1.35rem,6vw,1.9rem)] font-black leading-[1.14] tracking-[-0.035em] text-[#111] sm:text-4xl md:text-5xl lg:text-[3.9rem]"
           >
             AI-Native <span className="accent-underline">Software Engineer</span>.
           </motion.h1>
@@ -156,19 +156,25 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.8 }}
-            className="max-w-xl text-base leading-relaxed text-[#333] sm:text-lg"
+            className="max-w-xl text-[11.5px] leading-[1.5] text-[#333] sm:text-[15px] md:text-base lg:text-lg lg:leading-relaxed"
           >
-            Building intelligent software, exploring hardware and turning ideas into working
-            systems. I frame the problem, architect a solution, build and debug it — using{' '}
-            <span className="font-semibold text-[#111]">AI agents</span> to accelerate the loop,
-            not to replace engineering judgment.
+            <span className="sm:hidden">
+              Building intelligent software, exploring hardware and turning ideas into working
+              systems.
+            </span>
+            <span className="hidden sm:inline">
+              Building intelligent software, exploring hardware and turning ideas into working
+              systems. I frame the problem, architect a solution, build and debug it — using{' '}
+              <span className="font-semibold text-[#111]">AI agents</span> to accelerate the loop,
+              not to replace engineering judgment.
+            </span>
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.62, duration: 0.8 }}
-            className="flex items-center gap-2 font-mono text-sm sm:text-base"
+            className="flex items-center gap-1.5 font-mono text-[10px] leading-snug sm:gap-2 sm:text-sm md:text-base"
           >
             <span className="font-bold text-[#942513]">&gt;</span>
             <Typewriter words={roles} />
@@ -178,7 +184,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.74, duration: 0.8 }}
-            className="flex flex-wrap items-center gap-3"
+            className="flex flex-wrap items-center gap-2 sm:gap-3"
           >
             <Magnetic strength={0.28}>
               <Button
@@ -198,7 +204,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
                     window.history.replaceState(null, '', '#builds')
                 }}
               >
-                <SparklesIcon className="h-4 w-4" />
+                <SparklesIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 See latest builds
               </Button>
             </Magnetic>
@@ -209,9 +215,9 @@ export function Hero({ ready = true }: { ready?: boolean }) {
                 rel="noreferrer noopener"
                 variant="ghost"
               >
-                <GithubIcon className="h-4 w-4" />
+                <GithubIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 GitHub
-                <ArrowRightIcon className="h-3.5 w-3.5 opacity-70" />
+                <ArrowRightIcon className="h-3 w-3 opacity-70 sm:h-3.5 sm:w-3.5" />
               </Button>
             </Magnetic>
           </motion.div>
@@ -220,7 +226,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.82, duration: 0.8 }}
-            className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#444]"
+            className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[8.5px] font-bold uppercase tracking-[0.1em] text-[#444] sm:gap-x-5 sm:gap-y-2 sm:text-[10px] sm:tracking-[0.16em]"
           >
             <a
               href="#piano"
@@ -242,13 +248,13 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.9, duration: 0.8 }}
-            className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#444]"
+            className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[8px] font-bold uppercase tracking-[0.08em] text-[#444] sm:gap-x-6 sm:gap-y-2 sm:text-[11px] sm:tracking-[0.16em]"
           >
-            <span className="flex items-center gap-2">
-              <LocationIcon className="h-3.5 w-3.5 text-[#111]" />
+            <span className="flex items-center gap-1.5 sm:gap-2">
+              <LocationIcon className="h-3 w-3 text-[#111] sm:h-3.5 sm:w-3.5" />
               {profile.location}
             </span>
-            <span className="flex items-center gap-2">
+            <span className="flex items-center gap-1.5 sm:gap-2">
               <span className="h-1 w-1 rounded-full bg-[#e2462f]" />
               {profile.company}
             </span>
@@ -259,14 +265,14 @@ export function Hero({ ready = true }: { ready?: boolean }) {
               className="inline-flex items-center gap-1.5 border-b-2 border-[#111] pb-0.5 transition-colors hover:text-[#942513] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e2462f]"
             >
               LinkedIn
-              <ArrowRightIcon className="h-3 w-3" aria-hidden />
+              <ArrowRightIcon className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden />
             </a>
             <a
               href={profile.links.email}
               className="inline-flex items-center gap-1.5 border-b-2 border-[#111] pb-0.5 transition-colors hover:text-[#942513] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e2462f]"
             >
               Email
-              <ArrowRightIcon className="h-3 w-3" aria-hidden />
+              <ArrowRightIcon className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden />
             </a>
           </motion.div>
         </div>
@@ -278,7 +284,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
           initial={{ opacity: 0, scale: 0.94, y: 30 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ delay: 0.55, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto flex w-full min-w-0 max-w-md flex-col items-center gap-5 lg:max-w-none"
+          className="relative mx-auto flex w-full min-w-0 max-w-md flex-col items-center gap-2.5 sm:gap-4 lg:max-w-none lg:gap-5"
         >
           <ProfileCard />
           <div
@@ -294,7 +300,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             <AsciiName
               text={profile.name}
               max={8}
-              min={2.2}
+              min={1.2}
               stagger={0.03}
               delay={0.04}
               play={ready}

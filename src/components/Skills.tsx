@@ -56,11 +56,11 @@ export function Skills() {
       }
       description="Hover a tile, tap it for a short note on where I use it. Everything else is noise."
     >
-      {/* Filter row — one scrollable strip on small screens, with a quiet summary. */}
+      {/* Filter row — wraps on small screens, with a quiet summary. */}
       <Reveal>
         <div className="mb-8">
           <div
-            className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-2"
+            className="flex flex-wrap items-center gap-2"
             role="group"
             aria-label="Filter skills by category"
           >
@@ -73,7 +73,7 @@ export function Skills() {
                   setShowAll(false)
                 }}
                 aria-pressed={cat === c}
-                className={`inline-flex min-h-11 shrink-0 items-center border-2 border-[#111] px-4 font-mono text-[10px] font-bold uppercase tracking-[0.14em] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f] ${
+                className={`inline-flex min-h-10 shrink-0 items-center border-2 border-[#111] px-3 font-mono text-[9px] font-bold uppercase tracking-[0.08em] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f] sm:min-h-11 sm:px-4 sm:text-[10px] sm:tracking-[0.14em] ${
                   cat === c
                     ? 'bg-[#e2462f] text-[#111] shadow-[3px_3px_0_#111]'
                     : 'bg-[#fbf9f2] text-[#111] shadow-[3px_3px_0_#111] hover:bg-[#f1eee3]'
@@ -149,7 +149,10 @@ export function Skills() {
       {/* Single terminal line */}
       <Reveal delay={0.12}>
         <div className="mt-14 border-t-2 border-[#111] pt-6">
-          <pre className="ascii overflow-x-auto border-2 border-[#111] bg-[#fbf9f2] p-3 font-mono text-[10px] leading-relaxed shadow-[3px_3px_0_#111] sm:text-[11px]">
+          <pre
+            className="ascii border-2 border-[#111] bg-[#fbf9f2] p-3 font-mono text-[9px] shadow-[3px_3px_0_#111] sm:text-[10px] lg:text-[11px]"
+            style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', lineHeight: 1.55 }}
+          >
             {[
               '$ stack --list',
               `  ${['python', 'typescript', 'mediapipe', 'tensorflow', 'next.js', 'opencv', 'yolov8', 'gradio', 'streamlit', 'sqlalchemy', 'node.js', 'scikit-learn', 'sanity', 'tailwind', 'sqlite', 'huggingface', 'docker', 'fastapi', 'plotly', 'pandas'].join(' · ')}`,

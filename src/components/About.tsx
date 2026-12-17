@@ -205,13 +205,13 @@ export function About() {
       </div>
 
       {/* Visual / recognition band */}
-      <RevealGroup className="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:mt-12 sm:px-8 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0">
-        <RevealItem className="w-[84%] shrink-0 snap-center sm:w-[62%] md:w-auto">
+      <RevealGroup className="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:gap-5 md:mt-12 md:grid-cols-2">
+        <RevealItem className="min-w-0">
           <RecognitionCard />
         </RevealItem>
 
         {/* Flag photo — becomes ANSI art on hover or tap */}
-        <RevealItem className="w-[84%] shrink-0 snap-center sm:w-[62%] md:w-auto">
+        <RevealItem className="min-w-0">
           <div
               data-annotate="about-photo"
               className="flex h-full flex-col overflow-hidden border-2 border-[#111] bg-[#fbf9f2] shadow-[2px_2px_0_#111]"
@@ -237,12 +237,6 @@ export function About() {
           </div>
         </RevealItem>
       </RevealGroup>
-
-      <p className="mt-3 flex items-center justify-center gap-2 font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-[#444] md:hidden">
-        <span aria-hidden className="ascii">←</span>
-        swipe
-        <span aria-hidden className="ascii">→</span>
-      </p>
 
       {/* Stats — marker + meta → title → tagline → metric */}
       <RevealGroup className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
