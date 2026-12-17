@@ -1,0 +1,100 @@
+/* --------------------------------------------------------------------------
+   Services — "What I do"
+   -------------------------------------------------------------------------- */
+
+.services {
+  padding-top: clamp(60px, 9vw, 108px);
+}
+
+.services__grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.service {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: clamp(22px, 4vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition:
+    transform 0.25s var(--ease),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.service__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.35rem;
+}
+
+.service__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--accent-wash);
+  color: var(--accent-deep);
+  font-size: 1.3rem;
+}
+
+.service__num {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+}
+
+.service__title {
+  font-size: clamp(1.25rem, 2.4vw, 1.45rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.service__text {
+  flex: 1;
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.service__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+  list-style: none;
+}
+
+.service__tags li {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+@media (min-width: 760px) {
+  .services__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service:hover {
+    transform: translateY(-3px);
+    border-color: rgba(23, 22, 19, 0.24);
+    box-shadow: 0 22px 42px -30px rgba(23, 22, 19, 0.4);
+  }
+}

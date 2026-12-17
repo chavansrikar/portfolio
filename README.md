@@ -1,32 +1,42 @@
 # Chavan Srikar — Portfolio
 
-An animated, fully responsive portfolio for **Chavan Srikar — AI-Native Software
-Engineer**. Built from verified public GitHub and LinkedIn activity, with content
-centralised in `src/data/site.ts`. Sections cover the engineering philosophy and
-AI-native workflow, NASA Space Apps work, a PianoLab case study, builds, toolkit,
-tiered technical interests, selected work, journey, writing, code and contact.
+A mobile-first, editorial portfolio for **Chavan Srikar — Software Developer &
+AI Engineer**. It is written in plain language for non-technical visitors:
+who he is, what he builds, proof of his work, how he works and how to get in
+touch. All content is centralised in `src/data/site.ts`.
 
 **Live site:** https://chavansrikar.github.io/portfolio/
 
 ---
 
-## Highlights
+## Design
 
-| Feature | Detail |
+- **Warm paper & ink** — paper background (`#F5F1E8`), near-black ink
+  (`#171613`) and a vermilion accent (`#E4501E`, with accessible darker tones
+  for small text and buttons). Rounded cards, pills and quiet borders.
+- **Editorial typography** — self-hosted **Inter**, **Space Grotesk** and
+  **JetBrains Mono** (bundled locally, no Google Fonts requests).
+- **Lightweight** — React and React DOM are the only runtime dependencies.
+  No animation, smooth-scroll or CSS framework libraries.
+- **Mobile-first** — designed for 320 px wide screens first and checked at
+  320, 390, 768, 1024 and 1440 px with no horizontal overflow.
+- **Accessible** — semantic landmarks, skip link, visible focus rings,
+  keyboard-trapped mobile menu, described images and `prefers-reduced-motion`
+  support.
+
+### Sections
+
+| Section | What it shows |
 |---|---|
-| **ASCII art engine** | Custom 5×6 block font renders the name, headings and decorative panels as real characters. |
-| **ASCII skill tiles** | Every technology has its own hand-drawn ASCII illustration. Hovering scrambles the glyphs, draws a progress arc and sprays characters outward — driven by `anime.js`. |
-| **ASCII photo portrait** | The profile photo is sampled into a character grid on a `<canvas>`. Hovering (or tapping) the portrait desaturates the photo and sweeps a live ASCII rendering over it, with a scan bar and a character trail following the cursor. |
-| **ASCII hover panels** | Decorative panels glitch-scramble their glyphs on hover, driven by `anime.js`. |
-| **ASCII posts feed** | Every LinkedIn post has its own hand-drawn ASCII illustration that scrambles and re-settles when you switch to it. |
-| **Anime.js** | Every counter, reveal, cross-fade and hover tween runs through `anime.js` v4. |
-| **Framer Motion** | Scroll-linked reveals, layout animations, spring physics and 3D tilt. |
-| **Lenis** | Smooth inertial scrolling. |
-| **ASCII grid field** | A dot-grid canvas in the hero: ambient glyphs drift and brighten around the cursor, capped at 30fps and disabled under reduced motion. |
-| **Live GitHub feed** | The open-source section fetches the GitHub REST API at runtime and falls back to a bundled snapshot when offline. |
-| **Theme** | NASA-style cream grid paper (`#f6f3e7`), near-black ink (`#0b0b0b`) and hard-edged yellow accents (`#ffd400`); orange (`#ff6b1a`) is reserved for the hero name and navbar logo. |
-| **Mobile-first** | Every hover effect also works on touch via tap. 44 px tap targets, 16 px inputs (no iOS zoom), safe-area insets, landscape handling, lighter canvases on phones. |
-| **Accessibility** | Semantic landmarks, focus-visible rings, `prefers-reduced-motion` support, ARIA labels and a keyboard-friendly mobile drawer. |
+| Header | Sticky nav with a full-screen mobile menu. |
+| Hero | One-line pitch, short intro, portrait, award chip and two next steps. |
+| Stats strip | Four plain-language numbers (NASA win, live products, GitHub projects, tools shared). |
+| Services | Three cards: websites & web apps, AI tools, data made easy. |
+| Selected work | Four flagship projects with bespoke CSS/HTML visuals, plus six more projects. |
+| About | Bio, quick facts, three working principles and a four-group toolbox. |
+| Recognition | NASA Space Apps 2026 first place, certificate image, journey timeline and other notes. |
+| Contact | Direct email with a copy button, what to include in a message, and four social links. |
+| Footer | Minimal sign-off and back-to-top link. |
 
 ---
 
@@ -34,10 +44,10 @@ tiered technical interests, selected work, journey, writing, code and contact.
 
 - **React 19** + **TypeScript** (strict)
 - **Vite 8** — build tooling
-- **Tailwind CSS v4** — styling, via the `@tailwindcss/vite` plugin
-- **Framer Motion** — animation
-- **anime.js v4** — imperative tweens, counters, glitch effects
-- **Lenis** — smooth scroll
+- **Plain CSS** — design tokens, CSS custom properties, container queries and
+  subtle CSS-only transitions, split into partials under `src/styles/`
+- **Vitest** — unit tests for content and asset helpers
+- **Playwright** — end-to-end layout, accessibility and interaction checks
 
 ---
 
@@ -54,44 +64,29 @@ Other scripts:
 npm run build      # typecheck + production build into dist/
 npm run preview    # serve the production build locally
 npm run typecheck  # TypeScript only
-npm test           # unit tests (Vitest) — ASCII engine, assets, content data
-npm run test:e2e   # browser tests (Playwright) — responsive + interactions
+npm test           # unit tests (Vitest) — content invariants + asset helper
+npm run test:e2e   # browser tests (Playwright)
 npm run test:all   # both suites
 ```
 
 The browser suite boots the dev server on port 4273 (configured in
-`playwright.config.ts`) and checks five widths (320 → 1440px), show-more
-lists, the ⌘K palette, journey filters, skill dialogs, deep-link copy buttons
-and the mobile drawer. Install Chromium once with
+`playwright.config.ts`) and covers no horizontal overflow at five widths,
+plain-language content and links, mobile menu focus trap / Escape / navigation,
+the skip link, the copy-email button, image loading, text overlap/clipping
+guards and page metadata. Install Chromium once with
 `npx playwright install chromium` if it is not already cached.
 
 ---
 
 ## Interactions
 
-- **⌘K / Ctrl+K** — command palette for sections, live builds and social links;
-  arrow keys and Enter work, Escape closes. Also reachable from the navbar and
-  the mobile drawer.
-- **Journey filters** — narrow the timeline to Education, Achievements,
-  Certifications or Experience.
-- **Skill tiles** — tap or click any tile for a short note on where that tool
-  is used, plus a familiarity bar.
-- **Section `#` glyph** — copies a deep link to that section.
-- All new UI respects `prefers-reduced-motion` and keeps 40px+ touch targets.
-
-The palette is NASA-style grid paper: cream (`#f6f3e7`) with a subtle CSS
-repeating-line grid, near-black ink (`#0b0b0b`) for text, glyphs, borders and
-hard shadows, and yellow (`#ffd400`) for highlights. Orange (`#ff6b1a`) is used
-only for the hero name and the navbar monogram. No phosphor green, purple or
-teal ink remains, and the paper grid needs no image files or network calls.
-
-A compact **theme switcher** in the navbar toggles between two looks:
-- **Paper** (default) — the richer NASA grid-paper theme above.
-- **Terminal** — near-black canvas, dark panels, light ink and phosphor-green
-  ASCII. The choice is stored in `localStorage` and applied before paint.
-
-Motion is opt-in: anime.js name waves, the four-side profile wrap, card hovers
-and scroll-drawn rules all skip themselves under `prefers-reduced-motion`.
+- **Mobile menu** — opens as a full-screen accessible dialog rendered via a
+  portal, traps focus, closes on Escape, breakpoint resize or link selection,
+  and locks background scrolling while open.
+- **Copy email** — copies `chavansrikar@gmail.com` using the Clipboard API
+  with a textarea fallback, and announces the result through a live region.
+- **Motion** — hover lifts, fades and transitions are pure CSS and are
+  disabled under `prefers-reduced-motion: reduce`.
 
 ---
 
@@ -100,23 +95,13 @@ and scroll-drawn rules all skip themselves under `prefers-reduced-motion`.
 Deployment is automated with **GitHub Actions** — push to `main` and the
 site goes live. No paid hosting involved.
 
-### 1. Create the repository
-
-```bash
-git init -b main
-git remote add origin https://github.com/chavansrikar/portfolio.git
-git add .
-git commit -m "Initial commit — animated portfolio"
-git push -u origin main
-```
-
-### 2. Enable Pages
+### 1. Enable Pages
 
 In the repository:
 
 **Settings → Pages → Build and deployment → Source → GitHub Actions**
 
-### 3. Set the base path
+### 2. Set the base path
 
 The workflow reads the `VITE_BASE_PATH` repository variable:
 
@@ -126,14 +111,15 @@ The workflow reads the `VITE_BASE_PATH` repository variable:
 | User page — `chavansrikar.github.io/` | `/` |
 
 Add it under **Settings → Secrets and variables → Actions → Variables**.
-If it is not set the workflow defaults to `/`, so add it when using a
-project page.
+If it is not set the workflow defaults to `/`, so add `/portfolio/` when using
+a project page. All public asset paths go through the `asset()` helper in
+`src/lib/assets.ts` so they resolve correctly under either base path.
 
 The workflow file lives at `.github/workflows/deploy.yml` and:
 
 1. checks out the repo,
 2. installs dependencies with `npm ci`,
-3. runs `npm run build`,
+3. runs `npm run build` with `VITE_BASE_PATH`,
 4. uploads `dist/` as the Pages artifact,
 5. deploys it to GitHub Pages.
 
@@ -150,30 +136,36 @@ Every push to `main` triggers a fresh deploy — the live URL stays
 
 ```
 portfolio/
-├── index.html              # head metadata + Person JSON-LD
+├── index.html              # head metadata, OG tags + Person JSON-LD
 ├── public/
-│   ├── avatar.jpg          # square crop (social / fallback)
-│   ├── profile-full.jpg    # main portrait (3:4, also .webp)
-│   ├── portrait-alt.jpg    # outdoor shot used in the About section (also .webp)
-│   ├── og-image.jpg        # social share card
-│   ├── 404.html            # cream grid-paper GitHub Pages fallback
+│   ├── portrait-alt.webp   # hero portrait (900×1125)
+│   ├── earth/blue-marble.jpg
+│   ├── nasa-space-apps-2026-first-place-{800,1600}.webp
+│   ├── og-image.jpg        # social share card (1200×630)
+│   ├── 404.html            # paper-themed GitHub Pages fallback
 │   ├── robots.txt
 │   ├── sitemap.xml         # canonical root URL only
 │   └── favicon.svg
 ├── src/
 │   ├── data/site.ts        # ALL content — edit this to update the site
-│   ├── lib/ascii.ts        # ASCII block font + decorative art
-│   ├── fonts.css           # self-hosted Inter / JetBrains Mono / Space Grotesk
-│   ├── index.css           # cream grid-paper tokens + custom utilities
-│   ├── hooks/
+│   ├── data/site.test.ts   # content invariants
+│   ├── lib/assets.ts       # base-path-aware public asset helper (+ tests)
+│   ├── fonts.css           # self-hosted Inter / Space Grotesk / JetBrains Mono
+│   ├── index.css           # imports the style partials
+│   ├── styles/             # base, header, hero, services, work, visuals,
+│   │                       # about, recognition, contact, footer
 │   ├── components/
-│   │   ├── Hero / About / MissionLog / Builds / Skills / Projects / Journey / Posts / Github / Contact / Footer
-│   │   ├── Navbar.tsx / CommandPalette.tsx / AsciiBoot.tsx
-│   │   ├── AsciiPortrait.tsx   # photo → ASCII on hover
-│   │   ├── AnsiPhoto.tsx / AnsiNoise.tsx  # sampled photo in About
-│   │   ├── AsciiGridField.tsx  # hero dot-grid canvas
-│   │   ├── ProfileCard.tsx     # portrait + orbit tags
-│   │   └── ui/                 # Button, Marquee, TiltCard, Counter, Section, …
+│   │   ├── Header.tsx      # sticky header + portal mobile menu
+│   │   ├── Hero.tsx
+│   │   ├── Services.tsx
+│   │   ├── Work.tsx
+│   │   ├── ProjectVisual.tsx  # bespoke CSS/HTML project visuals
+│   │   ├── About.tsx
+│   │   ├── Recognition.tsx
+│   │   ├── Contact.tsx     # direct email + copy button
+│   │   ├── Footer.tsx
+│   │   └── Icons.tsx
+│   ├── App.tsx
 │   └── main.tsx
 ├── tests/portfolio.spec.ts # Playwright end-to-end suite
 └── .github/workflows/deploy.yml
@@ -183,14 +175,17 @@ portfolio/
 
 ## Updating the content
 
-Everything editable lives in **`src/data/site.ts`** — profile, roles, stats,
-skills, projects, timeline, achievements and the GitHub fallback snapshot.
-No component edits are needed for routine updates.
+Everything editable lives in **`src/data/site.ts`** — profile, links, stats,
+services, flagship projects, more projects, facts, principles, toolbox, award,
+journey and footer notes. No component edits are needed for routine updates.
 
-To swap the profile photo, replace `public/avatar.jpg` (square) and both
-`public/profile-full.jpg` / `public/profile-full.webp` (3:4 portrait, the .webp
-is preloaded in `index.html`). The ASCII portrait effect reads whatever image
-is in place, so it needs no code change.
+- **Portrait** — replace `public/portrait-alt.webp` (it is preloaded in
+  `index.html` as `portrait-alt.webp`).
+- **Project visuals** — the four flagship illustrations are handcrafted
+  CSS/HTML in `src/components/ProjectVisual.tsx` styled in
+  `src/styles/visuals.css` (container query units keep them crisp at any size).
+- **Share image** — replace `public/og-image.jpg` (1200×630) and update the
+  `og:image` URL in `index.html` if the path changes.
 
 ---
 

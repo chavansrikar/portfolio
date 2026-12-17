@@ -1,30 +1,22 @@
 <!doctype html>
-<html lang="en" data-theme="paper">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <script>
-      try {
-        document.documentElement.dataset.theme =
-          localStorage.getItem('portfolio-theme') === 'terminal' ? 'terminal' : 'paper'
-      } catch (e) {
-        document.documentElement.dataset.theme = 'paper'
-      }
-    </script>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#f6f3e7" />
+    <meta name="theme-color" content="#f5f1e8" />
     <meta name="color-scheme" content="light" />
-    <title>Chavan Srikar — AI-Native Software Engineer</title>
+    <title>Chavan Srikar — Software Developer &amp; AI Engineer</title>
     <meta
       name="description"
-      content="Chavan Srikar — AI-Native Software Engineer. Builds intelligent software, explores hardware and turns ideas into working systems across computer vision, LLM tooling, full-stack systems and audio software."
+      content="Chavan Srikar is a software developer and AI engineer from Bhongir, Telangana. I build websites, AI tools and apps that solve real problems — including ATLAS Earth, first place at NASA Space Apps Challenge 2026, Warangal."
     />
     <meta name="author" content="Chavan Srikar" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta property="og:title" content="Chavan Srikar — AI-Native Software Engineer" />
+    <meta property="og:title" content="Chavan Srikar — Software Developer &amp; AI Engineer" />
     <meta
       property="og:description"
-      content="Building intelligent software, exploring hardware and turning ideas into working systems — from NASA climate data to a browser piano built from scratch."
+      content="I turn real problems into working software. Websites, AI tools and data products built to be simple to use — from a NASA climate-data tool to a bilingual online shop."
     />
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Chavan Srikar" />
@@ -32,15 +24,16 @@
     <meta property="og:url" content="https://chavansrikar.github.io/portfolio/" />
     <meta property="og:image" content="https://chavansrikar.github.io/portfolio/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="633" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Chavan Srikar — I turn real problems into working software." />
     <meta property="profile:first_name" content="Chavan" />
     <meta property="profile:last_name" content="Srikar" />
     <meta property="profile:username" content="chavansrikar" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Chavan Srikar — AI-Native Software Engineer" />
+    <meta name="twitter:title" content="Chavan Srikar — Software Developer &amp; AI Engineer" />
     <meta
       name="twitter:description"
-      content="Building intelligent software, exploring hardware and turning ideas into working systems — from NASA climate data to a browser piano built from scratch."
+      content="I turn real problems into working software. Websites, AI tools and data products built to be simple to use."
     />
     <meta name="twitter:image" content="https://chavansrikar.github.io/portfolio/og-image.jpg" />
     <link rel="canonical" href="https://chavansrikar.github.io/portfolio/" />
@@ -52,16 +45,21 @@
         "@type": "Person",
         "name": "Chavan Srikar",
         "url": "https://chavansrikar.github.io/portfolio/",
-        "image": "https://chavansrikar.github.io/portfolio/profile-full.jpg",
-        "jobTitle": "AI-Native Software Engineer",
-        "description": "AI-native software engineer building intelligent software and full-stack systems, exploring hardware and embedded fundamentals, and turning real problems into working systems.",
-        "award": "First place — NASA Space Apps Challenge 2026, Warangal Local Event",
-        "email": "chavansrikar@gmail.com",
+        "image": "https://chavansrikar.github.io/portfolio/portrait-alt.webp",
+        "jobTitle": "Software Developer & AI Engineer",
+        "description": "Software developer and AI engineer from Bhongir, Telangana, building websites, AI tools and data products that solve real problems.",
+        "award": "First place — NASA Space Apps Challenge 2026, Warangal local event (ATLAS Earth, Team Ace Azael)",
+        "email": "mailto:chavansrikar@gmail.com",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Bhongir",
           "addressRegion": "Telangana",
           "addressCountry": "IN"
+        },
+        "worksFor": {
+          "@type": "Organization",
+          "name": "AIML Dashers",
+          "url": "https://aimldashers.design"
         },
         "sameAs": [
           "https://github.com/chavansrikar",
@@ -80,35 +78,24 @@
           }
         ],
         "knowsAbout": [
-          "AI-Native Software Engineering",
-          "Agentic Workflows",
-          "Computer Vision",
-          "Deep Learning",
+          "Web Development",
+          "Artificial Intelligence",
           "Machine Learning",
-          "LLM Orchestration",
-          "Web Audio",
-          "Embedded Systems",
+          "Computer Vision",
+          "Data Analysis",
           "Python",
           "TypeScript",
-          "Full-Stack Development"
+          "React",
+          "Next.js"
         ]
       }
     </script>
+
     <!-- Fonts are self-hosted and bundled by Vite (src/fonts.css). -->
-    <link rel="preload" as="image" href="./profile-full.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="./portrait-alt.webp" fetchpriority="high" />
     <style>
-      html { background: #f6f3e7; }
-      #root:empty::before {
-        content: '▓▒░ booting ░▒▓';
-        position: fixed;
-        inset: 0;
-        display: grid;
-        place-items: center;
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 11px;
-        letter-spacing: 0.3em;
-        color: #0b0b0b;
-        text-shadow: 2px 2px 0 #ffd400;
+      html {
+        background: #f5f1e8;
       }
     </style>
   </head>

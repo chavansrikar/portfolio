@@ -1,0 +1,985 @@
+/* --------------------------------------------------------------------------
+   Project visuals — handcrafted CSS/HTML illustrations
+   Sized with container query units so they scale cleanly at every width.
+   -------------------------------------------------------------------------- */
+
+.pv-wrap {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.pv {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: clamp(18px, 3vw, 28px);
+  container-type: inline-size;
+  box-shadow: 0 32px 64px -42px rgba(23, 22, 19, 0.5);
+}
+
+.pv span,
+.pv strong,
+.pv small,
+.pv i {
+  line-height: 1.1;
+}
+
+/* --------------------------------------------------------------------------
+   ATLAS Earth — NASA globe + climate cards
+   -------------------------------------------------------------------------- */
+
+.pv--atlas {
+  color: var(--cream);
+  background:
+    radial-gradient(circle at 14% 22%, rgba(255, 255, 255, 0.55) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 27% 68%, rgba(255, 255, 255, 0.4) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 8% 78%, rgba(255, 255, 255, 0.3) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 38% 12%, rgba(255, 255, 255, 0.35) 0 1px, transparent 1.6px),
+    radial-gradient(120% 100% at 82% 16%, #223a56 0%, #101d30 46%, #08101c 100%);
+}
+
+.pv-atlas__top {
+  position: absolute;
+  top: 5cqw;
+  right: 5cqw;
+  left: 5cqw;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+}
+
+.pv-pill {
+  padding: 1.4cqw 2.3cqw;
+  border: 1px solid rgba(245, 241, 232, 0.2);
+  border-radius: 999px;
+  background: rgba(245, 241, 232, 0.12);
+  color: var(--cream);
+  font-family: var(--font-mono);
+  font-size: 2.5cqw;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.pv-pill--dim {
+  border-color: rgba(245, 241, 232, 0.12);
+  background: rgba(245, 241, 232, 0.06);
+  color: rgba(245, 241, 232, 0.72);
+}
+
+.pv-atlas__globe {
+  position: absolute;
+  right: -2cqw;
+  bottom: -10cqw;
+  z-index: 1;
+  width: 58cqw;
+  height: 58cqw;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px rgba(245, 241, 232, 0.18),
+    0 0 16cqw rgba(90, 150, 230, 0.28);
+}
+
+.pv-atlas__globe img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.pv-atlas__globe::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.14) 0%, transparent 36%),
+    radial-gradient(circle at 40% 38%, transparent 36%, rgba(4, 10, 20, 0.5) 72%, rgba(4, 9, 17, 0.94) 100%);
+  box-shadow: inset -8cqw -6cqw 14cqw rgba(0, 0, 0, 0.5);
+}
+
+.pv-atlas__card {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 1cqw;
+  padding: 2.3cqw 2.7cqw;
+  border-radius: 3cqw;
+  box-shadow: 0 4cqw 9cqw -3cqw rgba(0, 0, 0, 0.55);
+}
+
+.pv-atlas__card--one {
+  top: 19cqw;
+  left: 5cqw;
+  width: 35cqw;
+  background: #f7f2e7;
+  color: #141c28;
+}
+
+.pv-atlas__card--two {
+  top: 45.5cqw;
+  left: 10cqw;
+  width: 34cqw;
+  border: 1px solid rgba(245, 241, 232, 0.16);
+  background: rgba(20, 28, 40, 0.84);
+  color: var(--cream);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.pv-atlas__card--three {
+  right: 5cqw;
+  bottom: 5.5cqw;
+  flex-direction: row;
+  align-items: center;
+  gap: 1.4cqw;
+  padding: 1.7cqw 2.5cqw;
+  border: 1px solid rgba(245, 241, 232, 0.16);
+  background: rgba(20, 28, 40, 0.88);
+  color: var(--cream);
+  font-size: 2.8cqw;
+  font-weight: 600;
+  white-space: nowrap;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.pv-atlas__label {
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: 2.3cqw;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  opacity: 0.62;
+}
+
+.pv-atlas__card--one strong {
+  font-family: var(--font-display);
+  font-size: 8cqw;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.pv-atlas__card--two strong {
+  font-family: var(--font-display);
+  font-size: 4cqw;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.pv-atlas__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.9cqw;
+  height: 5.4cqw;
+  margin-top: 0.6cqw;
+}
+
+.pv-atlas__bars i {
+  display: block;
+  flex: 1;
+  border-radius: 0.5cqw 0.5cqw 0.2cqw 0.2cqw;
+  background: linear-gradient(to top, var(--accent), #f28a5a);
+}
+
+.pv-atlas__bars i:nth-child(1) {
+  height: 24%;
+}
+.pv-atlas__bars i:nth-child(2) {
+  height: 34%;
+}
+.pv-atlas__bars i:nth-child(3) {
+  height: 30%;
+}
+.pv-atlas__bars i:nth-child(4) {
+  height: 52%;
+}
+.pv-atlas__bars i:nth-child(5) {
+  height: 46%;
+}
+.pv-atlas__bars i:nth-child(6) {
+  height: 74%;
+}
+.pv-atlas__bars i:nth-child(7) {
+  height: 100%;
+}
+
+.pv-atlas__check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 4.4cqw;
+  height: 4.4cqw;
+  border-radius: 50%;
+  background: #8fc9a3;
+  color: #0c1a12;
+  font-size: 2.4cqw;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   sheaf — stacked PDF sheets
+   -------------------------------------------------------------------------- */
+
+.pv--sheaf {
+  background:
+    radial-gradient(circle at 16% 18%, #f9e9dd 0%, transparent 55%),
+    linear-gradient(150deg, #f2dfd1 0%, #e9cdb9 100%);
+}
+
+.pv-sheaf__stack {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.pv-sheaf__sheet {
+  grid-area: 1 / 1;
+  width: 38cqw;
+  height: 54cqw;
+  border: 1px solid rgba(23, 22, 19, 0.08);
+  border-radius: 2.2cqw;
+  background: var(--surface);
+  box-shadow: 0 3.5cqw 8cqw -2.5cqw rgba(74, 35, 14, 0.38);
+}
+
+.pv-sheaf__sheet--back {
+  background: #f6dccb;
+  opacity: 0.9;
+  transform: translate(-9cqw, -1.5cqw) rotate(-9deg);
+}
+
+.pv-sheaf__sheet--mid {
+  background: #fbeadd;
+  transform: translate(8cqw, 1cqw) rotate(7deg);
+}
+
+.pv-sheaf__sheet--front {
+  display: flex;
+  flex-direction: column;
+  padding: 3cqw;
+  transform: translate(-1cqw, 1.5cqw) rotate(-1.5deg);
+}
+
+.pv-sheaf__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2.6cqw;
+}
+
+.pv-sheaf__doc {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 2.5cqw;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pv-sheaf__pdf {
+  display: grid;
+  place-items: center;
+  width: 5.6cqw;
+  height: 6.8cqw;
+  border-radius: 1cqw;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 1.8cqw;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.pv-sheaf__dots {
+  display: flex;
+  gap: 0.7cqw;
+}
+
+.pv-sheaf__dots i {
+  width: 1.1cqw;
+  height: 1.1cqw;
+  border-radius: 50%;
+  background: rgba(23, 22, 19, 0.18);
+}
+
+.pv-sheaf__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5cqw;
+}
+
+.pv-sheaf__lines span {
+  display: block;
+  width: 100%;
+  height: 1.25cqw;
+  border-radius: 99px;
+  background: rgba(23, 22, 19, 0.1);
+}
+
+.pv-sheaf__lines span:nth-child(2) {
+  width: 86%;
+}
+.pv-sheaf__lines span:nth-child(3) {
+  width: 94%;
+}
+.pv-sheaf__lines span:nth-child(4) {
+  width: 72%;
+}
+.pv-sheaf__lines span:nth-child(6) {
+  width: 88%;
+}
+.pv-sheaf__lines span:nth-child(7) {
+  width: 60%;
+}
+.pv-sheaf__lines span:nth-child(8) {
+  width: 42%;
+}
+
+.pv-sheaf__chips {
+  display: flex;
+  gap: 1cqw;
+  margin-top: auto;
+  padding-top: 2.2cqw;
+}
+
+.pv-sheaf__chips span {
+  padding: 1cqw 1.7cqw;
+  border-radius: 999px;
+  background: var(--accent-wash);
+  color: var(--accent-deep);
+  font-size: 2cqw;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pv-sheaf__callout {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+}
+
+.pv-sheaf__callout--top {
+  top: 4.5cqw;
+  left: 4.5cqw;
+  align-items: baseline;
+  gap: 1.2cqw;
+  padding: 1.8cqw 2.4cqw;
+  border-radius: 2.4cqw;
+  background: var(--ink);
+  color: var(--cream);
+  box-shadow: 0 3cqw 6cqw -2cqw rgba(23, 22, 19, 0.5);
+}
+
+.pv-sheaf__callout--top strong {
+  color: var(--accent-light);
+  font-family: var(--font-display);
+  font-size: 8cqw;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.pv-sheaf__callout--top span {
+  max-width: 12cqw;
+  font-family: var(--font-mono);
+  font-size: 2.1cqw;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.pv-sheaf__callout--bottom {
+  right: 4.5cqw;
+  bottom: 4.2cqw;
+  gap: 1.3cqw;
+  padding: 1.5cqw 2.3cqw 1.5cqw 1.6cqw;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 3cqw 7cqw -2.5cqw rgba(23, 22, 19, 0.32);
+}
+
+.pv-sheaf__lock {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 4.6cqw;
+  height: 4.6cqw;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-size: 2.4cqw;
+  font-weight: 700;
+}
+
+.pv-sheaf__callout-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3cqw;
+  line-height: 1.2;
+}
+
+.pv-sheaf__callout-text strong {
+  font-size: 2.7cqw;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pv-sheaf__callout-text small {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 1.9cqw;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Dr. Shalini's — calm clinic website in a browser
+   -------------------------------------------------------------------------- */
+
+.pv--clinic {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 84% 10%, rgba(255, 255, 255, 0.55), transparent 45%),
+    linear-gradient(155deg, #e8ecdf 0%, #d5dfc8 100%);
+}
+
+.pv-browser {
+  width: 88cqw;
+  overflow: hidden;
+  border: 1px solid rgba(37, 50, 38, 0.12);
+  border-radius: 2.4cqw;
+  background: #faf8f2;
+  box-shadow: 0 4cqw 10cqw -3cqw rgba(37, 50, 38, 0.38);
+}
+
+.pv-browser__bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 2cqw;
+  padding: 1.5cqw 2.2cqw;
+  border-bottom: 1px solid rgba(37, 50, 38, 0.08);
+  background: #edf0e5;
+}
+
+.pv-browser__dots {
+  display: flex;
+  gap: 0.9cqw;
+}
+
+.pv-browser__dots i {
+  width: 1.4cqw;
+  height: 1.4cqw;
+  border-radius: 50%;
+  background: #d99c88;
+}
+
+.pv-browser__dots i:nth-child(2) {
+  background: #e0c187;
+}
+.pv-browser__dots i:nth-child(3) {
+  background: #a6be97;
+}
+
+.pv-browser__url {
+  padding: 0.7cqw 2cqw;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.85);
+  color: #5f6e56;
+  font-family: var(--font-mono);
+  font-size: 2cqw;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.pv-browser__lock {
+  justify-self: end;
+  width: 3cqw;
+  height: 3cqw;
+  border: 1px solid rgba(37, 50, 38, 0.2);
+  border-radius: 50%;
+}
+
+.pv-clinic__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding: 2.2cqw 3.2cqw;
+}
+
+.pv-clinic__logo {
+  display: flex;
+  flex-direction: column;
+  color: #253226;
+  font-family: var(--font-display);
+  font-size: 2.9cqw;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pv-clinic__logo small {
+  margin-top: 0.7cqw;
+  color: #6b7f5e;
+  font-family: var(--font-mono);
+  font-size: 1.35cqw;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.pv-clinic__links {
+  display: flex;
+  gap: 1.6cqw;
+}
+
+.pv-clinic__links i {
+  display: block;
+  width: 4.6cqw;
+  height: 0.9cqw;
+  border-radius: 99px;
+  background: rgba(37, 50, 38, 0.22);
+}
+
+.pv-clinic__links i:nth-child(2) {
+  width: 3.4cqw;
+}
+
+.pv-clinic__book {
+  padding: 1.1cqw 2cqw;
+  border-radius: 999px;
+  background: #253226;
+  color: #faf8f2;
+  font-size: 2cqw;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pv-clinic__hero {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  align-items: center;
+  gap: 2.4cqw;
+  padding: 1.4cqw 3.2cqw 3.4cqw;
+}
+
+.pv-clinic__eyebrow {
+  display: block;
+  margin-bottom: 1.3cqw;
+  color: #6b7f5e;
+  font-family: var(--font-mono);
+  font-size: 1.8cqw;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.pv-clinic__headline {
+  display: block;
+  margin-bottom: 1.7cqw;
+  color: #253226;
+  font-family: var(--font-display);
+  font-size: 5.2cqw;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+
+.pv-clinic__line {
+  display: block;
+  width: 88%;
+  height: 1.1cqw;
+  margin-bottom: 0.8cqw;
+  border-radius: 99px;
+  background: rgba(37, 50, 38, 0.13);
+}
+
+.pv-clinic__line--short {
+  width: 62%;
+}
+
+.pv-clinic__cta {
+  display: inline-block;
+  margin-top: 1.8cqw;
+  padding: 1.3cqw 2.3cqw;
+  border-radius: 999px;
+  background: #6b7f5e;
+  color: #faf8f2;
+  font-size: 2.1cqw;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pv-clinic__art {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 46% 54% 52% 48% / 48% 44% 56% 52%;
+  background: radial-gradient(circle at 32% 26%, #fffdf8 0%, #e6eddb 62%, #d3dec4 100%);
+  box-shadow: inset 0 0 0 1px rgba(37, 50, 38, 0.08);
+}
+
+.pv-clinic__sun {
+  position: absolute;
+  top: 14%;
+  right: 18%;
+  width: 14%;
+  height: 14%;
+  border-radius: 50%;
+  background: #f0ce8a;
+  opacity: 0.9;
+}
+
+.pv-clinic__stem {
+  position: absolute;
+  top: 34%;
+  left: 51%;
+  width: 2.4%;
+  height: 46%;
+  border-radius: 99px;
+  background: #5e7351;
+  transform: rotate(7deg);
+  transform-origin: bottom;
+}
+
+.pv-clinic__leaf {
+  position: absolute;
+  background: linear-gradient(135deg, #849b76, #5e7351);
+}
+
+.pv-clinic__leaf--one {
+  top: 33%;
+  left: 21%;
+  width: 42%;
+  height: 21%;
+  border-radius: 100% 0 100% 0;
+  transform: rotate(-28deg);
+}
+
+.pv-clinic__leaf--two {
+  top: 45%;
+  left: 37%;
+  width: 38%;
+  height: 19%;
+  border-radius: 0 100% 0 100%;
+  background: linear-gradient(135deg, #98ad89, #6b7f5e);
+  transform: rotate(-10deg);
+}
+
+.pv-clinic__edit {
+  position: absolute;
+  right: 4.5cqw;
+  bottom: 4.2cqw;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 1.2cqw;
+  padding: 1.5cqw 2.3cqw;
+  border-radius: 999px;
+  background: #253226;
+  color: #faf8f2;
+  font-size: 2.3cqw;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 3cqw 7cqw -2.5cqw rgba(37, 50, 38, 0.5);
+}
+
+.pv-clinic__edit-dot {
+  flex: none;
+  width: 1.8cqw;
+  height: 1.8cqw;
+  border-radius: 50%;
+  background: #a7c99a;
+}
+
+/* --------------------------------------------------------------------------
+   ShopLaunch — bilingual storefront
+   -------------------------------------------------------------------------- */
+
+.pv--shoplaunch {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(150deg, #e85525 0%, #c74214 56%, #a8380f 100%);
+}
+
+.pv--shoplaunch::before {
+  content: '';
+  position: absolute;
+  top: -34cqw;
+  right: -30cqw;
+  width: 78cqw;
+  height: 78cqw;
+  border: 1.5cqw solid rgba(245, 241, 232, 0.09);
+  border-radius: 50%;
+}
+
+.pv--shoplaunch::after {
+  content: '';
+  position: absolute;
+  bottom: -28cqw;
+  left: -20cqw;
+  width: 52cqw;
+  height: 52cqw;
+  border: 1.2cqw solid rgba(245, 241, 232, 0.08);
+  border-radius: 50%;
+}
+
+.pv-shop {
+  position: relative;
+  z-index: 2;
+  width: 84cqw;
+  padding: 2.6cqw;
+  border: 1px solid rgba(23, 22, 19, 0.06);
+  border-radius: 2.6cqw;
+  background: var(--surface);
+  box-shadow: 0 5cqw 11cqw -3cqw rgba(70, 20, 0, 0.5);
+  transform: rotate(-1.2deg);
+}
+
+.pv-shop [lang='te'] {
+  font-family: 'Noto Sans Telugu', 'Gautami', 'Nirmala UI', sans-serif;
+  letter-spacing: 0;
+}
+
+.pv-shop__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5cqw;
+  margin-bottom: 2.2cqw;
+}
+
+.pv-shop__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1cqw;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 2.8cqw;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pv-shop__logo {
+  display: grid;
+  place-items: center;
+  width: 4.4cqw;
+  height: 4.4cqw;
+  border-radius: 1.2cqw;
+  background: var(--ink);
+  color: var(--accent-light);
+  font-size: 2.3cqw;
+  font-weight: 700;
+}
+
+.pv-shop__langs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4cqw;
+  padding: 0.5cqw;
+  border-radius: 999px;
+  background: #f1ece2;
+  font-family: var(--font-mono);
+  font-size: 2cqw;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pv-shop__langs span {
+  padding: 0.9cqw 1.6cqw;
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+.pv-shop__langs .is-active {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.pv-shop__hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  margin-bottom: 2.2cqw;
+  padding: 2.4cqw 2.8cqw;
+  border-radius: 2cqw;
+  background: linear-gradient(135deg, #faefe3, #f5e1ce);
+}
+
+.pv-shop__kicker {
+  display: block;
+  margin-bottom: 1.1cqw;
+  color: var(--accent-deep);
+  font-family: var(--font-mono);
+  font-size: 1.9cqw;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+
+.pv-shop__headline {
+  display: block;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 4.8cqw;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.pv-shop__headline [lang='te'] {
+  display: block;
+  margin-top: 0.3cqw;
+  color: var(--accent-deep);
+  font-size: 4.4cqw;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.pv-shop__order {
+  flex: none;
+  padding: 1.5cqw 2.2cqw;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 2cqw;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.pv-shop__products {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6cqw;
+}
+
+.pv-shop__product {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9cqw;
+  min-width: 0;
+  padding: 1.1cqw;
+  border: 1px solid rgba(23, 22, 19, 0.08);
+  border-radius: 1.6cqw;
+  background: #fbf7ef;
+}
+
+.pv-shop__thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 2.8;
+  border-radius: 1.1cqw;
+}
+
+.pv-shop__thumb--one {
+  background:
+    radial-gradient(circle at 42% 38%, rgba(255, 255, 255, 0.55) 0 10%, transparent 11%),
+    radial-gradient(circle at 50% 56%, #d48e28 0 33%, #b8741c 34% 36%, transparent 37%),
+    #fbf0dc;
+}
+
+.pv-shop__thumb--two {
+  background:
+    radial-gradient(circle at 52% 42%, #f6d08a 0 16%, transparent 17%),
+    radial-gradient(ellipse at 50% 64%, #e7a242 0 36%, transparent 37%),
+    #fdf4e3;
+}
+
+.pv-shop__thumb--three {
+  background:
+    linear-gradient(135deg, #e9c9b1 0 28%, transparent 28%),
+    radial-gradient(circle at 55% 55%, #c75b36 0 27%, transparent 28%),
+    #f9e9df;
+}
+
+.pv-shop__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6cqw;
+}
+
+.pv-shop__name {
+  color: var(--ink-soft);
+  font-size: 1.95cqw;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.pv-shop__price {
+  flex: none;
+  color: var(--accent-deep);
+  font-family: var(--font-mono);
+  font-size: 1.75cqw;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.pv-shop__badge {
+  position: absolute;
+  bottom: 4cqw;
+  left: 4.5cqw;
+  z-index: 4;
+  display: flex;
+  align-items: baseline;
+  gap: 1.2cqw;
+  padding: 1.6cqw 2.4cqw;
+  border-radius: 2.2cqw;
+  background: var(--ink);
+  color: var(--cream);
+  box-shadow: 0 3cqw 7cqw -2cqw rgba(40, 10, 0, 0.55);
+  transform: rotate(-2.5deg);
+}
+
+.pv-shop__badge strong {
+  color: var(--accent-light);
+  font-family: var(--font-display);
+  font-size: 5.2cqw;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.pv-shop__badge span {
+  max-width: 13cqw;
+  font-family: var(--font-mono);
+  font-size: 1.9cqw;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}

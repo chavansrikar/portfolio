@@ -1,0 +1,204 @@
+/* --------------------------------------------------------------------------
+   Recognition (dark)
+   -------------------------------------------------------------------------- */
+
+.recognition {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 55% at 6% 0%, rgba(228, 80, 30, 0.16), transparent 62%),
+    var(--dark);
+}
+
+.recognition__grid {
+  display: grid;
+  align-items: start;
+  gap: clamp(28px, 5vw, 56px);
+}
+
+.recognition__cert {
+  margin: 0;
+  min-width: 0;
+}
+
+.recognition__frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid rgba(245, 241, 232, 0.16);
+  border-radius: var(--radius);
+  background: #211f19;
+  box-shadow: 0 30px 70px -32px rgba(0, 0, 0, 0.75);
+  transition:
+    transform 0.3s var(--ease),
+    border-color 0.2s ease;
+}
+
+.recognition__frame img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.recognition__zoom {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid rgba(245, 241, 232, 0.18);
+  border-radius: 999px;
+  background: rgba(22, 21, 17, 0.82);
+  color: var(--cream);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.recognition__zoom svg {
+  font-size: 0.95em;
+}
+
+.recognition__caption {
+  margin-top: 0.85rem;
+  color: var(--cream-muted);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.recognition__copy {
+  min-width: 0;
+}
+
+.recognition__meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.25rem;
+  margin: 0 0 1.6rem;
+}
+
+.recognition__meta > div {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line-dark);
+}
+
+.recognition__meta dt {
+  color: var(--cream-muted);
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.recognition__meta dd {
+  margin: 0.25rem 0 0;
+  color: var(--cream);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.recognition__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .recognition__frame:hover {
+    transform: translateY(-3px);
+    border-color: rgba(245, 241, 232, 0.34);
+  }
+}
+
+@media (min-width: 960px) {
+  .recognition__grid {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(40px, 6vw, 80px);
+    align-items: center;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Journey timeline
+   -------------------------------------------------------------------------- */
+
+.journey {
+  margin-top: clamp(56px, 9vw, 100px);
+}
+
+.journey__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  border-block: 1px solid var(--line-dark);
+  background: var(--line-dark);
+  list-style: none;
+}
+
+.journey__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.35rem 1.15rem 1.45rem;
+  background: var(--dark);
+}
+
+.journey__period {
+  color: var(--accent-light);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+}
+
+.journey__title {
+  color: var(--cream);
+  font-size: 1.06rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.journey__detail {
+  color: var(--cream-muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.recognition__also {
+  margin-top: 1.4rem;
+  color: var(--cream-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  line-height: 1.8;
+}
+
+.recognition__also span {
+  margin-right: 0.35rem;
+  color: var(--cream);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 700px) {
+  .journey__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .journey__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

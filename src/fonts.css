@@ -18,9 +18,8 @@
     U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* The subset explicitly includes box-drawing, block and geometric glyphs,
-   so the ASCII art always renders in JetBrains Mono with correct metrics
-   instead of falling back to a mismatched system monospace. */
+/* Used for small labels, tags and metadata so monospace details stay
+   crisp without a network request. */
 @font-face {
   font-family: 'JetBrains Mono';
   font-style: normal;

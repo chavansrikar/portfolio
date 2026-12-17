@@ -3,17 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f6f3e7" />
+    <meta name="theme-color" content="#f5f1e8" />
     <meta name="color-scheme" content="light" />
     <meta name="robots" content="noindex" />
-    <title>404 — Chavan Srikar</title>
+    <title>Page not found — Chavan Srikar</title>
     <style>
       :root {
-        --paper: #f6f3e7;
-        --surface: #fffdf5;
-        --ink: #0b0b0b;
-        --muted: #33322d;
-        --accent: #ffd400;
+        --bg: #f5f1e8;
+        --surface: #fffdf8;
+        --ink: #171613;
+        --muted: #5d584e;
+        --accent: #e4501e;
+        --line: rgba(23, 22, 19, 0.14);
       }
 
       * {
@@ -21,7 +22,7 @@
       }
 
       html {
-        background: var(--paper);
+        background: var(--bg);
       }
 
       body {
@@ -30,124 +31,114 @@
         display: grid;
         place-items: center;
         padding: 2rem 1.25rem;
-        background-color: var(--paper);
-        background-image:
-          repeating-linear-gradient(to right, rgb(11 11 11 / 0.055) 0 1px, transparent 1px 24px),
-          repeating-linear-gradient(to bottom, rgb(11 11 11 / 0.055) 0 1px, transparent 1px 24px);
+        background:
+          radial-gradient(60% 55% at 92% 4%, rgba(228, 80, 30, 0.08), transparent 70%),
+          var(--bg);
         color: var(--ink);
-        /* System stacks only: this fallback page makes no external requests. */
         font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.6;
       }
 
       .card {
-        width: min(100%, 34rem);
-        padding: clamp(1.5rem, 5vw, 2.5rem);
-        border: 2px solid var(--ink);
-        border-radius: 12px;
+        width: min(100%, 30rem);
+        padding: clamp(1.75rem, 6vw, 2.75rem);
+        border: 1px solid var(--line);
+        border-radius: 28px;
         background: var(--surface);
-        box-shadow: 6px 6px 0 var(--ink);
-        text-align: center;
+        box-shadow: 0 28px 64px -40px rgba(23, 22, 19, 0.45);
       }
 
       .eyebrow {
-        display: inline-block;
-        margin: 0 0 1.5rem;
-        padding: 0.35rem 0.65rem;
-        border: 2px solid var(--ink);
-        background: var(--accent);
+        margin: 0 0 1rem;
+        color: #a8380f;
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         font-size: 0.7rem;
-        font-weight: 700;
-        letter-spacing: 0.18em;
+        font-weight: 600;
+        letter-spacing: 0.14em;
         text-transform: uppercase;
       }
 
-      .ascii {
-        max-width: 100%;
+      .code {
         margin: 0;
-        overflow-x: auto;
-        color: var(--ink);
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: clamp(9px, 3.4vw, 24px);
+        color: var(--accent);
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        font-size: clamp(4rem, 18vw, 6.5rem);
         font-weight: 700;
-        line-height: 1.1;
-        text-shadow: 2px 2px 0 var(--accent);
+        letter-spacing: -0.05em;
+        line-height: 0.95;
       }
 
       h1 {
-        margin: 1.5rem 0 0.5rem;
-        font-size: clamp(1.5rem, 5vw, 2.25rem);
+        margin: 1rem 0 0.6rem;
+        font-size: clamp(1.5rem, 5vw, 2rem);
         letter-spacing: -0.03em;
+        line-height: 1.1;
       }
 
       .note {
         margin: 0 0 1.75rem;
         color: var(--muted);
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 0.85rem;
-        line-height: 1.6;
+        font-size: 0.96rem;
       }
 
-      a {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        min-height: 44px;
-        padding: 0.7rem 1.4rem;
-        border: 2px solid var(--ink);
-        border-radius: 6px;
-        background: var(--accent);
-        box-shadow: 3px 3px 0 var(--ink);
+      .note a {
+        color: #a8380f;
+        font-weight: 600;
+        text-underline-offset: 0.2em;
+      }
+
+      .note a:hover {
         color: var(--ink);
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 0.8rem;
-        font-weight: 700;
-        text-decoration: none;
-      }
-
-      a:hover,
-      a:focus-visible {
-        box-shadow: 5px 5px 0 var(--ink);
-        transform: translate(-2px, -2px);
       }
 
       a:focus-visible {
-        outline: 2px solid var(--ink);
+        outline: 2.5px solid #a8380f;
         outline-offset: 3px;
       }
 
-      @media (prefers-reduced-motion: no-preference) {
-        a {
-          transition: box-shadow 0.2s ease, transform 0.2s ease;
+      .home {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 46px;
+        padding: 0.7rem 1.3rem;
+        border-radius: 999px;
+        background: #c94313;
+        color: #fff;
+        font-size: 0.92rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+      }
+
+      .home:hover {
+        background: #a8380f;
+        transform: translateY(-2px);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .home {
+          transition: none;
         }
       }
     </style>
   </head>
   <body>
     <main class="card">
-      <p class="eyebrow">Signal lost · 404</p>
-      <pre class="ascii" id="art" aria-hidden="true"></pre>
-      <h1>Route not found.</h1>
-      <p class="note">This path isn’t part of the mission. Head back to the portfolio.</p>
-      <a href="/">← Back to the portfolio</a>
+      <p class="eyebrow">Error 404</p>
+      <p class="code" aria-hidden="true">404</p>
+      <h1>This page isn&rsquo;t here.</h1>
+      <p class="note">
+        The link may be old or mistyped. Head back to the portfolio to see Chavan Srikar&rsquo;s
+        work, or email <a href="mailto:chavansrikar@gmail.com">chavansrikar@gmail.com</a> if you were looking for something specific.
+      </p>
+      <a class="home" href="/">← Back to the portfolio</a>
     </main>
 
     <script>
-      // Block-font 404, drawn with the same monospace ink as the rest of the site.
-      const FONT = {
-        '4': ['█▀▀█', ' █ █', ' █ █', ' █ █', '█▀▀█'],
-        '0': [' ▄▀▄ ', '█▀ ▀█', '█   █', '█▄▄█', ' ▀▀▀ '],
-      }
-      const rows = ['', '', '', '', '']
-      for (const ch of '404') {
-        const glyph = FONT[ch]
-        for (let r = 0; r < rows.length; r++) rows[r] += glyph[r] + ' '
-      }
-      document.getElementById('art').textContent = rows.join('\n')
-
       // Works for both user pages (/404.html) and project pages (/portfolio/404.html).
       const home = window.location.pathname.replace(/\/404\.html$/, '') || '/'
-      document.querySelector('.card a').setAttribute('href', home)
+      document.querySelector('.home').setAttribute('href', home)
     </script>
   </body>
 </html>

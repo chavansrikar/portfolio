@@ -11,7 +11,7 @@ describe('asset URLs', () => {
     vi.stubEnv('BASE_URL', '/portfolio/')
     const { asset } = await import('./assets')
     expect(asset('/earth/blue-marble.jpg')).toBe('/portfolio/earth/blue-marble.jpg')
-    expect(asset('profile-full.webp')).toBe('/portfolio/profile-full.webp')
+    expect(asset('portrait-alt.webp')).toBe('/portfolio/portrait-alt.webp')
   })
 
   it('uses the root base when no subpath is configured', async () => {
