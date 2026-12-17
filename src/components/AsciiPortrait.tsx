@@ -2,9 +2,9 @@
  * AsciiPortrait — samples a photo into a character grid on a canvas and
  * sweeps an ASCII rendering over the real image on hover or tap.
  *
- * Conveys: "rendered, not photographed" without hiding the face. Includes
- * a scan bar and a cursor-trail of glyphs; the photo returns when the
- * interaction ends.
+ * Conveys: "rendered, not photographed" without hiding the face. A
+ * monochrome liquid cursor warps the grid and leaves trailing droplets and
+ * ripples; the photo returns when the interaction ends.
  */
 
 import { useEffect, useRef, useState } from 'react'
@@ -15,9 +15,6 @@ import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 /** Luminance ramp — dark → light. */
 const RAMP = ' .,:;irsXA253hMHGS#9B&@'
 
-/** Characters that spawn in the cursor trail over the photo. */
-const TRAIL = '01<>/*+-=░▒▓█▄▀¦╱╲╳'
-
 type Props = {
   src: string
   alt: string
@@ -25,22 +22,30 @@ type Props = {
   cols?: number
 }
 
-type Trail = { x: number; y: number; ch: string; life: number }
+type Droplet = {
+  x: number
+  y: number
+  vx: number
+  vy: number
+  r: number
+  life: number
+}
+
+type Ripple = { x: number; y: number; r: number; life: number; strength: number }
 
 /**
  * Profile photo that converts into live ASCII art under the cursor.
  *
  * - the photo desaturates and dims
  * - a canvas renders the image as near-black ASCII characters
- * - a crab scan bar sweeps down through the character grid
- * - characters spawn and decay in the cursor's wake
+ * - a soft monochrome scan bar sweeps down through the character grid
+ * - a liquid mercury cursor bends the grid and drops ripples in its wake
  */
 export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const imgRef = useRef<HTMLImageElement>(null)
   const hoverRef = useRef(false)
   const pointerRef = useRef({ x: -999, y: -999 })
-  const trailRef = useRef<Trail[]>([])
   const loopRef = useRef<() => void>(() => {})
   const visibleRef = useRef(true)
   const [loaded, setLoaded] = useState(false)
@@ -61,7 +66,90 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
     let progress = 0
     let cellW = 6
     let cellH = 11
-    let lastTrail = 0
+    let droplets: Droplet[] = []
+    let ripples: Ripple[] = []
+    const liquid = { x: -999, y: -999, init: false }
+    let lastSpawn = { x: -999, y: -999 }
+    let lastEmit = 0
+
+    /**
+     * Paint a single liquid-metal droplet: shadow, body, rim light and glint.
+     * `angle` and `stretch` elongate it along its motion so it reads as fluid
+     * rather than a perfect bubble.
+     */
+    const drawDrop = (
+      cx: number,
+      cy: number,
+      radius: number,
+      opacity: number,
+      angle = 0,
+      stretch = 1
+    ) => {
+      if (opacity <= 0.01 || radius <= 0.5) return
+      ctx.save()
+      ctx.translate(cx, cy)
+      ctx.rotate(angle)
+      ctx.scale(stretch, 1 / Math.sqrt(stretch))
+
+      const shadow = ctx.createRadialGradient(
+        radius * 0.18,
+        radius * 0.24,
+        radius * 0.15,
+        radius * 0.12,
+        radius * 0.16,
+        radius * 1.55
+      )
+      shadow.addColorStop(0, `rgba(0,0,0,${0.32 * opacity})`)
+      shadow.addColorStop(1, 'rgba(0,0,0,0)')
+      ctx.fillStyle = shadow
+      ctx.beginPath()
+      ctx.arc(radius * 0.12, radius * 0.16, radius * 1.55, 0, Math.PI * 2)
+      ctx.fill()
+
+      const body = ctx.createRadialGradient(
+        -radius * 0.38,
+        -radius * 0.44,
+        radius * 0.06,
+        0,
+        0,
+        radius
+      )
+      body.addColorStop(0, `rgba(255,255,255,${0.92 * opacity})`)
+      body.addColorStop(0.2, `rgba(232,232,232,${0.42 * opacity})`)
+      body.addColorStop(0.52, `rgba(148,148,148,${0.2 * opacity})`)
+      body.addColorStop(0.8, `rgba(38,38,38,${0.35 * opacity})`)
+      body.addColorStop(1, `rgba(12,12,12,${0.55 * opacity})`)
+      ctx.fillStyle = body
+      ctx.beginPath()
+      ctx.arc(0, 0, radius, 0, Math.PI * 2)
+      ctx.fill()
+
+      // Reflected top-left rim and dark bottom-right edge give the drop volume.
+      ctx.lineWidth = Math.max(1, radius * 0.055)
+      ctx.strokeStyle = `rgba(255,255,255,${0.6 * opacity})`
+      ctx.beginPath()
+      ctx.arc(0, 0, radius * 0.86, Math.PI * 1.05, Math.PI * 1.55)
+      ctx.stroke()
+      ctx.strokeStyle = `rgba(0,0,0,${0.45 * opacity})`
+      ctx.beginPath()
+      ctx.arc(0, 0, radius * 0.92, 0.05 * Math.PI, 0.55 * Math.PI)
+      ctx.stroke()
+
+      // Specular glint.
+      ctx.fillStyle = `rgba(255,255,255,${0.88 * opacity})`
+      ctx.beginPath()
+      ctx.ellipse(
+        -radius * 0.34,
+        -radius * 0.38,
+        radius * 0.2,
+        radius * 0.09,
+        -0.65,
+        0,
+        Math.PI * 2
+      )
+      ctx.fill()
+      ctx.restore()
+    }
 
     const buildGrid = () => {
       const rect = canvas.getBoundingClientRect()
@@ -129,7 +217,71 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
       const totalRows = grid.length
       const sweep = p * (totalRows + 16)
 
-      // ---- Character grid ----
+      // Smooth the liquid head toward the real pointer.
+      const px = pointerRef.current.x
+      const py = pointerRef.current.y
+      const pointerInside = px >= 0 && py >= 0
+      let headVx = 0
+      let headVy = 0
+      if (pointerInside) {
+        if (!liquid.init) {
+          liquid.x = px
+          liquid.y = py
+          liquid.init = true
+          lastSpawn = { x: px, y: py }
+        } else {
+          const prevX = liquid.x
+          const prevY = liquid.y
+          liquid.x += (px - liquid.x) * 0.24
+          liquid.y += (py - liquid.y) * 0.24
+          headVx = liquid.x - prevX
+          headVy = liquid.y - prevY
+        }
+      } else {
+        liquid.init = false
+      }
+
+      // Spawn ripples and trailing droplets as the head travels.
+      if (!reduced && hoverRef.current && liquid.init && now - lastEmit > 45) {
+        const moved = Math.hypot(liquid.x - lastSpawn.x, liquid.y - lastSpawn.y)
+        if (moved > 14) {
+          lastEmit = now
+          const strength = Math.min(1.4, 0.55 + moved / 28)
+          ripples.push({ x: liquid.x, y: liquid.y, r: 4, life: 1, strength })
+          if (ripples.length > 7) ripples.shift()
+          droplets.push({
+            x: liquid.x + (Math.random() - 0.5) * 7,
+            y: liquid.y + (Math.random() - 0.5) * 7,
+            vx: (liquid.x - lastSpawn.x) * 0.08 + (Math.random() - 0.5) * 0.35,
+            vy: (liquid.y - lastSpawn.y) * 0.08 + (Math.random() - 0.5) * 0.35,
+            r: 5 + Math.random() * 6,
+            life: 1,
+          })
+          if (droplets.length > 36) droplets.shift()
+          lastSpawn = { x: liquid.x, y: liquid.y }
+        }
+      }
+
+      // Advance and expire liquid particles.
+      for (let i = droplets.length - 1; i >= 0; i--) {
+        const d = droplets[i]
+        d.x += d.vx
+        d.y += d.vy
+        d.vx *= 0.94
+        d.vy *= 0.94
+        d.life -= 0.026
+        if (d.life <= 0) droplets.splice(i, 1)
+      }
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i]
+        rp.r += 1.4 + rp.strength * 1.7
+        rp.life -= 0.022
+        if (rp.life <= 0) ripples.splice(i, 1)
+      }
+
+      const liquidActive = !reduced && liquid.init && hoverRef.current
+
+      // ---- Character grid, refracted by the liquid cursor and its ripples ----
       for (let y = 0; y < totalRows; y++) {
         const local = Math.min(1, Math.max(0, sweep - y))
         if (local <= 0) continue
@@ -144,19 +296,54 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
           const alpha = a * (0.22 + glow * 0.42)
 
           if (glow > 0.45) {
-            // The leading edge of the sweep is the one crab highlight.
-            ctx.fillStyle = `rgba(226,70,47,${Math.min(1, alpha * 1.1)})`
+            // Leading edge of the sweep: a pale monochrome highlight.
+            ctx.fillStyle = `rgba(236,236,236,${Math.min(1, alpha * 1.1)})`
           } else {
             // Collapse the source pixels into one near-black ink, using
             // luminance only to modulate alpha within that single hue.
             const lum = (cell.r * 0.299 + cell.g * 0.587 + cell.b * 0.114) / 255
             ctx.fillStyle = `rgba(11,11,11,${alpha * (0.45 + lum * 0.3)})`
           }
-          ctx.fillText(cell.ch, x * cellW, y * cellH)
+
+          let ox = 0
+          let oy = 0
+          if (liquidActive) {
+            const bx = x * cellW + cellW * 0.5
+            const by = y * cellH + cellH * 0.5
+
+            // Liquid lens: smoothly pushes glyphs outward around the head.
+            const lx = bx - liquid.x
+            const ly = by - liquid.y
+            const ld = Math.hypot(lx, ly)
+            const lensR = 92
+            if (ld < lensR && ld > 0.001) {
+              const f = 1 - ld / lensR
+              const push = f * f * 20
+              ox += (lx / ld) * push
+              oy += (ly / ld) * push
+            }
+
+            // Expanding ripples add a travelling wave to the glyph grid.
+            for (let k = 0; k < ripples.length; k++) {
+              const rp = ripples[k]
+              const rx = bx - rp.x
+              const ry = by - rp.y
+              const rd = Math.hypot(rx, ry)
+              if (rd < 0.001) continue
+              const band = rd - rp.r
+              if (Math.abs(band) > 22) continue
+              const wave = Math.sin((band / 22) * Math.PI)
+              const amp = 12 * rp.life * rp.strength * (1 - Math.min(1, rd / 240))
+              ox += (rx / rd) * wave * amp
+              oy += (ry / rd) * wave * amp
+            }
+          }
+
+          ctx.fillText(cell.ch, x * cellW + ox, y * cellH + oy)
         }
       }
 
-      // ---- Bright scan bar ----
+      // ---- Soft monochrome scan bar ----
       if (p > 0.005 && p < 0.995) {
         const grad = ctx.createLinearGradient(
           0,
@@ -164,48 +351,72 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
           0,
           (sweep + 1.8) * cellH
         )
-        grad.addColorStop(0, 'rgba(226,70,47,0)')
-        grad.addColorStop(0.5, 'rgba(226,70,47,0.28)')
-        grad.addColorStop(1, 'rgba(226,70,47,0)')
+        grad.addColorStop(0, 'rgba(255,255,255,0)')
+        grad.addColorStop(0.5, 'rgba(255,255,255,0.22)')
+        grad.addColorStop(1, 'rgba(255,255,255,0)')
         ctx.fillStyle = grad
         ctx.fillRect(0, (sweep - 1.2) * cellH, w, cellH * 3)
       }
 
-      // ---- Cursor trail ----
-      if (!reduced && hoverRef.current && now - lastTrail > 72) {
-        lastTrail = now
-        const gx = Math.round(pointerRef.current.x / cellW)
-        const gy = Math.round(pointerRef.current.y / cellH)
-        for (let i = 0; i < 2; i++) {
-          trailRef.current.push({
-            x: gx + (Math.random() * 5 - 2) | 0,
-            y: gy + (Math.random() * 4 - 2) | 0,
-            ch: TRAIL[(Math.random() * TRAIL.length) | 0],
-            life: 1,
-          })
+      // ---- Monochrome liquid ripples ----
+      if (!reduced) {
+        for (let i = 0; i < ripples.length; i++) {
+          const rp = ripples[i]
+          const a = Math.max(0, rp.life) * 0.24
+          ctx.lineWidth = 1
+          ctx.strokeStyle = `rgba(255,255,255,${a})`
+          ctx.beginPath()
+          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2)
+          ctx.stroke()
+          ctx.strokeStyle = `rgba(0,0,0,${a * 0.85})`
+          ctx.beginPath()
+          ctx.arc(rp.x + 1.4, rp.y + 1.4, rp.r + 1.6, 0, Math.PI * 2)
+          ctx.stroke()
         }
-        if (trailRef.current.length > 150) {
-          trailRef.current.splice(0, trailRef.current.length - 150)
-        }
-      }
 
-      for (let i = trailRef.current.length - 1; i >= 0; i--) {
-        const t = trailRef.current[i]
-        t.life -= 0.032
-        if (t.life <= 0) {
-          trailRef.current.splice(i, 1)
-          continue
+        // ---- Trailing liquid droplets, stretched along their motion ----
+        for (let i = 0; i < droplets.length; i++) {
+          const d = droplets[i]
+          const speed = Math.hypot(d.vx, d.vy)
+          const angle = speed > 0.05 ? Math.atan2(d.vy, d.vx) : 0
+          const stretch = 1 + Math.min(0.9, speed * 0.28)
+          drawDrop(
+            d.x,
+            d.y,
+            d.r * (0.55 + d.life * 0.45),
+            d.life * 0.9,
+            angle,
+            stretch
+          )
         }
-        const row = grid[t.y]
-        if (!row || !row[t.x]) continue
-        ctx.fillStyle = `rgba(226,70,47,${t.life * 0.55})`
-        ctx.fillText(t.ch, t.x * cellW, t.y * cellH)
+
+        // ---- Liquid cursor head: teardrop lobe + stretched main drop ----
+        if (liquidActive) {
+          const wobble = Math.sin(now * 0.006) * 1.2
+          const headSpeed = Math.hypot(headVx, headVy)
+          const headAngle = headSpeed > 0.05 ? Math.atan2(headVy, headVx) : 0
+          const headStretch = 1 + Math.min(0.4, headSpeed * 0.14)
+          if (headSpeed > 0.25) {
+            drawDrop(
+              liquid.x - headVx * 2.2,
+              liquid.y - headVy * 2.2,
+              15 + wobble * 0.5,
+              0.55 * p,
+              headAngle,
+              1.15
+            )
+          }
+          drawDrop(liquid.x, liquid.y, 24 + wobble, 0.88 * p, headAngle, headStretch)
+        }
       }
 
       // Keep running only while the effect is actually visible.
       if (
         !reduced &&
-        (hoverRef.current || progress > 0.012 || trailRef.current.length > 0)
+        (hoverRef.current ||
+          progress > 0.012 ||
+          droplets.length > 0 ||
+          ripples.length > 0)
       ) {
         raf = requestAnimationFrame(draw)
       } else {
@@ -287,10 +498,15 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
     pointerRef.current = { x: e.clientX - rect.left, y: e.clientY - rect.top }
   }
 
+  const handleLeave = () => {
+    pointerRef.current = { x: -999, y: -999 }
+  }
+
   return (
     <div
       {...touch.handlers}
       onPointerMove={handleMove}
+      onPointerLeave={handleLeave}
       className={`group relative overflow-hidden ${className}`}
       data-cursor="none"
     >
@@ -316,7 +532,6 @@ export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
       <canvas
         ref={canvasRef}
         className="pointer-events-none absolute inset-0 h-full w-full opacity-0"
-        style={{ mixBlendMode: 'multiply' }}
       />
 
       {/* CRT scanlines */}
