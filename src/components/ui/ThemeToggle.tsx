@@ -6,6 +6,7 @@
  */
 
 import { useEffect, useState } from 'react'
+import { MoonIcon, SunIcon } from './icons'
 
 type Theme = 'paper' | 'terminal'
 
@@ -39,7 +40,11 @@ export function ThemeToggle() {
       aria-pressed={theme === 'terminal'}
       className="grid h-11 w-11 shrink-0 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] font-mono text-[11px] font-bold text-[#111] shadow-[3px_3px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#e2462f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f]"
     >
-      <span aria-hidden>{theme === 'paper' ? '◐' : '◑'}</span>
+      {theme === 'paper' ? (
+        <MoonIcon className="h-4.5 w-4.5" />
+      ) : (
+        <SunIcon className="h-4.5 w-4.5" />
+      )}
     </button>
   )
 }

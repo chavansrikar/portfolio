@@ -246,8 +246,8 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
               aria-label="Open command palette"
               className="hidden h-11 shrink-0 items-center gap-1.5 rounded-md border-2 border-[#111] bg-[#fbf9f2] px-3 font-mono text-[10px] font-bold text-[#111] shadow-[2px_2px_0_#111] transition-colors duration-200 hover:bg-[#e2462f] xl:inline-flex"
             >
-              <span aria-hidden className="ascii text-xs">⌘</span>
-              K
+              <MenuIcon className="h-4 w-4" />
+              <span aria-hidden className="font-mono text-[10px]">K</span>
             </button>
 
             <button
@@ -345,7 +345,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
                   }}
                   className="mb-5 flex min-h-11 w-full items-center gap-3 rounded-md border-2 border-[#111] bg-[#fbf9f2] px-4 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#111] shadow-[3px_3px_0_#111] transition-colors hover:bg-[#e2462f]"
                 >
-                  <span aria-hidden className="ascii text-sm">⌘</span>
+                  <MenuIcon className="h-4 w-4" />
                   Quick jump
                   <span aria-hidden className="ml-auto font-bold text-[#942513]">K</span>
                 </button>

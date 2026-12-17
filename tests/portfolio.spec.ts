@@ -932,6 +932,8 @@ test('theme switcher toggles paper and terminal and persists the choice', async 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'paper')
   const toggle = page.getByRole('button', { name: /theme/i }).first()
   await expect(toggle).toBeVisible()
+  await expect(toggle.locator('svg'), 'theme switch uses a moon/sun icon, not a glyph').toHaveCount(1)
+  await expect(page.getByRole('button', { name: 'Open command palette' }).locator('svg')).toHaveCount(1)
 
   await toggle.click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'terminal')
