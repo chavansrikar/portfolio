@@ -153,7 +153,7 @@ export function Github() {
     <Section
       id="github"
       feature="github"
-      index="11"
+      index="10"
       eyebrow="Open source"
       title={
         <>

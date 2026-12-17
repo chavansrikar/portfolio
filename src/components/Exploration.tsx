@@ -38,7 +38,7 @@ export function Exploration() {
     <Section
       id="exploration"
       feature="exploration"
-      index="07"
+      index="06"
       eyebrow="Interests & exploration"
       title={
         <>

@@ -40,22 +40,17 @@ export const annotations: Record<string, Annotation> = {
   hero: {
     title: 'Hero — first impression',
     conveys:
-      'The first five seconds. I am an AI-native software engineer: I frame real problems, build with agents and validate like an engineer. The passport portrait makes it a person rather than a résumé, and the ASCII name signals craft and play.',
+      'The first screen is one crafted object, not a wall of copy: my passport profile card on cream grid paper. It introduces me as a person and an engineer immediately, with nothing to read before the face.',
   },
   'hero-grid': {
     title: 'Ambient glyph field',
     conveys:
-      'The page is alive but not noisy. Faint glyphs drift and brighten around the cursor, adding a technical texture without competing with the headline or the portrait.',
+      'The page is alive but not noisy. Faint monochrome glyphs drift in the background and brighten around the cursor, adding technical texture at the edges without competing with the passport card.',
   },
   'profile-card': {
     title: 'Passport profile card',
     conveys:
-      'A real face and a live identity readout. The passport portrait turns into ASCII on hover — the same person, rendered through the tools I work with — with a quiet status line beneath it.',
-  },
-  'hero-terminal': {
-    title: 'Hero terminal',
-    conveys:
-      'A one-glance proof of how I think: whoami, focus, experiments, workflow, ship. The terminal metaphor says “engineer” before the longer copy does.',
+      'A real face and a live identity readout. The portrait stays a colour photo; moving the cursor over it opens a small monochrome ASCII spotlight under the pointer only, with the status line, name and role grounded beneath.',
   },
   'keyword-strip': {
     title: 'Keyword strip',
@@ -67,21 +62,6 @@ export const annotations: Record<string, Annotation> = {
     conveys:
       'Proof before claims. Four verified results — NASA first place, VBYLD, Budget Quest and GitHub stars — so the visitor does not have to take my word for it.',
   },
-  about: {
-    title: 'About — who I am and how I build',
-    conveys:
-      'The human context. The bio explains the path from an AI/ML diploma into B.Tech CSE, the arc card shows the route, and the four-step build loop shows that “AI-native” still means human judgment.',
-  },
-  'about-photo': {
-    title: 'Flag photo',
-    conveys:
-      'The outdoor flag photo makes the profile human and local — this is a person from Bhongir, not an anonymous portfolio. Hovering dissolves it into ANSI characters, tying the photo back to the site’s visual language.',
-  },
-  vbyld: {
-    title: 'VBYLD recognition card',
-    conveys:
-      'State-level recognition told honestly: the certificate is the default view, and the venue photo reveals on hover or tap. It shows the achievement without turning the page into a trophy wall.',
-  },
   philosophy: {
     title: 'Engineering philosophy',
     conveys:
@@ -90,12 +70,12 @@ export const annotations: Record<string, Annotation> = {
   'mission-log': {
     title: 'NASA Space Apps mission log',
     conveys:
-      'The NASA Space Apps win, told as a mission report. It proves I can take a real problem, work with public data and ship something that wins — not just something that demos well.',
+      'The NASA Space Apps win, told as a mission report that opens with the official NASA meatball logo. It proves I can take a real problem, work with public data and ship something that wins — not just something that demos well.',
   },
   'nasa-globe': {
     title: 'ATLAS Earth globe',
     conveys:
-      'The ATLAS Earth globe, rendered live in the browser. It turns “we used NASA data” into something a visitor can see and move around.',
+      'The globe we actually built for ATLAS Earth, running live in the portfolio: a hand-written WebGL Blue Marble sphere pinned to Warangal, turning opposite the pointer when dragged and steerable with the arrow keys, with no 3D library. It turns “we used NASA data” into something a visitor can see and move.',
   },
   piano: {
     title: 'PianoLab case study',

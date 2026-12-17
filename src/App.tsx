@@ -22,7 +22,6 @@ import { CommandPalette } from './components/CommandPalette'
 import { AsciiDivider } from './components/ui/AsciiDivider'
 import { marqueeItems } from './data/site'
 
-const About = lazy(() => import('./components/About').then((m) => ({ default: m.About })))
 const Philosophy = lazy(() =>
   import('./components/Philosophy').then((m) => ({ default: m.Philosophy }))
 )
@@ -132,7 +131,7 @@ export default function App() {
       />
 
       <main>
-        <Hero ready={!loading} />
+        <Hero />
         <Impact />
 
         {/* Static keyword strip — same keywords, no motion */}
@@ -157,31 +156,28 @@ export default function App() {
           </ul>
         </div>
 
-        <AsciiDivider index="01" label="ABOUT" />
-
         <Suspense fallback={<SectionFallback />}>
-          <About />
-          <AsciiDivider index="02" label="PHILOSOPHY" />
+          <AsciiDivider index="01" label="PHILOSOPHY" />
           <Philosophy />
-          <AsciiDivider index="03" label="MISSION LOG" />
+          <AsciiDivider index="02" label="MISSION LOG" />
           <MissionLog />
-          <AsciiDivider index="04" label="PIANOLAB" />
+          <AsciiDivider index="03" label="PIANOLAB" />
           <PianoFeature />
-          <AsciiDivider index="05" label="LATEST BUILDS" />
+          <AsciiDivider index="04" label="LATEST BUILDS" />
           <Builds />
-          <AsciiDivider index="06" label="TOOLKIT" />
+          <AsciiDivider index="05" label="TOOLKIT" />
           <Skills />
-          <AsciiDivider index="07" label="EXPLORATION" />
+          <AsciiDivider index="06" label="EXPLORATION" />
           <Exploration />
-          <AsciiDivider index="08" label="WORK" />
+          <AsciiDivider index="07" label="WORK" />
           <Projects />
-          <AsciiDivider index="09" label="JOURNEY" />
+          <AsciiDivider index="08" label="JOURNEY" />
           <Journey />
-          <AsciiDivider index="10" label="WRITING" />
+          <AsciiDivider index="09" label="WRITING" />
           <Posts />
-          <AsciiDivider index="11" label="CODE" />
+          <AsciiDivider index="10" label="CODE" />
           <Github />
-          <AsciiDivider index="12" label="CONTACT" />
+          <AsciiDivider index="11" label="CONTACT" />
           <Contact />
         </Suspense>
       </main>

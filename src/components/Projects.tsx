@@ -43,7 +43,7 @@ export function Projects() {
     <Section
       id="work"
       feature="work"
-      index="08"
+      index="07"
       eyebrow="Selected work"
       title={
         <>

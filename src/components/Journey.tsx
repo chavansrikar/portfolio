@@ -59,7 +59,7 @@ export function Journey() {
       <Section
         id="journey"
       feature="journey"
-        index="09"
+        index="08"
         eyebrow="Journey"
         title={
           <>

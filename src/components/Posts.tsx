@@ -27,7 +27,7 @@ export function Posts() {
     <Section
       id="posts"
       feature="posts"
-      index="10"
+      index="09"
       eyebrow="Writing"
       title={
         <>

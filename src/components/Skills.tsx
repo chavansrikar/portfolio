@@ -47,7 +47,7 @@ export function Skills() {
     <Section
       id="skills"
       feature="skills"
-      index="06"
+      index="05"
       eyebrow="Toolkit"
       title={
         <>

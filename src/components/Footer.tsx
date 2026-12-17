@@ -144,7 +144,7 @@ export function Footer() {
               <ul className="flex flex-wrap gap-2">
                 {(
                   [
-                    ['About', 'about'],
+                    ['Philosophy', 'philosophy'],
                     ['Builds', 'builds'],
                     ['Skills', 'skills'],
                     ['Work', 'work'],

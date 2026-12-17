@@ -2,8 +2,9 @@
  * MissionLog — NASA Space Apps 2026 first-place story.
  *
  * Conveys: I can take a real problem, use public NASA data and ship a
- * winning answer. Presented as a mission report with the ATLAS Earth
- * questions, a live globe and a terminal readout.
+ * winning answer. Presented as a mission report that opens with the NASA
+ * meatball logo, then the ATLAS Earth questions, the live globe we built
+ * and a terminal readout.
  */
 
 import { motion } from 'framer-motion'
@@ -70,12 +71,14 @@ export function MissionLog() {
           {...reveal}
           className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#111] pb-4"
         >
-          <span className="inline-flex items-center gap-2 border-2 border-[#111] bg-[#fbf9f2] px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] sm:text-[11px]">
-            <span className="grid h-4 w-4 place-items-center bg-[#111] text-[10px] text-[#e2462f]">
-              ✳
-            </span>
-            // Mission log · 002
-          </span>
+          <img
+            src={asset('/nasa-logo.svg')}
+            alt="NASA"
+            width={110}
+            height={92}
+            data-testid="nasa-logo"
+            className="h-11 w-auto shrink-0 sm:h-12"
+          />
           <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] sm:text-[11px]">
             <span className="border-2 border-[#111] bg-[#fbf9f2] px-2 py-1">
               NASA Space Apps 2026
@@ -241,8 +244,9 @@ export function MissionLog() {
             </div>
 
             <p className="mt-3 font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-[#555] sm:text-[11px]">
-              The same NASA Blue Marble globe from ATLAS Earth&apos;s Globe tab, rendered
-              live in the portfolio. Imagery: NASA.
+              Built for ATLAS Earth&apos;s Globe tab: a hand-written WebGL globe on NASA
+              Blue Marble imagery, pinned to Warangal, with drag and arrow-key rotation
+              (drag opposite the pointer) and no 3D library. Imagery: NASA.
             </p>
           </motion.div>
         </div>
