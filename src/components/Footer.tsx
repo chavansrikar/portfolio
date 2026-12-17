@@ -14,10 +14,6 @@ export function Footer() {
             </span>
             <span className="brand__name">Chavan Srikar</span>
           </a>
-          <p className="site-footer__tagline">
-            Software developer &amp; AI engineer in Bhongir, Telangana. Turning real problems into
-            simple, working software.
-          </p>
         </div>
 
         <nav className="site-footer__nav" aria-label="Footer navigation">
@@ -31,9 +27,7 @@ export function Footer() {
         </nav>
 
         <div className="site-footer__meta">
-          <p className="site-footer__copy">
-            © {year} {profile.name}. Built by hand in Bhongir.
-          </p>
+          <p className="site-footer__copy">© {year} {profile.name}.</p>
           <a className="site-footer__top" href="#top">
             Back to top
             <ArrowUpIcon />

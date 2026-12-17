@@ -11,10 +11,6 @@ export function Work() {
           <h2 id="work-title" className="section-head__title">
             Projects people can actually use.
           </h2>
-          <p className="section-head__text">
-            Recent builds — each one live, each one made to solve a clear problem. Every link opens
-            the real thing.
-          </p>
         </header>
 
         <div className="projects">
@@ -27,16 +23,11 @@ export function Work() {
                 aria-labelledby={titleId}
               >
                 <div className="project__copy">
-                  <p className="project__meta">
-                    <span>{project.category}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{project.year}</span>
-                  </p>
+                  <p className="project__meta">{project.category}</p>
                   <h3 id={titleId} className="project__title">
                     {project.title}
                   </h3>
                   <p className="project__lead">{project.lead}</p>
-                  <p className="project__body">{project.body}</p>
 
                   <p className="project__result">
                     <span className="project__result-mark" aria-hidden="true">

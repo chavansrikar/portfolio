@@ -64,7 +64,6 @@ export function Hero() {
               <li className="stats__item" key={stat.label}>
                 <span className="stats__value">{stat.value}</span>
                 <span className="stats__label">{stat.label}</span>
-                <span className="stats__detail">{stat.detail}</span>
               </li>
             ))}
           </ul>

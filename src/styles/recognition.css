@@ -174,23 +174,6 @@
   text-wrap: pretty;
 }
 
-.recognition__also {
-  margin-top: 1.4rem;
-  color: var(--cream-muted);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.03em;
-  line-height: 1.8;
-}
-
-.recognition__also span {
-  margin-right: 0.35rem;
-  color: var(--cream);
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 @media (min-width: 700px) {
   .journey__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));

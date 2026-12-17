@@ -16,10 +16,6 @@ export function Services() {
           <h2 id="services-title" className="section-head__title">
             Three ways I can help.
           </h2>
-          <p className="section-head__text">
-            I work with small businesses, clinics and teams to turn an idea into something people
-            can open, understand and use — on a phone first, and on any screen after that.
-          </p>
         </header>
 
         <div className="services__grid">
@@ -37,11 +33,6 @@ export function Services() {
                 </div>
                 <h3 className="service__title">{service.title}</h3>
                 <p className="service__text">{service.text}</p>
-                <ul className="service__tags" aria-label={`${service.title} examples`}>
-                  {service.tags.map((tag) => (
-                    <li key={tag}>{tag}</li>
-                  ))}
-                </ul>
               </article>
             )
           })}

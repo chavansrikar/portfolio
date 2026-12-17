@@ -54,14 +54,6 @@
   transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
-.contact__hint {
-  max-width: 42ch;
-  margin-top: 1rem;
-  color: var(--cream-muted);
-  font-size: 0.92rem;
-  line-height: 1.65;
-}
-
 .contact__actions {
   display: flex;
   flex-wrap: wrap;
@@ -102,17 +94,6 @@
   font-size: 0.92rem;
   line-height: 1.65;
   text-wrap: pretty;
-}
-
-.contact__meta {
-  margin-top: 0.9rem;
-  color: var(--accent-deep);
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  line-height: 1.7;
-  text-transform: uppercase;
 }
 
 .socials-list {

@@ -270,21 +270,12 @@ button {
   color: var(--accent-light);
 }
 
-.section--dark .section-head__text {
-  color: var(--cream-muted);
-}
-
 .section-head--compact {
   margin-bottom: 1.6rem;
 }
 
 .section-head--compact .section-head__title {
   font-size: clamp(1.95rem, 4.6vw, 3rem);
-}
-
-.section-head--compact .section-head__text {
-  margin-top: 1rem;
-  font-size: 1rem;
 }
 
 .subhead {
@@ -299,17 +290,6 @@ button {
 .subhead__title {
   font-size: clamp(1.5rem, 3.6vw, 2.1rem);
   letter-spacing: -0.03em;
-}
-
-.subhead__text {
-  max-width: 46ch;
-  color: var(--muted);
-  font-size: 0.95rem;
-  line-height: 1.55;
-}
-
-.subhead--dark .subhead__text {
-  color: var(--cream-muted);
 }
 
 /* --------------------------------------------------------------------------

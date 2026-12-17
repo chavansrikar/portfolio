@@ -40,7 +40,7 @@ test('hero states who Chavan is and offers two clear next steps', async ({ page 
   await expect(page.getByText('Open to new projects', { exact: true })).toBeVisible()
 
   const lead = page.locator('.hero__lead')
-  await expect(lead).toContainText('Chavan Srikar')
+  await expect(lead).toContainText('Bhongir, Telangana')
   await expect(lead).toContainText('NASA Space Apps 2026')
 
   const workCta = page.locator('.hero__actions a', { hasText: 'View my work' })
@@ -87,7 +87,7 @@ test('stats strip and services explain the offer in plain language', async ({ pa
   await expect(services.nth(1).locator('h3')).toHaveText('AI tools that do a real job')
   await expect(services.nth(2).locator('h3')).toHaveText('Data made easy to understand')
   for (let i = 0; i < 3; i++) {
-    await expect(services.nth(i).locator('.service__tags li').first()).toBeVisible()
+    await expect(services.nth(i).locator('.service__text')).not.toBeEmpty()
   }
 })
 
@@ -190,12 +190,9 @@ test('recognition shows the NASA award, certificate and journey', async ({ page 
   await expect(certImg).toHaveAttribute('srcset', /800w.*1600w/)
 
   const journey = page.locator('.journey__item')
-  await expect(journey).toHaveCount(6)
-  await expect(journey.nth(0)).toContainText('First place, NASA Space Apps Challenge')
-  await expect(journey.nth(4)).toContainText('Diploma in AI & Machine Learning')
-
-  await expect(page.locator('.recognition__also')).toContainText('Infosys Springboard')
-  await expect(page.locator('.recognition__also')).toContainText('83%')
+  await expect(journey).toHaveCount(3)
+  await expect(journey.nth(0)).toContainText('B.Tech in Computer Science')
+  await expect(journey.nth(2)).toContainText('Diploma in AI & Machine Learning')
 })
 
 test('every external link opens safely in a new tab and announces it', async ({ page }) => {
@@ -338,11 +335,10 @@ test.describe('contact', () => {
     )
     await expect(contact.locator('.contact__email')).toHaveText('chavansrikar@gmail.com')
     await expect(contact.locator('.socials-list li')).toHaveCount(4)
-    await expect(contact).toContainText('Open to new projects')
 
     const status = contact.getByRole('status')
     await expect(status).toBeVisible()
-    await expect(status).toHaveText(/copy/i)
+    await expect(status).toBeEmpty()
 
     const button = contact.locator('.contact__actions button')
     await button.scrollIntoViewIfNeeded()
