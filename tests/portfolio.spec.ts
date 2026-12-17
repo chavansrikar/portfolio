@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { annotationFor } from '../src/data/annotations'
 
@@ -943,7 +944,11 @@ test('edit overlay is absent on normal visits', async ({ page }) => {
   await expect(page.locator('[data-edit-ui]')).toHaveCount(0)
 })
 
-test('edit mode explains every feature and persists inline text edits', async ({ page }) => {
+test('edit mode explains every feature and persists inline text edits', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.goto('/?edit')
   await expect(page.locator('#home')).toBeVisible()
   await expect(page.locator('#contact')).toBeAttached()
@@ -969,6 +974,26 @@ test('edit mode explains every feature and persists inline text edits', async ({
   await expect(panel).toContainText('What this conveys')
   await expect(page.locator('#home [data-editing="true"]')).toHaveCount(1)
 
+  // The direction textarea works without relying on contenteditable.
+  const direction = 'Lead with shipping proof, then the role. Keep it to one clear sentence.'
+  const noteBox = page.getByTestId('feature-direction')
+  await noteBox.fill(direction)
+  await expect(noteBox).toHaveValue(direction)
+  const noteStore = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem('portfolio-edit-feedback-v1') ?? '{}')
+  )
+  expect(noteStore.hero).toBe(direction)
+
+  // Copy notes produces a Markdown summary ready to paste in chat.
+  await page.getByRole('button', { name: 'Copy notes' }).click()
+  await expect(page.locator('[data-edit-ui]').first()).toContainText('Copied notes')
+  const copied = await page.evaluate(() => navigator.clipboard.readText())
+  expect(copied).toContain('## Hero — first impression (`hero`)')
+  expect(copied).toContain(direction)
+
+  // Inline text editing still works alongside the note.
+  await page.locator('#home h1').click({ position: { x: 40, y: 30 } })
+  await expect(page.locator('#home [data-editing="true"]')).toHaveCount(1)
   await page.keyboard.press('Control+A')
   await page.keyboard.type('AI-Native Engineer Edited')
   await page.keyboard.press('Enter')
@@ -978,13 +1003,32 @@ test('edit mode explains every feature and persists inline text edits', async ({
   const draft = await page.evaluate(() => localStorage.getItem('portfolio-edit-overrides-v1'))
   expect(draft).toContain('AI-Native Engineer Edited')
 
-  // The draft is reapplied on the next visit.
+  // Export JSON carries both the text edit and the direction note.
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Export JSON' }).click(),
+  ])
+  const exported = JSON.parse(readFileSync((await download.path()) ?? '', 'utf8'))
+  expect(exported.features.hero.direction).toBe(direction)
+  expect(exported.features.hero.fields['1.0.2'].text).toBe('AI-Native Engineer Edited')
+
+  // Both drafts are reapplied on the next visit.
   await page.reload()
   await expect(page.locator('#home h1')).toHaveText('AI-Native Engineer Edited')
+  await page.locator('#home h1').click({ position: { x: 40, y: 30 } })
+  await expect(page.getByTestId('feature-direction')).toHaveValue(direction)
 
-  // Clearing the draft restores the original heading.
-  await page.evaluate(() => localStorage.removeItem('portfolio-edit-overrides-v1'))
-  await page.goto('/')
+  // Reset clears both text edits and notes and restores the original heading.
+  page.once('dialog', (dialog) => dialog.accept())
+  await page.getByRole('button', { name: 'Reset', exact: true }).click()
   await expect(page.locator('#home h1')).toContainText('AI-Native')
+  expect(
+    await page.evaluate(() => localStorage.getItem('portfolio-edit-feedback-v1'))
+  ).toBeNull()
+  expect(
+    await page.evaluate(() => localStorage.getItem('portfolio-edit-overrides-v1'))
+  ).toBeNull()
+
+  await page.goto('/')
   await expect(page.locator('[data-edit-ui]')).toHaveCount(0)
 })

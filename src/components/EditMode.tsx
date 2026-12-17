@@ -14,17 +14,22 @@ import { annotationFor } from '@/data/annotations'
    Built-in edit mode — open the site with `?edit`.
 
    Every feature carries a `data-annotate` id. Clicking one opens a
-   panel that explains what the feature is meant to convey, and clicking
-   any text inside it turns that text into an inline editor.
+   panel that explains what the feature is meant to convey. From there
+   the owner can either edit text inline or type a plain direction note
+   (what the feature should say, show or feel like) in the textarea.
 
-   Changes are saved in this browser only (localStorage) and can be
-   exported as JSON so they can be baked back into the source.
+   Both kinds of changes are saved in this browser only (localStorage).
+   Export downloads JSON; Copy notes copies a Markdown summary that can
+   be pasted straight into chat so the feedback can be baked into the
+   source.
 ------------------------------------------------------------------- */
 
 type FieldOverride = { html: string; original: string }
 type Overrides = Record<string, Record<string, FieldOverride>>
+type Feedback = Record<string, string>
 
 const STORAGE_KEY = 'portfolio-edit-overrides-v1'
+const FEEDBACK_KEY = 'portfolio-edit-feedback-v1'
 const BLOCK_SELECTOR =
   'div,p,ul,ol,li,section,article,header,footer,nav,h1,h2,h3,h4,h5,h6,table,form'
 const INTERACTIVE_SELECTOR =
@@ -70,8 +75,40 @@ function writeOverrides(overrides: Overrides) {
   }
 }
 
+function readFeedback(): Feedback {
+  try {
+    const raw = localStorage.getItem(FEEDBACK_KEY)
+    if (!raw) return {}
+    const parsed: unknown = JSON.parse(raw)
+    if (!parsed || typeof parsed !== 'object') return {}
+    const clean: Feedback = {}
+    for (const [id, value] of Object.entries(parsed as Record<string, unknown>)) {
+      if (typeof value === 'string' && value.trim()) clean[id] = value
+    }
+    return clean
+  } catch {
+    return {}
+  }
+}
+
+function writeFeedback(feedback: Feedback) {
+  try {
+    const clean = Object.fromEntries(
+      Object.entries(feedback).filter(([, value]) => value.trim() !== '')
+    )
+    if (Object.keys(clean).length === 0) localStorage.removeItem(FEEDBACK_KEY)
+    else localStorage.setItem(FEEDBACK_KEY, JSON.stringify(clean))
+  } catch {
+    /* storage unavailable — notes stay in memory for this session */
+  }
+}
+
 function countFields(overrides: Overrides): number {
   return Object.values(overrides).reduce((total, fields) => total + Object.keys(fields).length, 0)
+}
+
+function countNotes(feedback: Feedback): number {
+  return Object.values(feedback).filter((value) => value.trim() !== '').length
 }
 
 /** Strip anything that could execute or break the page from stored markup. */
@@ -156,28 +193,48 @@ function applyOverrides(overrides: Overrides) {
   }
 }
 
+function isEditableTextElement(el: HTMLElement): boolean {
+  if (el.closest('[data-edit-ui], [data-edit-skip]')) return false
+  if (el.matches(INTERACTIVE_SELECTOR)) return false
+  if (el.querySelector(BLOCK_SELECTOR)) return false
+  if (el.querySelector(INTERACTIVE_SELECTOR)) return false
+  if (!el.textContent?.trim()) return false
+  const root = el.closest('[data-annotate]')
+  return !!root && el !== root
+}
+
 /** The deepest text-bearing element under the pointer, if it is safe to edit. */
-function textElementAt(x: number, y: number): HTMLElement | null {
+function textElementAt(x: number, y: number, root: HTMLElement): HTMLElement | null {
   const doc = document as CaretDocument
   let node: Node | null = null
-  if (doc.caretRangeFromPoint) {
-    node = doc.caretRangeFromPoint(x, y)?.startContainer ?? null
-  } else if (doc.caretPositionFromPoint) {
-    node = doc.caretPositionFromPoint(x, y)?.offsetNode ?? null
+  try {
+    if (doc.caretRangeFromPoint) {
+      node = doc.caretRangeFromPoint(x, y)?.startContainer ?? null
+    } else if (doc.caretPositionFromPoint) {
+      node = doc.caretPositionFromPoint(x, y)?.offsetNode ?? null
+    }
+  } catch {
+    node = null
   }
 
-  const el =
-    node?.nodeType === Node.TEXT_NODE ? node.parentElement : node instanceof Element ? node : null
-  if (!(el instanceof HTMLElement)) return null
-  if (el.closest('[data-edit-ui], [data-edit-skip]')) return null
-  if (el.matches(INTERACTIVE_SELECTOR)) return null
-  if (el.querySelector(BLOCK_SELECTOR)) return null
-  if (el.querySelector(INTERACTIVE_SELECTOR)) return null
-  if (!el.textContent?.trim()) return null
+  const candidates: (Element | null)[] = [
+    node?.nodeType === Node.TEXT_NODE
+      ? node.parentElement
+      : node instanceof Element
+        ? node
+        : null,
+    document.elementFromPoint(x, y),
+  ]
 
-  const root = el.closest('[data-annotate]')
-  if (!root || el === root) return null
-  return el
+  for (const base of candidates) {
+    let el = base instanceof HTMLElement ? base : null
+    // Walk up from the hit node to the nearest safe editable element.
+    while (el && root.contains(el) && el !== root) {
+      if (isEditableTextElement(el)) return el
+      el = el.parentElement
+    }
+  }
+  return null
 }
 
 export function EditMode() {
@@ -186,10 +243,12 @@ export function EditMode() {
       typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('edit')
   )
   const [overrides, setOverrides] = useState<Overrides>(readOverrides)
+  const [feedback, setFeedback] = useState<Feedback>(readFeedback)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [status, setStatus] = useState<string | null>(null)
 
   const overridesRef = useRef(overrides)
+  const feedbackRef = useRef(feedback)
   const editingRef = useRef<HTMLElement | null>(null)
   const selectedRootRef = useRef<HTMLElement | null>(null)
   const originalsRef = useRef<Record<string, string>>({})
@@ -199,6 +258,10 @@ export function EditMode() {
   useEffect(() => {
     overridesRef.current = overrides
   }, [overrides])
+
+  useEffect(() => {
+    feedbackRef.current = feedback
+  }, [feedback])
 
   /* Apply saved drafts on every visit, even when `?edit` is absent. */
   useEffect(() => {
@@ -296,7 +359,22 @@ export function EditMode() {
       el.setAttribute('data-editing', 'true')
       el.spellcheck = false
       editingRef.current = el
-      el.focus()
+      try {
+        el.focus({ preventScroll: true })
+      } catch {
+        el.focus()
+      }
+      // Some browsers drop focus when the click's default action is cancelled;
+      // focus again on the next frame if that happened.
+      requestAnimationFrame(() => {
+        if (editingRef.current === el && document.activeElement !== el) {
+          try {
+            el.focus({ preventScroll: true })
+          } catch {
+            el.focus()
+          }
+        }
+      })
       setSelectedId(featureId)
     },
     [finishEditing]
@@ -328,8 +406,8 @@ export function EditMode() {
       event.stopPropagation()
       selectFeature(root)
 
-      const textEl = textElementAt(event.clientX, event.clientY)
-      if (textEl && root.contains(textEl)) startEditing(textEl, root)
+      const textEl = textElementAt(event.clientX, event.clientY, root)
+      if (textEl) startEditing(textEl, root)
     }
 
     document.addEventListener('click', onClick, true)
@@ -446,8 +524,30 @@ export function EditMode() {
     flash('Feature reverted')
   }
 
+  const setFeatureNote = (featureId: string, value: string) => {
+    setFeedback((prev) => {
+      const next: Feedback = { ...prev }
+      if (value.trim() === '') delete next[featureId]
+      else next[featureId] = value
+      feedbackRef.current = next
+      writeFeedback(next)
+      return next
+    })
+  }
+
+  const clearFeatureNote = (featureId: string) => {
+    setFeedback((prev) => {
+      const next: Feedback = { ...prev }
+      delete next[featureId]
+      feedbackRef.current = next
+      writeFeedback(next)
+      return next
+    })
+    flash('Note cleared')
+  }
+
   const resetAll = () => {
-    if (!window.confirm('Reset every text change in this browser?')) return
+    if (!window.confirm('Reset every text change and direction note in this browser?')) return
 
     document.querySelectorAll<HTMLElement>('[data-annotate]').forEach((root) => {
       const featureId = root.getAttribute('data-annotate')
@@ -461,18 +561,29 @@ export function EditMode() {
     overridesRef.current = {}
     writeOverrides({})
     setOverrides({})
-    flash('All changes reset')
+    feedbackRef.current = {}
+    writeFeedback({})
+    setFeedback({})
+    flash('All edits and notes reset')
   }
 
   const buildExport = () => {
+    const ids = new Set([
+      ...Object.keys(overridesRef.current),
+      ...Object.keys(feedbackRef.current).filter((id) => feedbackRef.current[id]?.trim()),
+    ])
+
     const features = Object.fromEntries(
-      Object.entries(overridesRef.current).map(([id, fields]) => {
+      Array.from(ids).map((id) => {
         const annotation = annotationFor(id)
+        const fields = overridesRef.current[id] ?? {}
+        const direction = feedbackRef.current[id]?.trim() ?? ''
         return [
           id,
           {
             title: annotation?.title ?? id,
             conveys: annotation?.conveys ?? '',
+            direction,
             fields: Object.fromEntries(
               Object.entries(fields).map(([path, field]) => [
                 path,
@@ -490,13 +601,53 @@ export function EditMode() {
 
     return JSON.stringify(
       {
-        version: 1,
+        version: 2,
         generatedAt: new Date().toISOString(),
         features,
       },
       null,
       2
     )
+  }
+
+  const buildMarkdown = () => {
+    const ids = new Set([
+      ...Object.keys(overridesRef.current),
+      ...Object.keys(feedbackRef.current).filter((id) => feedbackRef.current[id]?.trim()),
+    ])
+    if (ids.size === 0) return 'No edits or notes yet.'
+
+    const lines: string[] = [
+      '# Portfolio feedback',
+      '',
+      `Generated ${new Date().toISOString()}`,
+      '',
+    ]
+
+    for (const id of Array.from(ids).sort((a, b) => a.localeCompare(b))) {
+      const annotation = annotationFor(id)
+      const direction = feedbackRef.current[id]?.trim() ?? ''
+      const fields = Object.entries(overridesRef.current[id] ?? {})
+      if (!direction && fields.length === 0) continue
+
+      lines.push(`## ${annotation?.title ?? id} (\`${id}\`)`)
+      if (direction) {
+        lines.push('', '**Direction:**', '', direction)
+      }
+      if (fields.length > 0) {
+        lines.push('', '**Text edits:**', '')
+        for (const [path, field] of fields) {
+          lines.push(
+            `- \`${path}\`: ${stripHtml(field.original) || '(empty)'} → ${
+              stripHtml(field.html) || '(empty)'
+            }`
+          )
+        }
+      }
+      lines.push('')
+    }
+
+    return lines.join('\n')
   }
 
   const exportJson = () => {
@@ -513,12 +664,28 @@ export function EditMode() {
     flash('Exported JSON')
   }
 
-  const copyJson = async () => {
+  const copyNotes = async () => {
+    const text = buildMarkdown()
     try {
-      await navigator.clipboard.writeText(buildExport())
-      flash('Copied JSON')
+      await navigator.clipboard.writeText(text)
+      flash('Copied notes — paste them in chat')
     } catch {
-      flash('Copy failed — use Export')
+      // Clipboard API can be blocked (permissions / non-secure origin).
+      // Fall back to a hidden textarea + execCommand so copy still works.
+      try {
+        const area = document.createElement('textarea')
+        area.value = text
+        area.setAttribute('readonly', '')
+        area.style.position = 'fixed'
+        area.style.opacity = '0'
+        document.body.appendChild(area)
+        area.select()
+        const ok = document.execCommand('copy')
+        area.remove()
+        flash(ok ? 'Copied notes — paste them in chat' : 'Copy failed — use Export JSON')
+      } catch {
+        flash('Copy failed — use Export JSON')
+      }
     }
   }
 
@@ -543,10 +710,13 @@ export function EditMode() {
 
   if (!active) return null
 
-  const total = countFields(overrides)
+  const editCount = countFields(overrides)
+  const noteCount = countNotes(feedback)
+  const total = editCount + noteCount
   const selectedAnnotation = selectedId ? annotationFor(selectedId) : undefined
   const selectedFields = selectedId ? (overrides[selectedId] ?? {}) : {}
   const selectedCount = Object.keys(selectedFields).length
+  const selectedNote = selectedId ? (feedback[selectedId] ?? '') : ''
 
   return (
     <>
@@ -560,10 +730,11 @@ export function EditMode() {
             Edit mode
           </span>
           <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#444]">
-            {total} {total === 1 ? 'change' : 'changes'}
+            {editCount} {editCount === 1 ? 'text edit' : 'text edits'} · {noteCount}{' '}
+            {noteCount === 1 ? 'note' : 'notes'}
           </span>
           <span className="hidden font-mono text-[10px] uppercase tracking-[0.12em] text-[#555] sm:inline">
-            Click any text to edit · Enter saves · Esc cancels
+            Click a feature → write direction or edit text
           </span>
 
           <div className="ml-auto flex flex-wrap items-center gap-1.5">
@@ -577,11 +748,11 @@ export function EditMode() {
             </button>
             <button
               type="button"
-              onClick={copyJson}
+              onClick={copyNotes}
               disabled={total === 0}
               className="min-h-8 border-2 border-[#111] bg-[#f1eee3] px-2 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.12em] transition-colors hover:bg-[#e2462f] disabled:cursor-not-allowed disabled:opacity-40"
             >
-              Copy
+              Copy notes
             </button>
             <button
               type="button"
@@ -644,9 +815,41 @@ export function EditMode() {
             </p>
           </div>
 
+          <div className="mt-3 border-t-2 border-[#111] pt-3">
+            <label
+              htmlFor="edit-feature-direction"
+              className="block font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-[#555]"
+            >
+              Your direction for this feature
+            </label>
+            <textarea
+              id="edit-feature-direction"
+              data-testid="feature-direction"
+              value={selectedNote}
+              onChange={(event) => setFeatureNote(selectedId, event.target.value)}
+              rows={4}
+              placeholder="What should this feature say, show or feel like? What should change, stay or go?"
+              className="mt-1.5 w-full resize-y border-2 border-[#111] bg-white p-2 text-[13px] leading-relaxed text-[#111] placeholder:text-[#777] focus:outline-none focus:ring-2 focus:ring-[#e2462f]"
+            />
+            <div className="mt-1 flex items-center justify-between gap-2">
+              <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-[#555]">
+                {selectedNote.trim() ? 'Saved in this browser' : 'Autosaves as you type'}
+              </span>
+              {selectedNote && (
+                <button
+                  type="button"
+                  onClick={() => clearFeatureNote(selectedId)}
+                  className="border-b border-[#111] font-mono text-[9px] font-bold uppercase tracking-[0.1em] hover:text-[#942513]"
+                >
+                  Clear note
+                </button>
+              )}
+            </div>
+          </div>
+
           <p className="mt-3 border-2 border-dashed border-[#111]/40 bg-[#f1eee3] px-2 py-1.5 font-mono text-[9px] uppercase leading-relaxed tracking-[0.1em] text-[#444]">
-            Click any text inside the highlighted feature to edit it inline. Changes stay in this
-            browser until you reset or export them.
+            Or click any text inside the highlighted feature to edit it inline. Use{' '}
+            <strong>Copy notes</strong> to copy all notes and edits, then paste them in chat.
           </p>
 
           {selectedCount > 0 && (

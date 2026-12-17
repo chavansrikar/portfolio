@@ -208,13 +208,19 @@ Open the site with **`?edit`** appended to the URL (for example
 
 1. Click any highlighted feature to open its note — what it conveys and why it
    exists.
-2. Click text inside the feature to edit it inline. `Enter` saves, `Esc`
-   cancels, and pasted text is inserted without markup.
-3. Drafts are stored in `localStorage` in that browser only and reapplied on
-   future visits (even without `?edit`).
-4. **Export JSON** downloads every change with the feature id, element path,
-   original and updated text so it can be baked back into `src/data/site.ts`
-   or the relevant component. **Reset** restores the original text.
+2. Write what you want in **Your direction for this feature** (plain textarea,
+   always works): what it should say, show or feel like, and what should
+   change, stay or go. It autosaves as you type.
+3. Optionally click text inside the feature to edit it inline. `Enter` saves,
+   `Esc` cancels, and pasted text is inserted without markup.
+4. Drafts and notes are stored in `localStorage` in that browser only
+   (`portfolio-edit-overrides-v1` and `portfolio-edit-feedback-v1`) and text
+   drafts reapply on future visits (even without `?edit`).
+5. **Copy notes** copies a Markdown summary of every direction note and text
+   edit — paste it into chat to hand the feedback over. **Export JSON**
+   downloads the same information with feature ids, element paths, originals
+   and updates so it can be baked into `src/data/site.ts` or the relevant
+   component. **Reset** clears both text edits and notes.
 
 Normal visitors never download the edit overlay; it is lazy-loaded only when
 `?edit` is present or local drafts exist.
