@@ -94,7 +94,7 @@
 @media (hover: hover) and (pointer: fine) {
   .service:hover {
     transform: translateY(-3px);
-    border-color: rgba(23, 22, 19, 0.24);
-    box-shadow: 0 22px 42px -30px rgba(23, 22, 19, 0.4);
+    border-color: rgba(245, 237, 226, 0.32);
+    box-shadow: 0 22px 42px -30px rgba(0, 0, 0, 0.6);
   }
 }

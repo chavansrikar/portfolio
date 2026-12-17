@@ -23,7 +23,20 @@ describe('portfolio content invariants', () => {
     expect(new Set(slugs).size).toBe(slugs.length)
 
     const visuals = projects.map((project) => project.visual)
-    expect(new Set(visuals)).toEqual(new Set(['atlas', 'sheaf', 'clinic', 'shoplaunch']))
+    expect(projects).toHaveLength(5)
+    expect(new Set(visuals)).toEqual(new Set(['atlas', 'foil', 'sheaf', 'clinic', 'shoplaunch']))
+  })
+
+  it('features a live Rust project backed by a Rust repository', () => {
+    const foil = projects.find((project) => project.slug === 'foilsim-rs')
+    expect(foil, 'FoilSim-RS flagship project').toBeDefined()
+    expect(foil!.tags).toContain('Rust')
+    expect(foil!.live).toBe('https://chavansrikar.github.io/foilsim-rs/')
+    expect(foil!.repo).toBe('https://github.com/chavansrikar/foilsim-rs')
+    const code = toolbox.find((group) => group.label === 'Code')
+    expect(code?.items).toContain('Rust')
+    const web = toolbox.find((group) => group.label === 'Web & apps')
+    expect(web?.items).toContain('WebAssembly')
   })
 
   it('gives every flagship project a live link, description and result', () => {

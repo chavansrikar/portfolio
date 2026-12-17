@@ -1,31 +1,32 @@
 /* ==========================================================================
    Chavan Srikar — Portfolio
-   Warm paper, near-black ink, one vermilion accent.
+   Rust theme: dark iron, warm cream and rust orange (#B7410E / #CE422B).
    Mobile-first, content-led, no animation dependencies.
    ========================================================================== */
 
 :root {
   /* Colour */
-  --bg: #f5f1e8;
-  --bg-deep: #ece6da;
-  --surface: #fffdf8;
-  --ink: #171613;
-  --ink-soft: #2c2a25;
-  --muted: #5d584e;
-  --line: rgba(23, 22, 19, 0.14);
-  --line-soft: rgba(23, 22, 19, 0.08);
-  --line-strong: rgba(23, 22, 19, 0.82);
-  --line-dark: rgba(245, 241, 232, 0.14);
-  --accent: #e4501e;
-  --accent-deep: #a8380f;
-  --accent-strong: #c94313;
-  --accent-wash: #f3e3d8;
-  --accent-soft: #f8d9ca;
-  --accent-light: #ff8a5c;
-  --green: #2d7a4d;
-  --dark: #161511;
-  --cream: #f5f1e8;
-  --cream-muted: #b8b0a0;
+  --bg: #15100d;
+  --bg-deep: #1a1411;
+  --surface: #201915;
+  --ink: #f5ede2;
+  --ink-soft: #e6d8ca;
+  --muted: #bba998;
+  --line: rgba(245, 237, 226, 0.16);
+  --line-soft: rgba(245, 237, 226, 0.09);
+  --line-strong: rgba(245, 237, 226, 0.78);
+  --line-dark: rgba(245, 237, 226, 0.12);
+  --accent: #e0562c;
+  --accent-deep: #ffa176;
+  --accent-strong: #b7410e;
+  --accent-dark: #8c2f0f;
+  --accent-wash: #3a2016;
+  --accent-soft: #4a2719;
+  --accent-light: #ff9c6e;
+  --green: #4fa273;
+  --dark: #0d0a08;
+  --cream: #f5ede2;
+  --cream-muted: #b9a897;
 
   /* Type */
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -128,7 +129,7 @@ button {
 }
 
 ::selection {
-  background: var(--accent);
+  background: var(--accent-strong);
   color: #fff;
 }
 
@@ -185,7 +186,7 @@ button {
   padding: 0.65rem 1.1rem;
   border-radius: 999px;
   background: var(--ink);
-  color: var(--cream);
+  color: var(--bg);
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
@@ -348,7 +349,7 @@ button {
 .btn--primary {
   background: var(--accent-strong);
   color: #fff;
-  box-shadow: 0 10px 22px -14px rgba(168, 56, 15, 0.75);
+  box-shadow: 0 10px 22px -14px rgba(183, 65, 14, 0.55);
 }
 
 .btn--ghost {
@@ -363,7 +364,7 @@ button {
 }
 
 .btn--outline-light {
-  border-color: rgba(245, 241, 232, 0.38);
+  border-color: rgba(245, 237, 226, 0.38);
   background: transparent;
   color: var(--cream);
 }
@@ -384,13 +385,13 @@ button {
   }
 
   .btn--primary:hover {
-    background: var(--accent-deep);
+    background: var(--accent-dark);
   }
 
   .btn--ghost:hover {
     border-color: var(--ink);
     background: var(--ink);
-    color: var(--cream);
+    color: var(--bg);
   }
 
   .btn--light:hover {
@@ -399,7 +400,7 @@ button {
 
   .btn--outline-light:hover {
     border-color: var(--cream);
-    background: rgba(245, 241, 232, 0.1);
+    background: rgba(245, 237, 226, 0.1);
   }
 }
 
@@ -414,7 +415,7 @@ button {
   height: 8px;
   border-radius: 50%;
   background: var(--green);
-  box-shadow: 0 0 0 3px rgba(45, 122, 77, 0.16);
+  box-shadow: 0 0 0 3px rgba(79, 162, 115, 0.18);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -426,10 +427,10 @@ button {
 @keyframes status-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(45, 122, 77, 0.3);
+    box-shadow: 0 0 0 0 rgba(79, 162, 115, 0.35);
   }
   50% {
-    box-shadow: 0 0 0 5px rgba(45, 122, 77, 0);
+    box-shadow: 0 0 0 5px rgba(79, 162, 115, 0);
   }
 }
 
@@ -454,8 +455,8 @@ button {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: var(--ink);
-  color: var(--cream);
+  background: var(--accent-strong);
+  color: #fff;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 700;
@@ -470,7 +471,7 @@ button {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--accent-light);
   box-shadow: 0 0 0 2px var(--bg);
 }
 

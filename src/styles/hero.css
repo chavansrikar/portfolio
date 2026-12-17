@@ -4,17 +4,21 @@
 
 .hero {
   position: relative;
-  padding-top: clamp(30px, 6vw, 68px);
+  padding-top: clamp(24px, 5vw, 60px);
   padding-bottom: clamp(48px, 8vw, 92px);
   background:
-    radial-gradient(60% 55% at 92% 4%, rgba(228, 80, 30, 0.08), transparent 70%),
-    radial-gradient(46% 42% at 0% 86%, rgba(236, 230, 218, 0.9), transparent 72%);
+    radial-gradient(60% 55% at 92% 4%, rgba(224, 86, 44, 0.16), transparent 70%),
+    radial-gradient(46% 42% at 0% 86%, rgba(183, 65, 14, 0.12), transparent 72%);
 }
 
 .hero__grid {
   display: grid;
   align-items: center;
-  gap: clamp(38px, 7vw, 64px);
+  gap: clamp(32px, 6vw, 64px);
+}
+
+.hero__copy {
+  min-width: 0;
 }
 
 .hero__badge {
@@ -67,11 +71,13 @@
   margin-top: clamp(26px, 4vw, 36px);
 }
 
+/* Photo leads the hero on every screen size. */
 .hero__media {
   position: relative;
   isolation: isolate;
+  order: -1;
   width: 100%;
-  max-width: 390px;
+  max-width: 310px;
   margin: 0;
   justify-self: center;
 }
@@ -90,17 +96,17 @@
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  border: 1px solid rgba(23, 22, 19, 0.1);
+  border: 1px solid rgba(245, 237, 226, 0.14);
   border-radius: 26px;
   background: var(--bg-deep);
-  box-shadow: 0 28px 64px -36px rgba(23, 22, 19, 0.52);
+  box-shadow: 0 28px 64px -36px rgba(0, 0, 0, 0.75);
 }
 
 .hero__photo-frame::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(22, 21, 17, 0.46) 0%, transparent 34%);
+  background: linear-gradient(to top, rgba(13, 10, 8, 0.52) 0%, transparent 34%);
   pointer-events: none;
 }
 
@@ -121,9 +127,9 @@
   align-items: center;
   gap: 0.65rem;
   padding: 0.65rem 0.8rem;
-  border: 1px solid rgba(245, 241, 232, 0.14);
+  border: 1px solid rgba(245, 237, 226, 0.14);
   border-radius: 16px;
-  background: rgba(22, 21, 17, 0.84);
+  background: rgba(15, 11, 9, 0.84);
   color: var(--cream);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
@@ -160,7 +166,7 @@
 
 @media (min-width: 880px) {
   .hero__grid {
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
     gap: clamp(44px, 6vw, 84px);
   }
 
@@ -170,7 +176,7 @@
 
   .hero__media {
     max-width: 420px;
-    justify-self: end;
+    justify-self: start;
   }
 }
 

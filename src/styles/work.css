@@ -99,7 +99,7 @@
 .project__stack li {
   padding: 0.32rem 0.6rem;
   border-radius: 8px;
-  background: rgba(23, 22, 19, 0.06);
+  background: rgba(245, 237, 226, 0.07);
   color: var(--ink-soft);
   font-family: var(--font-mono);
   font-size: 0.67rem;
@@ -172,7 +172,7 @@
 }
 
 .more__list {
-  border-top: 1px solid rgba(23, 22, 19, 0.42);
+  border-top: 1px solid rgba(245, 237, 226, 0.38);
   list-style: none;
 }
 
@@ -262,6 +262,6 @@
     transform: translate(2px, -2px);
     border-color: var(--ink);
     background: var(--ink);
-    color: var(--cream);
+    color: var(--bg);
   }
 }

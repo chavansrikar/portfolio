@@ -98,7 +98,7 @@ export const services: {
   },
 ]
 
-export type ProjectVisualKind = 'atlas' | 'sheaf' | 'clinic' | 'shoplaunch'
+export type ProjectVisualKind = 'atlas' | 'foil' | 'sheaf' | 'clinic' | 'shoplaunch'
 
 export type Project = {
   slug: string
@@ -117,7 +117,7 @@ export type Project = {
   visualLabel: string
 }
 
-/** Four flagship projects, written so anyone can understand the value. */
+/** Five flagship projects, written so anyone can understand the value. */
 export const projects: Project[] = [
   {
     slug: 'atlas-earth',
@@ -135,6 +135,23 @@ export const projects: Project[] = [
     visual: 'atlas',
     visualLabel:
       'Illustration of the ATLAS Earth app: a NASA Blue Marble globe beside the questions — what changed, where, and is it real?',
+  },
+  {
+    slug: 'foilsim-rs',
+    title: 'FoilSim-RS',
+    category: 'Aerodynamics · Rust + WebAssembly',
+    year: '2026',
+    kicker: 'A wind tunnel for wings, right in the browser',
+    lead: 'A wind-tunnel simulator for aeroplane wings — written in Rust and running in the browser.',
+    body: 'Change the wing shape, angle or airspeed and watch lift, drag and airflow update instantly. One fast Rust solver powers both the animated web app and a native command-line tool, with Earth, Mars and water atmosphere models.',
+    result: 'Rust → WebAssembly · Native CLI · Panel-method solver',
+    tags: ['Rust', 'WebAssembly', 'Aerodynamics', 'Canvas'],
+    live: 'https://chavansrikar.github.io/foilsim-rs/',
+    liveLabel: 'Open FoilSim-RS',
+    repo: 'https://github.com/chavansrikar/foilsim-rs',
+    visual: 'foil',
+    visualLabel:
+      'Illustration of FoilSim-RS: a wing cross-section with airflow lines, lift readout and angle of attack.',
   },
   {
     slug: 'sheaf',
@@ -268,11 +285,11 @@ export const principles = [
 export const toolbox = [
   {
     label: 'Code',
-    items: ['Python', 'TypeScript', 'JavaScript', 'Java', 'SQL', 'C / C++'],
+    items: ['Rust', 'Python', 'TypeScript', 'JavaScript', 'Java', 'SQL', 'C / C++'],
   },
   {
     label: 'Web & apps',
-    items: ['React', 'Next.js', 'Node.js', 'Tailwind CSS', 'Gradio', 'Streamlit'],
+    items: ['React', 'Next.js', 'Node.js', 'WebAssembly', 'Tailwind CSS', 'Gradio', 'Streamlit'],
   },
   {
     label: 'AI & data',

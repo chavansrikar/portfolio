@@ -11,15 +11,18 @@ touch. All content is centralised in `src/data/site.ts`.
 
 ## Design
 
-- **Warm paper & ink** — paper background (`#F5F1E8`), near-black ink
-  (`#171613`) and a vermilion accent (`#E4501E`, with accessible darker tones
-  for small text and buttons). Rounded cards, pills and quiet borders.
+- **Rust theme** — dark iron background (`#15100D`), warm cream text
+  (`#F5EDE2`) and Rust orange accents (`#E0562C` graphics, `#B7410E` buttons,
+  `#FF9C6E`/`#FFA176` highlights on dark, all contrast-checked for small text).
+  Rounded cards, pills and quiet borders; the project illustrations keep their
+  own light paper palette so each one still reads like a mini screenshot.
 - **Editorial typography** — self-hosted **Inter**, **Space Grotesk** and
   **JetBrains Mono** (bundled locally, no Google Fonts requests).
 - **Lightweight** — React and React DOM are the only runtime dependencies.
   No animation, smooth-scroll or CSS framework libraries.
 - **Mobile-first** — designed for 320 px wide screens first and checked at
-  320, 390, 768, 1024 and 1440 px with no horizontal overflow.
+  320, 390, 768, 1024 and 1440 px with no horizontal overflow. The profile
+  photo leads the hero on both phones and desktops.
 - **Accessible** — semantic landmarks, skip link, visible focus rings,
   keyboard-trapped mobile menu, described images and `prefers-reduced-motion`
   support.
@@ -29,11 +32,11 @@ touch. All content is centralised in `src/data/site.ts`.
 | Section | What it shows |
 |---|---|
 | Header | Sticky nav with a full-screen mobile menu. |
-| Hero | One-line pitch, short intro, portrait, award chip and two next steps. |
+| Hero | Portrait first, then one-line pitch, short intro, award chip and two next steps. |
 | Stats strip | Four plain-language numbers (NASA win, live products, GitHub projects, tools shared). |
 | Services | Three cards: websites & web apps, AI tools, data made easy. |
-| Selected work | Four flagship projects with bespoke CSS/HTML visuals, plus six more projects. |
-| About | Bio, quick facts, three working principles and a four-group toolbox. |
+| Selected work | Five flagship projects with bespoke CSS/HTML visuals — including **FoilSim-RS**, a Rust → WebAssembly airfoil wind tunnel — plus six more projects. |
+| About | Bio, quick facts, three working principles and a four-group toolbox (including Rust and WebAssembly). |
 | Recognition | NASA Space Apps 2026 first place, certificate image, journey timeline and other notes. |
 | Contact | Direct email with a copy button, what to include in a message, and four social links. |
 | Footer | Minimal sign-off and back-to-top link. |
@@ -85,8 +88,8 @@ guards and page metadata. Install Chromium once with
   and locks background scrolling while open.
 - **Copy email** — copies `chavansrikar@gmail.com` using the Clipboard API
   with a textarea fallback, and announces the result through a live region.
-- **Motion** — hover lifts, fades and transitions are pure CSS and are
-  disabled under `prefers-reduced-motion: reduce`.
+- **Motion** — hover lifts, fades, the FoilSim airflow dashes and transitions
+  are pure CSS and are disabled under `prefers-reduced-motion: reduce`.
 
 ---
 
@@ -142,7 +145,7 @@ portfolio/
 │   ├── earth/blue-marble.jpg
 │   ├── nasa-space-apps-2026-first-place-{800,1600}.webp
 │   ├── og-image.jpg        # social share card (1200×630)
-│   ├── 404.html            # paper-themed GitHub Pages fallback
+│   ├── 404.html            # Rust-themed GitHub Pages fallback
 │   ├── robots.txt
 │   ├── sitemap.xml         # canonical root URL only
 │   └── favicon.svg
@@ -181,9 +184,10 @@ journey and footer notes. No component edits are needed for routine updates.
 
 - **Portrait** — replace `public/portrait-alt.webp` (it is preloaded in
   `index.html` as `portrait-alt.webp`).
-- **Project visuals** — the four flagship illustrations are handcrafted
-  CSS/HTML in `src/components/ProjectVisual.tsx` styled in
-  `src/styles/visuals.css` (container query units keep them crisp at any size).
+- **Project visuals** — the five flagship illustrations (including the FoilSim-RS
+  airfoil wind tunnel) are handcrafted CSS/HTML/SVG in
+  `src/components/ProjectVisual.tsx` styled in `src/styles/visuals.css`
+  (container query units keep them crisp at any size).
 - **Share image** — replace `public/og-image.jpg` (1200×630) and update the
   `og:image` URL in `index.html` if the path changes.
 

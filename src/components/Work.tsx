@@ -12,8 +12,8 @@ export function Work() {
             Projects people can actually use.
           </h2>
           <p className="section-head__text">
-            Four recent builds — each one live, each one made to solve a clear problem. Every link
-            opens the real thing.
+            Recent builds — each one live, each one made to solve a clear problem. Every link opens
+            the real thing.
           </p>
         </header>
 

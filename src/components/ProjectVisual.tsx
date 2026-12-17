@@ -224,10 +224,59 @@ function ShopLaunchVisual() {
   )
 }
 
+function FoilVisual() {
+  return (
+    <div className="pv pv--foil">
+      <div className="pv-foil__top" aria-hidden="true">
+        <span className="pv-pill">FoilSim-RS</span>
+        <span className="pv-pill pv-pill--dim">WASM + CLI</span>
+      </div>
+
+      <span className="pv-foil__badge" aria-hidden="true">
+        Rust core
+      </span>
+
+      <svg className="pv-foil__wing" viewBox="0 0 360 180" aria-hidden="true">
+        <defs>
+          <linearGradient id="pvFoilWing" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#ffb38d" />
+            <stop offset="1" stopColor="#b7410e" />
+          </linearGradient>
+        </defs>
+        <g className="pv-foil__streams">
+          <path d="M 6 44 C 92 18, 206 20, 354 42" />
+          <path d="M 6 74 C 96 40, 222 38, 354 60" />
+          <path d="M 6 72 C 104 122, 232 112, 354 86" />
+          <path d="M 6 112 C 106 144, 236 136, 354 112" />
+          <path d="M 6 140 C 128 162, 244 152, 354 134" />
+        </g>
+        <line className="pv-foil__chord" x1="46" y1="99" x2="318" y2="76" />
+        <path
+          className="pv-foil__airfoil"
+          d="M 50 98 C 90 56, 210 44, 310 76 C 252 82, 188 92, 132 104 C 100 110, 72 108, 50 98 Z"
+          fill="url(#pvFoilWing)"
+        />
+        <circle className="pv-foil__pivot" cx="114" cy="93" r="4" />
+      </svg>
+
+      <div className="pv-foil__card pv-foil__card--one" aria-hidden="true">
+        <span className="pv-foil__label">Lift coefficient</span>
+        <strong>Cl 0.82</strong>
+      </div>
+
+      <div className="pv-foil__card pv-foil__card--two" aria-hidden="true">
+        <span className="pv-foil__label">Angle of attack</span>
+        <strong>α 6°</strong>
+      </div>
+    </div>
+  )
+}
+
 export function ProjectVisual({ kind, label }: ProjectVisualProps) {
   return (
     <div className="pv-wrap" role="img" aria-label={label}>
       {kind === 'atlas' && <AtlasVisual />}
+      {kind === 'foil' && <FoilVisual />}
       {kind === 'sheaf' && <SheafVisual />}
       {kind === 'clinic' && <ClinicVisual />}
       {kind === 'shoplaunch' && <ShopLaunchVisual />}

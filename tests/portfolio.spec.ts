@@ -57,6 +57,20 @@ test('hero states who Chavan is and offers two clear next steps', async ({ page 
   await expect(page.locator('.hero__award')).toContainText('First place · NASA Space Apps 2026')
 })
 
+test('profile photo leads the hero on mobile and desktop', async ({ page }) => {
+  await open(page, 390, 844)
+  const mobileMedia = await page.locator('.hero__media').boundingBox()
+  const mobileCopy = await page.locator('.hero__copy').boundingBox()
+  expect(mobileMedia, 'hero photo is rendered').not.toBeNull()
+  expect(mobileCopy, 'hero copy is rendered').not.toBeNull()
+  expect(mobileMedia!.y, 'photo sits above the copy on mobile').toBeLessThan(mobileCopy!.y)
+
+  await open(page, 1440)
+  const desktopMedia = await page.locator('.hero__media').boundingBox()
+  const desktopCopy = await page.locator('.hero__copy').boundingBox()
+  expect(desktopMedia!.x, 'photo sits in the first column on desktop').toBeLessThan(desktopCopy!.x)
+})
+
 test('stats strip and services explain the offer in plain language', async ({ page }) => {
   await open(page, 390, 844)
 
@@ -77,19 +91,32 @@ test('stats strip and services explain the offer in plain language', async ({ pa
   }
 })
 
-test('selected work presents four live flagship projects and six more', async ({ page }) => {
+test('selected work presents five live flagship projects and six more', async ({ page }) => {
   await open(page, 1440)
 
   const projects = page.locator('#work article.project')
-  await expect(projects).toHaveCount(4)
+  await expect(projects).toHaveCount(5)
   await expect(projects.locator('.project__title')).toHaveText([
     'ATLAS Earth',
+    'FoilSim-RS',
     'sheaf — PDF Nest',
     "Dr. Shalini's Homoeopathy",
     'ShopLaunch',
   ])
 
-  for (let i = 0; i < 4; i++) {
+  const foil = projects.nth(1)
+  await expect(foil).toContainText('Rust')
+  await expect(foil.locator('.project__stack li').first()).toHaveText('Rust')
+  await expect(foil.locator('.project__actions a.btn--primary')).toHaveAttribute(
+    'href',
+    'https://chavansrikar.github.io/foilsim-rs/'
+  )
+  await expect(foil.locator('.project__actions a.btn--ghost')).toHaveAttribute(
+    'href',
+    'https://github.com/chavansrikar/foilsim-rs'
+  )
+
+  for (let i = 0; i < 5; i++) {
     const project = projects.nth(i)
     const live = project.locator('.project__actions a.btn--primary')
     await expect(live).toHaveAttribute('href', /^https:\/\//)
@@ -103,7 +130,8 @@ test('selected work presents four live flagship projects and six more', async ({
   }
 
   const visuals = page.locator('#work .project__visual [role="img"]')
-  await expect(visuals).toHaveCount(4)
+  await expect(visuals).toHaveCount(5)
+  await expect(visuals.nth(1)).toHaveAttribute('aria-label', /FoilSim-RS.*wing.*airflow/i)
 
   const more = page.locator('#work .more__list li')
   await expect(more).toHaveCount(6)
@@ -427,7 +455,7 @@ for (const width of [320, 1440]) {
   })
 }
 
-test('head declares the new identity, paper theme and Person JSON-LD', async ({ page }) => {
+test('head declares the new identity, Rust dark theme and Person JSON-LD', async ({ page }) => {
   const response = await page.request.get('/')
   expect(response.ok(), 'index.html is served').toBe(true)
   const html = await response.text()
@@ -480,17 +508,19 @@ test('head declares the new identity, paper theme and Person JSON-LD', async ({ 
   expect(head.title).toContain('Software Developer & AI Engineer')
   expect(head.title).not.toContain('AI-Native')
   expect(head.description).toContain('Chavan Srikar')
+  expect(head.description).toContain('Rust')
   expect(head.description).not.toContain('AI-Native')
   expect(head.description.length).toBeGreaterThan(80)
 
   const hex = head.theme.match(/^#([0-9a-f]{6})$/i)
   expect(hex, 'theme-color is a 6-digit hex colour').not.toBeNull()
   const channels = (hex![1].match(/.{2}/g) ?? []).map((pair) => Number.parseInt(pair, 16))
-  const paper = [245, 241, 232]
-  paper.forEach((value, i) => {
-    expect(Math.abs(channels[i] - value), 'theme-color is warm paper').toBeLessThanOrEqual(10)
+  const iron = [21, 16, 13]
+  iron.forEach((value, i) => {
+    expect(Math.abs(channels[i] - value), 'theme-color is dark Rust iron').toBeLessThanOrEqual(8)
   })
-  expect(head.scheme.toLowerCase()).toContain('light')
+  expect(channels[0], 'theme is warm iron, not neutral grey').toBeGreaterThan(channels[2])
+  expect(head.scheme.toLowerCase()).toContain('dark')
   expect(head.canonical).toBe('https://chavansrikar.github.io/portfolio/')
   expect(head.ogImage).toMatch(/^https:\/\/chavansrikar\.github\.io\/portfolio\/og-image\.jpg$/)
   expect(head.ogWidth).toBe('1200')
@@ -500,4 +530,5 @@ test('head declares the new identity, paper theme and Person JSON-LD', async ({ 
   expect(head.person?.['name']).toBe('Chavan Srikar')
   expect(head.person?.['jobTitle']).toBe('Software Developer & AI Engineer')
   expect(String(head.person?.['award'] ?? '')).toMatch(/NASA Space Apps Challenge 2026/)
+  expect(head.person?.['knowsAbout']).toContain('Rust')
 })

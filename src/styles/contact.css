@@ -18,9 +18,12 @@
 }
 
 .contact__card--email {
-  background: var(--ink);
+  border: 1px solid rgba(255, 156, 110, 0.22);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(224, 86, 44, 0.35), transparent 58%),
+    linear-gradient(145deg, #331810 0%, #1e1410 62%, #191210 100%);
   color: var(--cream);
-  box-shadow: 0 30px 64px -40px rgba(23, 22, 19, 0.6);
+  box-shadow: 0 30px 64px -40px rgba(0, 0, 0, 0.8);
 }
 
 .contact__label {
@@ -45,7 +48,7 @@
   letter-spacing: -0.03em;
   overflow-wrap: anywhere;
   text-decoration: underline;
-  text-decoration-color: rgba(255, 138, 92, 0.55);
+  text-decoration-color: rgba(255, 156, 110, 0.55);
   text-decoration-thickness: 2px;
   text-underline-offset: 5px;
   transition: color 0.2s ease, text-decoration-color 0.2s ease;

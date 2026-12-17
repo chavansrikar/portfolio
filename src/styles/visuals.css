@@ -10,15 +10,28 @@
 }
 
 .pv {
+  /* Artwork keeps its own light-paper palette inside the dark Rust page. */
+  --surface: #fffdf8;
+  --ink: #171613;
+  --ink-soft: #2c2a25;
+  --muted: #5d584e;
+  --cream: #f5f1e8;
+  --line: rgba(23, 22, 19, 0.12);
+  --accent: #ce422b;
+  --accent-deep: #9b3212;
+  --accent-light: #ff9c6e;
+  --accent-wash: #f3e1d3;
+  --green: #2d7a4d;
+
   position: relative;
   isolation: isolate;
   width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(245, 237, 226, 0.12);
   border-radius: clamp(18px, 3vw, 28px);
   container-type: inline-size;
-  box-shadow: 0 32px 64px -42px rgba(23, 22, 19, 0.5);
+  box-shadow: 0 32px 64px -42px rgba(0, 0, 0, 0.85);
 }
 
 .pv span,
@@ -727,7 +740,7 @@
 .pv--shoplaunch {
   display: grid;
   place-items: center;
-  background: linear-gradient(150deg, #e85525 0%, #c74214 56%, #a8380f 100%);
+  background: linear-gradient(150deg, #d24a24 0%, #b7410e 56%, #8f3110 100%);
 }
 
 .pv--shoplaunch::before {
@@ -982,4 +995,163 @@
   letter-spacing: 0.05em;
   line-height: 1.3;
   text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   FoilSim-RS — Rust airfoil wind tunnel
+   -------------------------------------------------------------------------- */
+
+.pv--foil {
+  color: var(--cream);
+  background:
+    linear-gradient(rgba(255, 156, 110, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 156, 110, 0.055) 1px, transparent 1px),
+    radial-gradient(85% 70% at 78% 22%, rgba(206, 66, 43, 0.38), transparent 62%),
+    linear-gradient(155deg, #2a1711 0%, #17110e 55%, #0f0c0a 100%);
+  background-size:
+    6.5cqw 6.5cqw,
+    6.5cqw 6.5cqw,
+    auto,
+    auto;
+}
+
+.pv-foil__top {
+  position: absolute;
+  top: 5cqw;
+  right: 5cqw;
+  left: 5cqw;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+}
+
+.pv-foil__wing {
+  position: absolute;
+  top: 17cqw;
+  left: 2cqw;
+  z-index: 2;
+  width: 96cqw;
+  height: auto;
+  overflow: visible;
+}
+
+.pv-foil__streams path {
+  fill: none;
+  stroke: rgba(245, 237, 226, 0.34);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 4 9;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pv-foil__streams path {
+    animation: foil-flow 3.2s linear infinite;
+  }
+
+  .pv-foil__streams path:nth-child(even) {
+    animation-duration: 4s;
+    animation-direction: reverse;
+  }
+}
+
+@keyframes foil-flow {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+
+.pv-foil__airfoil {
+  filter: drop-shadow(0 2.5cqw 3.5cqw rgba(0, 0, 0, 0.45));
+}
+
+.pv-foil__chord {
+  stroke: rgba(245, 237, 226, 0.28);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 5;
+}
+
+.pv-foil__pivot {
+  fill: #f5ede2;
+  stroke: #b7410e;
+  stroke-width: 2.5;
+}
+
+.pv-foil__card {
+  position: absolute;
+  bottom: 5cqw;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7cqw;
+  padding: 1.8cqw 2.4cqw;
+  border: 1px solid rgba(245, 237, 226, 0.16);
+  border-radius: 2.6cqw;
+  background: rgba(15, 11, 9, 0.84);
+  color: var(--cream);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.pv-foil__card--one {
+  left: 5cqw;
+}
+
+.pv-foil__card--two {
+  right: 5cqw;
+  align-items: flex-end;
+}
+
+.pv-foil__label {
+  color: rgba(245, 237, 226, 0.62);
+  font-family: var(--font-mono);
+  font-size: 2cqw;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.pv-foil__card strong {
+  font-family: var(--font-display);
+  font-size: 4.8cqw;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pv-foil__card--one strong {
+  color: var(--accent-light);
+}
+
+.pv-foil__badge {
+  position: absolute;
+  right: 5cqw;
+  top: 17cqw;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1cqw;
+  padding: 1.2cqw 2cqw;
+  border: 1px solid rgba(255, 156, 110, 0.28);
+  border-radius: 999px;
+  background: rgba(183, 65, 14, 0.3);
+  color: var(--cream);
+  font-family: var(--font-mono);
+  font-size: 1.9cqw;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pv-foil__badge::before {
+  content: '';
+  width: 1.6cqw;
+  height: 1.6cqw;
+  border-radius: 50%;
+  background: var(--accent-light);
 }

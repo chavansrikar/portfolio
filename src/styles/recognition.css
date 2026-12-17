@@ -6,7 +6,7 @@
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(70% 55% at 6% 0%, rgba(228, 80, 30, 0.16), transparent 62%),
+    radial-gradient(70% 55% at 6% 0%, rgba(224, 86, 44, 0.22), transparent 62%),
     var(--dark);
 }
 
@@ -25,10 +25,10 @@
   position: relative;
   display: block;
   overflow: hidden;
-  border: 1px solid rgba(245, 241, 232, 0.16);
+  border: 1px solid rgba(245, 237, 226, 0.16);
   border-radius: var(--radius);
-  background: #211f19;
-  box-shadow: 0 30px 70px -32px rgba(0, 0, 0, 0.75);
+  background: #1b1512;
+  box-shadow: 0 30px 70px -32px rgba(0, 0, 0, 0.85);
   transition:
     transform 0.3s var(--ease),
     border-color 0.2s ease;
@@ -48,9 +48,9 @@
   align-items: center;
   gap: 0.35rem;
   padding: 0.5rem 0.8rem;
-  border: 1px solid rgba(245, 241, 232, 0.18);
+  border: 1px solid rgba(245, 237, 226, 0.18);
   border-radius: 999px;
-  background: rgba(22, 21, 17, 0.82);
+  background: rgba(15, 11, 9, 0.82);
   color: var(--cream);
   font-size: 0.76rem;
   font-weight: 600;
@@ -112,7 +112,7 @@
 @media (hover: hover) and (pointer: fine) {
   .recognition__frame:hover {
     transform: translateY(-3px);
-    border-color: rgba(245, 241, 232, 0.34);
+    border-color: rgba(245, 237, 226, 0.34);
   }
 }
 
