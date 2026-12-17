@@ -3,9 +3,9 @@
  * puts a realistic monochrome liquid lens around the cursor.
  *
  * Conveys: a real person behind the work, with a tactile, physical hover
- * instead of a full-photo effect. A canvas paints a magnified, glassy
- * droplet at the pointer with trailing liquid droplets and soft ripples;
- * the photo itself is never dimmed, desaturated or covered in text.
+ * instead of a full-photo effect. A canvas paints a glassy bubble lens that
+ * drifts around the pointer while smaller bubbles float freely across the
+ * portrait; the photo is never dimmed, desaturated or covered in text.
  */
 
 import { useEffect, useRef } from 'react'
@@ -18,23 +18,23 @@ type Props = {
   className?: string
 }
 
-type Droplet = {
+type Bubble = {
   x: number
   y: number
   vx: number
   vy: number
   r: number
   life: number
+  phase: number
+  wobble: number
 }
-
-type Ripple = { x: number; y: number; r: number; life: number; strength: number }
 
 /**
  * Profile portrait with a realistic monochrome liquid cursor.
  *
  * - the photo remains untouched
- * - a glossy liquid lens magnifies/refracts the portrait around the cursor
- * - smaller stretched droplets trail behind with soft surface ripples
+ * - a glossy bubble lens magnifies/refracts the portrait and drifts around the cursor
+ * - small bubbles float independently across the portrait while hovered
  */
 export function LiquidPortrait({ src, alt, className = '' }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -56,11 +56,9 @@ export function LiquidPortrait({ src, alt, className = '' }: Props) {
 
     let raf = 0
     let size = { w: 0, h: 0 }
-    let droplets: Droplet[] = []
-    let ripples: Ripple[] = []
+    const bubbles: Bubble[] = []
     const liquid = { x: -999, y: -999, init: false }
-    let lastSpawn = { x: -999, y: -999 }
-    let lastEmit = 0
+    let lastBubble = 0
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect()
@@ -110,7 +108,7 @@ export function LiquidPortrait({ src, alt, className = '' }: Props) {
         radius * 0.16,
         radius * 1.5
       )
-      shadow.addColorStop(0, `rgba(0,0,0,${0.28 * opacity})`)
+      shadow.addColorStop(0, `rgba(0,0,0,${0.18 * opacity})`)
       shadow.addColorStop(1, 'rgba(0,0,0,0)')
       ctx.fillStyle = shadow
       ctx.beginPath()
@@ -196,7 +194,8 @@ export function LiquidPortrait({ src, alt, className = '' }: Props) {
       const now = performance.now()
       ctx.clearRect(0, 0, size.w, size.h)
 
-      // Smooth the liquid head toward the real pointer.
+      // Smooth the bubble lens toward the real pointer with a gentle float,
+      // so it drifts around the cursor instead of sitting on it rigidly.
       const px = pointerRef.current.x
       const py = pointerRef.current.y
       const pointerInside = px >= 0 && py >= 0
@@ -207,12 +206,14 @@ export function LiquidPortrait({ src, alt, className = '' }: Props) {
           liquid.x = px
           liquid.y = py
           liquid.init = true
-          lastSpawn = { x: px, y: py }
+          lastBubble = now - 180
         } else {
           const prevX = liquid.x
           const prevY = liquid.y
-          liquid.x += (px - liquid.x) * 0.24
-          liquid.y += (py - liquid.y) * 0.24
+          const driftX = Math.sin(now * 0.0021) * 5
+          const driftY = Math.cos(now * 0.0017) * 4
+          liquid.x += (px + driftX - liquid.x) * 0.11
+          liquid.y += (py + driftY - liquid.y) * 0.11
           headVx = liquid.x - prevX
           headVy = liquid.y - prevY
         }
@@ -220,100 +221,74 @@ export function LiquidPortrait({ src, alt, className = '' }: Props) {
         liquid.init = false
       }
 
-      // Spawn ripples and trailing droplets as the head travels.
-      if (hoverRef.current && liquid.init && now - lastEmit > 55) {
-        const moved = Math.hypot(liquid.x - lastSpawn.x, liquid.y - lastSpawn.y)
-        if (moved > 14) {
-          lastEmit = now
-          const strength = Math.min(1.4, 0.55 + moved / 28)
-          ripples.push({ x: liquid.x, y: liquid.y, r: 6, life: 1, strength })
-          if (ripples.length > 6) ripples.shift()
-          droplets.push({
-            x: liquid.x + (Math.random() - 0.5) * 7,
-            y: liquid.y + (Math.random() - 0.5) * 7,
-            vx: (liquid.x - lastSpawn.x) * 0.08 + (Math.random() - 0.5) * 0.35,
-            vy: (liquid.y - lastSpawn.y) * 0.08 + (Math.random() - 0.5) * 0.35,
-            r: 5 + Math.random() * 7,
-            life: 1,
-          })
-          if (droplets.length > 26) droplets.shift()
-          lastSpawn = { x: liquid.x, y: liquid.y }
+      // While hovered, bubbles keep appearing across the portrait and
+      // drifting slowly upward like bubbles in water — not radiating from
+      // the cursor.
+      if (hoverRef.current && now - lastBubble > 300 && bubbles.length < 8) {
+        lastBubble = now
+        bubbles.push({
+          x: size.w * (0.08 + Math.random() * 0.84),
+          y: size.h * (0.32 + Math.random() * 0.64),
+          vx: (Math.random() - 0.5) * 0.24,
+          vy: -0.12 - Math.random() * 0.24,
+          r: 5 + Math.random() * 11,
+          life: 1,
+          phase: Math.random() * Math.PI * 2,
+          wobble: 0.18 + Math.random() * 0.34,
+        })
+      }
+
+      // Let bubbles drift upward with a lazy sideways wobble, then fade out.
+      for (let i = bubbles.length - 1; i >= 0; i--) {
+        const b = bubbles[i]
+        const t = now * 0.0014
+        b.x += b.vx + Math.sin(t + b.phase) * b.wobble
+        b.y += b.vy + Math.cos(t * 0.8 + b.phase * 1.3) * b.wobble * 0.4
+        b.vx *= 0.996
+        b.vy *= 0.996
+        b.life -= 0.0044
+        if (
+          b.life <= 0 ||
+          b.x < -24 ||
+          b.x > size.w + 24 ||
+          b.y < -24 ||
+          b.y > size.h + 24
+        ) {
+          bubbles.splice(i, 1)
         }
       }
 
-      // Advance and expire liquid particles.
-      for (let i = droplets.length - 1; i >= 0; i--) {
-        const d = droplets[i]
-        d.x += d.vx
-        d.y += d.vy
-        d.vx *= 0.94
-        d.vy *= 0.94
-        d.life -= 0.026
-        if (d.life <= 0) droplets.splice(i, 1)
-      }
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const rp = ripples[i]
-        rp.r += 1.4 + rp.strength * 1.7
-        rp.life -= 0.024
-        if (rp.life <= 0) ripples.splice(i, 1)
-      }
-
-      // Soft water-surface ripples under the droplets.
-      for (let i = 0; i < ripples.length; i++) {
-        const rp = ripples[i]
-        const a = Math.max(0, rp.life) * 0.22
-        ctx.lineWidth = 1.1
-        ctx.strokeStyle = `rgba(255,255,255,${a})`
-        ctx.beginPath()
-        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2)
-        ctx.stroke()
-        ctx.strokeStyle = `rgba(0,0,0,${a * 0.85})`
-        ctx.beginPath()
-        ctx.arc(rp.x + 1.4, rp.y + 1.4, rp.r + 1.6, 0, Math.PI * 2)
-        ctx.stroke()
-      }
-
-      // Trailing liquid droplets, stretched along their motion.
-      for (let i = 0; i < droplets.length; i++) {
-        const d = droplets[i]
-        const speed = Math.hypot(d.vx, d.vy)
-        const angle = speed > 0.05 ? Math.atan2(d.vy, d.vx) : 0
-        const stretch = 1 + Math.min(0.9, speed * 0.28)
+      // Drifting bubbles, each refracting the portrait through its own lens.
+      for (let i = 0; i < bubbles.length; i++) {
+        const b = bubbles[i]
+        const elapsed = 1 - b.life
+        const fade = Math.min(1, elapsed * 10) * Math.min(1, b.life * 2.6)
+        const bob = Math.sin(now * 0.003 + b.phase) * 0.09
         drawBlob(
-          d.x,
-          d.y,
-          d.r * (0.55 + d.life * 0.45),
-          d.life * 0.92,
-          angle,
-          stretch,
-          1.3
+          b.x,
+          b.y,
+          b.r * (0.78 + b.life * 0.22),
+          fade * 0.82,
+          0,
+          1 + bob,
+          1.34
         )
       }
 
-      // Liquid cursor head: small trailing lobe + main magnifying drop.
+      // The main bubble lens drifting around the cursor.
       const liquidActive = liquid.init && hoverRef.current
       if (liquidActive) {
-        const wobble = Math.sin(now * 0.006) * 1.2
+        const wobble = Math.sin(now * 0.005) * 1.6
+        const breath = 1 + Math.sin(now * 0.004) * 0.045
         const headSpeed = Math.hypot(headVx, headVy)
         const headAngle =
           headSpeed > 0.05 ? Math.atan2(headVy, headVx) : Math.sin(now * 0.0015) * 0.12
-        const headStretch = 1 + Math.min(0.38, headSpeed * 0.13)
-        if (headSpeed > 0.25) {
-          drawBlob(
-            liquid.x - headVx * 2.2,
-            liquid.y - headVy * 2.2,
-            21 + wobble * 0.5,
-            0.6,
-            headAngle,
-            1.15,
-            1.22
-          )
-        }
+        const headStretch = breath + Math.min(0.32, headSpeed * 0.12)
         drawBlob(
           liquid.x,
           liquid.y,
-          36 + wobble,
-          0.95,
+          35 + wobble,
+          0.92,
           headAngle,
           headStretch,
           1.22
@@ -321,7 +296,7 @@ export function LiquidPortrait({ src, alt, className = '' }: Props) {
       }
 
       // Keep running only while the effect is actually visible.
-      if (hoverRef.current || droplets.length > 0 || ripples.length > 0) {
+      if (hoverRef.current || bubbles.length > 0) {
         raf = requestAnimationFrame(draw)
       } else {
         raf = 0

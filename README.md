@@ -16,7 +16,7 @@ tiered technical interests, selected work, journey, writing, code and contact.
 |---|---|
 | **ASCII art engine** | Custom 5×6 block font renders the name, headings and decorative panels as real characters. |
 | **ASCII skill tiles** | Every technology has its own hand-drawn ASCII illustration. Hovering scrambles the glyphs, draws a progress arc and sprays characters outward — driven by `anime.js`. |
-| **Liquid portrait hover** | The profile photo stays natural. A `<canvas>` overlay paints a realistic monochrome liquid lens around the cursor — magnified photo refraction inside a glossy droplet, trailing stretched droplets and soft surface ripples. Works on tap for touch devices. |
+| **Liquid portrait hover** | The profile photo stays natural. A `<canvas>` overlay paints a realistic monochrome bubble lens that drifts around the cursor — magnified photo refraction inside a glossy bubble, while smaller bubbles float independently across the portrait and slowly fade. Works on tap for touch devices. |
 | **ASCII hover panels** | Decorative panels glitch-scramble their glyphs on hover, driven by `anime.js`. |
 | **ASCII posts feed** | Every LinkedIn post has its own hand-drawn ASCII illustration that scrambles and re-settles when you switch to it. |
 | **Anime.js** | Every counter, reveal, cross-fade and hover tween runs through `anime.js` v4. |
