@@ -278,7 +278,7 @@ export function AsciiBoot({ onDone }: Props) {
           <div className="ascii ascii-3d mb-1 text-[#0b0b0b] sm:mb-2">
             <AsciiName
               text="CHAVAN"
-              fontSize="clamp(6px, 3.1vw, 30px)"
+              fontSize="clamp(6px, 1.65vw, 20px)"
               stagger={0.04}
               delay={0}
               clip={false}
@@ -289,7 +289,7 @@ export function AsciiBoot({ onDone }: Props) {
           <div className="ascii ascii-3d mb-5 text-[#0b0b0b] sm:mb-8">
             <AsciiName
               text="SRIKAR"
-              fontSize="clamp(6px, 3.1vw, 30px)"
+              fontSize="clamp(6px, 1.65vw, 20px)"
               stagger={0.04}
               delay={0.26}
               clip={false}

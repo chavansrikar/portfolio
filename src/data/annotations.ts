@@ -40,7 +40,7 @@ export const annotations: Record<string, Annotation> = {
   hero: {
     title: 'Hero — first impression',
     conveys:
-      'The first five seconds. I am an AI-native software engineer: I frame real problems, build with agents and validate like an engineer. The passport portrait makes it a person rather than a résumé, and the ASCII name signals craft and play.',
+      'The first five seconds. I am an AI-native software engineer: I frame real problems, build with agents and validate like an engineer. The passport portrait makes it a person rather than a résumé, and the pixel-perfect ASCII name beneath it signals craft and play.',
   },
   'hero-grid': {
     title: 'Ambient glyph field',
@@ -50,7 +50,12 @@ export const annotations: Record<string, Annotation> = {
   'profile-card': {
     title: 'Passport profile card',
     conveys:
-      'A real face, nothing else on the card. The passport portrait stays natural; on hover a realistic monochrome liquid lens and droplets refract the photo around the cursor — without overlay text or social chips.',
+      'A real face, nothing else on the card. The passport portrait stays natural; on hover its pixels lift into a swirling galaxy of colorful stardust around the cursor, with a supernova kick on click — without overlay text or social chips.',
+  },
+  'hero-name': {
+    title: 'Pixel wordmark',
+    conveys:
+      'My name sits directly under the portrait as true square-pixel block letters — crisp at every size, clickable for a quick wave — so identity feels personal before the headline speaks.',
   },
   'keyword-strip': {
     title: 'Keyword strip',

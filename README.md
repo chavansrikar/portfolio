@@ -16,7 +16,7 @@ tiered technical interests, selected work, journey, writing, code and contact.
 |---|---|
 | **ASCII art engine** | Custom 5×6 block font renders the name, headings and decorative panels as real characters. |
 | **ASCII skill tiles** | Every technology has its own hand-drawn ASCII illustration. Hovering scrambles the glyphs, draws a progress arc and sprays characters outward — driven by `anime.js`. |
-| **Liquid portrait hover** | The profile photo stays natural. A `<canvas>` overlay paints a realistic monochrome bubble lens that drifts around the cursor — magnified photo refraction inside a glossy bubble, while smaller bubbles float independently across the portrait and slowly fade. Works on tap for touch devices. |
+| **Nova portrait hover** | The profile photo stays natural at rest. On hover a `<canvas>` overlay turns its sampled pixels into thousands of colorful glowing particles: around the pointer they spiral into a tilted accretion disk with iridescent ribbons around a newborn star, while the rest of the portrait shimmers like stardust. Clicking fires a supernova kick; leaving unwinds every particle home. Works on tap for touch devices. |
 | **ASCII hover panels** | Decorative panels glitch-scramble their glyphs on hover, driven by `anime.js`. |
 | **ASCII posts feed** | Every LinkedIn post has its own hand-drawn ASCII illustration that scrambles and re-settles when you switch to it. |
 | **Anime.js** | Every counter, reveal, cross-fade and hover tween runs through `anime.js` v4. |
@@ -173,7 +173,7 @@ portfolio/
 │   ├── components/
 │   │   ├── Hero / About / MissionLog / Builds / Skills / Projects / Journey / Posts / Github / Contact / Footer
 │   │   ├── Navbar.tsx / CommandPalette.tsx / AsciiBoot.tsx
-│   │   ├── LiquidPortrait.tsx  # photo with liquid cursor hover
+│   │   ├── NovaPortrait.tsx    # photo → particle galaxy on hover
 │   │   ├── AnsiPhoto.tsx / AnsiNoise.tsx  # sampled photo in About
 │   │   ├── AsciiGridField.tsx  # hero dot-grid canvas
 │   │   ├── ProfileCard.tsx     # passport portrait card
@@ -193,8 +193,8 @@ No component edits are needed for routine updates.
 
 To swap the profile photo, replace `public/avatar.jpg` (square) and both
 `public/profile-full.jpg` / `public/profile-full.webp` (3:4 portrait, the .webp
-is preloaded in `index.html`). The ASCII portrait effect reads whatever image
-is in place, so it needs no code change.
+is preloaded in `index.html`). The particle-galaxy portrait effect samples
+whatever image is in place, so it needs no code change.
 
 ### Feature notes and inline editing (`?edit`)
 

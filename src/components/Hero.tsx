@@ -3,10 +3,11 @@
  *
  * Conveys: I am an AI-native software engineer who frames problems, builds
  * with agents and validates like an engineer. The passport portrait makes
- * it personal; the ASCII name makes it playful and crafted.
+ * it personal; the pixel-perfect ASCII name beneath it makes it playful and
+ * crafted.
  *
- * Contains the ASCII name wave, typewriter roles, primary CTAs, passport
- * profile card and the cursor-reactive glyph field.
+ * Contains the typewriter roles, primary CTAs, passport profile card with
+ * the ASCII name under it, and the cursor-reactive glyph field.
  */
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
@@ -111,8 +112,8 @@ export function Hero({ ready = true }: { ready?: boolean }) {
           }}
         />
         {/* The animated glyph field lives only in the right half on desktop,
-            fading out toward the name column so the ASCII name stays crisp.
-            Hidden entirely on phones where the name occupies full width. */}
+            fading in behind the portrait and the pixel wordmark beneath it.
+            Hidden entirely on phones where the column stacks below the copy. */}
         <div
           aria-hidden
           data-annotate="hero-grid"
@@ -142,32 +143,6 @@ export function Hero({ ready = true }: { ready?: boolean }) {
       >
         {/* Left column — one 24px rhythm. */}
         <div className="flex min-w-0 flex-col items-start gap-6">
-          {/* ASCII name — each letter drops in after the boot screen clears.
-              The extrusion is kept as a quiet inline shadow instead of the
-              louder layered 3D/glitch utilities. `ascii-orange` is the hook
-              that paints this name in #bf3620 while the fall animation runs. */}
-          <div
-            className="ascii-orange w-full max-w-full min-w-0"
-            style={
-              {
-                '--ascii-ink': '#bf3620',
-                '--ascii-ink-rgb': '191 54 32',
-                textShadow:
-                  '1px 1px 0 rgb(191 54 32 / 0.22), 2px 2px 0 rgb(191 54 32 / 0.1)',
-              } as CSSProperties
-            }
-          >
-            <AsciiName
-              text={profile.name}
-              max={13}
-              min={2.4}
-              stagger={0.03}
-              delay={0.04}
-              play={ready}
-              className="ascii-orange"
-            />
-          </div>
-
           <motion.h1
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
@@ -296,14 +271,36 @@ export function Hero({ ready = true }: { ready?: boolean }) {
           </motion.div>
         </div>
 
-        {/* Right column — profile photo (liquid hover) */}
+        {/* Right column — profile photo with the pixel-perfect ASCII name
+            sitting directly beneath it. `ascii-orange` paints the name in
+            #bf3620 while each letter drops in after the boot clears. */}
         <motion.div
           initial={{ opacity: 0, scale: 0.94, y: 30 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ delay: 0.55, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto flex w-full min-w-0 max-w-md flex-col items-center gap-6 lg:max-w-none"
+          className="relative mx-auto flex w-full min-w-0 max-w-md flex-col items-center gap-5 lg:max-w-none"
         >
           <ProfileCard />
+          <div
+            data-annotate="hero-name"
+            className="ascii-orange w-full max-w-[20rem] sm:max-w-[22rem] lg:max-w-[25rem]"
+            style={
+              {
+                '--ascii-ink': '#bf3620',
+                '--ascii-ink-rgb': '191 54 32',
+              } as CSSProperties
+            }
+          >
+            <AsciiName
+              text={profile.name}
+              max={8}
+              min={2.2}
+              stagger={0.03}
+              delay={0.04}
+              play={ready}
+              className="ascii-orange"
+            />
+          </div>
         </motion.div>
       </motion.div>
     </section>

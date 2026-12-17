@@ -92,7 +92,38 @@ test('profile card is the portrait only, without overlay copy or social chips', 
   }
 })
 
-test('profile portrait hover is only a liquid cursor, without overlay text or photo filter', async ({ page }) => {
+test('hero name sits under the portrait as pixel-perfect SVG blocks', async ({ page }) => {
+  await open(page, 1440)
+  const card = page.locator('#home [data-annotate="profile-card"]')
+  const wordmark = page.locator('#home [data-annotate="hero-name"]')
+  await expect(wordmark).toBeVisible()
+  const cardBox = (await card.boundingBox())!
+  const nameBox = (await wordmark.boundingBox())!
+  expect(nameBox.y).toBeGreaterThan(cardBox.y + cardBox.height - 1)
+  expect(
+    Math.abs(nameBox.x + nameBox.width / 2 - (cardBox.x + cardBox.width / 2))
+  ).toBeLessThan(2)
+
+  const stats = await wordmark.evaluate((el) => {
+    const row = el.querySelector<HTMLElement>('.ascii.flex')
+    return {
+      letters: row?.children.length ?? 0,
+      glyphs: el.querySelectorAll('svg').length,
+      pixels: el.querySelectorAll('svg rect').length,
+      text: (row?.textContent ?? '').trim(),
+      color: row ? getComputedStyle(row).color : '',
+    }
+  })
+  expect(stats.letters).toBe('CHAVAN SRIKAR'.length)
+  expect(stats.glyphs).toBe(stats.letters)
+  expect(stats.pixels).toBeGreaterThan(50)
+  // True SVG pixels instead of font-dependent block glyphs.
+  expect(stats.text).toBe('')
+  expect(stats.color).toBe('rgb(191, 54, 32)')
+})
+
+test('profile portrait hover ignites a particle galaxy, without overlay text or photo filter', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
   await open(page, 1440)
   const card = page.locator('#home [data-annotate="profile-card"]')
   await card.scrollIntoViewIfNeeded()
@@ -103,6 +134,22 @@ test('profile portrait hover is only a liquid cursor, without overlay text or ph
   await expect(card).not.toContainText('rend 60fps')
   const filter = await card.locator('img').evaluate((el) => getComputedStyle(el).filter)
   expect(filter === 'none' || filter === '').toBe(true)
+
+  const canvas = card.locator('canvas[data-nova-canvas]')
+  await expect(canvas).toHaveCount(1)
+  await page.waitForTimeout(700)
+  const lit = await canvas.evaluate((el) => {
+    const c = el as HTMLCanvasElement
+    const ctx = c.getContext('2d')
+    if (!ctx || !c.width || !c.height) return 0
+    const data = ctx.getImageData(0, 0, c.width, c.height).data
+    let count = 0
+    for (let i = 3; i < data.length; i += 40) {
+      if (data[i] > 0) count++
+    }
+    return count
+  })
+  expect(lit).toBeGreaterThan(20)
 })
 
 test('page has a cream paper background and dark body text', async ({ page }) => {
