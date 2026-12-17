@@ -35,7 +35,7 @@ export function Builds() {
     <Section
       id="builds"
       feature="builds"
-      index="04"
+      index="05"
       eyebrow="Latest builds"
       title={
         <>

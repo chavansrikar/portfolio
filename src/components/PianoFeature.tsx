@@ -55,7 +55,7 @@ export function PianoFeature() {
     <Section
       id="piano"
       feature="piano"
-      index="03"
+      index="04"
       eyebrow="Featured experiment"
       title={
         <>

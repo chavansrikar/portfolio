@@ -132,7 +132,7 @@ export function Contact() {
     <Section
       id="contact"
       feature="contact"
-      index="11"
+      index="12"
       eyebrow="Contact"
       title={
         <>

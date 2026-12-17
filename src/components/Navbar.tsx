@@ -24,7 +24,7 @@ const ids = navLinks.map((l) => l.id)
 // the 1280px container on standard laptop widths.
 const desktopIds = new Set([
   'home',
-  'philosophy',
+  'about',
   'nasa',
   'piano',
   'builds',

@@ -1,20 +1,22 @@
 /**
- * AsciiPortrait — a portrait with a cursor-local monochrome ASCII spotlight.
+ * AsciiPortrait — samples a photo into a character grid on a canvas and
+ * sweeps an ASCII rendering over the real image on hover or tap.
  *
- * Conveys: the photo stays a photo; only the small patch under the pointer
- * dissolves into animated monochrome characters. The cream spotlight and
- * near-black glyphs keep the effect single-ink and local, so the face and
- * the rest of the portrait are never replaced.
+ * Conveys: "rendered, not photographed" without hiding the face. Includes
+ * a scan bar and a cursor-trail of glyphs; the photo returns when the
+ * interaction ends.
  */
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { motion } from 'framer-motion'
 import { useInteractive } from '@/hooks/useInteractive'
 import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 
-/** Luminance ramp — sparse → dense ink. */
+/** Luminance ramp — dark → light. */
 const RAMP = ' .,:;irsXA253hMHGS#9B&@'
-/** Glyphs that briefly flicker inside the spotlight for motion. */
-const GLITCH = '01<>/*+-=░▒▓█▄▀¦╱╲╳'
+
+/** Characters that spawn in the cursor trail over the photo. */
+const TRAIL = '01<>/*+-=░▒▓█▄▀¦╱╲╳'
 
 type Props = {
   src: string
@@ -23,38 +25,28 @@ type Props = {
   cols?: number
 }
 
-type Cell = { ch: string; density: number }
-type Point = { x: number; y: number }
-
-function hash(x: number, y: number, t: number) {
-  const n = Math.sin(x * 12.9898 + y * 78.233 + t * 37.719) * 43758.5453
-  return n - Math.floor(n)
-}
+type Trail = { x: number; y: number; ch: string; life: number }
 
 /**
- * Profile photo with a localized ASCII lens.
+ * Profile photo that converts into live ASCII art under the cursor.
  *
- * - The photograph stays in colour and untouched.
- * - Wherever the pointer moves, a small cream disc opens around it and
- *   renders the sampled image as black-only ASCII characters.
- * - Glyphs shimmer and flicker inside that disc only; leaving the portrait
- *   fades the disc away.
+ * - the photo desaturates and dims
+ * - a canvas renders the image as near-black ASCII characters
+ * - a crab scan bar sweeps down through the character grid
+ * - characters spawn and decay in the cursor's wake
  */
-export function AsciiPortrait({ src, alt, className = '', cols = 48 }: Props) {
+export function AsciiPortrait({ src, alt, className = '', cols = 56 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const imgRef = useRef<HTMLImageElement>(null)
-  const pointerRef = useRef<Point>({ x: -999, y: -999 })
-  const activeRef = useRef(false)
+  const hoverRef = useRef(false)
+  const pointerRef = useRef({ x: -999, y: -999 })
+  const trailRef = useRef<Trail[]>([])
   const loopRef = useRef<() => void>(() => {})
   const visibleRef = useRef(true)
-  const reduced = usePrefersReducedMotion()
+  const [loaded, setLoaded] = useState(false)
   const touch = useInteractive({ duration: 3400 })
   const isActive = touch.active
-
-  useEffect(() => {
-    activeRef.current = isActive
-    loopRef.current()
-  }, [isActive])
+  const reduced = usePrefersReducedMotion()
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -63,31 +55,28 @@ export function AsciiPortrait({ src, alt, className = '', cols = 48 }: Props) {
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
+    type Cell = { ch: string; r: number; g: number; b: number }
     let grid: Cell[][] = []
     let raf = 0
-    let last = 0
     let progress = 0
     let cellW = 6
-    let cellH = 10
-    let width = 1
-    let height = 1
-    let radius = 88
+    let cellH = 11
+    let lastTrail = 0
 
     const buildGrid = () => {
       const rect = canvas.getBoundingClientRect()
       if (rect.width === 0 || rect.height === 0) return
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      width = rect.width
-      height = rect.height
-      canvas.width = Math.round(width * dpr)
-      canvas.height = Math.round(height * dpr)
+      canvas.width = rect.width * dpr
+      canvas.height = rect.height * dpr
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-      cellW = width / cols
+      const w = rect.width
+      const h = rect.height
+      cellW = w / cols
       cellH = cellW * 1.62
-      radius = Math.min(124, Math.max(72, width * 0.3))
-      const rows = Math.max(1, Math.floor(height / cellH))
+      const rows = Math.max(1, Math.floor(h / cellH))
 
       const off = document.createElement('canvas')
       off.width = cols
@@ -102,116 +91,136 @@ export function AsciiPortrait({ src, alt, className = '', cols = 48 }: Props) {
         const row: Cell[] = []
         for (let x = 0; x < cols; x++) {
           const idx = (y * cols + x) * 4
-          const lum =
-            (0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2]) / 255
-          // Boost contrast, then invert so dark pixels print dense ink.
-          const boosted = Math.min(1, Math.max(0, (lum - 0.08) * 1.35))
-          const density = 1 - boosted
-          const ci = Math.min(RAMP.length - 1, Math.floor(density * RAMP.length))
-          row.push({ ch: RAMP[ci], density })
+          const r = data[idx]
+          const g = data[idx + 1]
+          const b = data[idx + 2]
+          // Boost contrast so the ASCII grid reads clearly
+          const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255
+          const boosted = Math.min(1, Math.max(0, (lum - 0.12) * 1.55))
+          const ci = Math.min(RAMP.length - 1, Math.floor(boosted * RAMP.length))
+          row.push({ ch: RAMP[ci], r, g, b })
         }
         grid.push(row)
       }
     }
 
-    const renderFrame = (time: number, snap: boolean) => {
-      const p = pointerRef.current
-      const valid = p.x >= 0 && p.y >= 0 && p.x <= width && p.y <= height
-      const target = activeRef.current && valid && grid.length ? 1 : 0
+    const draw = () => {
+      if (!grid.length || !visibleRef.current) {
+        raf = 0
+        return
+      }
 
-      if (snap) progress = target
-      else progress += (target - progress) * (target ? 0.16 : 0.22)
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const w = canvas.width / dpr
+      const h = canvas.height / dpr
+      const now = performance.now()
 
-      ctx.clearRect(0, 0, width, height)
-      if (progress <= 0.012 || !grid.length || !valid) return
+      // Ease the reveal — snap straight to the final frame when reduced.
+      const target = hoverRef.current ? 1 : 0
+      progress = reduced
+        ? target
+        : progress + (target - progress) * (hoverRef.current ? 0.09 : 0.14)
+      const p = Math.min(1, Math.max(0, progress))
 
-      const pr = radius * Math.min(1, progress)
-      const { x: px, y: py } = p
-
-      // Cream spotlight disc — the photo dissolves into paper here.
-      const bg = ctx.createRadialGradient(px, py, 0, px, py, pr)
-      bg.addColorStop(0, `rgba(246,243,231,${0.95 * progress})`)
-      bg.addColorStop(0.72, `rgba(246,243,231,${0.88 * progress})`)
-      bg.addColorStop(1, 'rgba(246,243,231,0)')
-      ctx.fillStyle = bg
-      ctx.beginPath()
-      ctx.arc(px, py, pr, 0, Math.PI * 2)
-      ctx.fill()
-
-      // Monochrome ASCII glyphs only inside the spotlight.
-      ctx.font = `${cellH * 0.92}px 'JetBrains Mono', monospace`
+      ctx.clearRect(0, 0, w, h)
+      ctx.font = `${cellH * 0.88}px 'JetBrains Mono', monospace`
       ctx.textBaseline = 'top'
-      ctx.textAlign = 'center'
 
-      const x0 = Math.max(0, Math.floor((px - pr) / cellW))
-      const x1 = Math.min(cols - 1, Math.ceil((px + pr) / cellW))
-      const y0 = Math.max(0, Math.floor((py - pr) / cellH))
-      const y1 = Math.min(grid.length - 1, Math.ceil((py + pr) / cellH))
-      const bucket = Math.floor(time / 110)
+      const totalRows = grid.length
+      const sweep = p * (totalRows + 16)
 
-      for (let y = y0; y <= y1; y++) {
+      // ---- Character grid ----
+      for (let y = 0; y < totalRows; y++) {
+        const local = Math.min(1, Math.max(0, sweep - y))
+        if (local <= 0) continue
         const row = grid[y]
-        for (let x = x0; x <= x1; x++) {
-          const cx = (x + 0.5) * cellW
-          const cy = (y + 0.5) * cellH
-          const d = Math.hypot(cx - px, cy - py)
-          if (d > pr) continue
-          const falloff = 1 - d / pr
+        for (let x = 0; x < row.length; x++) {
           const cell = row[x]
-          if (!cell) continue
+          const jitter = ((x * 7 + y * 13) % 11) / 48
+          const a = Math.min(1, local * (1 - jitter * 0.45))
+          if (a <= 0.02) continue
 
-          // Flicker a small subset of glyphs and shimmer alpha slightly so
-          // the patch feels alive without turning into noise.
-          let ch = cell.ch
-          const flicker = hash(x, y, bucket)
-          if (flicker > 0.86) {
-            ch = GLITCH[Math.floor(hash(y, x, bucket + 7) * GLITCH.length)]
-          }
-          const shimmer = 0.86 + 0.14 * Math.sin(time / 150 + (x + y) * 0.7)
-          const alpha =
-            Math.min(1, progress) * (0.28 + falloff * 0.68) * shimmer * (0.55 + cell.density * 0.45)
+          const glow = 1 - Math.min(1, Math.abs(y - sweep) / 11)
+          const alpha = a * (0.22 + glow * 0.42)
 
-          if (ch !== ' ' && alpha > 0.025) {
-            ctx.fillStyle = `rgba(11,11,11,${alpha.toFixed(3)})`
-            ctx.fillText(ch, cx, cy - cellH * 0.5)
+          if (glow > 0.45) {
+            // The leading edge of the sweep is the one crab highlight.
+            ctx.fillStyle = `rgba(226,70,47,${Math.min(1, alpha * 1.1)})`
+          } else {
+            // Collapse the source pixels into one near-black ink, using
+            // luminance only to modulate alpha within that single hue.
+            const lum = (cell.r * 0.299 + cell.g * 0.587 + cell.b * 0.114) / 255
+            ctx.fillStyle = `rgba(11,11,11,${alpha * (0.45 + lum * 0.3)})`
           }
+          ctx.fillText(cell.ch, x * cellW, y * cellH)
         }
       }
 
-      // A quiet ink edge hints at the lens boundary.
-      ctx.strokeStyle = `rgba(11,11,11,${(0.16 * progress * Math.min(1, progress * 1.6)).toFixed(3)})`
-      ctx.lineWidth = 1
-      ctx.beginPath()
-      ctx.arc(px, py, pr - 0.5, 0, Math.PI * 2)
-      ctx.stroke()
-    }
-
-    const shouldRun = () => activeRef.current || progress > 0.015
-
-    const frame = (time: number) => {
-      raf = 0
-      if (!visibleRef.current) return
-      // ~20fps is plenty for typewriter-style motion and keeps the loop cheap.
-      if (time - last < 48) {
-        raf = requestAnimationFrame(frame)
-        return
+      // ---- Bright scan bar ----
+      if (p > 0.005 && p < 0.995) {
+        const grad = ctx.createLinearGradient(
+          0,
+          (sweep - 1.2) * cellH,
+          0,
+          (sweep + 1.8) * cellH
+        )
+        grad.addColorStop(0, 'rgba(226,70,47,0)')
+        grad.addColorStop(0.5, 'rgba(226,70,47,0.28)')
+        grad.addColorStop(1, 'rgba(226,70,47,0)')
+        ctx.fillStyle = grad
+        ctx.fillRect(0, (sweep - 1.2) * cellH, w, cellH * 3)
       }
-      last = time
-      renderFrame(time, false)
-      if (shouldRun()) raf = requestAnimationFrame(frame)
+
+      // ---- Cursor trail ----
+      if (!reduced && hoverRef.current && now - lastTrail > 72) {
+        lastTrail = now
+        const gx = Math.round(pointerRef.current.x / cellW)
+        const gy = Math.round(pointerRef.current.y / cellH)
+        for (let i = 0; i < 2; i++) {
+          trailRef.current.push({
+            x: gx + (Math.random() * 5 - 2) | 0,
+            y: gy + (Math.random() * 4 - 2) | 0,
+            ch: TRAIL[(Math.random() * TRAIL.length) | 0],
+            life: 1,
+          })
+        }
+        if (trailRef.current.length > 150) {
+          trailRef.current.splice(0, trailRef.current.length - 150)
+        }
+      }
+
+      for (let i = trailRef.current.length - 1; i >= 0; i--) {
+        const t = trailRef.current[i]
+        t.life -= 0.032
+        if (t.life <= 0) {
+          trailRef.current.splice(i, 1)
+          continue
+        }
+        const row = grid[t.y]
+        if (!row || !row[t.x]) continue
+        ctx.fillStyle = `rgba(226,70,47,${t.life * 0.55})`
+        ctx.fillText(t.ch, t.x * cellW, t.y * cellH)
+      }
+
+      // Keep running only while the effect is actually visible.
+      if (
+        !reduced &&
+        (hoverRef.current || progress > 0.012 || trailRef.current.length > 0)
+      ) {
+        raf = requestAnimationFrame(draw)
+      } else {
+        raf = 0
+      }
     }
 
     const kick = () => {
-      if (reduced) {
-        renderFrame(performance.now(), true)
-        return
-      }
-      if (!raf && visibleRef.current) raf = requestAnimationFrame(frame)
+      if (!raf) raf = requestAnimationFrame(draw)
     }
     loopRef.current = kick
 
     const onLoad = () => {
       buildGrid()
+      setLoaded(true)
       kick()
     }
     const onResize = () => {
@@ -242,43 +251,112 @@ export function AsciiPortrait({ src, alt, className = '', cols = 48 }: Props) {
       img.removeEventListener('load', onLoad)
       window.removeEventListener('resize', onResize)
     }
-  }, [cols, reduced])
+  }, [reduced])
 
-  const updatePointer = (e: React.PointerEvent<HTMLDivElement>) => {
+  // anime.js drives the cross-fade between photo and ASCII
+  useEffect(() => {
+    hoverRef.current = isActive
+    loopRef.current()
+
+    if (reduced) {
+      const canvas = canvasRef.current
+      if (canvas) canvas.style.opacity = isActive ? '1' : '0'
+      return
+    }
+
+    let cancelled = false
+    const run = async () => {
+      const { animate } = await import('animejs')
+      if (cancelled) return
+      const canvas = canvasRef.current
+      if (!canvas) return
+      animate(canvas, {
+        opacity: isActive ? 1 : 0,
+        duration: isActive ? 700 : 550,
+        ease: isActive ? 'outExpo' : 'inOutQuad',
+      })
+    }
+    run()
+    return () => {
+      cancelled = true
+    }
+  }, [isActive, reduced])
+
+  const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect()
     pointerRef.current = { x: e.clientX - rect.left, y: e.clientY - rect.top }
-    if (activeRef.current) loopRef.current()
-  }
-
-  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    touch.handlers.onPointerDown(e)
-    updatePointer(e)
   }
 
   return (
     <div
       {...touch.handlers}
-      onPointerDown={handlePointerDown}
-      onPointerMove={updatePointer}
-      className={`group relative select-none overflow-hidden ${className}`}
+      onPointerMove={handleMove}
+      className={`group relative overflow-hidden ${className}`}
+      data-cursor="none"
     >
-      <img
+      <motion.img
         ref={imgRef}
         src={src}
         alt={alt}
         loading="eager"
         decoding="async"
         fetchPriority="high"
-        draggable={false}
+        initial={{ filter: 'grayscale(0.1) contrast(1.05) brightness(0.96)' }}
+        animate={{
+          filter: isActive
+            ? 'grayscale(1) contrast(1.6) brightness(0.4)'
+            : 'grayscale(0.1) contrast(1.05) brightness(0.96)',
+        }}
+        transition={
+          reduced ? { duration: 0 } : { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
+        }
         className="h-full w-full object-cover"
       />
 
       <canvas
         ref={canvasRef}
-        data-testid="profile-ascii-canvas"
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-0"
+        style={{ mixBlendMode: 'multiply' }}
       />
+
+      {/* CRT scanlines */}
+      <div
+        className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+        style={{
+          opacity: isActive ? 1 : 0,
+          background:
+            'repeating-linear-gradient(0deg, rgba(0,0,0,0.26) 0px, rgba(0,0,0,0.26) 1px, transparent 1px, transparent 3px)',
+        }}
+      />
+
+      {/* Corner brackets */}
+      <div className="pointer-events-none absolute inset-3">
+        {[
+          'left-0 top-0 border-l-2 border-t-2',
+          'right-0 top-0 border-r-2 border-t-2',
+          'left-0 bottom-0 border-l-2 border-b-2',
+          'right-0 bottom-0 border-r-2 border-b-2',
+        ].map((c) => (
+          <span
+            key={c}
+            className={`absolute h-5 w-5 border-black/50 transition-all duration-500 ${c}`}
+            style={{ opacity: isActive ? 1 : 0 }}
+          />
+        ))}
+      </div>
+
+      {/* Hover readout */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between p-3 transition-opacity duration-400"
+        style={{ opacity: isActive ? 1 : 0 }}
+      >
+        <span className="ascii rounded-md border border-black/45 bg-[#f6f3e7]/90 px-2 py-1 text-[9px] text-[#0b0b0b] backdrop-blur-sm">
+          ▓▒░ ASCII MODE ░▒▓
+        </span>
+        <span className="ascii rounded-md border border-black/30 bg-[#f6f3e7]/90 px-2 py-1 text-[9px] text-[#0b0b0b] backdrop-blur-sm">
+          {loaded ? 'rend 60fps' : 'load'}
+        </span>
+      </div>
     </div>
   )
 }

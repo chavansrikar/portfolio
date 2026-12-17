@@ -1,10 +1,9 @@
 /**
  * ProfileCard — passport portrait and identity readout.
  *
- * Conveys: a real person behind the work. The portrait stays a photo, with
- * a monochrome ASCII spotlight that follows the cursor around only the patch
- * it is over; the status line, name plate and social chips beneath it keep
- * the card grounded and useful.
+ * Conveys: a real person behind the work. The photo stays visible until
+ * hovered, then dissolves into ASCII; the status line, name plate and
+ * social chips beneath it keep the card grounded and useful.
  */
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
@@ -23,8 +22,8 @@ const BOTTOM_RULE = `└${'─'.repeat(34)}┘`
 const SIDE_RUN = Array.from({ length: 28 }, () => '│').join('\n')
 
 /**
- * The profile card: a passport photo with a cursor-local monochrome ASCII
- * lens, plus a quiet status readout beneath it.
+ * The profile card: a live photo that turns into ASCII art on hover,
+ * with a quiet status readout beneath it.
  */
 export function ProfileCard() {
   const ref = useRef<HTMLDivElement>(null)
@@ -107,7 +106,7 @@ export function ProfileCard() {
   return (
     <div
       data-annotate="profile-card"
-      className="mx-auto w-full max-w-[19rem] sm:max-w-[21rem] lg:max-w-[24rem]"
+      className="mx-auto w-full max-w-[18rem] sm:max-w-[19rem] lg:max-w-[21rem]"
     >
       <motion.div
         ref={ref}
@@ -119,7 +118,7 @@ export function ProfileCard() {
           ref={frameRef}
           className="preserve-3d relative overflow-hidden rounded-md border-2 border-[#111] bg-[#fbf9f2] shadow-[6px_6px_0_#111]"
         >
-          {/* Photo with cursor-local monochrome ASCII spotlight */}
+          {/* Photo with ASCII hover */}
           <AsciiPortrait
             src={asset('/profile-full.webp')}
             alt={`${profile.name}, AI-Native Software Engineer`}

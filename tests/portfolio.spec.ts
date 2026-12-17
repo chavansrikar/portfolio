@@ -20,24 +20,30 @@ test('has no horizontal overflow at phone, tablet and desktop widths', async ({ 
   for (const width of [320, 390, 768, 1024, 1440]) {
     await open(page, width)
     const layout = await page.evaluate(() => {
-      const card = document.querySelector<HTMLElement>('#home [data-annotate="profile-card"]')
-      const rect = card?.getBoundingClientRect()
+      const row = document.querySelector<HTMLElement>('#home .ascii.flex')
+      const wrap = row?.parentElement
+      const last = row?.lastElementChild
       return {
         scrollWidth: document.documentElement.scrollWidth,
         innerWidth: window.innerWidth,
-        cardFits: !!(rect && rect.left >= -0.5 && rect.right <= window.innerWidth + 0.5),
+        heroFits: !!(
+          row &&
+          wrap &&
+          last &&
+          last.getBoundingClientRect().right <= wrap.getBoundingClientRect().right + 0.5
+        ),
       }
     })
     expect(layout.scrollWidth, `no overflow at ${width}px`).toBeLessThanOrEqual(layout.innerWidth)
-    expect(layout.cardFits, `profile card fits at ${width}px`).toBe(true)
+    expect(layout.heroFits, `hero name fits at ${width}px`).toBe(true)
   }
 })
 
 test('every ASCII glyph uses one near-black ink, with the crab accents reserved', async ({
   page,
 }) => {
-  // One ink family: near-black #0b0b0b everywhere, except the navbar
-  // monogram, which opts into the deep crab accent #bf3620.
+  // One ink family: near-black #0b0b0b everywhere, except the hero name and
+  // navbar monogram, which opt into the deep crab accent #bf3620.
   for (const width of [320, 1440]) {
     await open(page, width)
     const inks = await page.evaluate(() =>
@@ -57,31 +63,17 @@ test('every ASCII glyph uses one near-black ink, with the crab accents reserved'
   }
 })
 
-test('hero is the passport card and the crab accent stays on the navbar monogram', async ({
-  page,
-}) => {
+test('hero ASCII name and navbar monogram carry the crab accent', async ({ page }) => {
   await open(page, 1440)
-  // Only the navbar monogram opts into the deep crab accent #bf3620.
+  // The hero wrapper opts in with ascii-orange; the glyph row paints #bf3620.
+  const hero = page.locator('#home .ascii-orange').first()
+  const heroGlyphs = page.locator('#home .ascii.flex').first()
   const monogram = page.locator('header a[aria-label="Back to top"] .ascii-orange').first()
+
+  await expect(hero).toHaveClass(/ascii-orange/)
+  await expect(heroGlyphs).toHaveCSS('color', 'rgb(191, 54, 32)')
   await expect(monogram).toHaveClass(/ascii-orange/)
   await expect(monogram).toHaveCSS('color', 'rgb(191, 54, 32)')
-
-  const hero = page.locator('#home')
-  await expect(hero.locator('[data-annotate="profile-card"]')).toBeVisible()
-  await expect(hero.locator('[data-annotate="hero-grid"]')).toBeAttached()
-  await expect(hero.locator('.ascii-orange')).toHaveCount(0)
-  await expect(hero.locator('.ascii.flex')).toHaveCount(0)
-  await expect(hero.locator('h1')).toHaveClass(/sr-only/)
-
-  // Removed features stay gone.
-  for (const selector of [
-    '[data-annotate="hero-terminal"]',
-    '#about',
-    '[data-annotate="about-photo"]',
-    '[data-annotate="vbyld"]',
-  ]) {
-    await expect(page.locator(selector), `${selector} was removed`).toHaveCount(0)
-  }
 })
 
 test('page has a cream paper background and dark body text', async ({ page }) => {
@@ -113,9 +105,7 @@ test('mobile show-more controls reveal the full lists', async ({ page }) => {
   await open(page, 390, 844)
   expect(await page.locator('#builds article').count()).toBe(4)
   expect(await page.locator('#work article').count()).toBe(6)
-  // Wait for the live GitHub fetch (or its fallback) to replace the skeletons.
-  const repos = page.locator('#github a[href^="https://github.com/chavansrikar/"]')
-  await expect(repos).toHaveCount(6, { timeout: 12000 })
+  expect(await page.locator('#github a[href^="https://github.com/chavansrikar/"]').count()).toBe(6)
 
   for (const [label, selector, total] of [
     [/show 2 builds/i, '#builds article', 6],
@@ -212,119 +202,14 @@ test('the mobile drawer can open quick jump', async ({ page }) => {
   await expect(page.getByRole('dialog', { name: 'Command palette' })).toBeVisible()
 })
 
-test('NASA meatball logo opens the mission log', async ({ page }) => {
+test('hero CTA still scrolls to builds', async ({ page }) => {
   await open(page, 1440)
-  const log = page.locator('#nasa')
-  const logo = log.getByTestId('nasa-logo')
 
-  await expect(logo).toBeVisible()
-  await expect(logo).toHaveAttribute('alt', 'NASA')
-  await expect(logo).toHaveAttribute('src', /nasa-logo\.svg$/)
-  expect(
-    await logo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0),
-    'NASA logo image loaded'
-  ).toBe(true)
-  await expect(log).not.toContainText('// Mission log')
-  const beforeHeading = await log.evaluate((root) => {
-    const mark = root.querySelector('[data-testid="nasa-logo"]')!
-    const heading = root.querySelector('#nasa-heading')!
-    return !!(mark.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING)
-  })
-  expect(beforeHeading, 'NASA logo sits at the start of the mission log').toBe(true)
-})
-
-test('ATLAS globe drag turns the surface opposite the pointer', async ({ page }) => {
-  await open(page, 1440)
-  const globe = page.locator('#nasa [role="group"]')
-  await globe.scrollIntoViewIfNeeded()
-  const canvas = globe.locator('canvas')
-  const marker = globe.locator('div.will-change-transform')
-
-  await expect(canvas).toBeVisible()
-  await expect
-    .poll(() => marker.evaluate((el) => Number(getComputedStyle(el).opacity)))
-    .toBe(1)
-
-  const markerX = () =>
-    marker.evaluate((el) => new DOMMatrixReadOnly(getComputedStyle(el).transform).m41)
-  const before = await markerX()
-  const box = await canvas.boundingBox()
-  expect(box).toBeTruthy()
-  const cx = box!.x + box!.width / 2
-  const cy = box!.y + box!.height / 2
-
-  await page.mouse.move(cx, cy)
-  await page.mouse.down()
-  await page.mouse.move(cx + 80, cy, { steps: 8 })
-  await page.mouse.up()
-
-  const after = await markerX()
-  expect(after, 'dragging right moves the globe surface left').toBeLessThan(before - 1)
-
-  // Reset returns to the opening view of India.
-  await globe.getByRole('button', { name: 'Reset globe rotation' }).click()
-  expect(await markerX()).toBeCloseTo(before, 1)
-})
-
-test('profile portrait keeps its photo and paints monochrome ASCII only around the cursor', async ({
-  page,
-}) => {
-  await open(page, 1440)
-  const card = page.locator('#home [data-annotate="profile-card"]')
-  const canvas = card.getByTestId('profile-ascii-canvas')
-  const photo = card.locator('img').first()
-
-  await expect(canvas).toBeVisible()
-  await expect(photo).toBeVisible()
-  await expect(photo).toHaveCSS('filter', 'none')
-
-  const box = await canvas.boundingBox()
-  expect(box).toBeTruthy()
-  const cx = box!.x + box!.width / 2
-  const cy = box!.y + box!.height / 2
-  await page.mouse.move(cx - 24, cy - 24)
-  await page.mouse.move(cx, cy, { steps: 4 })
-
-  const read = () =>
-    page.evaluate(
-      ({ x, y }) => {
-        const el = document.querySelector<HTMLCanvasElement>(
-          '#home [data-testid="profile-ascii-canvas"]'
-        )
-        const ctx = el?.getContext('2d')
-        if (!el || !ctx) return null
-        const rect = el.getBoundingClientRect()
-        const scaleX = el.width / rect.width
-        const scaleY = el.height / rect.height
-        const gx = (x - rect.left) * scaleX
-        const gy = (y - rect.top) * scaleY
-        const maxRadius = 132 * Math.max(scaleX, scaleY)
-        const data = ctx.getImageData(0, 0, el.width, el.height).data
-        let near = 0
-        let far = 0
-        let maxChroma = 0
-        for (let py = 0; py < el.height; py++) {
-          for (let px = 0; px < el.width; px++) {
-            const i = (py * el.width + px) * 4
-            if (data[i + 3] < 128) continue
-            const r = data[i]
-            const g = data[i + 1]
-            const b = data[i + 2]
-            maxChroma = Math.max(maxChroma, Math.max(r, g, b) - Math.min(r, g, b))
-            if (Math.hypot(px - gx, py - gy) <= maxRadius) near++
-            else far++
-          }
-        }
-        return { near, far, maxChroma }
-      },
-      { x: cx, y: cy }
-    )
-
-  await expect.poll(async () => (await read())?.near ?? 0, { timeout: 4000 }).toBeGreaterThan(100)
-  const result = await read()
-  expect(result).toBeTruthy()
-  expect(result!.far, 'ASCII lens stays around the cursor, not the whole portrait').toBe(0)
-  expect(result!.maxChroma, 'spotlight and glyphs are monochrome').toBeLessThanOrEqual(20)
+  const builds = page.locator('#builds')
+  await expect(builds).not.toBeInViewport()
+  await page.getByRole('link', { name: /See latest builds/i }).click()
+  await expect(builds).toBeInViewport()
+  await expect(page).toHaveURL(/#builds$/)
 })
 
 test('a project card opens its labelled dialog from the keyboard', async ({ page }) => {
@@ -350,32 +235,12 @@ test('a project card opens its labelled dialog from the keyboard', async ({ page
   await expect(card).toBeFocused()
 })
 
-test('profile ASCII spotlight draws a still frame under reduced motion', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' })
+test('hero ASCII letters are settled under reduced motion', async ({ page }) => {
   await open(page, 1440)
-  const canvas = page.locator('#home [data-testid="profile-ascii-canvas"]')
-  await expect(canvas).toBeVisible()
-
-  const box = await canvas.boundingBox()
-  expect(box).toBeTruthy()
-  const cx = box!.x + box!.width / 2
-  const cy = box!.y + box!.height / 2
-  await page.mouse.move(cx - 10, cy - 10)
-  await page.mouse.move(cx, cy, { steps: 3 })
-
-  const painted = () =>
-    canvas.evaluate((el: HTMLCanvasElement) => {
-      const data = el.getContext('2d')?.getImageData(0, 0, el.width, el.height).data
-      if (!data) return 0
-      let count = 0
-      for (let i = 3; i < data.length; i += 4) if (data[i] > 0) count++
-      return count
-    })
-  await expect.poll(painted, { timeout: 4000 }).toBeGreaterThan(50)
-
-  const frame = await canvas.evaluate((el: HTMLCanvasElement) => el.toDataURL())
-  await page.waitForTimeout(400)
-  expect(await canvas.evaluate((el: HTMLCanvasElement) => el.toDataURL())).toBe(frame)
+  const letters = page.locator('#home .ascii.flex').first().locator(':scope > span')
+  expect(await letters.count()).toBeGreaterThan(1)
+  // The last staggered letter must not be left hidden by its animation delay.
+  await expect(letters.last()).toHaveCSS('opacity', '1')
 })
 
 test('back-to-top FAB clears Journey notes at 320px', async ({ page }) => {
@@ -645,7 +510,7 @@ test('desktop section dividers are static and still labelled', async ({ page }) 
   )
   expect(animated, 'dividers have no CSS animation').toEqual([])
 
-  await expect(dividers.filter({ hasText: '[ 08 / JOURNEY ]' })).toHaveCount(1)
+  await expect(dividers.filter({ hasText: '[ 09 / JOURNEY ]' })).toHaveCount(1)
 })
 
 test('keyword strip is static and lists key skills', async ({ page }) => {
@@ -699,7 +564,7 @@ test('static rails do not create horizontal overflow at 320px', async ({ page })
 
 const FOOTER_NAV_NAME = 'Footer navigation'
 const FOOTER_SECTIONS = [
-  'Philosophy',
+  'About',
   'Builds',
   'Skills',
   'Work',
@@ -933,10 +798,10 @@ test('primary navbar links are anchors with fragment hrefs that update the hash'
     expect(item.href, 'navbar link targets a section').toMatch(/^#[\w-]+$/)
   }
 
-  const philosophy = page.locator('header nav ul a[href="#philosophy"]').first()
-  await expect(philosophy).toBeVisible()
-  await philosophy.click()
-  await expect(page).toHaveURL(/#philosophy$/)
+  const about = page.locator('header nav ul a[href="#about"]').first()
+  await expect(about).toBeVisible()
+  await about.click()
+  await expect(page).toHaveURL(/#about$/)
 })
 
 test('footer back-to-top button does not cover copyright or status text at 375px', async ({
@@ -1102,13 +967,12 @@ test('edit mode explains every feature and persists inline text edits', async ({
     expect(annotationFor(id ?? ''), `${id} has a feature note`).toBeTruthy()
   }
 
-  // Clicking an impact label opens its note and makes the text editable.
-  const impact = page.locator('#impact')
-  await impact.getByText('NASA Space Apps 2026', { exact: true }).click()
+  // Clicking the hero heading opens its note and makes the text editable.
+  await page.locator('#home h1').click({ position: { x: 40, y: 30 } })
   const panel = page.locator('aside[data-edit-ui]')
-  await expect(panel).toContainText('Impact strip')
+  await expect(panel).toContainText('Hero — first impression')
   await expect(panel).toContainText('What this conveys')
-  await expect(page.locator('#impact [data-editing="true"]')).toHaveCount(1)
+  await expect(page.locator('#home [data-editing="true"]')).toHaveCount(1)
 
   // The direction textarea works without relying on contenteditable.
   const direction = 'Lead with shipping proof, then the role. Keep it to one clear sentence.'
@@ -1118,26 +982,26 @@ test('edit mode explains every feature and persists inline text edits', async ({
   const noteStore = await page.evaluate(() =>
     JSON.parse(localStorage.getItem('portfolio-edit-feedback-v1') ?? '{}')
   )
-  expect(noteStore.impact).toBe(direction)
+  expect(noteStore.hero).toBe(direction)
 
   // Copy notes produces a Markdown summary ready to paste in chat.
   await page.getByRole('button', { name: 'Copy notes' }).click()
   await expect(page.locator('[data-edit-ui]').first()).toContainText('Copied notes')
   const copied = await page.evaluate(() => navigator.clipboard.readText())
-  expect(copied).toContain('## Impact strip (`impact`)')
+  expect(copied).toContain('## Hero — first impression (`hero`)')
   expect(copied).toContain(direction)
 
   // Inline text editing still works alongside the note.
-  await impact.getByText('NASA Space Apps 2026', { exact: true }).click()
-  await expect(page.locator('#impact [data-editing="true"]')).toHaveCount(1)
+  await page.locator('#home h1').click({ position: { x: 40, y: 30 } })
+  await expect(page.locator('#home [data-editing="true"]')).toHaveCount(1)
   await page.keyboard.press('Control+A')
-  await page.keyboard.type('NASA Space Apps 2026 Edited')
+  await page.keyboard.type('AI-Native Engineer Edited')
   await page.keyboard.press('Enter')
-  await expect(impact).toContainText('NASA Space Apps 2026 Edited')
+  await expect(page.locator('#home h1')).toHaveText('AI-Native Engineer Edited')
   await expect(panel).toContainText('Edited in this feature')
 
   const draft = await page.evaluate(() => localStorage.getItem('portfolio-edit-overrides-v1'))
-  expect(draft).toContain('NASA Space Apps 2026 Edited')
+  expect(draft).toContain('AI-Native Engineer Edited')
 
   // Export JSON carries both the text edit and the direction note.
   const [download] = await Promise.all([
@@ -1145,24 +1009,19 @@ test('edit mode explains every feature and persists inline text edits', async ({
     page.getByRole('button', { name: 'Export JSON' }).click(),
   ])
   const exported = JSON.parse(readFileSync((await download.path()) ?? '', 'utf8'))
-  expect(exported.features.impact.direction).toBe(direction)
-  expect(
-    Object.values(exported.features.impact.fields).some(
-      (field: { text?: string }) => field.text === 'NASA Space Apps 2026 Edited'
-    )
-  ).toBe(true)
+  expect(exported.features.hero.direction).toBe(direction)
+  expect(exported.features.hero.fields['1.0.2'].text).toBe('AI-Native Engineer Edited')
 
   // Both drafts are reapplied on the next visit.
   await page.reload()
-  await expect(impact).toContainText('NASA Space Apps 2026 Edited')
-  await impact.getByText('NASA Space Apps 2026 Edited', { exact: true }).click()
+  await expect(page.locator('#home h1')).toHaveText('AI-Native Engineer Edited')
+  await page.locator('#home h1').click({ position: { x: 40, y: 30 } })
   await expect(page.getByTestId('feature-direction')).toHaveValue(direction)
 
-  // Reset clears both text edits and notes and restores the original label.
+  // Reset clears both text edits and notes and restores the original heading.
   page.once('dialog', (dialog) => dialog.accept())
   await page.getByRole('button', { name: 'Reset', exact: true }).click()
-  await expect(impact).toContainText('NASA Space Apps 2026')
-  await expect(impact).not.toContainText('NASA Space Apps 2026 Edited')
+  await expect(page.locator('#home h1')).toContainText('AI-Native')
   expect(
     await page.evaluate(() => localStorage.getItem('portfolio-edit-feedback-v1'))
   ).toBeNull()

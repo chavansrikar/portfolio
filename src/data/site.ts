@@ -1379,6 +1379,7 @@ export const repoFallback: GitHubRepo[] = [
 
 export const navLinks = [
   { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
   { id: 'philosophy', label: 'Philosophy' },
   { id: 'nasa', label: 'NASA' },
   { id: 'piano', label: 'PianoLab' },

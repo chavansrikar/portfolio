@@ -20,7 +20,7 @@ export function Philosophy() {
     <Section
       id="philosophy"
       feature="philosophy"
-      index="01"
+      index="02"
       eyebrow="Engineering philosophy"
       title={
         <>

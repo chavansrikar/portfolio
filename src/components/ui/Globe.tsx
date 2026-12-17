@@ -386,10 +386,8 @@ export function Globe({ className = '' }: Props) {
 
     const onPointerMove = (event: PointerEvent) => {
       if (!dragging || event.pointerId !== pointerId) return
-      // Turn opposite the pointer so the globe feels like a real sphere
-      // under the hand rather than a texture dragged across the screen.
-      yaw -= (event.clientX - lastPointerX) * 0.0065
-      pitch = clamp(pitch - (event.clientY - lastPointerY) * 0.005, -1.1, 1.1)
+      yaw += (event.clientX - lastPointerX) * 0.0065
+      pitch = clamp(pitch + (event.clientY - lastPointerY) * 0.005, -1.1, 1.1)
       lastPointerX = event.clientX
       lastPointerY = event.clientY
       draw()

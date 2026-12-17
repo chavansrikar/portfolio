@@ -16,16 +16,16 @@ tiered technical interests, selected work, journey, writing, code and contact.
 |---|---|
 | **ASCII art engine** | Custom 5×6 block font renders the name, headings and decorative panels as real characters. |
 | **ASCII skill tiles** | Every technology has its own hand-drawn ASCII illustration. Hovering scrambles the glyphs, draws a progress arc and sprays characters outward — driven by `anime.js`. |
-| **Cursor-local ASCII portrait** | The passport photo stays untouched; moving the cursor over it opens a small monochrome ASCII spotlight under the pointer only, on a `<canvas>`. Reduced-motion visitors get a still frame. |
+| **ASCII photo portrait** | The profile photo is sampled into a character grid on a `<canvas>`. Hovering (or tapping) the portrait desaturates the photo and sweeps a live ASCII rendering over it, with a scan bar and a character trail following the cursor. |
 | **ASCII hover panels** | Decorative panels glitch-scramble their glyphs on hover, driven by `anime.js`. |
 | **ASCII posts feed** | Every LinkedIn post has its own hand-drawn ASCII illustration that scrambles and re-settles when you switch to it. |
 | **Anime.js** | Every counter, reveal, cross-fade and hover tween runs through `anime.js` v4. |
 | **Framer Motion** | Scroll-linked reveals, layout animations, spring physics and 3D tilt. |
 | **Lenis** | Smooth inertial scrolling. |
-| **ASCII grid field** | A dot-grid canvas behind the passport hero card: ambient glyphs drift and brighten around the cursor, masked toward the edges, capped at 30fps and still under reduced motion. |
+| **ASCII grid field** | A dot-grid canvas in the hero: ambient glyphs drift and brighten around the cursor, capped at 30fps and disabled under reduced motion. |
 | **Live GitHub feed** | The open-source section fetches the GitHub REST API at runtime and falls back to a bundled snapshot when offline. |
-| **Theme** | NASA-style cream grid paper (`#f6f3e7`), near-black ink (`#0b0b0b`) and hard-edged crab-shell red accents (`#e2462f`); deep crab (`#bf3620`) is reserved for the navbar monogram. |
-| **Feature notes + edit mode** | Every component file opens with a note on what it conveys. Opening the site with `?edit` lets you click any feature to read its intent, edit text inline and write a direction note; drafts stay in your browser, notes copy as Markdown and everything exports as JSON. |
+| **Theme** | NASA-style cream grid paper (`#f6f3e7`), near-black ink (`#0b0b0b`) and hard-edged crab-shell red accents (`#e2462f`); deep crab (`#bf3620`) is reserved for the hero name and navbar logo. |
+| **Feature notes + edit mode** | Every component file opens with a note on what it conveys. Opening the site with `?edit` lets you click any feature to read its intent and edit its text inline; drafts stay in your browser and export as JSON. |
 | **Mobile-first** | Every hover effect also works on touch via tap. 44 px tap targets, 16 px inputs (no iOS zoom), safe-area insets, landscape handling, lighter canvases on phones. |
 | **Accessibility** | Semantic landmarks, focus-visible rings, `prefers-reduced-motion` support, ARIA labels and a keyboard-friendly mobile drawer. |
 
@@ -83,7 +83,7 @@ and the mobile drawer. Install Chromium once with
 The palette is NASA-style grid paper in crab colours: cream (`#f6f3e7`) with a
 subtle CSS repeating-line grid, near-black ink (`#0b0b0b`) for text, glyphs,
 borders and hard shadows, and crab-shell red (`#e2462f`) for highlights. Deep
-crab (`#bf3620`) is used only for the navbar monogram. No
+crab (`#bf3620`) is used only for the hero name and the navbar monogram. No
 phosphor green, purple or teal ink remains, and the paper grid needs no image
 files or network calls.
 
@@ -158,7 +158,7 @@ portfolio/
 ├── public/
 │   ├── avatar.jpg          # square crop (social / fallback)
 │   ├── profile-full.jpg    # main portrait (3:4, also .webp)
-│   ├── nasa-logo.svg       # official NASA meatball mark for the mission log
+│   ├── portrait-alt.jpg    # outdoor shot used in the About section (also .webp)
 │   ├── og-image.jpg        # social share card
 │   ├── 404.html            # cream grid-paper GitHub Pages fallback
 │   ├── robots.txt
@@ -171,11 +171,12 @@ portfolio/
 │   ├── index.css           # cream grid-paper tokens + custom utilities
 │   ├── hooks/
 │   ├── components/
-│   │   ├── Hero / MissionLog / Builds / Skills / Projects / Journey / Posts / Github / Contact / Footer
+│   │   ├── Hero / About / MissionLog / Builds / Skills / Projects / Journey / Posts / Github / Contact / Footer
 │   │   ├── Navbar.tsx / CommandPalette.tsx / AsciiBoot.tsx
-│   │   ├── AsciiPortrait.tsx   # cursor-local monochrome ASCII spotlight
+│   │   ├── AsciiPortrait.tsx   # photo → ASCII on hover
+│   │   ├── AnsiPhoto.tsx / AnsiNoise.tsx  # sampled photo in About
 │   │   ├── AsciiGridField.tsx  # hero dot-grid canvas
-│   │   ├── ProfileCard.tsx     # passport card + portrait
+│   │   ├── ProfileCard.tsx     # portrait + orbit tags
 │   │   └── ui/                 # Button, Marquee, TiltCard, Counter, Section, …
 │   └── main.tsx
 ├── tests/portfolio.spec.ts # Playwright end-to-end suite
