@@ -455,7 +455,7 @@ for (const width of [320, 1440]) {
   })
 }
 
-test('head declares the new identity, Rust dark theme and Person JSON-LD', async ({ page }) => {
+test('head declares the new identity, crab dark theme and Person JSON-LD', async ({ page }) => {
   const response = await page.request.get('/')
   expect(response.ok(), 'index.html is served').toBe(true)
   const html = await response.text()
@@ -517,7 +517,7 @@ test('head declares the new identity, Rust dark theme and Person JSON-LD', async
   const channels = (hex![1].match(/.{2}/g) ?? []).map((pair) => Number.parseInt(pair, 16))
   const iron = [21, 16, 13]
   iron.forEach((value, i) => {
-    expect(Math.abs(channels[i] - value), 'theme-color is dark Rust iron').toBeLessThanOrEqual(8)
+    expect(Math.abs(channels[i] - value), 'theme-color is dark warm iron').toBeLessThanOrEqual(8)
   })
   expect(channels[0], 'theme is warm iron, not neutral grey').toBeGreaterThan(channels[2])
   expect(head.scheme.toLowerCase()).toContain('dark')

@@ -1,6 +1,6 @@
 /* ==========================================================================
    Chavan Srikar — Portfolio
-   Rust theme: dark iron, warm cream and rust orange (#B7410E / #CE422B).
+   Crab theme: dark iron, warm cream and crab-shell red (#BF3620 / #E2462F).
    Mobile-first, content-led, no animation dependencies.
    ========================================================================== */
 
@@ -16,13 +16,13 @@
   --line-soft: rgba(245, 237, 226, 0.09);
   --line-strong: rgba(245, 237, 226, 0.78);
   --line-dark: rgba(245, 237, 226, 0.12);
-  --accent: #e0562c;
-  --accent-deep: #ffa176;
-  --accent-strong: #b7410e;
-  --accent-dark: #8c2f0f;
-  --accent-wash: #3a2016;
-  --accent-soft: #4a2719;
-  --accent-light: #ff9c6e;
+  --accent: #e2462f;
+  --accent-deep: #ff9e86;
+  --accent-strong: #bf3620;
+  --accent-dark: #942513;
+  --accent-wash: #3c1a13;
+  --accent-soft: #4d2018;
+  --accent-light: #ff9b81;
   --green: #4fa273;
   --dark: #0d0a08;
   --cream: #f5ede2;
@@ -349,7 +349,7 @@ button {
 .btn--primary {
   background: var(--accent-strong);
   color: #fff;
-  box-shadow: 0 10px 22px -14px rgba(183, 65, 14, 0.55);
+  box-shadow: 0 10px 22px -14px rgba(191, 54, 32, 0.55);
 }
 
 .btn--ghost {

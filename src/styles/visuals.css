@@ -10,7 +10,7 @@
 }
 
 .pv {
-  /* Artwork keeps its own light-paper palette inside the dark Rust page. */
+  /* Artwork keeps its own light-paper palette inside the dark crab page. */
   --surface: #fffdf8;
   --ink: #171613;
   --ink-soft: #2c2a25;

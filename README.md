@@ -11,9 +11,9 @@ touch. All content is centralised in `src/data/site.ts`.
 
 ## Design
 
-- **Rust theme** — dark iron background (`#15100D`), warm cream text
-  (`#F5EDE2`) and Rust orange accents (`#E0562C` graphics, `#B7410E` buttons,
-  `#FF9C6E`/`#FFA176` highlights on dark, all contrast-checked for small text).
+- **Crab theme** — dark iron background (`#15100D`), warm cream text
+  (`#F5EDE2`) and crab-shell red accents (`#E2462F` graphics, `#BF3620` buttons,
+  `#FF9B81`/`#FF9E86` highlights on dark, all contrast-checked for small text).
   Rounded cards, pills and quiet borders; the project illustrations keep their
   own light paper palette so each one still reads like a mini screenshot.
 - **Editorial typography** — self-hosted **Inter**, **Space Grotesk** and
@@ -145,7 +145,7 @@ portfolio/
 │   ├── earth/blue-marble.jpg
 │   ├── nasa-space-apps-2026-first-place-{800,1600}.webp
 │   ├── og-image.jpg        # social share card (1200×630)
-│   ├── 404.html            # Rust-themed GitHub Pages fallback
+│   ├── 404.html            # Crab-themed GitHub Pages fallback
 │   ├── robots.txt
 │   ├── sitemap.xml         # canonical root URL only
 │   └── favicon.svg
