@@ -1,124 +1,78 @@
 import { describe, expect, it } from 'vitest'
 import {
-  alsoNoted,
-  award,
-  facts,
-  journey,
-  moreProjects,
+  aiWorkflow,
+  engineeringPhilosophy,
   navLinks,
-  principles,
-  profile,
+  pianoCaseStudy,
   projects,
-  services,
-  socials,
-  stats,
-  toolbox,
+  recentBuilds,
+  skillCategories,
+  skillDetails,
+  skills,
+  technicalInterests,
+  timeline,
 } from './site'
 
-const isWebUrl = (value: string) => /^https:\/\/\S+$/.test(value)
-
 describe('portfolio content invariants', () => {
-  it('uses unique project slugs and visual kinds', () => {
-    const slugs = projects.map((project) => project.slug)
+  it('uses unique project and build slugs', () => {
+    const slugs = [...projects, ...recentBuilds].map((item) => item.slug)
     expect(new Set(slugs).size).toBe(slugs.length)
-
-    const visuals = projects.map((project) => project.visual)
-    expect(projects).toHaveLength(5)
-    expect(new Set(visuals)).toEqual(new Set(['atlas', 'foil', 'sheaf', 'clinic', 'shoplaunch']))
   })
 
-  it('features a live Rust project backed by a Rust repository', () => {
-    const foil = projects.find((project) => project.slug === 'foilsim-rs')
-    expect(foil, 'FoilSim-RS flagship project').toBeDefined()
-    expect(foil!.tags).toContain('Rust')
-    expect(foil!.live).toBe('https://chavansrikar.github.io/foilsim-rs/')
-    expect(foil!.repo).toBe('https://github.com/chavansrikar/foilsim-rs')
-    const code = toolbox.find((group) => group.label === 'Code')
-    expect(code?.items).toContain('Rust')
-    const web = toolbox.find((group) => group.label === 'Web & apps')
-    expect(web?.items).toContain('WebAssembly')
-  })
-
-  it('gives every flagship project a live link, description and result', () => {
-    for (const project of projects) {
-      expect(isWebUrl(project.live), `${project.slug} live link`).toBe(true)
-      expect(project.liveLabel.length, `${project.slug} live label`).toBeGreaterThan(0)
-      expect(project.visualLabel.length, `${project.slug} visual label`).toBeGreaterThan(10)
-      expect(project.result.length, `${project.slug} result`).toBeGreaterThan(0)
-      expect(project.tags.length, `${project.slug} stack`).toBeGreaterThan(0)
-      if (project.repo) expect(isWebUrl(project.repo), `${project.slug} repo`).toBe(true)
+  it('gives shipped builds a verified destination and labels the rest', () => {
+    for (const build of recentBuilds) {
+      expect(['Live', 'Beta', 'Building']).toContain(build.status)
+      if (build.status !== 'Building') {
+        expect(build.live || build.repo, `${build.slug} has a link`).toBeTruthy()
+      }
     }
   })
 
-  it('keeps every external link on https and the email on mailto', () => {
+  it('keeps every external link on https', () => {
     const urls = [
-      ...projects.flatMap((project) => [project.live, project.repo]),
-      ...moreProjects.map((project) => project.href),
-      ...socials.map((social) => social.href),
-      ...Object.values(profile.links),
-      award.live,
-      award.repo,
-    ].filter((value): value is string => Boolean(value))
-
-    const webUrls = urls.filter((url) => !url.startsWith('mailto:'))
-    expect(webUrls.length).toBeGreaterThan(15)
-    expect(webUrls.every(isWebUrl)).toBe(true)
-    expect(profile.links.email).toBe(`mailto:${profile.email}`)
+      ...projects.flatMap((p) => [p.url, p.demo]),
+      ...recentBuilds.flatMap((b) => [b.live, b.repo]),
+    ].filter(Boolean) as string[]
+    expect(urls.length).toBeGreaterThan(10)
+    expect(urls.every((url) => url.startsWith('https://'))).toBe(true)
   })
 
-  it('links navigation to real page sections in a deliberate order', () => {
+  it('has a nav target for every section, including builds', () => {
     const ids = navLinks.map((link) => link.id)
     expect(new Set(ids).size).toBe(ids.length)
-    expect(ids).toEqual(['work', 'about', 'recognition', 'contact'])
-  })
-
-  it('lists unique secondary projects with a plain-language summary', () => {
-    expect(moreProjects.length).toBeGreaterThanOrEqual(4)
-    const names = moreProjects.map((project) => project.name)
-    expect(new Set(names).size).toBe(names.length)
-    for (const project of moreProjects) {
-      expect(isWebUrl(project.href), `${project.name} link`).toBe(true)
-      expect(project.plain.length, `${project.name} summary`).toBeGreaterThan(20)
+    for (const id of ['philosophy', 'piano', 'builds', 'exploration', 'journey', 'contact']) {
+      expect(ids).toContain(id)
     }
   })
 
-  it('keeps stats, services, principles, facts and toolbox complete', () => {
-    expect(stats.length).toBe(4)
-    for (const stat of stats) {
-      expect(stat.value.length).toBeGreaterThan(0)
-      expect(stat.label.length).toBeGreaterThan(0)
-    }
+  it('documents PianoLab without inventing hardware', () => {
+    const piano = projects.find((p) => p.slug === 'pianolab')
+    expect(piano?.featured).toBe(true)
+    expect(piano?.caseStudy?.blocks.length).toBeGreaterThanOrEqual(6)
+    expect(piano?.caseStudy?.blocks.map((b) => b.label)).toContain('Interface / hardware boundary')
+    expect(piano?.url).toBe(pianoCaseStudy.repo)
+    expect(pianoCaseStudy.repo).toMatch(/^https:\/\/github\.com\/chavansrikar\/pianolab$/)
+  })
 
-    expect(services.length).toBe(3)
-    const serviceIds = services.map((service) => service.id)
-    expect(new Set(serviceIds).size).toBe(serviceIds.length)
-    for (const service of services) {
-      expect(['browser', 'spark', 'chart']).toContain(service.icon)
-      expect(service.tags.length).toBeGreaterThan(0)
-    }
-
-    expect(principles.length).toBe(3)
-    expect(facts.length).toBe(4)
-    expect(toolbox.length).toBeGreaterThanOrEqual(3)
-    for (const group of toolbox) {
-      expect(group.items.length, `${group.label} tools`).toBeGreaterThan(0)
+  it('keeps philosophy, workflow and interest tiers complete', () => {
+    expect(engineeringPhilosophy.length).toBeGreaterThanOrEqual(6)
+    expect(aiWorkflow.length).toBeGreaterThanOrEqual(5)
+    for (const tier of ['implemented', 'learning', 'exploring'] as const) {
+      expect(technicalInterests[tier].length).toBeGreaterThan(0)
     }
   })
 
-  it('documents the NASA award and a complete, unique journey', () => {
-    expect(award.title).toMatch(/NASA Space Apps/i)
-    expect(award.certificate).toMatch(/^\/.*\.webp$/)
-    expect(award.certificateSmall).toMatch(/^\/.*\.webp$/)
-    expect(award.certificateAlt.length).toBeGreaterThan(20)
-    expect(isWebUrl(award.live)).toBe(true)
-    expect(isWebUrl(award.repo)).toBe(true)
+  it('documents every skill in the detail map', () => {
+    expect(skills.length).toBeGreaterThan(30)
+    for (const skill of skills) {
+      expect(skillDetails[skill.name], `${skill.name} has a note`).toBeTruthy()
+      expect(skillCategories).toContain(skill.category)
+    }
+  })
 
-    expect(journey.length).toBeGreaterThanOrEqual(5)
-    const keys = journey.map((entry) => `${entry.period}::${entry.title}`)
+  it('keeps timeline entries unique and non-empty', () => {
+    const keys = timeline.map((entry) => `${entry.title}::${entry.period}`)
     expect(new Set(keys).size).toBe(keys.length)
-    for (const entry of journey) {
-      expect(entry.detail.length, `${entry.title} detail`).toBeGreaterThan(10)
-    }
-    expect(alsoNoted.length).toBeGreaterThan(20)
+    expect(timeline.every((entry) => entry.points.length > 0)).toBe(true)
   })
 })
