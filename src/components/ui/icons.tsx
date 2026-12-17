@@ -78,6 +78,13 @@ export const ArrowRightIcon = (p: P) => (
   </svg>
 )
 
+export const SearchIcon = (p: P) => (
+  <svg viewBox="0 0 24 24" {...p} aria-hidden>
+    <circle {...base} cx="11" cy="11" r="7" />
+    <path {...base} d="m20 20-3.5-3.5" />
+  </svg>
+)
+
 export const StarIcon = (p: P) => (
   <svg viewBox="0 0 24 24" {...p} aria-hidden>
     <path

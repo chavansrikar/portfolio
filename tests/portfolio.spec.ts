@@ -140,6 +140,9 @@ test('command palette opens with Ctrl+K, filters and navigates', async ({ page }
   await page.keyboard.press('Control+k')
   const dialog = page.getByRole('dialog', { name: 'Command palette' })
   await expect(dialog).toBeVisible()
+  // Default view is a calm section grid — no repeated captions or ASCII chrome.
+  await expect(dialog).not.toContainText('JUMP TO SECTION')
+  await expect(dialog.locator('[role="option"]')).toHaveCount(13)
 
   await page.getByRole('combobox', { name: 'Search commands' }).fill('journey')
   await expect(dialog.getByRole('option').first()).toContainText('Journey')
