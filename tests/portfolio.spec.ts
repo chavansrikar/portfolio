@@ -92,6 +92,19 @@ test('profile card is the portrait only, without overlay copy or social chips', 
   }
 })
 
+test('profile portrait hover is only a liquid cursor, without overlay text or photo filter', async ({ page }) => {
+  await open(page, 1440)
+  const card = page.locator('#home [data-annotate="profile-card"]')
+  await card.scrollIntoViewIfNeeded()
+  const box = (await card.boundingBox())!
+  await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.4)
+  await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.55, { steps: 12 })
+  await expect(card).not.toContainText('ASCII MODE')
+  await expect(card).not.toContainText('rend 60fps')
+  const filter = await card.locator('img').evaluate((el) => getComputedStyle(el).filter)
+  expect(filter === 'none' || filter === '').toBe(true)
+})
+
 test('page has a cream paper background and dark body text', async ({ page }) => {
   await open(page, 1440)
   const theme = await page.evaluate(() => {

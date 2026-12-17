@@ -50,7 +50,7 @@ export const annotations: Record<string, Annotation> = {
   'profile-card': {
     title: 'Passport profile card',
     conveys:
-      'A real face, nothing else on the card. The passport portrait turns into ASCII on hover — the same person, rendered through the tools I work with — without overlay copy or social chips around it.',
+      'A real face, nothing else on the card. The passport portrait stays natural; on hover a realistic monochrome liquid lens and droplets refract the photo around the cursor — without overlay text or social chips.',
   },
   'keyword-strip': {
     title: 'Keyword strip',

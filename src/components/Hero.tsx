@@ -296,7 +296,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
           </motion.div>
         </div>
 
-        {/* Right column — profile photo (ASCII on hover) */}
+        {/* Right column — profile photo (liquid hover) */}
         <motion.div
           initial={{ opacity: 0, scale: 0.94, y: 30 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}

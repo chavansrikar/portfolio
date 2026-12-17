@@ -1,5 +1,5 @@
 /**
- * ProfileCard — passport portrait with a cursor-reactive ASCII hover.
+ * ProfileCard — passport portrait with a cursor-reactive liquid hover.
  *
  * Conveys: a real person behind the work. The portrait is the whole card;
  * no overlay copy or social chips compete with the face, and hovering
@@ -12,7 +12,7 @@ import { motion } from 'framer-motion'
 import { profile } from '@/data/site'
 import { asset } from '@/lib/assets'
 import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
-import { AsciiPortrait } from './AsciiPortrait'
+import { LiquidPortrait } from './LiquidPortrait'
 
 /** Quiet four-side frame: cornered rules on the horizontal edges, plain runs on the vertical ones. */
 const WRAP_OPACITY = 0.25
@@ -21,7 +21,7 @@ const BOTTOM_RULE = `└${'─'.repeat(34)}┘`
 const SIDE_RUN = Array.from({ length: 28 }, () => '│').join('\n')
 
 /**
- * The profile card: a live photo that turns into ASCII art on hover.
+ * The profile card: a live photo with a liquid lens around the cursor on hover.
  */
 export function ProfileCard() {
   const ref = useRef<HTMLDivElement>(null)
@@ -116,12 +116,11 @@ export function ProfileCard() {
           ref={frameRef}
           className="preserve-3d relative overflow-hidden rounded-md border-2 border-[#111] bg-[#fbf9f2] shadow-[6px_6px_0_#111]"
         >
-          {/* Photo with ASCII hover */}
-          <AsciiPortrait
+          {/* Photo with liquid cursor hover */}
+          <LiquidPortrait
             src={asset('/profile-full.webp')}
             alt={`${profile.name}, AI-Native Software Engineer`}
             className="aspect-[3/4] w-full"
-            cols={48}
           />
 
           {/* Four-side ASCII wrap — decorative only. */}
