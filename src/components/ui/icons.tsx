@@ -1,3 +1,10 @@
+/**
+ * icons — hand-drawn line icon set shared across the portfolio.
+ *
+ * Conveys: a consistent, lightweight visual language (1.7px strokes on a
+ * 24px grid) with no icon-font dependency and aria-hidden defaults.
+ */
+
 import type { SVGProps } from 'react'
 
 type P = SVGProps<SVGSVGElement>

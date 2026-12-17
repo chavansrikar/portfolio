@@ -1,3 +1,11 @@
+/**
+ * MissionLog — NASA Space Apps 2026 first-place story.
+ *
+ * Conveys: I can take a real problem, use public NASA data and ship a
+ * winning answer. Presented as a mission report with the ATLAS Earth
+ * questions, a live globe and a terminal readout.
+ */
+
 import { motion } from 'framer-motion'
 import { nasaAward } from '@/data/site'
 import { asset } from '@/lib/assets'
@@ -41,6 +49,7 @@ export function MissionLog() {
   return (
     <section
       id="nasa"
+      data-annotate="mission-log"
       aria-labelledby="nasa-heading"
       className="relative scroll-mt-20 overflow-hidden border-y-2 border-[#111] bg-[#f1eee3] text-[#111]"
     >
@@ -206,7 +215,10 @@ export function MissionLog() {
                 <span className="px-2 py-2 text-center text-[#555]">Data</span>
               </div>
 
-              <div className="relative aspect-square sm:aspect-[4/3] lg:aspect-square">
+              <div
+                  data-annotate="nasa-globe"
+                  className="relative aspect-square sm:aspect-[4/3] lg:aspect-square"
+                >
                 <Globe />
                 <div className="pointer-events-none absolute left-3 top-3 font-mono text-[10px] uppercase tracking-[0.18em] text-white/70 sm:text-[11px]">
                   ATLAS · GLOBE TAB

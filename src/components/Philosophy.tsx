@@ -1,3 +1,11 @@
+/**
+ * Philosophy — engineering principles and the AI-native workflow.
+ *
+ * Conveys: what I believe about building software and where agents belong
+ * in the loop. The closing band is explicit: agents accelerate
+ * implementation; understanding, validation and decisions stay human.
+ */
+
 import { aiWorkflow, engineeringPhilosophy } from '@/data/site'
 import { Section } from './ui/Section'
 import { Reveal, RevealGroup, RevealItem } from './ui/Reveal'
@@ -11,6 +19,7 @@ export function Philosophy() {
   return (
     <Section
       id="philosophy"
+      feature="philosophy"
       index="02"
       eyebrow="Engineering philosophy"
       title={

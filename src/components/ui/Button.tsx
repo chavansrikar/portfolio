@@ -1,3 +1,11 @@
+/**
+ * Button — shared hard-shadow button in primary, ghost and outline variants.
+ *
+ * Conveys: tactile, printed controls. Every variant shares the 2px ink edge,
+ * offset shadow, 44px tap height and hover lift, with a one-shot sheen on
+ * pointer enter.
+ */
+
 import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react'
 import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 

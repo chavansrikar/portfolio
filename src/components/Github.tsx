@@ -1,3 +1,11 @@
+/**
+ * Github — live public repository feed with an offline fallback.
+ *
+ * Conveys: the work is ongoing. Fetches the GitHub REST API at runtime,
+ * caches the response for six hours and falls back to a bundled snapshot
+ * when offline or rate-limited.
+ */
+
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { profile, repoFallback } from '@/data/site'
@@ -144,6 +152,7 @@ export function Github() {
   return (
     <Section
       id="github"
+      feature="github"
       index="11"
       eyebrow="Open source"
       title={

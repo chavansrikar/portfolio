@@ -1,3 +1,11 @@
+/**
+ * Globe — WebGL Blue Marble globe for the ATLAS Earth section.
+ *
+ * Conveys: NASA data as a real, rotatable world, opening on Warangal and
+ * India. Pauses when off-screen and degrades to a flat canvas when WebGL
+ * is unavailable.
+ */
+
 import { useEffect, useRef, useState } from 'react'
 import { asset } from '@/lib/assets'
 

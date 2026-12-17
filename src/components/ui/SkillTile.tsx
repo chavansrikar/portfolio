@@ -1,3 +1,11 @@
+/**
+ * SkillTile — one technology tile with its brand mark and ASCII hover field.
+ *
+ * Conveys: the stack as a set of crafted objects, not a logo grid.
+ * Hovering scrambles glyphs, draws an arc and sprays characters; clicking
+ * opens SkillDetail.
+ */
+
 import {
   useEffect,
   useRef,

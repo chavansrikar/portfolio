@@ -1,3 +1,11 @@
+/**
+ * ScrambleText — text that resolves out of random glyphs when scrolled
+ * into view.
+ *
+ * Conveys: the site's ASCII/terminal language applied to headings.
+ * Reduced-motion visitors see the final text immediately.
+ */
+
 import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'framer-motion'
 import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'

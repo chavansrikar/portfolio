@@ -25,6 +25,7 @@ tiered technical interests, selected work, journey, writing, code and contact.
 | **ASCII grid field** | A dot-grid canvas in the hero: ambient glyphs drift and brighten around the cursor, capped at 30fps and disabled under reduced motion. |
 | **Live GitHub feed** | The open-source section fetches the GitHub REST API at runtime and falls back to a bundled snapshot when offline. |
 | **Theme** | NASA-style cream grid paper (`#f6f3e7`), near-black ink (`#0b0b0b`) and hard-edged crab-shell red accents (`#e2462f`); deep crab (`#bf3620`) is reserved for the hero name and navbar logo. |
+| **Feature notes + edit mode** | Every component file opens with a note on what it conveys. Opening the site with `?edit` lets you click any feature to read its intent and edit its text inline; drafts stay in your browser and export as JSON. |
 | **Mobile-first** | Every hover effect also works on touch via tap. 44 px tap targets, 16 px inputs (no iOS zoom), safe-area insets, landscape handling, lighter canvases on phones. |
 | **Accessibility** | Semantic landmarks, focus-visible rings, `prefers-reduced-motion` support, ARIA labels and a keyboard-friendly mobile drawer. |
 
@@ -194,6 +195,29 @@ To swap the profile photo, replace `public/avatar.jpg` (square) and both
 `public/profile-full.jpg` / `public/profile-full.webp` (3:4 portrait, the .webp
 is preloaded in `index.html`). The ASCII portrait effect reads whatever image
 is in place, so it needs no code change.
+
+### Feature notes and inline editing (`?edit`)
+
+Every component file starts with a short comment describing what the feature is
+meant to convey. The same notes live in **`src/data/annotations.ts`**, keyed to
+markup through `data-annotate` attributes on each feature.
+
+Open the site with **`?edit`** appended to the URL (for example
+`http://localhost:5173/?edit` or
+`https://chavansrikar.github.io/portfolio/?edit`):
+
+1. Click any highlighted feature to open its note — what it conveys and why it
+   exists.
+2. Click text inside the feature to edit it inline. `Enter` saves, `Esc`
+   cancels, and pasted text is inserted without markup.
+3. Drafts are stored in `localStorage` in that browser only and reapplied on
+   future visits (even without `?edit`).
+4. **Export JSON** downloads every change with the feature id, element path,
+   original and updated text so it can be baked back into `src/data/site.ts`
+   or the relevant component. **Reset** restores the original text.
+
+Normal visitors never download the edit overlay; it is lazy-loaded only when
+`?edit` is present or local drafts exist.
 
 ---
 

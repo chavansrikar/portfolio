@@ -1,3 +1,10 @@
+/**
+ * TiltCard — 3D tilt-on-hover with an optional glare layer.
+ *
+ * Conveys: cards feel physical. Tilt is disabled on touch and under reduced
+ * motion.
+ */
+
 import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { useIsDesktop, usePrefersReducedMotion } from '@/hooks/useMediaQuery'

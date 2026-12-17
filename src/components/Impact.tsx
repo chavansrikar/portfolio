@@ -1,3 +1,10 @@
+/**
+ * Impact — compact band of verified results directly under the hero.
+ *
+ * Conveys: proof before claims. NASA first place, VBYLD selection, Budget
+ * Quest score and GitHub stars at a glance, each in a hard-shadow card.
+ */
+
 import { motion } from 'framer-motion'
 import { Reveal } from './ui/Reveal'
 import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
@@ -32,6 +39,7 @@ export function Impact() {
   return (
     <section
       id="impact"
+      data-annotate="impact"
       aria-labelledby="impact-title"
       className="relative border-y-2 border-[#111] bg-[#f1eee3] py-8 sm:py-10"
     >

@@ -1,3 +1,13 @@
+/**
+ * About — who I am, the education arc and how I build.
+ *
+ * Conveys: the human context behind the work. The bio explains the path
+ * from an AI/ML diploma into B.Tech CSE, the arc card shows the route and
+ * the four-step build loop shows that "AI-native" still means human
+ * judgment. Includes focus areas, the VBYLD recognition card and the
+ * hover-to-ANSI flag photo.
+ */
+
 import { useState } from 'react'
 import { focusAreas, profile } from '@/data/site'
 import { asset } from '@/lib/assets'
@@ -48,6 +58,7 @@ export function About() {
   return (
     <Section
       id="about"
+      feature="about"
       index="01"
       eyebrow="About"
       title={
@@ -201,7 +212,10 @@ export function About() {
 
         {/* Flag photo — becomes ANSI art on hover or tap */}
         <RevealItem className="w-[84%] shrink-0 snap-center sm:w-[62%] md:w-auto">
-          <div className="flex h-full flex-col overflow-hidden border-2 border-[#111] bg-[#fbf9f2] shadow-[2px_2px_0_#111]">
+          <div
+              data-annotate="about-photo"
+              className="flex h-full flex-col overflow-hidden border-2 border-[#111] bg-[#fbf9f2] shadow-[2px_2px_0_#111]"
+            >
             <div className="relative aspect-[4/5] w-full">
               <AnsiPhoto
                 src={asset('/portrait-alt.webp')}
@@ -273,7 +287,10 @@ function RecognitionCard() {
   const reveal = touch.active || pinned
 
   return (
-    <div className="group flex h-full flex-col overflow-hidden border-2 border-[#111] bg-[#fbf9f2] shadow-[2px_2px_0_#111]">
+    <div
+      data-annotate="vbyld"
+      className="group flex h-full flex-col overflow-hidden border-2 border-[#111] bg-[#fbf9f2] shadow-[2px_2px_0_#111]"
+    >
       <div
         {...touch.handlers}
         data-cursor="TAP"

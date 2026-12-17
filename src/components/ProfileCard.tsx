@@ -1,3 +1,11 @@
+/**
+ * ProfileCard — passport portrait and identity readout.
+ *
+ * Conveys: a real person behind the work. The photo stays visible until
+ * hovered, then dissolves into ASCII; the status line, name plate and
+ * social chips beneath it keep the card grounded and useful.
+ */
+
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { Target } from 'animejs'
 import { motion } from 'framer-motion'
@@ -96,7 +104,10 @@ export function ProfileCard() {
   }, [reduced])
 
   return (
-    <div className="mx-auto w-full max-w-[18rem] sm:max-w-[19rem] lg:max-w-[21rem]">
+    <div
+      data-annotate="profile-card"
+      className="mx-auto w-full max-w-[18rem] sm:max-w-[19rem] lg:max-w-[21rem]"
+    >
       <motion.div
         ref={ref}
         animate={{ rotateX: tilt.x, rotateY: tilt.y }}

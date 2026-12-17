@@ -1,3 +1,10 @@
+/**
+ * Exploration — honest tiers of technical interest.
+ *
+ * Conveys: implemented work, active learning and curiosity are different
+ * things. No inflated expertise labels; each tier says exactly what it is.
+ */
+
 import { technicalInterests } from '@/data/site'
 import { Section } from './ui/Section'
 import { Reveal, RevealGroup, RevealItem } from './ui/Reveal'
@@ -30,6 +37,7 @@ export function Exploration() {
   return (
     <Section
       id="exploration"
+      feature="exploration"
       index="07"
       eyebrow="Interests & exploration"
       title={

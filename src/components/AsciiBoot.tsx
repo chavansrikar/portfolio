@@ -1,3 +1,12 @@
+/**
+ * AsciiBoot — one-time terminal boot screen.
+ *
+ * Conveys: opening an engineer's machine. It logs who I am and what the
+ * site will cover, then gets out of the way. Shown once per session,
+ * skippable with a key or click, and replaced by a settled frame under
+ * reduced motion.
+ */
+
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { AsciiName } from './ui/AsciiName'
@@ -219,6 +228,7 @@ export function AsciiBoot({ onDone }: Props) {
 
   return (
     <motion.div
+      data-annotate="boot"
       className="fixed inset-0 z-[200] overflow-hidden bg-[#f6f3e7]"
       initial={{ opacity: 1 }}
       animate={{ opacity: leaving ? 0 : 1 }}

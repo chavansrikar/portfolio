@@ -1,3 +1,11 @@
+/**
+ * AnsiPhoto — a photo that dissolves into ANSI character art on hover/tap.
+ *
+ * Conveys: the flag photo as both a real memory and part of the site's
+ * ASCII language. The photograph remains underneath; the textured canvas
+ * shimmers in over it while the pointer is there.
+ */
+
 import { AnsiNoise } from './AnsiNoise'
 import { useInteractive } from '@/hooks/useInteractive'
 

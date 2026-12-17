@@ -1,3 +1,12 @@
+/**
+ * Navbar — identity, navigation and page position.
+ *
+ * Conveys: a clear front door. The monogram and name establish identity,
+ * the route chips show depth without overwhelming a first-time visitor,
+ * and the scroll rail plus active chip say where you are. Includes the
+ * theme switch, GitHub/LinkedIn chips and the mobile drawer.
+ */
+
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
 import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { navLinks, profile } from '@/data/site'
@@ -134,7 +143,10 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
         </motion.span>
       )}
 
-      <header className="fixed inset-x-0 top-0 z-[110] border-b-2 border-[#111] bg-[#f1eee3]">
+      <header
+        data-annotate="navbar"
+        className="fixed inset-x-0 top-0 z-[110] border-b-2 border-[#111] bg-[#f1eee3]"
+      >
         <nav
           aria-label="Primary"
           className="mx-auto flex h-[68px] w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8"

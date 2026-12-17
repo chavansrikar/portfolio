@@ -1,3 +1,11 @@
+/**
+ * AsciiName — renders text through the block font with a per-letter drop-in.
+ *
+ * Conveys: the hero name as a crafted object rather than a text heading.
+ * Font size is derived from the container width so the art always fits, and
+ * letters settle immediately under reduced motion.
+ */
+
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent } from 'react'
 import { toAscii } from '@/lib/ascii'

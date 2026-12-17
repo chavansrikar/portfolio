@@ -1,3 +1,11 @@
+/**
+ * Contact — email, socials and a short message form.
+ *
+ * Conveys: an open invitation, not a gate. Copy-email, direct social links
+ * and a validated form whose errors are announced and whose submit opens
+ * the visitor's mail client.
+ */
+
 import { useEffect, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { profile } from '@/data/site'
@@ -123,6 +131,7 @@ export function Contact() {
   return (
     <Section
       id="contact"
+      feature="contact"
       index="12"
       eyebrow="Contact"
       title={
@@ -218,7 +227,13 @@ export function Contact() {
 
           {/* Right — the compose panel */}
           <Reveal delay={0.1}>
-            <form onSubmit={submit} noValidate className={`${PANEL} h-full`} style={BOX_STYLE}>
+            <form
+              data-annotate="contact-form"
+              onSubmit={submit}
+              noValidate
+              className={`${PANEL} h-full`}
+              style={BOX_STYLE}
+            >
               <div
                 className={`${BOX} flex flex-wrap items-center gap-3 p-3 sm:p-4`}
                 style={BOX_STYLE}

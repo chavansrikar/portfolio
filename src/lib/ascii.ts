@@ -1,3 +1,11 @@
+/**
+ * ascii.ts — the ASCII art engine.
+ *
+ * Conveys: the signature visual language of the site. A compact 5x6 block
+ * font plus rain/glitch helpers turn text and ideas into characters that
+ * render consistently at every size.
+ */
+
 /* ------------------------------------------------------------------
    ASCII ART ENGINE
    A compact 5x5 block font plus render helpers. Everything on this

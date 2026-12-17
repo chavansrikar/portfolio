@@ -1,3 +1,14 @@
+/**
+ * App — page composition and global behaviour.
+ *
+ * Conveys: a long-form portfolio that opens like an engineer's terminal
+ * (one-time boot), then flows through every chapter in a deliberate order.
+ *
+ * Owns the boot-screen handoff, smooth scrolling (Lenis, desktop only),
+ * lazy loading of below-the-fold sections, the command palette and the
+ * opt-in edit overlay (?edit).
+ */
+
 import { lazy, Suspense, useEffect, useState } from 'react'
 import Lenis from 'lenis'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -32,11 +43,27 @@ const Posts = lazy(() => import('./components/Posts').then((m) => ({ default: m.
 const Github = lazy(() => import('./components/Github').then((m) => ({ default: m.Github })))
 const Contact = lazy(() => import('./components/Contact').then((m) => ({ default: m.Contact })))
 const Footer = lazy(() => import('./components/Footer').then((m) => ({ default: m.Footer })))
+const EditMode = lazy(() =>
+  import('./components/EditMode').then((m) => ({ default: m.EditMode }))
+)
 
 export default function App() {
   // Only run the boot sequence on a fresh visit — reloads skip straight
   // to the site. `?boot` forces it for demos.
   const [paletteOpen, setPaletteOpen] = useState(false)
+  // Load the edit overlay only when the owner asks for it (`?edit`) or has
+  // local drafts to replay. Regular visitors never download it.
+  const [editMode] = useState(() => {
+    if (typeof window === 'undefined') return false
+    try {
+      return (
+        new URLSearchParams(window.location.search).has('edit') ||
+        !!localStorage.getItem('portfolio-edit-overrides-v1')
+      )
+    } catch {
+      return false
+    }
+  })
   const [loading, setLoading] = useState(() => {
     if (typeof window === 'undefined') return true
     try {
@@ -110,6 +137,7 @@ export default function App() {
 
         {/* Static keyword strip — same keywords, no motion */}
         <div
+          data-annotate="keyword-strip"
           data-testid="keyword-strip"
           className="border-y border-black/[0.06] bg-white/60 px-4 py-4 sm:px-6"
         >
@@ -161,6 +189,12 @@ export default function App() {
       <Suspense fallback={null}>
         <Footer />
       </Suspense>
+
+      {editMode && (
+        <Suspense fallback={null}>
+          <EditMode />
+        </Suspense>
+      )}
     </>
   )
 }

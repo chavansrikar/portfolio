@@ -1,3 +1,11 @@
+/**
+ * Builds — newest shipped products and tools.
+ *
+ * Conveys: momentum. Live tools, a small SaaS, client work and the studio
+ * behind them, each with status and destination links. Mobile starts with
+ * a short list and expands on demand.
+ */
+
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { recentBuilds } from '@/data/site'
@@ -26,6 +34,7 @@ export function Builds() {
   return (
     <Section
       id="builds"
+      feature="builds"
       index="05"
       eyebrow="Latest builds"
       title={

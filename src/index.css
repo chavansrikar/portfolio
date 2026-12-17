@@ -1142,3 +1142,39 @@ html[data-theme='terminal'] body {
 [data-theme='terminal'] .via-\[\#fbf9f2\]\/10 {
   --tw-gradient-via: rgb(21 16 13 / 0.2) !important;
 }
+
+/* ============================================================
+   EDIT MODE — enabled with `?edit`.
+   Every feature carries data-annotate; clicking one opens its
+   note and turns the clicked text into an inline editor.
+   Visitors never see this unless they add the query param.
+------------------------------------------------------------ */
+html.edit-mode [data-annotate] {
+  cursor: crosshair;
+}
+
+html.edit-mode [data-annotate]:hover {
+  outline: 2px dashed rgb(226 70 47 / 0.65);
+  outline-offset: 3px;
+}
+
+html.edit-mode [data-annotate][data-edit-selected] {
+  outline: 2px solid #e2462f;
+  outline-offset: 3px;
+}
+
+html.edit-mode [data-editing='true'] {
+  outline: 2px solid #bf3620;
+  outline-offset: 2px;
+  background-color: rgb(226 70 47 / 0.08);
+  cursor: text;
+}
+
+html.edit-mode [data-editing='true']:focus {
+  outline: 2px solid #942513;
+}
+
+html.edit-mode [data-editing='true']:empty::before {
+  content: 'Type here…';
+  color: rgb(17 17 17 / 0.4);
+}

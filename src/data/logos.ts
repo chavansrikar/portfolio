@@ -1,3 +1,11 @@
+/**
+ * logos.ts — real brand marks plus line glyphs for tools without one.
+ *
+ * Conveys: a toolkit that is specific and accurate, with every mark kept
+ * legible on the cream tile canvas regardless of the brand's original
+ * colour.
+ */
+
 // Real brand marks (Simple Icons, CC0) plus a few hand-drawn line glyphs
 // for concepts that have no official logo. All icons are 24x24 vector paths,
 // so they stay razor sharp at any tile size or pixel density.

@@ -1,3 +1,10 @@
+/**
+ * ThemeToggle — Paper / Terminal switch stored in localStorage.
+ *
+ * Conveys: the same content in two environments; the choice is remembered
+ * and applied before paint by the inline script in index.html.
+ */
+
 import { useEffect, useState } from 'react'
 
 type Theme = 'paper' | 'terminal'
@@ -26,6 +33,7 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
+      data-annotate="theme-toggle"
       onClick={toggle}
       aria-label={`Switch to ${next} theme`}
       aria-pressed={theme === 'terminal'}

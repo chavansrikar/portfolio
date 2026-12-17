@@ -1,3 +1,11 @@
+/**
+ * CommandPalette — Cmd/Ctrl+K quick navigation.
+ *
+ * Conveys: keyboard-first craft. Searches sections, projects, the NASA
+ * case study and contact actions, traps focus inside the dialog and
+ * closes on Escape or a backdrop click.
+ */
+
 import {
   useEffect,
   useMemo,
@@ -227,6 +235,7 @@ export function CommandPalette({ open, onOpen, onClose }: Props) {
           transition={{ duration }}
           onClick={onClose}
           role="dialog"
+          data-annotate="command-palette"
           aria-modal="true"
           aria-label="Command palette"
           data-dialog="command-palette"

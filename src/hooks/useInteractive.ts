@@ -1,3 +1,11 @@
+/**
+ * useInteractive — touch-aware hover state.
+ *
+ * Conveys: every hover detail is reachable on a phone too. Fine pointers
+ * get plain hover; coarse pointers toggle on tap and auto-release after a
+ * short delay.
+ */
+
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 type Options = {

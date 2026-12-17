@@ -1,3 +1,9 @@
+/**
+ * ShowMore — compact "load more" chip for long lists on small screens.
+ *
+ * Conveys: there is more to see without forcing an endless scroll.
+ */
+
 type Props = {
   remaining: number
   label?: string

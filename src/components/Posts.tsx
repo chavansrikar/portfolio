@@ -1,3 +1,11 @@
+/**
+ * Posts — LinkedIn writing feed with per-post ASCII art.
+ *
+ * Conveys: I think in public and explain what I build. Each post gets its
+ * own character illustration that scrambles and re-settles when selected,
+ * and links out to LinkedIn.
+ */
+
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { postArt, postGlyph, posts } from '@/data/site'
@@ -18,6 +26,7 @@ export function Posts() {
   return (
     <Section
       id="posts"
+      feature="posts"
       index="10"
       eyebrow="Writing"
       title={

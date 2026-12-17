@@ -1,3 +1,11 @@
+/**
+ * Footer — navigation, socials, status and back-to-top.
+ *
+ * Conveys: a finished page and a clear next step. Repeats the section
+ * links as a compact index, states availability and offers the floating
+ * back-to-top control.
+ */
+
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { profile } from '@/data/site'
@@ -70,6 +78,7 @@ export function Footer() {
   return (
     <footer
       ref={footerRef}
+      data-annotate="footer"
       aria-label="Site footer"
       className="relative overflow-hidden border-t-2 border-[#111] bg-[#f1eee3] text-[#111]"
     >

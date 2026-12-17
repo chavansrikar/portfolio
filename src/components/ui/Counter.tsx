@@ -1,3 +1,10 @@
+/**
+ * Counter — odometer-style number that ticks up when scrolled into view.
+ *
+ * Conveys: quiet motion on metrics. Reduced-motion visitors see the final
+ * number immediately.
+ */
+
 import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'framer-motion'
 import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'

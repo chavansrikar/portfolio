@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { annotationFor } from '../src/data/annotations'
 
 test.beforeEach(async ({ page }) => {
   // Skip the one-time boot animation so tests exercise the real site.
@@ -935,4 +936,55 @@ test('impact section showcases verified achievements without overflow', async ({
   await expect(impact).toContainText('NASA Space Apps 2026')
   const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
   expect(fits).toBe(true)
+})
+
+test('edit overlay is absent on normal visits', async ({ page }) => {
+  await open(page, 1440)
+  await expect(page.locator('[data-edit-ui]')).toHaveCount(0)
+})
+
+test('edit mode explains every feature and persists inline text edits', async ({ page }) => {
+  await page.goto('/?edit')
+  await expect(page.locator('#home')).toBeVisible()
+  await expect(page.locator('#contact')).toBeAttached()
+  await expect(page.locator('[data-edit-ui]').first()).toContainText('Edit mode')
+
+  // Every annotated feature on the page has a note in the registry.
+  const ids = await page.evaluate(() => [
+    ...new Set(
+      [...document.querySelectorAll('[data-annotate]')].map((el) =>
+        el.getAttribute('data-annotate')
+      ),
+    ),
+  ])
+  expect(ids.length).toBeGreaterThan(25)
+  for (const id of ids) {
+    expect(annotationFor(id ?? ''), `${id} has a feature note`).toBeTruthy()
+  }
+
+  // Clicking the hero heading opens its note and makes the text editable.
+  await page.locator('#home h1').click({ position: { x: 40, y: 30 } })
+  const panel = page.locator('aside[data-edit-ui]')
+  await expect(panel).toContainText('Hero — first impression')
+  await expect(panel).toContainText('What this conveys')
+  await expect(page.locator('#home [data-editing="true"]')).toHaveCount(1)
+
+  await page.keyboard.press('Control+A')
+  await page.keyboard.type('AI-Native Engineer Edited')
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#home h1')).toHaveText('AI-Native Engineer Edited')
+  await expect(panel).toContainText('Edited in this feature')
+
+  const draft = await page.evaluate(() => localStorage.getItem('portfolio-edit-overrides-v1'))
+  expect(draft).toContain('AI-Native Engineer Edited')
+
+  // The draft is reapplied on the next visit.
+  await page.reload()
+  await expect(page.locator('#home h1')).toHaveText('AI-Native Engineer Edited')
+
+  // Clearing the draft restores the original heading.
+  await page.evaluate(() => localStorage.removeItem('portfolio-edit-overrides-v1'))
+  await page.goto('/')
+  await expect(page.locator('#home h1')).toContainText('AI-Native')
+  await expect(page.locator('[data-edit-ui]')).toHaveCount(0)
 })

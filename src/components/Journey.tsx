@@ -1,3 +1,10 @@
+/**
+ * Journey — timeline of education, work, certifications and achievements.
+ *
+ * Conveys: a coherent path, not a list of badges. Filters isolate one
+ * thread, and notes default open but can collapse on small screens.
+ */
+
 import { useMemo, useState } from 'react'
 import { motion, MotionConfig } from 'framer-motion'
 import { achievements, timeline } from '@/data/site'
@@ -51,6 +58,7 @@ export function Journey() {
     <MotionConfig reducedMotion="user">
       <Section
         id="journey"
+      feature="journey"
         index="09"
         eyebrow="Journey"
         title={

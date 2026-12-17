@@ -1,3 +1,10 @@
+/**
+ * SkillDetail — dialog with honest notes about a tool.
+ *
+ * Conveys: depth behind a tile. Focus is trapped, Escape closes, and focus
+ * returns to the tile that opened it.
+ */
+
 import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { skillDetails, skills } from '@/data/site'

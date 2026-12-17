@@ -1,3 +1,10 @@
+/**
+ * Skills — toolkit grouped by discipline with ASCII tiles.
+ *
+ * Conveys: a real, usable stack rather than a logo wall. Tiles scramble on
+ * hover and open an honest note about where each tool was actually used.
+ */
+
 import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { skillCategories, skills, type Skill } from '@/data/site'
@@ -39,6 +46,7 @@ export function Skills() {
   return (
     <Section
       id="skills"
+      feature="skills"
       index="06"
       eyebrow="Toolkit"
       title={

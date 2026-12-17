@@ -1,3 +1,10 @@
+/**
+ * AnsiNoise — ordered-dither ink ramp used by AnsiPhoto.
+ *
+ * Conveys: a printed, terminal-like texture in one ink family with a single
+ * crab highlight slot, so photos stay on-palette.
+ */
+
 import { useEffect, useRef } from 'react'
 import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 

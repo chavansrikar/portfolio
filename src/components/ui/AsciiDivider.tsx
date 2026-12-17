@@ -1,3 +1,10 @@
+/**
+ * AsciiDivider — static numbered boundary between sections.
+ *
+ * Conveys: a clear pause and a sense of place ("[ 01 / ABOUT ]") without
+ * marquee noise. The chip pops once when scrolled into view.
+ */
+
 import { useEffect, useRef } from 'react'
 import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 
@@ -54,6 +61,7 @@ export function AsciiDivider({ index, label }: Props) {
     <div
       ref={rootRef}
       aria-hidden
+      data-annotate={`divider-${index}`}
       data-testid="section-divider"
       className="relative z-10 border-t-2 border-[#111] bg-[#f1eee3] px-[var(--space-4)] py-[var(--space-2)] sm:px-[var(--space-6)] sm:py-[var(--space-3)]"
     >

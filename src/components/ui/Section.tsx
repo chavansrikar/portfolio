@@ -1,3 +1,11 @@
+/**
+ * Section — shared section shell: number, eyebrow, title, description, rule
+ * and copy-link control.
+ *
+ * Conveys: every chapter belongs to one system. The numbered header, scramble
+ * title and draw-on-scroll rule make a long page feel authored.
+ */
+
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { Reveal } from './Reveal'
@@ -12,6 +20,8 @@ type Props = {
   description?: ReactNode
   children?: ReactNode
   className?: string
+  /** Feature id for the built-in edit mode (`?edit`). */
+  feature?: string
 }
 
 /** Consistent section shell: cream grid paper and one left-aligned header rhythm. */
@@ -23,6 +33,7 @@ export function Section({
   description,
   children,
   className = '',
+  feature,
 }: Props) {
   const [status, setStatus] = useState<'copied' | 'hash' | null>(null)
   const copied = status === 'copied'
@@ -86,6 +97,7 @@ export function Section({
   return (
     <section
       id={id}
+      data-annotate={feature}
       className={`section-shell relative scroll-mt-24 border-b-2 border-[#111] bg-[#f1eee3] text-[#111] ${className}`}
     >
       {/* Graph-paper grid, the same quiet 34px rule used by the mission log. */}

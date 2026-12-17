@@ -1,3 +1,11 @@
+/**
+ * Projects — selected work archive with filters and detail dialogs.
+ *
+ * Conveys: depth behind the recent-builds list. Each project shows the
+ * problem, stack and outcome, filterable by category, with a modal for
+ * the full story.
+ */
+
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { projects } from '@/data/site'
@@ -34,6 +42,7 @@ export function Projects() {
   return (
     <Section
       id="work"
+      feature="work"
       index="08"
       eyebrow="Selected work"
       title={

@@ -1,3 +1,11 @@
+/**
+ * Reveal, RevealGroup and RevealItem — scroll-triggered entrances.
+ *
+ * Conveys: content arrives with intent instead of appearing all at once.
+ * Framer Motion variants handle stagger, and reduced-motion users get the
+ * final state immediately.
+ */
+
 import { motion, type Variants } from 'framer-motion'
 import type { ReactNode } from 'react'
 

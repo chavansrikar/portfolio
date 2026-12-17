@@ -1,3 +1,10 @@
+/**
+ * PianoFeature — PianoLab case study.
+ *
+ * Conveys: craft and range beyond dashboards. Browser audio, music theory
+ * and interaction design, with a CSS piano keyboard as the visual hook.
+ */
+
 import { pianoCaseStudy } from '@/data/site'
 import { Section } from './ui/Section'
 import { Reveal, RevealGroup, RevealItem } from './ui/Reveal'
@@ -14,7 +21,11 @@ function Keybed() {
     { left: '64.3%', key: 'U' },
   ]
   return (
-    <div aria-hidden className="relative h-24 w-full select-none sm:h-28">
+    <div
+      aria-hidden
+      data-annotate="piano-keys"
+      className="relative h-24 w-full select-none sm:h-28"
+    >
       <div className="flex h-full w-full gap-[2px] border-2 border-[#111] bg-[#111] p-[2px]">
         {white.map((k) => (
           <div
@@ -43,6 +54,7 @@ export function PianoFeature() {
   return (
     <Section
       id="piano"
+      feature="piano"
       index="04"
       eyebrow="Featured experiment"
       title={

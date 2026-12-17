@@ -1,3 +1,10 @@
+/**
+ * useMediaQuery — responsive and preference helpers.
+ *
+ * Conveys: motion and effects adapt to the visitor. Reduced-motion users
+ * get settled visuals; touch devices skip desktop-only interactions.
+ */
+
 import { useEffect, useState } from 'react'
 
 /** True when the viewport matches the given media query. */

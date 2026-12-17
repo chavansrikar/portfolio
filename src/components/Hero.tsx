@@ -1,3 +1,15 @@
+/**
+ * Hero — the first screen.
+ *
+ * Conveys: I am an AI-native software engineer who frames problems, builds
+ * with agents and validates like an engineer. The passport portrait makes
+ * it personal; the ASCII name makes it playful and crafted.
+ *
+ * Contains the availability badge, ASCII name wave, typewriter roles,
+ * primary CTAs, passport profile card, terminal self-portrait and the
+ * cursor-reactive glyph field.
+ */
+
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
@@ -46,7 +58,7 @@ function Typewriter({ words }: { words: readonly string[] }) {
   }, [text, deleting, index, words, reduced])
 
   return (
-    <span className="text-[#111]">
+    <span className="text-[#111]" data-edit-skip>
       <span aria-hidden className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[#e2462f] align-middle" />
       {reduced ? words[0] : text}
       <span className="ascii ml-0.5 inline-block animate-blink">▊</span>
@@ -81,6 +93,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
   return (
     <section
       id="home"
+      data-annotate="hero"
       ref={ref}
       style={inkStyle}
       className="relative flex min-h-[100svh] items-center overflow-hidden bg-[#f1eee3] pt-28 pb-20 text-[#111] sm:pt-32"
@@ -103,6 +116,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             Hidden entirely on phones where the name occupies full width. */}
         <div
           aria-hidden
+          data-annotate="hero-grid"
           className="pointer-events-none absolute right-0 top-0 hidden h-full w-1/2 sm:block"
           style={{
             filter: 'grayscale(1) brightness(0)',
@@ -335,7 +349,10 @@ function TerminalCard() {
   ]
 
   return (
-    <div className="scanline relative overflow-hidden border-2 border-[#111] bg-[#fbf9f2] shadow-[4px_4px_0_#111]">
+    <div
+      data-annotate="hero-terminal"
+      className="scanline relative overflow-hidden border-2 border-[#111] bg-[#fbf9f2] shadow-[4px_4px_0_#111]"
+    >
       <div className="flex items-center gap-1.5 border-b-2 border-[#111] px-4 py-3 sm:px-5">
         <span className="h-2.5 w-2.5 rounded-full border border-[#111] bg-[#ff5f57]" />
         <span className="h-2.5 w-2.5 rounded-full border border-[#111] bg-[#e2462f]" />

@@ -1,3 +1,12 @@
+/**
+ * AsciiPortrait — samples a photo into a character grid on a canvas and
+ * sweeps an ASCII rendering over the real image on hover or tap.
+ *
+ * Conveys: "rendered, not photographed" without hiding the face. Includes
+ * a scan bar and a cursor-trail of glyphs; the photo returns when the
+ * interaction ends.
+ */
+
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useInteractive } from '@/hooks/useInteractive'

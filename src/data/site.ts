@@ -1,3 +1,11 @@
+/**
+ * site.ts — all editable portfolio content.
+ *
+ * Conveys: the single source of truth for who I am, what I have built and
+ * what I am exploring. Components render this data, so update copy here to
+ * change the real site rather than editing markup.
+ */
+
 /* ------------------------------------------------------------------
    Central content source.
    Sourced from github.com/chavansrikar and linkedin.com/in/chavansrikar

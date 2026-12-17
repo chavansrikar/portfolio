@@ -1,3 +1,10 @@
+/**
+ * AsciiArt — animated ASCII illustration used by the writing feed.
+ *
+ * Conveys: each idea has a hand-drawn character sketch. Glyphs scramble on
+ * mount and settle into the picture; hover keeps a low shimmer running.
+ */
+
 import { useEffect, useRef, useState } from 'react'
 import { useInteractive } from '@/hooks/useInteractive'
 import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'

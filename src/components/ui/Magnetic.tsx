@@ -1,3 +1,10 @@
+/**
+ * Magnetic — pointer-following tug for buttons and small controls.
+ *
+ * Conveys: tactile playfulness. Desktop only; disabled on touch and under
+ * reduced motion.
+ */
+
 import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { useIsDesktop, usePrefersReducedMotion } from '@/hooks/useMediaQuery'

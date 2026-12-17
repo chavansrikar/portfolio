@@ -1,3 +1,11 @@
+/**
+ * AsciiGridField — ambient glyph canvas in the hero.
+ *
+ * Conveys: a live, technical surface. Faint glyphs drift and brighten around
+ * the cursor at a capped frame rate, with reduced-motion users getting a
+ * still field.
+ */
+
 import { useEffect, useRef } from 'react'
 import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 

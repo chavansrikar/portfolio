@@ -1,3 +1,11 @@
+/**
+ * useAnimation — shared motion hooks.
+ *
+ * Conveys: navigation that follows the reader. useScrollSpy reports the
+ * section currently in view and keeps the last section active at the page
+ * bottom.
+ */
+
 import { useEffect, useState } from 'react'
 
 /**
