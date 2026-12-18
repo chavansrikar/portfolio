@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 import { annotationFor } from '../src/data/annotations'
 
 test.beforeEach(async ({ page }) => {
@@ -675,6 +675,294 @@ test('static rails do not create horizontal overflow at 320px', async ({ page })
     layout.innerWidth
   )
   expect(layout.protruding, 'rails stay inside the viewport').toEqual([])
+})
+
+// ---------------------------------------------------------------------------
+// Kept Hover Lab picks: split-letter card titles (#13), the hover-speed ticker
+// (#16) and the contact RGB glitch (#20), plus reduced-motion fallbacks.
+// ---------------------------------------------------------------------------
+
+const readSplitLetter = (letter: Locator) =>
+  letter.evaluate((el) => {
+    const style = getComputedStyle(el)
+    return {
+      transform: style.transform,
+      color: style.color,
+      delay: style.transitionDelay,
+      duration: style.transitionDuration,
+    }
+  })
+
+test('split-letter card titles lift on build hover and project focus, then settle', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await open(page, 1440)
+
+  const buildCard = page.locator('#builds article').first()
+  await buildCard.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  await page.mouse.move(5, 5)
+  const buildLetters = buildCard.locator('.split-letter')
+  expect(await buildLetters.count(), 'build title split into letters').toBeGreaterThan(3)
+
+  // Each letter waits its own beat, so the stagger reads left to right.
+  const first = await readSplitLetter(buildLetters.nth(0))
+  const second = await readSplitLetter(buildLetters.nth(1))
+  const third = await readSplitLetter(buildLetters.nth(2))
+  expect(first.delay).toBe('0s')
+  expect(second.delay).not.toBe(first.delay)
+  expect(third.delay).not.toBe(second.delay)
+  expect(first.transform).toBe('none')
+  expect(first.color).toBe('rgb(17, 17, 17)')
+
+  await buildCard.hover()
+  await expect
+    .poll(() => buildLetters.first().evaluate((el) => getComputedStyle(el).color))
+    .toBe('rgb(226, 70, 47)')
+  await expect
+    .poll(() => buildLetters.first().evaluate((el) => getComputedStyle(el).transform))
+    .not.toBe('none')
+  await expect(buildCard.locator('h3')).toHaveAttribute('aria-label', /.+/)
+
+  await page.mouse.move(5, 5)
+  await expect
+    .poll(() => buildLetters.first().evaluate((el) => getComputedStyle(el).color))
+    .toBe('rgb(17, 17, 17)')
+  await expect
+    .poll(() => buildLetters.first().evaluate((el) => getComputedStyle(el).transform))
+    .toBe('none')
+
+  // Keyboard focus on a project card triggers the same per-letter stagger.
+  const projectCard = page.locator('#work article[data-project-card]').first()
+  await projectCard.evaluate((el) =>
+    el.scrollIntoView({ block: 'center', behavior: 'instant' })
+  )
+  const projectLetters = projectCard.locator('.split-letter')
+  expect(await projectLetters.count(), 'project title split into letters').toBeGreaterThan(3)
+  await projectCard.focus()
+  await expect
+    .poll(() => projectLetters.first().evaluate((el) => getComputedStyle(el).color))
+    .toBe('rgb(226, 70, 47)')
+  await expect
+    .poll(() => projectLetters.first().evaluate((el) => getComputedStyle(el).transform))
+    .not.toBe('none')
+
+  await projectCard.evaluate((el) => (el as HTMLElement).blur())
+  await expect
+    .poll(() => projectLetters.first().evaluate((el) => getComputedStyle(el).color))
+    .toBe('rgb(17, 17, 17)')
+  await expect
+    .poll(() => projectLetters.first().evaluate((el) => getComputedStyle(el).transform))
+    .toBe('none')
+})
+
+test('hover ticker drifts slowly and accelerates under the pointer without CSS animation', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await open(page, 1440)
+
+  const marquee = page.getByTestId('hover-marquee')
+  const track = page.getByTestId('hover-marquee-track')
+  await expect(marquee).toHaveAttribute('aria-hidden', 'true')
+  await expect(track).toBeVisible()
+  await marquee.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  await page.mouse.move(5, 5)
+  await page.waitForTimeout(400)
+
+  // The ticker is driven by rAF and carries no CSS keyframe animation.
+  const animated = await marquee.evaluate((root) =>
+    [root, ...root.querySelectorAll('*')]
+      .filter((node) => getComputedStyle(node).animationName !== 'none')
+      .map((node) => `${node.tagName.toLowerCase()}.${String(node.className)}`)
+  )
+  expect(animated, 'ticker has no CSS animation').toEqual([])
+
+  // Two identical copies keep the loop seamless.
+  expect(await track.evaluate((el) => el.children.length)).toBe(2)
+
+  const readTrack = () =>
+    track.evaluate((el) => {
+      const transform = getComputedStyle(el).transform
+      const x = transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).m41
+      return { x, half: el.scrollWidth / 2 }
+    })
+  const travel = async (ms: number) => {
+    const start = await readTrack()
+    await page.waitForTimeout(ms)
+    const end = await readTrack()
+    const delta = start.x - end.x
+    return start.half > 0 ? ((delta % start.half) + start.half) % start.half : Math.abs(delta)
+  }
+
+  const idleTravel = await travel(400)
+  expect(idleTravel).toBeGreaterThan(2)
+
+  const box = (await marquee.boundingBox())!
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+  await page.waitForTimeout(500)
+  const hoverTravel = await travel(400)
+  expect(hoverTravel).toBeGreaterThan(idleTravel * 1.8)
+  expect(hoverTravel).toBeGreaterThan(20)
+  await page.mouse.move(5, 5)
+})
+
+test('contact heading glitches in RGB on hover and keyboard focus, then rests', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await open(page, 1440)
+
+  const heading = page.locator('#contact h2')
+  const word = page.getByTestId('glitch-word')
+  await heading.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  await page.mouse.move(5, 5)
+  await expect(word).toHaveText("Let's build it.")
+
+  const readGlitch = () =>
+    word.evaluate((el) => {
+      const before = getComputedStyle(el, '::before')
+      const after = getComputedStyle(el, '::after')
+      return {
+        beforeName: before.animationName,
+        afterName: after.animationName,
+        beforeOpacity: Number(before.opacity),
+        afterOpacity: Number(after.opacity),
+        beforeColor: before.color,
+        afterColor: after.color,
+        beforeContent: before.content,
+        shadow: getComputedStyle(el).textShadow,
+      }
+    })
+
+  // Rest state: the coral and cyan slices exist but stay hidden.
+  const rest = await readGlitch()
+  expect(rest.beforeOpacity).toBe(0)
+  expect(rest.afterOpacity).toBe(0)
+  expect(rest.beforeName).toBe('none')
+  expect(rest.afterName).toBe('none')
+  expect(rest.beforeContent).toContain('build it')
+  expect(rest.beforeColor).toBe('rgb(226, 70, 47)')
+  expect(rest.afterColor).toBe('rgb(70, 215, 226)')
+  expect(rest.shadow).not.toContain('rgb(226, 70, 47)')
+
+  await heading.hover()
+  await expect
+    .poll(() => word.evaluate((el) => getComputedStyle(el, '::before').animationName))
+    .toBe('glitch-slice-a')
+  await expect
+    .poll(() => word.evaluate((el) => getComputedStyle(el, '::after').animationName))
+    .toBe('glitch-slice-b')
+  const hovered = await readGlitch()
+  expect(hovered.beforeOpacity).toBeGreaterThan(0.5)
+  expect(hovered.afterOpacity).toBeGreaterThan(0.5)
+  expect(hovered.shadow).toContain('rgb(226, 70, 47)')
+  expect(hovered.shadow).toContain('rgb(70, 215, 226)')
+
+  await page.mouse.move(5, 5)
+  await expect
+    .poll(() => word.evaluate((el) => getComputedStyle(el, '::before').opacity))
+    .toBe('0')
+  await expect
+    .poll(() => word.evaluate((el) => getComputedStyle(el, '::before').animationName))
+    .toBe('none')
+
+  // Keyboard focus on the Contact copy-link control powers the same slices
+  // through the header's :has(:focus-visible) trigger.
+  const copyButton = page.getByRole('button', { name: 'Copy link to Contact section' })
+  await copyButton.focus()
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('Shift+Tab')
+  expect(await copyButton.evaluate((el) => el.matches(':focus-visible'))).toBe(true)
+  await expect
+    .poll(() => word.evaluate((el) => getComputedStyle(el, '::before').animationName))
+    .toBe('glitch-slice-a')
+  await expect
+    .poll(() => word.evaluate((el) => getComputedStyle(el, '::after').animationName))
+    .toBe('glitch-slice-b')
+  const focused = await readGlitch()
+  expect(focused.beforeOpacity).toBeGreaterThan(0.5)
+  expect(focused.shadow).toContain('rgb(226, 70, 47)')
+
+  await copyButton.evaluate((el) => (el as HTMLElement).blur())
+  await expect
+    .poll(() => word.evaluate((el) => getComputedStyle(el, '::before').opacity))
+    .toBe('0')
+})
+
+test('kept hover effects stay still under reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page, 1440)
+
+  // #13: hovering a build card leaves title letters unshifted and ink-coloured.
+  const buildCard = page.locator('#builds article').first()
+  await buildCard.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  await page.mouse.move(5, 5)
+  const buildLetters = buildCard.locator('.split-letter')
+  await buildCard.hover()
+  await page.waitForTimeout(200)
+  const letter = await readSplitLetter(buildLetters.first())
+  expect(letter.transform).toBe('none')
+  expect(letter.color).toBe('rgb(17, 17, 17)')
+  expect(parseFloat(letter.duration)).toBeLessThan(0.001)
+
+  // #16: the ticker stays parked and runs no CSS animation even while hovered.
+  const marquee = page.getByTestId('hover-marquee')
+  const track = page.getByTestId('hover-marquee-track')
+  await marquee.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  await page.mouse.move(5, 5)
+  const readX = () =>
+    track.evaluate((el) => {
+      const transform = getComputedStyle(el).transform
+      return transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).m41
+    })
+  const startX = await readX()
+  expect(startX).toBe(0)
+  await page.waitForTimeout(350)
+  expect(await readX()).toBe(startX)
+  const box = (await marquee.boundingBox())!
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+  await page.waitForTimeout(350)
+  expect(await readX()).toBe(startX)
+  const animated = await marquee.evaluate((root) =>
+    [root, ...root.querySelectorAll('*')]
+      .filter((node) => getComputedStyle(node).animationName !== 'none')
+      .map((node) => node.tagName)
+  )
+  expect(animated, 'ticker has no CSS animation').toEqual([])
+
+  // #20: hover and keyboard focus draw no glitch slices or RGB shadow.
+  const heading = page.locator('#contact h2')
+  const word = page.getByTestId('glitch-word')
+  await heading.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  await page.mouse.move(5, 5)
+  await heading.hover()
+  await page.waitForTimeout(120)
+  const glitch = await word.evaluate((el) => ({
+    beforeOpacity: Number(getComputedStyle(el, '::before').opacity),
+    afterOpacity: Number(getComputedStyle(el, '::after').opacity),
+    beforeName: getComputedStyle(el, '::before').animationName,
+    afterName: getComputedStyle(el, '::after').animationName,
+    shadow: getComputedStyle(el).textShadow,
+  }))
+  expect(glitch.beforeOpacity).toBe(0)
+  expect(glitch.afterOpacity).toBe(0)
+  expect(glitch.beforeName).toBe('none')
+  expect(glitch.afterName).toBe('none')
+  expect(glitch.shadow).toBe('none')
+
+  const copyButton = page.getByRole('button', { name: 'Copy link to Contact section' })
+  await page.mouse.move(5, 5)
+  await copyButton.focus()
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('Shift+Tab')
+  expect(await copyButton.evaluate((el) => el.matches(':focus-visible'))).toBe(true)
+  const focused = await word.evaluate((el) => ({
+    beforeOpacity: Number(getComputedStyle(el, '::before').opacity),
+    shadow: getComputedStyle(el).textShadow,
+  }))
+  expect(focused.beforeOpacity).toBe(0)
+  expect(focused.shadow).toBe('none')
 })
 
 // ---------------------------------------------------------------------------

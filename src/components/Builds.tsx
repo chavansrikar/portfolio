@@ -2,8 +2,9 @@
  * Builds — newest shipped products and tools.
  *
  * Conveys: momentum. Live tools, a small SaaS, client work and the studio
- * behind them, each with status and destination links. Mobile starts with
- * a short list and expands on demand.
+ * behind them, each with status and destination links. A slim hover-speed
+ * ticker of build names sits above the grid, and card titles lift letter by
+ * letter on hover/focus. Mobile starts with a short list and expands on demand.
  */
 
 import { useState } from 'react'
@@ -15,6 +16,8 @@ import { Section } from './ui/Section'
 import { Reveal } from './ui/Reveal'
 import { TiltCard } from './ui/TiltCard'
 import { ShowMore } from './ui/ShowMore'
+import { HoverMarquee } from './ui/HoverMarquee'
+import { SplitLetters } from './ui/SplitLetters'
 import { ArrowUpRightIcon, GithubIcon, ExternalLinkIcon } from './ui/icons'
 
 const INITIAL_VISIBLE = 4
@@ -45,12 +48,16 @@ export function Builds() {
       description="The newest things out of the workshop — live tools, a small SaaS, client sites and the studio behind them."
     >
       <Reveal>
-        <div className="mb-8 flex flex-wrap items-center gap-x-3 gap-y-1 border-y-2 border-[#111] bg-[#fbf9f2] px-3 py-3.5 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111] shadow-[3px_3px_0_#111] sm:text-[10px]">
-          <span aria-hidden>$</span>
-          <span>ls ./builds --sort=recent</span>
-          <span className="ml-auto border-2 border-[#111] bg-[#f1eee3] px-1.5 py-0.5">
-            {String(visible.length).padStart(2, '0')} / {String(recentBuilds.length).padStart(2, '0')}
-          </span>
+        <div className="mb-8 overflow-hidden border-2 border-[#111] bg-[#fbf9f2] shadow-[3px_3px_0_#111]">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b-2 border-[#111] bg-[#f1eee3] px-3 py-2.5 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111] sm:text-[10px]">
+            <span aria-hidden>$</span>
+            <span>ls ./builds --sort=recent</span>
+            <span className="ml-auto border-2 border-[#111] bg-[#fbf9f2] px-1.5 py-0.5">
+              {String(visible.length).padStart(2, '0')} / {String(recentBuilds.length).padStart(2, '0')}
+            </span>
+          </div>
+          {/* Decorative speed-controlled ticker; the same names sit in the cards below. */}
+          <HoverMarquee items={recentBuilds.map((build) => build.name)} />
         </div>
       </Reveal>
 
@@ -119,8 +126,11 @@ function BuildCard({ build }: { build: Build }) {
 
           {/* 2–3. title → tagline */}
           <div>
-            <h3 className="break-words font-display text-base font-bold leading-snug tracking-tight text-[#111] sm:text-lg">
-              {build.name}
+            <h3
+              aria-label={build.name}
+              className="break-words font-display text-base font-bold leading-snug tracking-tight text-[#111] sm:text-lg"
+            >
+              <SplitLetters text={build.name} />
             </h3>
             <p className="mt-1.5 font-mono text-[11px] font-bold uppercase leading-relaxed tracking-[0.1em] text-[#111]">
               {build.tagline}

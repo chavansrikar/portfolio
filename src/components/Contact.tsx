@@ -3,7 +3,8 @@
  *
  * Conveys: an open invitation, not a gate. Copy-email, direct social links
  * and a validated form whose errors are announced and whose submit opens
- * the visitor's mail client.
+ * the visitor's mail client. The accent phrase glitches in RGB on
+ * hover/focus of the section header.
  */
 
 import { useEffect, useState } from 'react'
@@ -12,6 +13,7 @@ import { profile } from '@/data/site'
 import { Section } from './ui/Section'
 import { Reveal } from './ui/Reveal'
 import { Magnetic } from './ui/Magnetic'
+import { GlitchText } from './ui/GlitchText'
 import {
   CheckIcon,
   CopyIcon,
@@ -137,7 +139,9 @@ export function Contact() {
       title={
         <>
           Got a problem worth solving?{' '}
-          <span className="accent-underline">Let&apos;s build it.</span>
+          <span className="accent-underline">
+            <GlitchText text="Let's build it." />
+          </span>
         </>
       }
       description="Open to collaborations on AI-native systems, computer vision, audio software and hardware-adjacent experiments — anything that needs a careful engineer and a working solution."

@@ -3,7 +3,7 @@
  *
  * Conveys: depth behind the recent-builds list. Each project shows the
  * problem, stack and outcome, filterable by category, with a modal for
- * the full story.
+ * the full story. Card titles lift letter by letter on hover/focus.
  */
 
 import { useEffect, useRef, useState } from 'react'
@@ -15,6 +15,7 @@ import { Section } from './ui/Section'
 import { Reveal } from './ui/Reveal'
 import { TiltCard } from './ui/TiltCard'
 import { ShowMore } from './ui/ShowMore'
+import { SplitLetters } from './ui/SplitLetters'
 import { ArrowUpRightIcon, ExternalLinkIcon, GithubIcon } from './ui/icons'
 
 const FILTERS = [
@@ -162,8 +163,11 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
 
           {/* 2–3. title → tagline */}
           <div>
-            <h3 className="break-words font-display text-base font-bold leading-snug tracking-tight text-[#111] sm:text-lg">
-              {project.title}
+            <h3
+              aria-label={project.title}
+              className="break-words font-display text-base font-bold leading-snug tracking-tight text-[#111] sm:text-lg"
+            >
+              <SplitLetters text={project.title} />
             </h3>
             <p className="mt-1.5 font-mono text-[11px] font-bold uppercase leading-relaxed tracking-[0.1em] text-[#111]">
               {project.tagline}

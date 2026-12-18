@@ -115,7 +115,7 @@ export const annotations: Record<string, Annotation> = {
   builds: {
     title: 'Latest builds',
     conveys:
-      'Recent shipped work, not just experiments. Each card names the product, its status and the live or repo destination, so the newest output is visible before the deeper archive.',
+      'Recent shipped work, not just experiments. Each card names the product, its status and the live or repo destination, so the newest output is visible before the deeper archive. A quiet ticker of build names drifts above the grid and speeds up under the pointer, and card titles lift letter by letter on hover or focus.',
   },
   skills: {
     title: 'Toolkit',
@@ -130,7 +130,7 @@ export const annotations: Record<string, Annotation> = {
   work: {
     title: 'Selected work',
     conveys:
-      'The deep portfolio behind the recent-builds list: the problem, the stack and the outcome for each project, with filters for the kind of work a visitor cares about.',
+      'The deep portfolio behind the recent-builds list: the problem, the stack and the outcome for each project, with filters for the kind of work a visitor cares about. Each card title lifts letter by letter on hover or focus, matching the builds grid.',
   },
   journey: {
     title: 'Journey timeline',
@@ -150,7 +150,7 @@ export const annotations: Record<string, Annotation> = {
   contact: {
     title: 'Contact',
     conveys:
-      'The close. A direct email, social links and a short form for people who want to build something together. It should feel like an invitation, not a gate.',
+      'The close. A direct email, social links and a short form for people who want to build something together. It should feel like an invitation, not a gate — the accent phrase “Let’s build it.” tears into RGB slices when the heading is hovered or a header control is focused.',
   },
   'contact-form': {
     title: 'Contact form',

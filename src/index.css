@@ -130,6 +130,10 @@
   --ascii-ink: #0b0b0b;
   --ascii-ink-rgb: 11 11 11;
   --ascii-accent: #e2462f;
+  /* Kept Hover Lab picks: split-letter hover accent and RGB glitch slices. */
+  --split-hover: #e2462f;
+  --glitch-a: #e2462f;
+  --glitch-b: #46d7e2;
   --grid-paper:
     repeating-linear-gradient(
       to right,
@@ -997,6 +1001,152 @@ html.lenis body {
   overflow: hidden;
 }
 
+/* ============================================================
+   KEPT HOVER EFFECTS — three Hover Lab picks adapted to the main
+   portfolio: split-letter card titles (#13), the speed-controlled
+   ticker (#16, driven by HoverMarquee) and the RGB glitch (#20).
+   ============================================================ */
+.split-word {
+  vertical-align: baseline;
+}
+
+.split-letter {
+  display: inline-block;
+  line-height: inherit;
+  vertical-align: baseline;
+  transition:
+    transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1),
+    color 0.2s ease;
+  transition-delay: calc(var(--split-i, 0) * 18ms);
+}
+
+.group:hover .split-letter,
+.group:focus-within .split-letter {
+  transform: translateY(-0.18em) rotate(-4deg);
+  color: var(--split-hover, var(--ascii-accent));
+}
+
+@keyframes glitch-slice-a {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    clip-path: inset(0 0 82% 0);
+  }
+  22% {
+    transform: translate(-3px, -1px);
+    clip-path: inset(18% 0 52% 0);
+  }
+  44% {
+    transform: translate(3px, 1px);
+    clip-path: inset(46% 0 28% 0);
+  }
+  66% {
+    transform: translate(-2px, 1px);
+    clip-path: inset(68% 0 8% 0);
+  }
+}
+
+@keyframes glitch-slice-b {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    clip-path: inset(76% 0 4% 0);
+  }
+  25% {
+    transform: translate(3px, 1px);
+    clip-path: inset(8% 0 72% 0);
+  }
+  50% {
+    transform: translate(-3px, -1px);
+    clip-path: inset(36% 0 42% 0);
+  }
+  75% {
+    transform: translate(2px, 1px);
+    clip-path: inset(58% 0 20% 0);
+  }
+}
+
+.glitch-word {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  text-shadow: 0 0 0 transparent;
+}
+
+.glitch-word::before,
+.glitch-word::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  color: var(--glitch-a, #e2462f);
+}
+
+.glitch-word::after {
+  color: var(--glitch-b, #46d7e2);
+}
+
+h2:hover .glitch-word::before,
+.glitch-word:hover::before {
+  opacity: 0.92;
+  animation: glitch-slice-a 0.42s steps(2, end) infinite;
+}
+
+h2:hover .glitch-word::after,
+.glitch-word:hover::after {
+  opacity: 0.82;
+  animation: glitch-slice-b 0.34s steps(2, end) infinite;
+}
+
+h2:hover .glitch-word,
+.glitch-word:hover {
+  text-shadow:
+    2px 0 var(--glitch-a, #e2462f),
+    -2px 0 var(--glitch-b, #46d7e2);
+}
+
+/* Keyboard focus on a section-header control triggers the same glitch. */
+.section-shell__header:has(:focus-visible) .glitch-word::before {
+  opacity: 0.92;
+  animation: glitch-slice-a 0.42s steps(2, end) infinite;
+}
+
+.section-shell__header:has(:focus-visible) .glitch-word::after {
+  opacity: 0.82;
+  animation: glitch-slice-b 0.34s steps(2, end) infinite;
+}
+
+.section-shell__header:has(:focus-visible) .glitch-word {
+  text-shadow:
+    2px 0 var(--glitch-a, #e2462f),
+    -2px 0 var(--glitch-b, #46d7e2);
+}
+
+/* Reduced motion: the kept effects settle into still type and a still ticker. */
+@media (prefers-reduced-motion: reduce) {
+  .split-letter {
+    transition: none !important;
+  }
+  .group:hover .split-letter,
+  .group:focus-within .split-letter {
+    transform: none;
+    color: inherit;
+  }
+  .glitch-word::before,
+  .glitch-word::after {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+  h2:hover .glitch-word,
+  .glitch-word:hover {
+    text-shadow: none;
+  }
+  .section-shell__header:has(:focus-visible) .glitch-word {
+    text-shadow: none;
+  }
+}
+
 /* ------------------------------------------------------------
    THEME SWITCHER — Terminal (secondary) theme.
    Paper is the default; these overrides repaint every hardcoded
@@ -1006,6 +1156,8 @@ html.lenis body {
 [data-theme='terminal'] {
   --ascii-ink: #ff9b81;
   --ascii-ink-rgb: 255 155 129;
+  --split-hover: #ff9b81;
+  --glitch-a: #ff9b81;
   --color-void: #15100d;
   --color-abyss: #1a1411;
   --color-surface: #201915;

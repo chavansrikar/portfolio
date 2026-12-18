@@ -4,7 +4,8 @@
  * Conveys: a reference shelf for choosing what belongs on the portfolio.
  * Every card plays a live recreation, names where the pattern became famous
  * and explains the technique; Keep/Cut picks persist locally and feed a
- * copyable shortlist. The main portfolio is only linked, never changed.
+ * copyable shortlist. The kept picks are adapted onto the main portfolio
+ * separately; this page remains a standalone preview shelf.
  */
 
 import { useEffect, useRef, useState } from 'react'
@@ -397,7 +398,7 @@ export function HoverLab() {
               </Button>
             </div>
             <p className="mt-3 font-mono text-[8.5px] font-bold uppercase tracking-[0.14em] text-[#555]">
-              Paper theme forced · noindex · preview build only · main site untouched
+              Paper theme forced · noindex · preview build only
             </p>
           </div>
 
