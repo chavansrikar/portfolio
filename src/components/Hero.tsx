@@ -21,6 +21,7 @@ import { Button } from './ui/Button'
 import { Magnetic } from './ui/Magnetic'
 import {
   ArrowRightIcon,
+  ArrowUpRightIcon,
   GithubIcon,
   LocationIcon,
   SparklesIcon,
@@ -96,7 +97,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
       data-annotate="hero"
       ref={ref}
       style={inkStyle}
-      className="relative flex min-h-[100svh] items-center overflow-hidden bg-[#f1eee3] pt-[82px] pb-6 text-[#111] sm:pt-32 sm:pb-20"
+      className="relative flex min-h-[100svh] items-center overflow-hidden bg-[#f1eee3] pt-[82px] pb-1 text-[#111] sm:pt-32 sm:pb-20"
     >
       {/* Background layers */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
@@ -139,7 +140,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
 
       <motion.div
         style={heroStyle}
-        className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] items-center gap-x-3 px-4 sm:gap-x-6 sm:px-8 lg:grid-cols-[1.35fr_1fr] lg:gap-8"
+        className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] items-start gap-x-3 px-4 sm:items-center sm:gap-x-6 sm:px-8 lg:grid-cols-[1.35fr_1fr] lg:gap-8"
       >
         {/* Left column — one 24px rhythm. */}
         <div className="flex min-w-0 flex-col items-start gap-2.5 sm:gap-4 lg:gap-6">
@@ -308,6 +309,42 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             />
           </div>
         </motion.div>
+
+        {/* Mobile-only bridge to the newest core project. Fills the empty
+            space under the two-column hero instead of leaving a tall gap. */}
+        <a
+          href="https://rust-power-showcase.vercel.app"
+          target="_blank"
+          rel="noreferrer noopener"
+          data-annotate="hero-rustrush"
+          className="group col-span-2 mt-2 flex items-center gap-3 border-2 border-[#111] bg-[#fbf9f2] px-3 py-2 shadow-[3px_3px_0_#111] transition-colors hover:bg-[#f1eee3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f] sm:hidden"
+        >
+          <span
+            aria-hidden
+            className="ascii grid h-10 w-10 shrink-0 place-items-center border-2 border-[#111] bg-[#e2462f] font-mono text-xl leading-none shadow-[2px_2px_0_#111]"
+          >
+            🦀
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="flex items-center gap-1.5 font-mono text-[8px] font-bold uppercase tracking-[0.14em] text-[#444]">
+              <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#e2462f]" />
+              Core project · real-time
+            </span>
+            <span className="mt-0.5 block font-display text-[13px] font-bold leading-tight text-[#111]">
+              RustRush 2.0{' '}
+              <span className="font-mono text-[9px] font-normal uppercase tracking-[0.08em] text-[#444]">
+                Rust → WASM
+              </span>
+            </span>
+            <span className="mt-0.5 block font-mono text-[9px] leading-snug text-[#333]">
+              3D Ferris Reactor, ownership lab &amp; playable demos.
+            </span>
+          </span>
+          <ArrowUpRightIcon
+            aria-hidden
+            className="h-4 w-4 shrink-0 text-[#111] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          />
+        </a>
       </motion.div>
     </section>
   )

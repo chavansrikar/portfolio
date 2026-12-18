@@ -184,7 +184,7 @@ test('mobile show-more controls reveal the full lists', async ({ page }) => {
   expect(await page.locator('#github a[href^="https://github.com/chavansrikar/"]').count()).toBe(6)
 
   for (const [label, selector, total] of [
-    [/show 2 builds/i, '#builds article', 6],
+    [/show 3 builds/i, '#builds article', 7],
     [/show 5 projects/i, '#work article', 11],
     [/show 6 repos/i, '#github a[href^="https://github.com/chavansrikar/"]', 12],
   ] as const) {
@@ -210,6 +210,48 @@ test('command palette opens with Ctrl+K, filters and navigates', async ({ page }
 
   await expect(dialog).toBeHidden()
   await expect(page).toHaveURL(/#journey$/)
+})
+
+test('RustRush leads latest builds, is searchable and GitHub stats are current', async ({
+  page,
+}) => {
+  await open(page, 1440)
+  const builds = page.locator('#builds article')
+  await expect(builds).toHaveCount(7)
+  const first = builds.first()
+  await expect(first).toContainText('RustRush 2.0')
+  await expect(first).toContainText('Showcase')
+  await expect(first).toContainText('Live')
+  await expect(first.locator('a[href="https://rust-power-showcase.vercel.app"]')).toHaveCount(1)
+  await expect(
+    first.locator('a[href="https://github.com/chavansrikar/rust-power-showcase"]')
+  ).toHaveCount(1)
+  await expect(page.locator('#home [data-annotate="hero-rustrush"]')).toHaveAttribute(
+    'href',
+    'https://rust-power-showcase.vercel.app'
+  )
+
+  await page.keyboard.press('Control+k')
+  const dialog = page.getByRole('dialog', { name: 'Command palette' })
+  await expect(dialog).toBeVisible()
+  await page.getByRole('combobox', { name: 'Search commands' }).fill('rust')
+  await expect(dialog.getByRole('option').first()).toContainText('RustRush 2.0')
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+
+  const impact = page.locator('#impact')
+  await expect(impact).toContainText('35')
+  await expect(impact).toContainText('Across 32 public repos')
+
+  const about = page.locator('#about')
+  const repoCard = about.locator('div.border-2', { hasText: 'Public repos' }).first()
+  await repoCard.scrollIntoViewIfNeeded()
+  await expect(repoCard).toContainText('32')
+  const starCard = about.locator('div.border-2', { hasText: 'GitHub stars' }).first()
+  await expect(starCard).toContainText('35')
+
+  const ghTerminal = page.locator('#github pre', { hasText: 'gh api user' })
+  await expect(ghTerminal).toContainText('18')
 })
 
 test('the command palette keeps focus inside its dialog', async ({ page }) => {
@@ -1222,6 +1264,7 @@ test('mobile hero keeps the portrait and full pixel name on the first screen', a
         heading: rect('#home h1'),
         card: rect('#home [data-annotate="profile-card"]'),
         name: rect('#home [data-annotate="hero-name"]'),
+        callout: rect('#home [data-annotate="hero-rustrush"]'),
         fits: !!(
           row &&
           wrap &&
@@ -1240,14 +1283,203 @@ test('mobile hero keeps the portrait and full pixel name on the first screen', a
     expect(geo.name!.bottom, `name bottom is on screen at ${width}px`).toBeLessThanOrEqual(height)
     expect(geo.name!.width, `name scales to the column at ${width}px`).toBeGreaterThan(80)
     expect(geo.fits, `name fits its column at ${width}px`).toBe(true)
-    // Compact two-column hero: the portrait sits beside the headline.
+    // Compact two-column hero: the portrait sits beside the headline, lifted
+    // so its top aligns with the headline instead of floating low in the hero.
     expect(
       geo.card!.left,
       `portrait sits in the right column at ${width}px`
     ).toBeGreaterThanOrEqual(geo.heading!.right - 1)
+    expect(
+      Math.abs(geo.card!.top - geo.heading!.top),
+      `portrait top aligns with the headline at ${width}px`
+    ).toBeLessThanOrEqual(4)
+
+    // The space under the two-column block carries the RustRush callout.
+    expect(geo.callout, `core project callout exists at ${width}px`).toBeTruthy()
+    expect(geo.callout!.left, `callout stays on screen at ${width}px`).toBeGreaterThanOrEqual(0)
+    expect(geo.callout!.right, `callout stays on screen at ${width}px`).toBeLessThanOrEqual(
+      width + 1
+    )
+    expect(geo.callout!.top, `callout sits below the portrait block at ${width}px`).toBeGreaterThan(
+      geo.name!.bottom
+    )
+    expect(
+      geo.callout!.bottom,
+      `callout fits on the first screen at ${width}px`
+    ).toBeLessThanOrEqual(height)
 
     await expect(page.locator('#home [data-annotate="profile-card"]')).toBeVisible()
     await expect(page.locator('#home [data-annotate="hero-name"]')).toBeVisible()
+    const callout = page.locator('#home [data-annotate="hero-rustrush"]')
+    await expect(callout).toBeVisible()
+    await expect(callout).toHaveAttribute('href', 'https://rust-power-showcase.vercel.app')
+    await expect(callout).toContainText('RustRush 2.0')
+    await expect(callout).toContainText(/Core project/i)
+  }
+})
+
+/**
+ * Walk every rendered text node and flag foreground/background pairs that
+ * fall below 3.5:1. Deliberately quiet elements (cumulative opacity < 0.55),
+ * disabled controls and screen-reader-only copy are skipped; pill overlays
+ * that paint full-cover backgrounds are folded into the effective backdrop.
+ */
+async function terminalContrastIssues(page: Page) {
+  return page.evaluate(() => {
+    const canvas = document.createElement('canvas')
+    canvas.width = canvas.height = 1
+    const ctx = canvas.getContext('2d', { willReadFrequently: true })!
+    const parse = (css: string) => {
+      if (!css) return { r: 0, g: 0, b: 0, a: 0 }
+      ctx.clearRect(0, 0, 1, 1)
+      ctx.fillStyle = 'rgba(0,0,0,0)'
+      ctx.fillStyle = css
+      ctx.fillRect(0, 0, 1, 1)
+      const d = ctx.getImageData(0, 0, 1, 1).data
+      return d[3] === 0
+        ? { r: 0, g: 0, b: 0, a: 0 }
+        : { r: d[0], g: d[1], b: d[2], a: d[3] / 255 }
+    }
+    type Rgba = { r: number; g: number; b: number; a: number }
+    const blend = (fg: Rgba, bg: Rgba): Rgba => ({
+      r: fg.r * fg.a + bg.r * (1 - fg.a),
+      g: fg.g * fg.a + bg.g * (1 - fg.a),
+      b: fg.b * fg.a + bg.b * (1 - fg.a),
+      a: 1,
+    })
+    const luminance = ({ r, g, b }: Rgba) => {
+      const lin = (v: number) => {
+        const c = v / 255
+        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)
+      }
+      return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+    }
+    const backgroundOf = (el: Element) => {
+      const chain: Element[] = []
+      for (let node: Element | null = el; node; node = node.parentElement) chain.push(node)
+      let bg: Rgba = { r: 21, g: 16, b: 13, a: 1 }
+      for (let i = chain.length - 1; i >= 0; i--) {
+        const node = chain[i]
+        const cs = getComputedStyle(node)
+        const own = parse(cs.backgroundColor)
+        if (own.a > 0) bg = blend(own, bg)
+        // A full-cover absolutely positioned child paints above its parent's
+        // background (e.g. the active filter pill and the favicon tile).
+        for (const child of node.children) {
+          const ccs = getComputedStyle(child)
+          if (ccs.position !== 'absolute') continue
+          if (ccs.visibility === 'hidden' || parseFloat(ccs.opacity || '1') < 0.5) continue
+          const cr = child.getBoundingClientRect()
+          const nr = node.getBoundingClientRect()
+          if (cr.width < nr.width - 6 || cr.height < nr.height - 6) continue
+          const overlay = parse(ccs.backgroundColor)
+          if (overlay.a > 0.3) bg = blend(overlay, bg)
+        }
+      }
+      return bg
+    }
+
+    const issues: { tag: string; text: string; fg: string; bg: string; contrast: number }[] = []
+    for (const el of document.querySelectorAll('body *')) {
+      if (['SCRIPT', 'STYLE', 'NOSCRIPT', 'CANVAS', 'svg', 'path', 'IMG'].includes(el.tagName))
+        continue
+      const hasText = [...el.childNodes].some(
+        (node) => node.nodeType === 3 && (node.textContent || '').trim().length > 0
+      )
+      if (!hasText) continue
+      if (el.closest('.sr-only, [disabled], [aria-disabled="true"]')) continue
+      const cs = getComputedStyle(el)
+      if (cs.visibility === 'hidden' || cs.display === 'none') continue
+      const rect = el.getBoundingClientRect()
+      if (rect.width === 0 || rect.height === 0) continue
+      const parsed = parse(cs.color)
+      if (parsed.a === 0) continue
+      let opacity = 1
+      for (let node: Element | null = el; node; node = node.parentElement) {
+        opacity *= parseFloat(getComputedStyle(node).opacity || '1')
+      }
+      if (opacity < 0.55) continue
+      const bg = backgroundOf(el)
+      const fg = blend({ ...parsed, a: parsed.a * opacity }, bg)
+      const l1 = luminance(fg)
+      const l2 = luminance(bg)
+      const contrast = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)
+      if (contrast < 3.5) {
+        issues.push({
+          tag: el.tagName,
+          text: (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 48),
+          fg: `rgb(${Math.round(fg.r)}, ${Math.round(fg.g)}, ${Math.round(fg.b)})`,
+          bg: `rgb(${Math.round(bg.r)}, ${Math.round(bg.g)}, ${Math.round(bg.b)})`,
+          contrast: Math.round(contrast * 100) / 100,
+        })
+      }
+    }
+    return issues
+  })
+}
+
+test('terminal theme keeps sections, palette and drawer legible on mobile and desktop', async ({
+  page,
+}) => {
+  await page.addInitScript(() => localStorage.setItem('portfolio-theme', 'terminal'))
+  for (const [width, height] of [
+    [375, 667],
+    [1440, 900],
+  ] as const) {
+    await open(page, width, height)
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'terminal')
+
+    const colors = await page.evaluate(() => {
+      const pick = (selector: string) => {
+        const el = document.querySelector(selector)
+        if (!el) return null
+        const cs = getComputedStyle(el)
+        return { color: cs.color, bg: cs.backgroundColor }
+      }
+      return {
+        body: pick('body'),
+        hero: pick('#home'),
+        heading: pick('#home h1'),
+        card: pick('#home [data-annotate="profile-card"] > div > div'),
+      }
+    })
+    expect(colors.body?.color, `body ink at ${width}px`).toBe('rgb(245, 237, 226)')
+    expect(colors.body?.bg, `body surface at ${width}px`).toBe('rgb(21, 16, 13)')
+    expect(colors.hero?.bg, `hero surface at ${width}px`).toBe('rgb(26, 20, 17)')
+    expect(colors.heading?.color, `hero heading at ${width}px`).toBe('rgb(245, 237, 226)')
+    expect(colors.card?.bg, `profile card surface at ${width}px`).toBe('rgb(32, 25, 21)')
+
+    // Scroll through once so every revealed section is painted, then audit.
+    await page.evaluate(async () => {
+      const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
+      for (let y = 0; y <= document.body.scrollHeight; y += 500) {
+        window.scrollTo(0, y)
+        await wait(45)
+      }
+      window.scrollTo(0, 0)
+      await wait(450)
+    })
+    expect(await terminalContrastIssues(page), `page contrast at ${width}px`).toEqual([])
+
+    await page.keyboard.press('Control+k')
+    const dialog = page.getByRole('dialog', { name: 'Command palette' })
+    await expect(dialog).toBeVisible()
+    const input = page.getByRole('combobox', { name: 'Search commands' })
+    await expect(input).toHaveCSS('color', 'rgb(245, 237, 226)')
+    await input.fill('rust')
+    await expect(dialog.getByRole('option').first()).toContainText('RustRush 2.0')
+    expect(await terminalContrastIssues(page), `palette contrast at ${width}px`).toEqual([])
+    await page.keyboard.press('Escape')
+    await expect(dialog).toBeHidden()
+
+    if (width < 1024) {
+      await page.getByRole('button', { name: 'Open menu' }).click()
+      const drawer = page.getByRole('dialog', { name: 'Navigation menu' })
+      await expect(drawer).toBeVisible()
+      expect(await terminalContrastIssues(page), `drawer contrast at ${width}px`).toEqual([])
+      await drawer.getByRole('button', { name: 'Close menu' }).click()
+      await expect(drawer).toBeHidden()
+    }
   }
 })
 

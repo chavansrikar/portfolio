@@ -57,6 +57,11 @@ export const annotations: Record<string, Annotation> = {
     conveys:
       'My name sits directly under the portrait as true square-pixel block letters — crisp at every size, clickable for a quick wave — so identity feels personal before the headline speaks.',
   },
+  'hero-rustrush': {
+    title: 'Core project bridge',
+    conveys:
+      'On phones, the space under the lifted portrait carries the newest core project: RustRush, real Rust compiled to WebAssembly with live demos, so the first screen ends on something I actually shipped.',
+  },
   'keyword-strip': {
     title: 'Keyword strip',
     conveys:

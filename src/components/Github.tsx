@@ -297,7 +297,7 @@ export function Github() {
           >
             {[
               '$ gh api user --jq .followers',
-              '  8',
+              '  18',
               '$ gh api user --jq .public_repos',
               `  ${repos.length}`,
             ].join('\n')}

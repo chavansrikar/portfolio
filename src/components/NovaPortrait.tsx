@@ -30,10 +30,14 @@ type Particle = {
   twinkle: number
   /** Accumulated angular swirl around the pointer; unwinds back to 0. */
   angle: number
+  /** Cached geometry relative to the pointer centre, refreshed only when it moves. */
+  dist: number
+  theta: number
+  omega: number
+  near: number
+  eye: number
 }
 
-const SAMPLE_COLS = 48
-const SAMPLE_ROWS = 64
 const SAMPLE_W = 96
 const SAMPLE_H = 128
 const SPRITE_SIZE = 24
@@ -206,10 +210,57 @@ export function NovaPortrait({ src, alt, className = '' }: Props) {
     let burst = 0
     let last = 0
 
+    // Geometry relative to the pointer centre is cached so a steady hover
+    // skips thousands of sqrt/atan2/exp calls per frame.
+    let geoReady = false
+    let geoW = -1
+    let geoH = -1
+    let geoCx = NaN
+    let geoCY = NaN
+    const updateGeometry = (w: number, h: number, cx: number, cy: number) => {
+      if (
+        geoReady &&
+        geoW === w &&
+        geoH === h &&
+        Math.abs(cx - geoCx) < 0.15 &&
+        Math.abs(cy - geoCY) < 0.15
+      ) {
+        return
+      }
+      geoReady = true
+      geoW = w
+      geoH = h
+      geoCx = cx
+      geoCY = cy
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i]
+        const dx = p.u * w - cx
+        const dy = p.v * h - cy
+        const dist = Math.sqrt(dx * dx + dy * dy) + 0.0001
+        const q = dist / 48
+        const n = dist / 96
+        p.dist = dist
+        p.theta = Math.atan2(dy, dx)
+        p.omega = 0.1 + 3.1 / (1 + q * Math.sqrt(q))
+        p.near = 1 / (1 + n * n)
+        p.eye = Math.exp(-(dist * dist) / (34 * 34))
+      }
+    }
+
+    // Phones render a lighter field at a lower pixel ratio; desktop keeps the
+    // full stardust density. Both stay in the "thousands of stars" range.
+    const compact =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(max-width: 767px), (pointer: coarse)').matches
+    const cols = compact ? 40 : 46
+    const rows = compact ? 54 : 61
+    const dprCap = compact ? 1.25 : 1.5
+
     const resize = () => {
       const rect = canvas.getBoundingClientRect()
       if (rect.width === 0 || rect.height === 0) return
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+      if (size.w === rect.width && size.h === rect.height && canvas.width > 0) return
+      const dpr = Math.min(window.devicePixelRatio || 1, dprCap)
       canvas.width = Math.round(rect.width * dpr)
       canvas.height = Math.round(rect.height * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -236,11 +287,11 @@ export function NovaPortrait({ src, alt, className = '' }: Props) {
       const rng = mulberry32(20261217)
       const sprites = new Map<number, HTMLCanvasElement>()
       const next: Particle[] = []
-      for (let gy = 0; gy < SAMPLE_ROWS; gy++) {
-        for (let gx = 0; gx < SAMPLE_COLS; gx++) {
+      for (let gy = 0; gy < rows; gy++) {
+        for (let gx = 0; gx < cols; gx++) {
           if (rng() < 0.035) continue
-          const u = (gx + 0.5 + (rng() - 0.5) * 0.55) / SAMPLE_COLS
-          const v = (gy + 0.5 + (rng() - 0.5) * 0.55) / SAMPLE_ROWS
+          const u = (gx + 0.5 + (rng() - 0.5) * 0.55) / cols
+          const v = (gy + 0.5 + (rng() - 0.5) * 0.55) / rows
           const sx = Math.max(0, Math.min(SAMPLE_W - 1, Math.floor(u * SAMPLE_W)))
           const sy = Math.max(0, Math.min(SAMPLE_H - 1, Math.floor(v * SAMPLE_H)))
           const idx = (sy * SAMPLE_W + sx) * 4
@@ -264,11 +315,17 @@ export function NovaPortrait({ src, alt, className = '' }: Props) {
             phase: rng() * TAU,
             twinkle: 1.3 + rng() * 2.4,
             angle: 0,
+            dist: 0,
+            theta: 0,
+            omega: 0,
+            near: 0,
+            eye: 0,
           })
         }
       }
       particles = next
       ready = true
+      geoReady = false
     }
 
     const prepare = () => {
@@ -446,32 +503,30 @@ export function NovaPortrait({ src, alt, className = '' }: Props) {
 
       // Each particle orbits the pointer at its own angular speed, which
       // winds the portrait into spiral arms the longer the hover lasts.
+      updateGeometry(w, h, cx, cy)
+      const unwind = active ? 0 : Math.exp(-dt * 3.3)
+      const swirlBoost = 1 + burst * 1.5
+      const kickActive = burst > 0.005
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i]
-        const hx = p.u * w
-        const hy = p.v * h
-        const dx = hx - cx
-        const dy = hy - cy
-        const dist = Math.sqrt(dx * dx + dy * dy) + 0.0001
+        const dist = p.dist
+        const near = p.near
 
         if (active) {
-          const q = dist / 48
-          const omega = (0.1 + 3.1 / (1 + q * Math.sqrt(q))) * (1 + burst * 1.5)
-          p.angle += omega * dt * (0.82 + 0.18 * Math.sin(t * 0.9 + p.phase)) * energy
+          p.angle +=
+            p.omega * swirlBoost * dt * (0.82 + 0.18 * Math.sin(t * 0.9 + p.phase)) * energy
         } else {
-          p.angle *= Math.exp(-dt * 3.3)
+          p.angle *= unwind
         }
 
-        const theta = Math.atan2(dy, dx) + p.angle
-        const near = 1 / (1 + (dist / 96) * (dist / 96))
-        const eye = Math.exp(-(dist * dist) / (34 * 34))
-        let r = dist * (1 + 0.34 * eye * energy - 0.14 * near * energy)
+        const theta = p.theta + p.angle
+        let r = dist * (1 + 0.34 * p.eye * energy - 0.14 * near * energy)
         r += Math.sin(t * 2.3 - dist * 0.045 + p.phase) * (0.7 + 6.5 * near) * energy
         const shimmer = (1 - near * 0.7) * energy
         let x = cx + Math.cos(theta) * r + Math.sin(t * 1.1 + p.phase) * 1.6 * shimmer
         let y = cy + Math.sin(theta) * r + Math.cos(t * 0.9 + p.phase * 1.6) * 1.6 * shimmer
 
-        if (burst > 0.005) {
+        if (kickActive) {
           const bdx = x - burstX
           const bdy = y - burstY
           const bd = Math.sqrt(bdx * bdx + bdy * bdy) + 0.001

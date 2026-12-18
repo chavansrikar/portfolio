@@ -241,8 +241,8 @@ export function About() {
       {/* Stats — marker + meta → title → tagline → metric */}
       <RevealGroup className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {[
-          { v: 21, s: '', l: 'Public repos', sub: 'shipped & public' },
-          { v: 16, s: '', l: 'GitHub stars', sub: 'earned on open source' },
+          { v: 32, s: '', l: 'Public repos', sub: 'shipped & public' },
+          { v: 35, s: '', l: 'GitHub stars', sub: 'earned on open source' },
           { v: 35, s: '+', l: 'Hackathon tools', sub: 'curated & shared' },
           { v: 1, s: 'st', l: 'NASA Space Apps', sub: 'Warangal · first place' },
         ].map((stat, index) => (

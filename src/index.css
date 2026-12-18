@@ -999,8 +999,9 @@ html.lenis body {
 
 /* ------------------------------------------------------------
    THEME SWITCHER — Terminal (secondary) theme.
-   Paper is the default; these overrides repaint the hardcoded
-   cream/ink utilities without changing markup or content.
+   Paper is the default; these overrides repaint every hardcoded
+   cream/ink utility — including hover, focus, dialog and boot
+   states — so all copy and controls stay legible on a night screen.
 ------------------------------------------------------------ */
 [data-theme='terminal'] {
   --ascii-ink: #ff9b81;
@@ -1010,6 +1011,21 @@ html.lenis body {
   --color-surface: #201915;
   --color-chalk: #f5ede2;
   --color-mist: #bba998;
+  --color-surface-2: #2a211c;
+  --color-line: #f5ede2;
+  --shadow-control: 3px 3px 0 rgb(0 0 0 / 0.65);
+  --shadow-surface: 4px 4px 0 rgb(0 0 0 / 0.65);
+  --grid-paper:
+    repeating-linear-gradient(
+      to right,
+      rgb(245 237 226 / 0.055) 0 1px,
+      transparent 1px 24px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgb(245 237 226 / 0.055) 0 1px,
+      transparent 1px 24px
+    );
   color-scheme: dark;
 }
 
@@ -1019,23 +1035,95 @@ html[data-theme='terminal'] body {
   color: #f5ede2 !important;
 }
 
-[data-theme='terminal'] .bg-\[\#fbf9f2\],
+[data-theme='terminal'] ::selection {
+  background: #e2462f;
+  color: #0b0b0b;
+}
+
+/* The boot screen is a dark terminal in this theme, not a cream flash. */
+[data-theme='terminal'] [data-annotate='boot'] {
+  background-color: #15100d !important;
+}
+[data-theme='terminal'] [data-annotate='boot'] canvas {
+  filter: invert(1);
+}
+[data-theme='terminal'] [data-annotate='boot'] div[style*='radial-gradient'] {
+  background: radial-gradient(
+    ellipse at center,
+    rgb(21 16 13 / 0.58) 0%,
+    rgb(21 16 13 / 0.9) 62%,
+    #15100d 100%
+  ) !important;
+}
+
+/* Inline graph-paper grids and the hero glyph field need light strokes. */
+[data-theme='terminal'] [data-annotate='hero-grid'] {
+  filter: grayscale(1) invert(1) !important;
+  opacity: 0.14 !important;
+}
+[data-theme='terminal'] [style*='rgba(17,17,17,0.07)'] {
+  background-image:
+    linear-gradient(to right, rgb(245 237 226 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(245 237 226 / 0.05) 1px, transparent 1px) !important;
+}
+
+/* Surfaces. */
 [data-theme='terminal'] .bg-\[\#f1eee3\],
-[data-theme='terminal'] .bg-\[\#fffdf5\],
+[data-theme='terminal'] .bg-\[\#f1eee3\]\/60 {
+  background-color: #1a1411 !important;
+}
+[data-theme='terminal'] .bg-\[\#fbf9f2\],
+[data-theme='terminal'] .bg-\[\#f6f3e7\],
 [data-theme='terminal'] .bg-white\/60,
 [data-theme='terminal'] .bg-white\/70,
 [data-theme='terminal'] .bg-white\/80,
 [data-theme='terminal'] .bg-white\/90 {
   background-color: #201915 !important;
 }
+[data-theme='terminal'] .bg-white {
+  background-color: #15100d !important;
+}
+[data-theme='terminal'] .bg-\[\#fffdf5\] {
+  background-color: #251d18 !important;
+}
+[data-theme='terminal'] .bg-\[\#fbf9f2\]\/50 {
+  background-color: rgb(32 25 21 / 0.75) !important;
+}
+[data-theme='terminal'] .bg-black\/\[0\.04\] {
+  background-color: rgb(245 237 226 / 0.06) !important;
+}
 
+/* Translucent ink overlays become light hairlines; scrims stay black. */
+[data-theme='terminal'] .bg-\[\#111\]\/15 {
+  background-color: rgb(245 237 226 / 0.1) !important;
+}
+[data-theme='terminal'] .bg-\[\#111\]\/20 {
+  background-color: rgb(245 237 226 / 0.14) !important;
+}
+[data-theme='terminal'] .bg-\[\#111\]\/30 {
+  background-color: rgb(245 237 226 / 0.2) !important;
+}
+[data-theme='terminal'] .bg-\[\#111\]\/45 {
+  background-color: rgb(0 0 0 / 0.68) !important;
+}
+[data-theme='terminal'] .bg-\[\#111\]\/50 {
+  background-color: rgb(245 237 226 / 0.3) !important;
+}
+[data-theme='terminal'] .fixed.inset-0.bg-\[\#111\]\/50 {
+  background-color: rgb(0 0 0 / 0.65) !important;
+}
+
+/* Copy. */
 [data-theme='terminal'] .text-\[\#111\],
 [data-theme='terminal'] .text-\[\#222\],
 [data-theme='terminal'] .text-\[\#0b0b0b\],
-[data-theme='terminal'] .text-\[\#33322d\] {
+[data-theme='terminal'] .text-\[\#33322d\],
+[data-theme='terminal'] .\!text-\[\#111\] {
   color: #f5ede2 !important;
 }
-
+[data-theme='terminal'] .text-\[\#333\] {
+  color: #cdbdb0 !important;
+}
 [data-theme='terminal'] .text-\[\#444\],
 [data-theme='terminal'] .text-\[\#555\],
 [data-theme='terminal'] .text-\[\#666\],
@@ -1043,32 +1131,100 @@ html[data-theme='terminal'] body {
 [data-theme='terminal'] .text-\[\#888\] {
   color: #bba998 !important;
 }
-
-/* Crab-red and dark-crab text becomes coral on dark panels. */
 [data-theme='terminal'] .text-\[\#e2462f\],
 [data-theme='terminal'] .text-\[\#942513\] {
   color: #ff9b81 !important;
 }
+[data-theme='terminal'] .text-\[\#111\]\/40 {
+  color: rgb(245 237 226 / 0.68) !important;
+}
+[data-theme='terminal'] .text-\[\#111\]\/50 {
+  color: rgb(245 237 226 / 0.74) !important;
+}
+[data-theme='terminal'] .text-\[\#111\]\/60 {
+  color: rgb(245 237 226 / 0.78) !important;
+}
+[data-theme='terminal'] .text-\[\#111\]\/70 {
+  color: rgb(245 237 226 / 0.82) !important;
+}
+[data-theme='terminal'] .text-\[\#0b0b0b\]\/55 {
+  color: rgb(245 237 226 / 0.75) !important;
+}
+[data-theme='terminal'] .text-\[\#0b0b0b\]\/60 {
+  color: rgb(245 237 226 / 0.78) !important;
+}
+[data-theme='terminal'] .text-\[\#0b0b0b\]\/70 {
+  color: rgb(245 237 226 / 0.82) !important;
+}
+[data-theme='terminal'] .text-\[\#0b0b0b\]\/75 {
+  color: rgb(245 237 226 / 0.85) !important;
+}
+[data-theme='terminal'] .placeholder\:text-\[\#888\]::placeholder {
+  color: #bba998 !important;
+}
+[data-theme='terminal'] .hover\:text-\[\#942513\]:hover,
+[data-theme='terminal'] .hover\:text-\[\#e2462f\]:hover {
+  color: #ff9b81 !important;
+}
 
+/* Borders and dividers. */
 [data-theme='terminal'] .border-\[\#111\],
+[data-theme='terminal'] .border-\[\#0b0b0b\],
 [data-theme='terminal'] .border-black\/\[0\.06\],
 [data-theme='terminal'] .border-black\/\[0\.08\],
 [data-theme='terminal'] .border-black\/\[0\.10\] {
-  border-color: #3a312c !important;
+  border-color: #635247 !important;
+}
+[data-theme='terminal'] .border-\[\#111\]\/15 {
+  border-color: rgb(245 237 226 / 0.18) !important;
+}
+[data-theme='terminal'] .border-\[\#111\]\/30 {
+  border-color: rgb(245 237 226 / 0.28) !important;
+}
+[data-theme='terminal'] .border-\[\#111\]\/40 {
+  border-color: rgb(245 237 226 / 0.35) !important;
+}
+[data-theme='terminal'] .border-black\/25 {
+  border-color: rgb(245 237 226 / 0.25) !important;
+}
+[data-theme='terminal'] .hover\:\!border-\[\#111\]:hover {
+  border-color: #635247 !important;
+}
+[data-theme='terminal'] .divide-\[\#111\] > :not(:last-child) {
+  border-color: rgb(245 237 226 / 0.35) !important;
+}
+[data-theme='terminal'] .divide-\[\#111\]\/15 > :not(:last-child) {
+  border-color: rgb(245 237 226 / 0.16) !important;
 }
 
-[data-theme='terminal'] [class*='shadow-['],
-[data-theme='terminal'] [style*='box-shadow'] {
-  box-shadow: 3px 3px 0 rgb(0 0 0 / 0.65) !important;
+/* Gradients, scrims and focus rings. */
+[data-theme='terminal'] .from-\[\#fbf9f2\] {
+  --tw-gradient-from: #15100d !important;
+}
+[data-theme='terminal'] .via-\[\#fbf9f2\]\/10 {
+  --tw-gradient-via: rgb(21 16 13 / 0.2) !important;
+}
+[data-theme='terminal'] .to-\[\#f1eee3\] {
+  --tw-gradient-to: #1a1411 !important;
+}
+[data-theme='terminal'] .from-\[\#111\] {
+  --tw-gradient-from: #ff9b81 !important;
+}
+[data-theme='terminal'] .via-\[\#111\]\/60 {
+  --tw-gradient-via: rgb(255 155 129 / 0.5) !important;
+}
+[data-theme='terminal'] .from-\[\#111\]\/50 {
+  --tw-gradient-from: rgb(245 237 226 / 0.4) !important;
+}
+[data-theme='terminal'] .via-\[\#ffd6c9\]\/70 {
+  --tw-gradient-via: rgb(255 155 129 / 0.22) !important;
+}
+[data-theme='terminal'] .focus-visible\:outline-\[\#0b0b0b\]:focus-visible,
+[data-theme='terminal'] .focus-visible\:outline-\[\#111\]:focus-visible {
+  outline-color: #ff9b81 !important;
 }
 
-/* Keep ink on crab-red buttons legible. */
-[data-theme='terminal'] .bg-\[\#e2462f\] .text-\[\#111\],
-[data-theme='terminal'] .bg-\[\#e2462f\].text-\[\#111\] {
-  color: #0b0b0b !important;
-}
-
-/* ASCII becomes coral; the name and monogram take the deeper shell red. */
+/* ASCII becomes coral; the name and monogram take the brighter shell red. */
 [data-theme='terminal'] .ascii,
 [data-theme='terminal'] .ascii-3d,
 [data-theme='terminal'] .ascii-3d-sm,
@@ -1086,8 +1242,9 @@ html[data-theme='terminal'] body {
 }
 [data-theme='terminal'] .ascii-orange,
 [data-theme='terminal'] .ascii.ascii-orange,
-[data-theme='terminal'] .ascii-orange .ascii {
-  color: #e2462f !important;
+[data-theme='terminal'] .ascii-orange .ascii,
+[data-theme='terminal'] .ascii-orange [data-ascii] {
+  color: #ff6a4f !important;
 }
 
 /* Hide the paper-era crab ambient blobs so the dark canvas stays clean. */
@@ -1099,6 +1256,9 @@ html[data-theme='terminal'] body {
 [data-theme='terminal'] .section-shell__rule {
   background-color: #ff9b81 !important;
 }
+[data-theme='terminal'] .section-shell__rule line {
+  stroke: #ff9b81 !important;
+}
 [data-theme='terminal'] .section-shell__heading {
   color: #f5ede2 !important;
 }
@@ -1106,12 +1266,165 @@ html[data-theme='terminal'] body {
   color: #bba998 !important;
 }
 
-/* Small gradient scrims over the portrait become dark in terminal mode. */
-[data-theme='terminal'] .from-\[\#fbf9f2\] {
-  --tw-gradient-from: #15100d !important;
+/* Static coral surfaces always carry dark ink. */
+[data-theme='terminal'] .bg-\[\#e2462f\],
+[data-theme='terminal'] .bg-\[\#e2462f\] *,
+[data-theme='terminal'] button:has(.bg-\[\#e2462f\]),
+[data-theme='terminal'] button:has(.bg-\[\#e2462f\]) * {
+  color: #0b0b0b !important;
 }
-[data-theme='terminal'] .via-\[\#fbf9f2\]\/10 {
-  --tw-gradient-via: rgb(21 16 13 / 0.2) !important;
+[data-theme='terminal'] .bg-\[\#e2462f\] {
+  border-color: #0b0b0b !important;
+}
+
+/* Hovered controls turn coral and flip their ink dark. */
+[data-theme='terminal'] button:hover:not(:disabled),
+[data-theme='terminal'] a[role='button']:hover,
+[data-theme='terminal'] .hover\:bg-\[\#e2462f\]:hover,
+[data-theme='terminal'] .hover\:bg-\[\#f15b43\]:hover,
+[data-theme='terminal'] .hover\:bg-\[\#bf3620\]:hover,
+[data-theme='terminal'] .hover\:\!bg-\[\#e2462f\]:hover {
+  background-color: #e2462f !important;
+  border-color: #0b0b0b !important;
+  box-shadow: 4px 4px 0 rgb(0 0 0 / 0.65) !important;
+  color: #0b0b0b !important;
+}
+[data-theme='terminal'] button:hover:not(:disabled) *,
+[data-theme='terminal'] a[role='button']:hover *,
+[data-theme='terminal'] .hover\:bg-\[\#e2462f\]:hover *,
+[data-theme='terminal'] .hover\:bg-\[\#f15b43\]:hover *,
+[data-theme='terminal'] .hover\:bg-\[\#bf3620\]:hover *,
+[data-theme='terminal'] .hover\:\!bg-\[\#e2462f\]:hover * {
+  color: #0b0b0b !important;
+}
+
+/* Quiet anchor hovers lift to a raised dark surface instead of cream. */
+[data-theme='terminal'] .hover\:bg-\[\#f1eee3\]:hover,
+[data-theme='terminal'] .hover\:bg-\[\#fbf9f2\]:hover,
+[data-theme='terminal'] .hover\:\!bg-\[\#f1eee3\]:hover {
+  background-color: #2a211c !important;
+  color: #f5ede2 !important;
+}
+
+/* Chips nested inside coral controls stay light on their own dark fill. */
+[data-theme='terminal']
+  :is(
+    .bg-\[\#e2462f\],
+    button:hover:not(:disabled),
+    a[role='button']:hover,
+    .hover\:bg-\[\#e2462f\]:hover,
+    .hover\:bg-\[\#f15b43\]:hover,
+    .hover\:bg-\[\#bf3620\]:hover
+  )
+  :is(
+    .bg-\[\#f1eee3\]:not(.group-hover\:bg-\[\#e2462f\]),
+    .bg-\[\#fbf9f2\],
+    .bg-\[\#fffdf5\],
+    .bg-\[\#f6f3e7\]
+  ),
+[data-theme='terminal']
+  :is(
+    .bg-\[\#e2462f\],
+    button:hover:not(:disabled),
+    a[role='button']:hover,
+    .hover\:bg-\[\#e2462f\]:hover,
+    .hover\:bg-\[\#f15b43\]:hover,
+    .hover\:bg-\[\#bf3620\]:hover
+  )
+  :is(
+    .bg-\[\#f1eee3\]:not(.group-hover\:bg-\[\#e2462f\]),
+    .bg-\[\#fbf9f2\],
+    .bg-\[\#fffdf5\],
+    .bg-\[\#f6f3e7\]
+  ) * {
+  color: #f5ede2 !important;
+}
+[data-theme='terminal']
+  :is(
+    .bg-\[\#e2462f\],
+    button:hover:not(:disabled),
+    a[role='button']:hover,
+    .hover\:bg-\[\#e2462f\]:hover,
+    .hover\:bg-\[\#f15b43\]:hover,
+    .hover\:bg-\[\#bf3620\]:hover
+  )
+  :is(
+    .bg-\[\#f1eee3\]:not(.group-hover\:bg-\[\#e2462f\]),
+    .bg-\[\#fbf9f2\],
+    .bg-\[\#fffdf5\],
+    .bg-\[\#f6f3e7\]
+  ) {
+  border-color: #0b0b0b !important;
+}
+
+/* Group-hover chips that intentionally turn coral. */
+[data-theme='terminal'] .group:hover .group-hover\:bg-\[\#e2462f\] {
+  background-color: #e2462f !important;
+  border-color: #0b0b0b !important;
+  color: #0b0b0b !important;
+}
+[data-theme='terminal'] .group:hover .group-hover\:bg-\[\#e2462f\] * {
+  color: #0b0b0b !important;
+}
+[data-theme='terminal'] .group:hover .group-hover\:text-\[\#0b0b0b\],
+[data-theme='terminal'] .group:hover .group-hover\:text-\[\#111\] {
+  color: #f5ede2 !important;
+}
+
+/* Inactive palette rows are quiet dark surfaces, never coral on hover. */
+[data-theme='terminal']
+  [data-dialog='command-palette']
+  button[role='option'][aria-selected='false']:hover {
+  background-color: #2a211c !important;
+  border-color: #635247 !important;
+  box-shadow: none !important;
+  color: #f5ede2 !important;
+}
+[data-theme='terminal']
+  [data-dialog='command-palette']
+  button[role='option'][aria-selected='false']:hover
+  * {
+  color: #f5ede2 !important;
+}
+
+/* The skill tile turns coral on hover; its ASCII field and logo go dark. */
+[data-theme='terminal'] .skill-tile:hover {
+  background-color: #e2462f !important;
+  border-color: #0b0b0b !important;
+}
+[data-theme='terminal'] .skill-tile:hover *,
+[data-theme='terminal'] .skill-tile:hover .ascii {
+  color: #0b0b0b !important;
+}
+
+/* Tailwind's `!` utilities live in the utilities layer, where important
+   declarations outrank unlayered important rules. Mirror the few that need
+   a terminal repaint inside that same layer so the palette stays dark. */
+@layer utilities {
+  [data-theme='terminal'] .\!text-\[\#111\] {
+    color: #f5ede2 !important;
+  }
+  [data-theme='terminal'] .hover\:\!border-\[\#111\]:hover {
+    border-color: #635247 !important;
+  }
+  [data-theme='terminal'] .hover\:\!bg-\[\#f1eee3\]:hover {
+    background-color: #2a211c !important;
+    color: #f5ede2 !important;
+  }
+  [data-theme='terminal']
+    [data-dialog='command-palette']
+    button[role='option'][aria-selected='false']:hover {
+    background-color: #2a211c !important;
+    border-color: #635247 !important;
+    box-shadow: none !important;
+    color: #f5ede2 !important;
+  }
+  [data-theme='terminal']
+    [data-dialog='command-palette']
+    button[role='option'][aria-selected='false']:hover
+    * {
+    color: #f5ede2 !important;
+  }
 }
 
 /* ============================================================

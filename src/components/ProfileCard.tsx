@@ -6,9 +6,9 @@
  * the photo into a swirling cloud of stardust around a newborn star.
  */
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import type { Target } from 'animejs'
-import { motion } from 'framer-motion'
+import { motion, useSpring } from 'framer-motion'
 import { profile } from '@/data/site'
 import { asset } from '@/lib/assets'
 import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
@@ -27,27 +27,54 @@ export function ProfileCard() {
   const ref = useRef<HTMLDivElement>(null)
   const frameRef = useRef<HTMLDivElement>(null)
   const reduced = usePrefersReducedMotion()
-  const [tilt, setTilt] = useState({ x: 0, y: 0 })
+  // Motion values keep the tilt on Framer's animation frame without a React
+  // re-render for every pointer event, and touch scrolling never triggers it.
+  const tiltX = useSpring(0, { stiffness: 180, damping: 20 })
+  const tiltY = useSpring(0, { stiffness: 180, damping: 20 })
 
   useEffect(() => {
     const el = ref.current
     if (!el) return
+    if (reduced) {
+      tiltX.set(0)
+      tiltY.set(0)
+      return
+    }
 
+    let frame = 0
+    let nextX = 0
+    let nextY = 0
+    const flush = () => {
+      frame = 0
+      tiltX.set(nextX)
+      tiltY.set(nextY)
+    }
     const onMove = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return
       const rect = el.getBoundingClientRect()
       const px = (e.clientX - rect.left) / rect.width - 0.5
       const py = (e.clientY - rect.top) / rect.height - 0.5
-      setTilt({ x: py * -8, y: px * 8 })
+      nextX = py * -8
+      nextY = px * 8
+      if (!frame) frame = requestAnimationFrame(flush)
     }
-    const onLeave = () => setTilt({ x: 0, y: 0 })
+    const onLeave = () => {
+      if (frame) {
+        cancelAnimationFrame(frame)
+        frame = 0
+      }
+      tiltX.set(0)
+      tiltY.set(0)
+    }
 
-    el.addEventListener('pointermove', onMove)
+    el.addEventListener('pointermove', onMove, { passive: true })
     el.addEventListener('pointerleave', onLeave)
     return () => {
+      if (frame) cancelAnimationFrame(frame)
       el.removeEventListener('pointermove', onMove)
       el.removeEventListener('pointerleave', onLeave)
     }
-  }, [])
+  }, [reduced, tiltX, tiltY])
 
   // The four ASCII strips slide in from outside once, when the card scrolls
   // into view. anime.js is loaded on demand; no frame loop outlives the wrap.
@@ -108,8 +135,7 @@ export function ProfileCard() {
     >
       <motion.div
         ref={ref}
-        animate={{ rotateX: tilt.x, rotateY: tilt.y }}
-        transition={{ type: 'spring', stiffness: 180, damping: 20 }}
+        style={{ rotateX: tiltX, rotateY: tiltY }}
         className="perspective"
       >
         <div
