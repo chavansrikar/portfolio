@@ -81,126 +81,15 @@ test('hero ASCII name and navbar monogram carry the crab accent', async ({ page 
   await expect(page.locator('#home .hero-scan')).toHaveCount(0)
 })
 
-test('profile card keeps the portrait primary with one LinkedIn edge link', async ({ page }) => {
+test('profile card is the portrait only, without overlay copy or social chips', async ({ page }) => {
   await open(page, 1440)
   const card = page.locator('#home [data-annotate="profile-card"]')
-  const linkedin = card.getByTestId('profile-linkedin')
   await expect(card.locator('img')).toBeVisible()
-  await expect(card.locator('a')).toHaveCount(1)
-  await expect(linkedin).toHaveAttribute(
-    'href',
-    'https://www.linkedin.com/in/chavansrikar/'
-  )
-  await expect(linkedin).toHaveAttribute('target', '_blank')
-  await expect(linkedin).toHaveAccessibleName(/LinkedIn/i)
-  // At rest the card still reads as a portrait, not a wall of profile copy.
+  await expect(card.locator('a')).toHaveCount(0)
+  // Only the decorative ASCII frame remains; no name, role or status text.
   for (const text of ['online · bhongir', 'Chavan Srikar', 'AI-Native Software Engineer']) {
     await expect(card, `profile card has no "${text}" overlay`).not.toContainText(text)
   }
-})
-
-test('profile portrait shuffles toward the hovered edge and reveals LinkedIn', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await open(page, 1440)
-  const card = page.locator('#home [data-annotate="profile-card"]')
-  const frame = card.getByTestId('profile-edge-frame')
-  const link = card.getByTestId('profile-linkedin')
-  const tab = link.locator('.profile-linkedin__tab')
-  const shuffle = card.getByTestId('profile-shuffle')
-  await card.scrollIntoViewIfNeeded()
-  await page.mouse.move(5, 5)
-
-  await expect(link).toBeVisible()
-  await expect(frame).toHaveAttribute('data-edge', 'false')
-  await expect(frame).toHaveAttribute('data-side', 'right')
-
-  const frameBox = (await frame.boundingBox())!
-  const restBox = (await link.boundingBox())!
-  // Only the 44px tab peeks in from the right edge at rest.
-  expect(restBox.x).toBeGreaterThan(frameBox.x + frameBox.width - 50)
-  expect(restBox.x).toBeLessThan(frameBox.x + frameBox.width - 38)
-
-  const readShift = () =>
-    shuffle.evaluate((el) => {
-      const transform = getComputedStyle(el).transform
-      return transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).m41
-    })
-  expect(Math.abs(await readShift())).toBeLessThan(0.5)
-
-  // Right edge: the drawer opens from the right and the portrait shuffles left.
-  await page.mouse.move(frameBox.x + frameBox.width - 6, frameBox.y + frameBox.height * 0.5)
-  await expect(frame).toHaveAttribute('data-edge', 'true')
-  await expect(frame).toHaveAttribute('data-side', 'right')
-  await expect.poll(readShift).toBeLessThan(-6)
-  const rightBox = (await link.boundingBox())!
-  expect(rightBox.x).toBeLessThan(restBox.x - 40)
-  await expect(link).toContainText('LinkedIn')
-  await expect(link).toContainText('@chavansrikar')
-
-  // Top-left corner: the drawer crosses to the left, the portrait shuffles right.
-  await page.mouse.move(frameBox.x + 6, frameBox.y + frameBox.height * 0.2)
-  await expect(frame).toHaveAttribute('data-edge', 'true')
-  await expect(frame).toHaveAttribute('data-side', 'left')
-  await expect.poll(readShift).toBeGreaterThan(6)
-  const leftBox = (await link.boundingBox())!
-  expect(leftBox.x).toBeGreaterThan(frameBox.x - 2)
-  expect(leftBox.x).toBeLessThan(frameBox.x + 8)
-
-  // Safe interior (right of the open left drawer): the drawer retracts to its
-  // last edge, leaving only the 44px tab against the left border, and the
-  // portrait recentres.
-  await page.mouse.move(frameBox.x + frameBox.width * 0.7, frameBox.y + frameBox.height * 0.5)
-  await expect(frame).toHaveAttribute('data-edge', 'false')
-  await expect.poll(async () => Math.abs(await readShift())).toBeLessThan(0.5)
-  await expect
-    .poll(async () => Math.abs((await tab.boundingBox())!.x - frameBox.x))
-    .toBeLessThan(4)
-  const closedTabBox = (await tab.boundingBox())!
-  expect(closedTabBox.x).toBeGreaterThan(frameBox.x - 2)
-  expect(closedTabBox.x).toBeLessThan(frameBox.x + 8)
-
-  // Keyboard focus opens the same drawer without a pointer.
-  await page.mouse.move(5, 5)
-  await link.focus()
-  await expect(link).toBeFocused()
-  await expect.poll(async () => Math.abs(await readShift())).toBeGreaterThan(6)
-  await expect
-    .poll(async () => Math.abs((await link.boundingBox())!.x - frameBox.x))
-    .toBeLessThan(4)
-  const focusBox = (await link.boundingBox())!
-  expect(focusBox.x).toBeGreaterThan(frameBox.x - 2)
-  expect(focusBox.x).toBeLessThan(frameBox.x + 8)
-  await link.evaluate((el) => (el as HTMLElement).blur())
-  await expect.poll(async () => Math.abs(await readShift())).toBeLessThan(0.5)
-})
-
-test('profile edge shuffle stays still under reduced motion while LinkedIn stays reachable', async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await open(page, 1440)
-  const card = page.locator('#home [data-annotate="profile-card"]')
-  const frame = card.getByTestId('profile-edge-frame')
-  const link = card.getByTestId('profile-linkedin')
-  const shuffle = card.getByTestId('profile-shuffle')
-  await card.scrollIntoViewIfNeeded()
-  await page.mouse.move(5, 5)
-
-  const frameBox = (await frame.boundingBox())!
-  const restBox = (await link.boundingBox())!
-  expect(restBox.x).toBeGreaterThan(frameBox.x + frameBox.width - 50)
-
-  await page.mouse.move(frameBox.x + frameBox.width - 6, frameBox.y + frameBox.height * 0.5)
-  await expect(frame).toHaveAttribute('data-edge', 'true')
-  expect(
-    await shuffle.evaluate((el) => getComputedStyle(el).transform)
-  ).toBe('none')
-  expect(
-    await link.evaluate((el) => getComputedStyle(el).transitionDuration)
-  ).toBe('0s')
-  const openBox = (await link.boundingBox())!
-  expect(openBox.x).toBeLessThan(restBox.x - 40)
-  await expect(link).toHaveAttribute('href', /linkedin\.com\/in\/chavansrikar/)
 })
 
 test('hero name sits under the portrait as pixel-perfect SVG blocks', async ({ page }) => {
