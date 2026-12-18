@@ -64,6 +64,7 @@ test('renders 30 numbered animation cards in four groups on a forced-paper noind
     .getByRole('link', { name: /open main portfolio/i })
     .getAttribute('href')
   expect(mainHref).toBe('/')
+  await expect(page.getByTestId('hover-lab-link')).toHaveAttribute('href', '/hover-lab.html')
 })
 
 test('has no horizontal overflow at phone and desktop widths', async ({ page }) => {

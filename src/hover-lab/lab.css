@@ -1,0 +1,226 @@
+/**
+ * lab.css — scoped styles for the Hover Lab demos.
+ *
+ * Conveys: the famous patterns need a few things Tailwind utilities cannot
+ * express cleanly — 3D faces, clipped image reveals, stepped glitch slices
+ * and one orbiting conic border. Everything is prefixed `hl-` and loaded only
+ * by hover-lab.html, so the main portfolio CSS is untouched.
+ */
+
+/* ---------------------------------------------------------------- shared */
+.hl-perspective {
+  perspective: 900px;
+}
+
+.hl-preserve {
+  transform-style: preserve-3d;
+}
+
+.hl-backface {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* ---------------------------------------------------------------- flip card */
+.hl-flip-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hl-flip:hover .hl-flip-inner,
+.hl-flip:focus-within .hl-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.hl-flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.hl-flip-back {
+  transform: rotateY(180deg);
+}
+
+/* ---------------------------------------------------------------- underline */
+.hl-underline {
+  position: relative;
+}
+
+.hl-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hl-underline:hover::after,
+.hl-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ---------------------------------------------------------------- image-filled type */
+.hl-image-text {
+  background-image: var(--hl-img);
+  background-position: center;
+  background-size: 100% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: #0b0b0b;
+  -webkit-text-fill-color: #0b0b0b;
+  transition:
+    background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.25s ease,
+    -webkit-text-fill-color 0.25s ease;
+}
+
+.hl-image-text:hover,
+.hl-image-text:focus-visible {
+  background-size: 124% 124%;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---------------------------------------------------------------- conic border */
+@keyframes hl-conic-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.hl-conic-spin {
+  animation: hl-conic-spin 4.2s linear infinite;
+}
+
+/* ---------------------------------------------------------------- glitch */
+@keyframes hl-glitch-a {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    clip-path: inset(0 0 82% 0);
+  }
+  22% {
+    transform: translate(-3px, -1px);
+    clip-path: inset(18% 0 52% 0);
+  }
+  44% {
+    transform: translate(3px, 1px);
+    clip-path: inset(46% 0 28% 0);
+  }
+  66% {
+    transform: translate(-2px, 1px);
+    clip-path: inset(68% 0 8% 0);
+  }
+}
+
+@keyframes hl-glitch-b {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    clip-path: inset(76% 0 4% 0);
+  }
+  25% {
+    transform: translate(3px, 1px);
+    clip-path: inset(8% 0 72% 0);
+  }
+  50% {
+    transform: translate(-3px, -1px);
+    clip-path: inset(36% 0 42% 0);
+  }
+  75% {
+    transform: translate(2px, 1px);
+    clip-path: inset(58% 0 20% 0);
+  }
+}
+
+.hl-glitch {
+  position: relative;
+  text-shadow: 0 0 0 transparent;
+}
+
+.hl-glitch::before,
+.hl-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  color: #e2462f;
+}
+
+.hl-glitch::after {
+  color: #46d7e2;
+}
+
+.hl-glitch:hover::before,
+.hl-glitch:focus-visible::before {
+  opacity: 0.92;
+  animation: hl-glitch-a 0.42s steps(2, end) infinite;
+}
+
+.hl-glitch:hover::after,
+.hl-glitch:focus-visible::after {
+  opacity: 0.82;
+  animation: hl-glitch-b 0.34s steps(2, end) infinite;
+}
+
+.hl-glitch:hover,
+.hl-glitch:focus-visible {
+  text-shadow:
+    2px 0 #e2462f,
+    -2px 0 #46d7e2;
+}
+
+/* ---------------------------------------------------------------- clip reveal */
+.hl-clip-layer {
+  clip-path: circle(0px at var(--hl-rx, 50%) var(--hl-ry, 50%));
+  transition: clip-path 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hl-clip-card:hover .hl-clip-layer,
+.hl-clip-card:focus-within .hl-clip-layer {
+  clip-path: circle(118px at var(--hl-rx, 50%) var(--hl-ry, 50%));
+}
+
+/* ---------------------------------------------------------------- trailing cursor */
+.hl-cursor-stage,
+.hl-cursor-stage * {
+  cursor: none;
+}
+
+.hl-cursor-stage button:hover:not(:disabled) {
+  background-color: #1a1a1a;
+  box-shadow: none;
+}
+
+/* Keep the active Cut state dark when the global button hover tries to
+   paint every button with the accent. */
+[data-decision-button='cut'][aria-pressed='true']:hover:not(:disabled) {
+  background-color: #111;
+  box-shadow: 3px 3px 0 #111;
+}
+
+/* ---------------------------------------------------------------- reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hl-conic-spin,
+  .hl-glitch:hover::before,
+  .hl-glitch:hover::after,
+  .hl-glitch:focus-visible::before,
+  .hl-glitch:focus-visible::after {
+    animation: none;
+  }
+
+  .hl-flip-inner,
+  .hl-underline::after,
+  .hl-image-text,
+  .hl-clip-layer {
+    transition-duration: 0.01ms;
+  }
+}

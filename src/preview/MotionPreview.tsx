@@ -369,6 +369,13 @@ export function MotionPreview() {
               {copyStatus === 'copied' ? 'Copied ✓' : 'Copy list'}
             </button>
             <a
+              href={asset('/hover-lab.html')}
+              data-testid="hover-lab-link"
+              className="inline-flex min-h-9 items-center justify-center border-2 border-[#111] bg-[#fbf9f2] px-2 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.08em] text-[#111] hover:bg-[#f1eee3]"
+            >
+              Hover lab →
+            </a>
+            <a
               href={asset('/')}
               className="inline-flex min-h-9 items-center justify-center border-2 border-[#111] bg-[#e2462f] px-2 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.08em] text-[#111] transition-transform hover:-translate-y-0.5"
             >
@@ -419,6 +426,15 @@ export function MotionPreview() {
                 Open main portfolio
               </Button>
             </div>
+            <p className="mt-3 text-[12px] leading-relaxed text-[#333]">
+              Looking for inspiration beyond your own site?{' '}
+              <a
+                href={asset('/hover-lab.html')}
+                className="border-b-2 border-[#111] font-bold text-[#111] hover:text-[#942513]"
+              >
+                Browse 20 world-famous hover effects in the Hover Lab →
+              </a>
+            </p>
             <p className="mt-3 font-mono text-[8.5px] font-bold uppercase tracking-[0.14em] text-[#555]">
               Paper theme forced · noindex · preview build only
             </p>
@@ -586,12 +602,20 @@ export function MotionPreview() {
       <footer className="border-t-2 border-[#111] bg-[#fbf9f2]">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-4 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-[#555]">
           <span>Motion review · preview only · noindex</span>
-          <a
-            href={asset('/')}
-            className="border-b-2 border-[#111] pb-0.5 text-[#111] hover:text-[#942513]"
-          >
-            Back to portfolio →
-          </a>
+          <span className="flex flex-wrap items-center gap-3">
+            <a
+              href={asset('/hover-lab.html')}
+              className="border-b-2 border-[#111] pb-0.5 text-[#111] hover:text-[#942513]"
+            >
+              Hover lab →
+            </a>
+            <a
+              href={asset('/')}
+              className="border-b-2 border-[#111] pb-0.5 text-[#111] hover:text-[#942513]"
+            >
+              Back to portfolio →
+            </a>
+          </span>
         </div>
       </footer>
     </div>

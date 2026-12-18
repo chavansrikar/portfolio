@@ -24,6 +24,7 @@ export default defineConfig({
       input: {
         main: path.resolve(import.meta.dirname, 'index.html'),
         'motion-preview': path.resolve(import.meta.dirname, 'motion-preview.html'),
+        'hover-lab': path.resolve(import.meta.dirname, 'hover-lab.html'),
       },
       output: {
         manualChunks(id: string) {

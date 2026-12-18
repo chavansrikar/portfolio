@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f3e7" />
+    <meta name="color-scheme" content="light" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Hover Lab — Chavan Srikar</title>
+    <style>
+      html { background: #f6f3e7; }
+      #hover-lab-root:empty::before {
+        content: '▓▒░ loading hover lab ░▒▓';
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        letter-spacing: 0.3em;
+        color: #0b0b0b;
+        text-shadow: 2px 2px 0 #e2462f;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="hover-lab-root"></div>
+    <script type="module" src="/src/hover-lab.tsx"></script>
+  </body>
+</html>
