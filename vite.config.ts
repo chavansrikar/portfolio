@@ -21,6 +21,10 @@ export default defineConfig({
     sourcemap: false,
     chunkSizeWarningLimit: 900,
     rollupOptions: {
+      input: {
+        main: path.resolve(import.meta.dirname, 'index.html'),
+        'motion-preview': path.resolve(import.meta.dirname, 'motion-preview.html'),
+      },
       output: {
         manualChunks(id: string) {
           if (!id.includes('node_modules')) return

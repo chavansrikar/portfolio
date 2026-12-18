@@ -18,7 +18,23 @@ type Props = {
   src: string
   alt: string
   className?: string
+  /**
+   * Performance tier. `current` is the shipped loop; `optimized` is the
+   * review candidate — 30fps, a lighter star grid and cached gradient sprites.
+   * The main portfolio keeps the default until the preview is approved.
+   */
+  quality?: 'current' | 'optimized'
 }
+
+/** Accretion ribbon geometry shared by both quality tiers. */
+const RIBBONS: Array<[number, number, number, number, number, number]> = [
+  [27, 11, 2.2, 1.9, 2.4, 0],
+  [42, 18, 1.8, -1.2, 1.9, 2.2],
+  [58, 26, 1.5, 0.8, 1.6, 4.1],
+]
+
+/** Supersampling for the cached gradient sprites in optimized mode. */
+const CACHE_SCALE = 2
 
 type Particle = {
   /** Normalised home position inside the portrait (0..1). */
@@ -173,6 +189,97 @@ function makeSprite(r: number, g: number, b: number): HTMLCanvasElement {
   return sprite
 }
 
+/** Cached newborn-star halo for the optimized tier (drawn at 128×pulse). */
+function makeHaloCache(): HTMLCanvasElement {
+  const radius = 64
+  const sprite = document.createElement('canvas')
+  sprite.width = radius * 2 * CACHE_SCALE
+  sprite.height = radius * 2 * CACHE_SCALE
+  const ctx = sprite.getContext('2d')
+  if (!ctx) return sprite
+  ctx.scale(CACHE_SCALE, CACHE_SCALE)
+  const halo = ctx.createRadialGradient(radius, radius, 0, radius, radius, radius)
+  halo.addColorStop(0, 'rgba(255,255,255,0.95)')
+  halo.addColorStop(0.14, 'rgba(255,226,160,0.62)')
+  halo.addColorStop(0.38, 'rgba(163,108,255,0.22)')
+  halo.addColorStop(1, 'rgba(90,70,255,0)')
+  ctx.fillStyle = halo
+  ctx.fillRect(0, 0, radius * 2, radius * 2)
+  return sprite
+}
+
+/** Cached supernova flash for the optimized tier. */
+function makeFlashCache(): HTMLCanvasElement {
+  const radius = 150
+  const sprite = document.createElement('canvas')
+  sprite.width = radius * 2 * CACHE_SCALE
+  sprite.height = radius * 2 * CACHE_SCALE
+  const ctx = sprite.getContext('2d')
+  if (!ctx) {
+    sprite.width = radius * 2
+    sprite.height = radius * 2
+    return sprite
+  }
+  ctx.scale(CACHE_SCALE, CACHE_SCALE)
+  const flash = ctx.createRadialGradient(radius, radius, 0, radius, radius, radius)
+  flash.addColorStop(0, 'rgba(255,255,255,0.6)')
+  flash.addColorStop(0.28, 'rgba(190,160,255,0.32)')
+  flash.addColorStop(1, 'rgba(110,80,255,0)')
+  ctx.fillStyle = flash
+  ctx.fillRect(0, 0, radius * 2, radius * 2)
+  return sprite
+}
+
+/** Cached background darkening behind the star for the optimized tier. */
+function makeDepthCache(radius: number): HTMLCanvasElement {
+  const sprite = document.createElement('canvas')
+  sprite.width = Math.max(2, Math.ceil(radius * 2 * CACHE_SCALE))
+  sprite.height = Math.max(2, Math.ceil(radius * 2 * CACHE_SCALE))
+  const ctx = sprite.getContext('2d')
+  if (!ctx) return sprite
+  ctx.scale(CACHE_SCALE, CACHE_SCALE)
+  const depth = ctx.createRadialGradient(radius, radius, 0, radius, radius, radius)
+  depth.addColorStop(0, 'rgba(10,8,34,0.13)')
+  depth.addColorStop(0.42, 'rgba(17,11,48,0.08)')
+  depth.addColorStop(1, 'rgba(17,11,48,0)')
+  ctx.fillStyle = depth
+  ctx.fillRect(0, 0, radius * 2, radius * 2)
+  return sprite
+}
+
+/**
+ * Cached accretion ribbon: gradient, arc and round caps are drawn once at
+ * t = 0; the per-frame loop only rotates and blits the sprite.
+ */
+function makeRibbonCache(
+  rx: number,
+  ry: number,
+  lw: number,
+  span: number,
+  offset: number
+): { canvas: HTMLCanvasElement; radius: number } {
+  const radius = rx + lw + 4
+  const sprite = document.createElement('canvas')
+  sprite.width = Math.ceil(radius * 2 * CACHE_SCALE)
+  sprite.height = Math.ceil(radius * 2 * CACHE_SCALE)
+  const ctx = sprite.getContext('2d')
+  if (!ctx) return { canvas: sprite, radius }
+  ctx.scale(CACHE_SCALE, CACHE_SCALE)
+  ctx.translate(radius, radius)
+  const conic = ctx.createConicGradient(offset, 0, 0)
+  conic.addColorStop(0, 'rgba(56,225,255,0.9)')
+  conic.addColorStop(0.33, 'rgba(139,108,255,0.9)')
+  conic.addColorStop(0.66, 'rgba(255,92,214,0.9)')
+  conic.addColorStop(1, 'rgba(56,225,255,0.9)')
+  ctx.strokeStyle = conic
+  ctx.lineWidth = lw
+  ctx.lineCap = 'round'
+  ctx.beginPath()
+  ctx.ellipse(0, 0, rx, ry, 0, offset, offset + span)
+  ctx.stroke()
+  return { canvas: sprite, radius }
+}
+
 /**
  * Profile portrait with a particle-galaxy hover.
  *
@@ -181,7 +288,7 @@ function makeSprite(r: number, g: number, b: number): HTMLCanvasElement {
  * - clicking fires a brief supernova impulse through the galaxy
  * - leaving unwinds every particle home and fades the canvas away
  */
-export function NovaPortrait({ src, alt, className = '' }: Props) {
+export function NovaPortrait({ src, alt, className = '', quality = 'current' }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const imgRef = useRef<HTMLImageElement>(null)
   const pointerRef = useRef({ x: -999, y: -999 })
@@ -200,6 +307,21 @@ export function NovaPortrait({ src, alt, className = '' }: Props) {
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
+    const optimized = quality === 'optimized'
+    // Pre-render gradients once for the optimized tier; the current tier
+    // keeps the original per-frame gradients so the preview is an honest A/B.
+    const haloCache = optimized && !reduced ? makeHaloCache() : null
+    const flashCache = optimized && !reduced ? makeFlashCache() : null
+    const ribbonCaches =
+      optimized && !reduced
+        ? RIBBONS.map(([rx, ry, lw, speed, span, offset]) => ({
+            ...makeRibbonCache(rx, ry, lw, span, offset),
+            speed,
+          }))
+        : []
+    let depthCache: HTMLCanvasElement | null = null
+    let depthRadius = 0
+
     let raf = 0
     let size = { w: 0, h: 0 }
     let particles: Particle[] = []
@@ -209,6 +331,11 @@ export function NovaPortrait({ src, alt, className = '' }: Props) {
     let energy = 0
     let burst = 0
     let last = 0
+    let lastPaint = 0
+
+    // One 30fps gate (~32ms) for the optimized tier; the current tier keeps
+    // uncapped requestAnimationFrame.
+    const MIN_PAINT_MS = 32
 
     // Geometry relative to the pointer centre is cached so a steady hover
     // skips thousands of sqrt/atan2/exp calls per frame.
@@ -248,13 +375,14 @@ export function NovaPortrait({ src, alt, className = '' }: Props) {
     }
 
     // Phones render a lighter field at a lower pixel ratio; desktop keeps the
-    // full stardust density. Both stay in the "thousands of stars" range.
+    // full stardust density. The optimized tier steps both down one notch:
+    // 28×38 (~1,000 stars) on phones and 32×44 (~1,300) on desktop.
     const compact =
       typeof window !== 'undefined' &&
       window.matchMedia('(max-width: 767px), (pointer: coarse)').matches
-    const cols = compact ? 40 : 46
-    const rows = compact ? 54 : 61
-    const dprCap = compact ? 1.25 : 1.5
+    const cols = optimized ? (compact ? 28 : 32) : compact ? 40 : 46
+    const rows = optimized ? (compact ? 38 : 44) : compact ? 54 : 61
+    const dprCap = optimized ? (compact ? 1 : 1.25) : compact ? 1.25 : 1.5
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect()
@@ -338,17 +466,25 @@ export function NovaPortrait({ src, alt, className = '' }: Props) {
       raf = 0
       if (!visibleRef.current || !size.w || !size.h) {
         last = 0
+        lastPaint = 0
         return
       }
       if (reduced) {
         ctx.clearRect(0, 0, size.w, size.h)
         last = 0
+        lastPaint = 0
         return
       }
       if (!ready) {
         if (img.complete && img.naturalWidth > 0) buildParticles()
         if (!ready) return
       }
+
+      if (optimized && now - lastPaint < MIN_PAINT_MS) {
+        raf = requestAnimationFrame(draw)
+        return
+      }
+      lastPaint = now
 
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60
       last = now
@@ -400,76 +536,118 @@ export function NovaPortrait({ src, alt, className = '' }: Props) {
       ctx.fillRect(0, 0, w, h)
       ctx.globalCompositeOperation = 'source-over'
 
-      // Local portal depth beneath the particles. Re-painted each frame so
-      // the steady-state darkness stays modest while the light pops.
+      // Local portal depth beneath the particles, accretion ribbons, the
+      // newborn star and its four-point flare. The optimized tier blits
+      // cached gradient sprites; the current tier keeps the per-frame work.
       if (energy > 0.01 && center.init) {
         const radius = Math.max(w, h) * 0.62
-        const depth = ctx.createRadialGradient(cx, cy, 2, cx, cy, radius)
-        depth.addColorStop(0, `rgba(10,8,34,${0.13 * energy})`)
-        depth.addColorStop(0.42, `rgba(17,11,48,${0.08 * energy})`)
-        depth.addColorStop(1, 'rgba(17,11,48,0)')
-        ctx.fillStyle = depth
-        ctx.beginPath()
-        ctx.arc(cx, cy, radius, 0, TAU)
-        ctx.fill()
-
-        // Iridescent accretion ribbons circling the newborn star.
-        ctx.save()
-        ctx.translate(cx, cy)
-        ctx.rotate(-0.32)
-        ctx.globalCompositeOperation = 'lighter'
-        const ribbons: Array<[number, number, number, number, number, number]> = [
-          [27, 11, 2.2, 1.9, 2.4, 0],
-          [42, 18, 1.8, -1.2, 1.9, 2.2],
-          [58, 26, 1.5, 0.8, 1.6, 4.1],
-        ]
-        for (const [rx, ry, lw, speed, span, offset] of ribbons) {
-          const start = offset + t * speed
-          const conic = ctx.createConicGradient(start, 0, 0)
-          conic.addColorStop(0, 'rgba(56,225,255,0.9)')
-          conic.addColorStop(0.33, 'rgba(139,108,255,0.9)')
-          conic.addColorStop(0.66, 'rgba(255,92,214,0.9)')
-          conic.addColorStop(1, 'rgba(56,225,255,0.9)')
-          ctx.strokeStyle = conic
-          ctx.lineWidth = lw
-          ctx.lineCap = 'round'
-          ctx.globalAlpha = energy * 0.8
-          ctx.beginPath()
-          ctx.ellipse(0, 0, rx, ry, 0, start, start + span)
-          ctx.stroke()
-        }
-        ctx.restore()
-
-        // The newborn star: a white-gold core with a soft nebula halo.
-        ctx.save()
-        ctx.globalCompositeOperation = 'lighter'
         const pulse = 0.84 + 0.16 * Math.sin(t * 5.2)
-        const halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, 64 * pulse)
-        halo.addColorStop(0, `rgba(255,255,255,${0.95 * energy})`)
-        halo.addColorStop(0.14, `rgba(255,226,160,${0.62 * energy})`)
-        halo.addColorStop(0.38, `rgba(163,108,255,${0.22 * energy})`)
-        halo.addColorStop(1, 'rgba(90,70,255,0)')
-        ctx.fillStyle = halo
-        ctx.beginPath()
-        ctx.arc(cx, cy, 64 * pulse, 0, TAU)
-        ctx.fill()
-
-        // Four-point flare that slowly turns.
-        ctx.translate(cx, cy)
-        ctx.rotate(t * 0.4)
-        ctx.globalAlpha = energy * 0.85
-        ctx.strokeStyle = 'rgba(255,244,214,0.9)'
-        ctx.lineCap = 'round'
-        for (const len of [26, 17]) {
-          ctx.lineWidth = len === 26 ? 1.4 : 1
-          ctx.beginPath()
-          ctx.moveTo(-len, 0)
-          ctx.lineTo(len, 0)
-          ctx.moveTo(0, -len)
-          ctx.lineTo(0, len)
-          ctx.stroke()
+        const drawFlare = () => {
+          ctx.translate(cx, cy)
+          ctx.rotate(t * 0.4)
+          ctx.globalAlpha = energy * 0.85
+          ctx.strokeStyle = 'rgba(255,244,214,0.9)'
+          ctx.lineCap = 'round'
+          for (const len of [26, 17]) {
+            ctx.lineWidth = len === 26 ? 1.4 : 1
+            ctx.beginPath()
+            ctx.moveTo(-len, 0)
+            ctx.lineTo(len, 0)
+            ctx.moveTo(0, -len)
+            ctx.lineTo(0, len)
+            ctx.stroke()
+          }
         }
-        ctx.restore()
+
+        if (optimized) {
+          if (!depthCache || depthRadius !== radius) {
+            depthCache = makeDepthCache(radius)
+            depthRadius = radius
+          }
+          ctx.save()
+          ctx.globalAlpha = energy
+          ctx.drawImage(depthCache, cx - radius, cy - radius, radius * 2, radius * 2)
+          ctx.restore()
+
+          ctx.save()
+          ctx.translate(cx, cy)
+          ctx.globalCompositeOperation = 'lighter'
+          ctx.globalAlpha = energy * 0.8
+          for (const ribbon of ribbonCaches) {
+            ctx.save()
+            ctx.rotate(-0.32 + t * ribbon.speed)
+            ctx.drawImage(
+              ribbon.canvas,
+              -ribbon.radius,
+              -ribbon.radius,
+              ribbon.radius * 2,
+              ribbon.radius * 2
+            )
+            ctx.restore()
+          }
+          ctx.restore()
+
+          ctx.save()
+          ctx.globalCompositeOperation = 'lighter'
+          if (haloCache) {
+            const haloRadius = 64 * pulse
+            ctx.globalAlpha = energy
+            ctx.drawImage(
+              haloCache,
+              cx - haloRadius,
+              cy - haloRadius,
+              haloRadius * 2,
+              haloRadius * 2
+            )
+            ctx.globalAlpha = 1
+          }
+          drawFlare()
+          ctx.restore()
+        } else {
+          const depth = ctx.createRadialGradient(cx, cy, 2, cx, cy, radius)
+          depth.addColorStop(0, `rgba(10,8,34,${0.13 * energy})`)
+          depth.addColorStop(0.42, `rgba(17,11,48,${0.08 * energy})`)
+          depth.addColorStop(1, 'rgba(17,11,48,0)')
+          ctx.fillStyle = depth
+          ctx.beginPath()
+          ctx.arc(cx, cy, radius, 0, TAU)
+          ctx.fill()
+
+          ctx.save()
+          ctx.translate(cx, cy)
+          ctx.rotate(-0.32)
+          ctx.globalCompositeOperation = 'lighter'
+          for (const [rx, ry, lw, speed, span, offset] of RIBBONS) {
+            const start = offset + t * speed
+            const conic = ctx.createConicGradient(start, 0, 0)
+            conic.addColorStop(0, 'rgba(56,225,255,0.9)')
+            conic.addColorStop(0.33, 'rgba(139,108,255,0.9)')
+            conic.addColorStop(0.66, 'rgba(255,92,214,0.9)')
+            conic.addColorStop(1, 'rgba(56,225,255,0.9)')
+            ctx.strokeStyle = conic
+            ctx.lineWidth = lw
+            ctx.lineCap = 'round'
+            ctx.globalAlpha = energy * 0.8
+            ctx.beginPath()
+            ctx.ellipse(0, 0, rx, ry, 0, start, start + span)
+            ctx.stroke()
+          }
+          ctx.restore()
+
+          ctx.save()
+          ctx.globalCompositeOperation = 'lighter'
+          const halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, 64 * pulse)
+          halo.addColorStop(0, `rgba(255,255,255,${0.95 * energy})`)
+          halo.addColorStop(0.14, `rgba(255,226,160,${0.62 * energy})`)
+          halo.addColorStop(0.38, `rgba(163,108,255,${0.22 * energy})`)
+          halo.addColorStop(1, 'rgba(90,70,255,0)')
+          ctx.fillStyle = halo
+          ctx.beginPath()
+          ctx.arc(cx, cy, 64 * pulse, 0, TAU)
+          ctx.fill()
+          drawFlare()
+          ctx.restore()
+        }
       }
 
       // Supernova flash and shock ring on click/tap.
@@ -478,14 +656,20 @@ export function NovaPortrait({ src, alt, className = '' }: Props) {
       if (burst > 0.01 && burstX >= 0 && burstY >= 0) {
         ctx.save()
         ctx.globalCompositeOperation = 'lighter'
-        const flash = ctx.createRadialGradient(burstX, burstY, 0, burstX, burstY, 150)
-        flash.addColorStop(0, `rgba(255,255,255,${0.6 * burst * energy})`)
-        flash.addColorStop(0.28, `rgba(190,160,255,${0.32 * burst * energy})`)
-        flash.addColorStop(1, 'rgba(110,80,255,0)')
-        ctx.fillStyle = flash
-        ctx.beginPath()
-        ctx.arc(burstX, burstY, 150, 0, TAU)
-        ctx.fill()
+        if (optimized && flashCache) {
+          ctx.globalAlpha = burst * energy
+          ctx.drawImage(flashCache, burstX - 150, burstY - 150, 300, 300)
+          ctx.globalAlpha = 1
+        } else {
+          const flash = ctx.createRadialGradient(burstX, burstY, 0, burstX, burstY, 150)
+          flash.addColorStop(0, `rgba(255,255,255,${0.6 * burst * energy})`)
+          flash.addColorStop(0.28, `rgba(190,160,255,${0.32 * burst * energy})`)
+          flash.addColorStop(1, 'rgba(110,80,255,0)')
+          ctx.fillStyle = flash
+          ctx.beginPath()
+          ctx.arc(burstX, burstY, 150, 0, TAU)
+          ctx.fill()
+        }
 
         const shock = 26 + (1 - burst) * 128
         const shockFade = burst * energy * 0.65
@@ -582,7 +766,7 @@ export function NovaPortrait({ src, alt, className = '' }: Props) {
       img.removeEventListener('load', onLoad)
       window.removeEventListener('resize', onResize)
     }
-  }, [reduced, src])
+  }, [reduced, src, quality])
 
   // Keep hover state in a ref so the animation loop reads it without restarting.
   useEffect(() => {
