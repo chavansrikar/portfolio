@@ -50,7 +50,7 @@ export const annotations: Record<string, Annotation> = {
   'profile-card': {
     title: 'Passport profile card',
     conveys:
-      'A real face, nothing else on the card. The passport portrait stays natural; on hover its pixels lift into a swirling galaxy of colorful stardust around the cursor, with a supernova kick on click — without overlay text or social chips.',
+      'A real face first. The passport portrait stays natural; on hover its pixels lift into a swirling galaxy of colorful stardust around the cursor, with a supernova kick on click. Moving to an edge or corner shuffles the photo aside and slides in a LinkedIn drawer, so the card can make a professional connection without a wall of social chips.',
   },
   'hero-name': {
     title: 'Pixel wordmark',
