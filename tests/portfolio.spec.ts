@@ -1454,7 +1454,35 @@ test('edit mode explains every feature and persists inline text edits', async ({
 // Share preview metadata and mobile responsiveness polish.
 // ---------------------------------------------------------------------------
 
-test('share preview metadata is complete and matches the 1200×630 card', async ({ page }) => {
+function jpegSize(path: string): [number, number] {
+  const bytes = readFileSync(path)
+  expect(bytes[0], `${path} JPEG start marker`).toBe(0xff)
+  expect(bytes[1], `${path} JPEG start marker`).toBe(0xd8)
+  let offset = 2
+  let size: [number, number] | null = null
+  while (offset + 9 < bytes.length) {
+    if (bytes[offset] !== 0xff) {
+      offset += 1
+      continue
+    }
+    const marker = bytes[offset + 1]
+    if (marker >= 0xc0 && marker <= 0xc3) {
+      size = [bytes.readUInt16BE(offset + 7), bytes.readUInt16BE(offset + 5)]
+      break
+    }
+    if (marker === 0xd8 || marker === 0xd9) {
+      offset += 2
+      continue
+    }
+    const length = bytes.readUInt16BE(offset + 2)
+    if (length < 2) break
+    offset += 2 + length
+  }
+  expect(size, `${path} dimensions`).not.toBeNull()
+  return size as [number, number]
+}
+
+test('share preview metadata is complete and crop-safe in chat apps', async ({ page }) => {
   const response = await page.request.get('/')
   expect(response.ok(), 'index.html is served').toBe(true)
   const html = await response.text()
@@ -1486,42 +1514,21 @@ test('share preview metadata is complete and matches the 1200×630 card', async 
   expect(meta.ogDescription).toBe(meta.description)
   expect(meta.twitterDescription).toBe(meta.description)
 
-  const cardUrl = 'https://chavansrikar.github.io/portfolio/og-card.jpg'
-  expect(meta.ogImage).toBe(cardUrl)
-  expect(meta.ogImageSecure).toBe(cardUrl)
-  expect(meta.twitterImage).toBe(cardUrl)
+  const base = 'https://chavansrikar.github.io/portfolio/'
+  // Chat apps centre-crop OG images to a square: a square card keeps the full
+  // identity visible. X/Twitter still gets the wide 1.91:1 card.
+  expect(meta.ogImage).toBe(`${base}og-card-square.jpg`)
+  expect(meta.ogImageSecure).toBe(`${base}og-card-square.jpg`)
+  expect(meta.twitterImage).toBe(`${base}og-card.jpg`)
   expect(meta.ogImageType).toBe('image/jpeg')
   expect(meta.ogImageWidth).toBe('1200')
-  expect(meta.ogImageHeight).toBe('630')
+  expect(meta.ogImageHeight).toBe('1200')
   expect(meta.ogImageAlt.length).toBeGreaterThan(10)
-  expect(meta.twitterImageAlt).toBe(meta.ogImageAlt)
+  expect(meta.twitterImageAlt.length).toBeGreaterThan(10)
   expect(meta.twitterCard).toBe('summary_large_image')
 
-  // The card file itself is a real 1200×630 JPEG.
-  const bytes = readFileSync('public/og-card.jpg')
-  expect(bytes[0], 'JPEG start marker').toBe(0xff)
-  expect(bytes[1], 'JPEG start marker').toBe(0xd8)
-  let offset = 2
-  let size: [number, number] | null = null
-  while (offset + 9 < bytes.length) {
-    if (bytes[offset] !== 0xff) {
-      offset += 1
-      continue
-    }
-    const marker = bytes[offset + 1]
-    if (marker >= 0xc0 && marker <= 0xc3) {
-      size = [bytes.readUInt16BE(offset + 7), bytes.readUInt16BE(offset + 5)]
-      break
-    }
-    if (marker === 0xd8 || marker === 0xd9) {
-      offset += 2
-      continue
-    }
-    const length = bytes.readUInt16BE(offset + 2)
-    if (length < 2) break
-    offset += 2 + length
-  }
-  expect(size, 'og-card.jpg dimensions').toEqual([1200, 630])
+  expect(jpegSize('public/og-card-square.jpg')).toEqual([1200, 1200])
+  expect(jpegSize('public/og-card.jpg')).toEqual([1200, 630])
 })
 
 test('mobile hero keeps the portrait and full pixel name on the first screen', async ({ page }) => {
