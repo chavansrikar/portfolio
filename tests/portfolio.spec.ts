@@ -1482,7 +1482,7 @@ function jpegSize(path: string): [number, number] {
   return size as [number, number]
 }
 
-test('share preview metadata is complete and crop-safe in chat apps', async ({ page }) => {
+test('share preview metadata is complete and uses the wide share card', async ({ page }) => {
   const response = await page.request.get('/')
   expect(response.ok(), 'index.html is served').toBe(true)
   const html = await response.text()
@@ -1515,19 +1515,16 @@ test('share preview metadata is complete and crop-safe in chat apps', async ({ p
   expect(meta.twitterDescription).toBe(meta.description)
 
   const base = 'https://chavansrikar.github.io/portfolio/'
-  // Chat apps centre-crop OG images to a square: a square card keeps the full
-  // identity visible. X/Twitter still gets the wide 1.91:1 card.
-  expect(meta.ogImage).toBe(`${base}og-card-square.jpg`)
-  expect(meta.ogImageSecure).toBe(`${base}og-card-square.jpg`)
+  expect(meta.ogImage).toBe(`${base}og-card.jpg`)
+  expect(meta.ogImageSecure).toBe(`${base}og-card.jpg`)
   expect(meta.twitterImage).toBe(`${base}og-card.jpg`)
   expect(meta.ogImageType).toBe('image/jpeg')
   expect(meta.ogImageWidth).toBe('1200')
-  expect(meta.ogImageHeight).toBe('1200')
+  expect(meta.ogImageHeight).toBe('630')
   expect(meta.ogImageAlt.length).toBeGreaterThan(10)
   expect(meta.twitterImageAlt.length).toBeGreaterThan(10)
   expect(meta.twitterCard).toBe('summary_large_image')
 
-  expect(jpegSize('public/og-card-square.jpg')).toEqual([1200, 1200])
   expect(jpegSize('public/og-card.jpg')).toEqual([1200, 630])
 })
 

@@ -159,8 +159,7 @@ portfolio/
 │   ├── avatar.jpg          # square crop (social / fallback)
 │   ├── profile-full.jpg    # main portrait (3:4, also .webp)
 │   ├── portrait-alt.jpg    # outdoor shot used in the About section (also .webp)
-│   ├── og-card.jpg         # 1200×630 wide share card (X / Twitter)
-│   ├── og-card-square.jpg  # 1200×1200 crop-safe card (chat link previews)
+│   ├── og-card.jpg         # 1200×630 social share card (link previews)
 │   ├── 404.html            # cream grid-paper GitHub Pages fallback
 │   ├── robots.txt
 │   ├── sitemap.xml         # canonical root URL only
