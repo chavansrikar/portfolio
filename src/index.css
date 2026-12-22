@@ -488,7 +488,7 @@ button > span[style*='show-more-scan'] {
   }
 }
 .boot-log {
-  animation: boot-log 0.22s ease-out both;
+  animation: boot-log 0.16s ease-out both;
 }
 
 /* Letters dropping in from above, one after another. */
@@ -496,7 +496,7 @@ button > span[style*='show-more-scan'] {
   0% {
     opacity: 0;
     transform: translateY(var(--fall, -140%)) rotate(-3deg) scale(1.03);
-    filter: blur(4px);
+    filter: blur(2px);
   }
   55% {
     opacity: 1;
@@ -516,7 +516,7 @@ button > span[style*='show-more-scan'] {
   }
 }
 .ascii-fall {
-  animation: ascii-fall 0.42s cubic-bezier(0.2, 0.85, 0.25, 1) both;
+  animation: ascii-fall 0.28s cubic-bezier(0.2, 0.85, 0.25, 1) both;
 }
 
 /* Vertical ASCII spine text. */
