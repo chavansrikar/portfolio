@@ -86,6 +86,13 @@ export function Builds() {
 }
 
 function BuildCard({ build }: { build: Build }) {
+  // The status badge is also a shortcut to the live destination when one
+  // exists — clicking the red LIVE chip should take you straight there.
+  const statusHref = build.status === 'Building' ? undefined : (build.live ?? build.repo)
+  // Collapsed on mobile by default; content mounts only when opened so cards
+  // stay compact and no hidden text is laid out inside the clipped card frame.
+  const [notesOpen, setNotesOpen] = useState(false)
+
   return (
     <TiltCard max={6} className="h-full" glare={false}>
       <article
@@ -117,11 +124,25 @@ function BuildCard({ build }: { build: Build }) {
                 {build.year}
               </span>
             </div>
-            <span
-              className={`inline-flex min-h-8 shrink-0 items-center px-2.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] ${STATUS_STYLE[build.status]}`}
-            >
-              {build.status}
-            </span>
+            {statusHref ? (
+              <a
+                href={statusHref}
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label={`Open live site for ${build.name}`}
+                data-cursor="OPEN"
+                className={`inline-flex min-h-9 shrink-0 items-center gap-1 px-2.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f] ${STATUS_STYLE[build.status]}`}
+              >
+                {build.status}
+                <ArrowUpRightIcon className="h-2.5 w-2.5" aria-hidden />
+              </a>
+            ) : (
+              <span
+                className={`inline-flex min-h-8 shrink-0 items-center px-2.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] ${STATUS_STYLE[build.status]}`}
+              >
+                {build.status}
+              </span>
+            )}
           </div>
 
           {/* 2–3. title → tagline */}
@@ -169,6 +190,37 @@ function BuildCard({ build }: { build: Build }) {
               <span className="border-2 border-[#111] px-2 py-0.5 font-mono text-[9px] text-[#111]">
                 +{build.stack.length - 4}
               </span>
+            )}
+          </div>
+
+          {/* Collapsed disclosure keeps cards scannable on mobile. */}
+          <div className="border-t-2 border-[#111]/15 pt-2">
+            <button
+              type="button"
+              onClick={() => setNotesOpen((v) => !v)}
+              aria-expanded={notesOpen}
+              className="inline-flex min-h-9 items-center gap-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f]"
+            >
+              <span aria-hidden className="ascii text-[10px] leading-none">
+                {notesOpen ? '−' : '+'}
+              </span>
+              Problem &amp; what I learned
+            </button>
+            {notesOpen && (
+              <div className="mt-2 space-y-2 text-[12.5px] leading-relaxed text-[#222]">
+                <p>
+                  <strong className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111]">
+                    Problem:{' '}
+                  </strong>
+                  {build.problem}
+                </p>
+                <p>
+                  <strong className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111]">
+                    Learned:{' '}
+                  </strong>
+                  {build.learned}
+                </p>
+              </div>
             )}
           </div>
         </div>

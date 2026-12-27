@@ -186,8 +186,8 @@ test('mobile show-more controls reveal the full lists', async ({ page }) => {
   ).toHaveCount(6)
 
   for (const [label, selector, total] of [
-    [/show 3 builds/i, '#builds article', 7],
-    [/show 5 projects/i, '#work article', 11],
+    [/show 7 builds/i, '#builds article', 11],
+    [/show 12 projects/i, '#work article', 18],
     [/show 6 repos/i, '#github a[href^="https://github.com/chavansrikar/"]', 12],
   ] as const) {
     const button = page.getByRole('button', { name: label })
@@ -219,12 +219,13 @@ test('RustRush leads latest builds, is searchable and GitHub stats are current',
 }) => {
   await open(page, 1440)
   const builds = page.locator('#builds article')
-  await expect(builds).toHaveCount(7)
+  await expect(builds).toHaveCount(11)
   const first = builds.first()
   await expect(first).toContainText('RustRush 2.0')
   await expect(first).toContainText('Showcase')
   await expect(first).toContainText('Live')
-  await expect(first.locator('a[href="https://rust-power-showcase.vercel.app"]')).toHaveCount(1)
+  // Both the red LIVE status badge and the bottom Live site button link there.
+  await expect(first.locator('a[href="https://rust-power-showcase.vercel.app"]')).toHaveCount(2)
   await expect(
     first.locator('a[href="https://github.com/chavansrikar/rust-power-showcase"]')
   ).toHaveCount(1)
@@ -242,18 +243,18 @@ test('RustRush leads latest builds, is searchable and GitHub stats are current',
   await expect(dialog).toBeHidden()
 
   const impact = page.locator('#impact')
-  await expect(impact).toContainText('35')
-  await expect(impact).toContainText('Across 32 public repos')
+  await expect(impact).toContainText('45')
+  await expect(impact).toContainText('Across 36 public repos')
 
   const about = page.locator('#about')
   const repoCard = about.locator('div.border-2', { hasText: 'Public repos' }).first()
   await repoCard.scrollIntoViewIfNeeded()
-  await expect(repoCard).toContainText('32')
+  await expect(repoCard).toContainText('36')
   const starCard = about.locator('div.border-2', { hasText: 'GitHub stars' }).first()
-  await expect(starCard).toContainText('35')
+  await expect(starCard).toContainText('45')
 
   const ghTerminal = page.locator('#github pre', { hasText: 'gh api user' })
-  await expect(ghTerminal).toContainText('18')
+  await expect(ghTerminal).toContainText('21')
 })
 
 test('the command palette keeps focus inside its dialog', async ({ page }) => {
@@ -333,6 +334,40 @@ test('hero CTA still scrolls to builds', async ({ page }) => {
   await page.getByRole('link', { name: /See latest builds/i }).click()
   await expect(builds).toBeInViewport()
   await expect(page).toHaveURL(/#builds$/)
+})
+
+test('the red LIVE status badge redirects to the build live site', async ({ page }) => {
+  await open(page, 1440)
+  const card = page.locator('#builds article').first()
+  const badge = card.getByRole('link', { name: /Open live site for/i }).first()
+  await badge.scrollIntoViewIfNeeded()
+
+  await expect(badge).toContainText(/live/i)
+  await expect(badge).toHaveAttribute('target', '_blank')
+  await expect(badge).toHaveCSS('background-color', 'rgb(226, 70, 47)')
+  expect(await badge.getAttribute('href')).toMatch(/^https:\/\//)
+})
+
+test('projects surface problem and lesson, and GitHub cards link live demos', async ({
+  page,
+}) => {
+  await open(page, 1440)
+
+  const build = page.locator('#builds article').first()
+  await build.getByRole('button', { name: /Problem & what I learned/i }).click()
+  await expect(build).toContainText('Problem:')
+  await expect(build).toContainText('Learned:')
+
+  const project = page.locator('#work article').first()
+  await project.focus()
+  await page.keyboard.press('Enter')
+  const dialog = page.getByRole('dialog', { name: /.+/ })
+  await expect(dialog).toContainText('What I learned')
+  await page.keyboard.press('Escape')
+
+  const liveRepoLinks = page.locator('#github a[aria-label^="Open live demo"]')
+  expect(await liveRepoLinks.count()).toBeGreaterThan(0)
+  await expect(liveRepoLinks.first()).toHaveAttribute('target', '_blank')
 })
 
 test('a project card opens its labelled dialog from the keyboard', async ({ page }) => {

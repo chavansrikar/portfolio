@@ -19,6 +19,20 @@ describe('portfolio content invariants', () => {
     expect(new Set(slugs).size).toBe(slugs.length)
   })
 
+  it('documents the problem and a concrete lesson for every project and build', () => {
+    for (const project of projects) {
+      expect(project.problem.length, `${project.slug} has a problem`).toBeGreaterThan(20)
+      expect(project.learned.length, `${project.slug} has a lesson`).toBeGreaterThan(20)
+      expect(project.url, `${project.slug} has a GitHub link`).toMatch(
+        /^https:\/\/github\.com\/chavansrikar\//
+      )
+    }
+    for (const build of recentBuilds) {
+      expect(build.problem.length, `${build.slug} has a problem`).toBeGreaterThan(20)
+      expect(build.learned.length, `${build.slug} has a lesson`).toBeGreaterThan(20)
+    }
+  })
+
   it('gives shipped builds a verified destination and labels the rest', () => {
     for (const build of recentBuilds) {
       expect(['Live', 'Beta', 'Building']).toContain(build.status)

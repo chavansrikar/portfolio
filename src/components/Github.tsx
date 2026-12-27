@@ -103,6 +103,7 @@ export function Github() {
           forks_count: number
           html_url: string
           updated_at: string
+          homepage: string | null
         }
         const data = (await res.json()) as ApiRepo[]
         if (!cancelled && Array.isArray(data) && data.length) {
@@ -115,6 +116,7 @@ export function Github() {
             forks: r.forks_count ?? 0,
             html_url: r.html_url,
             updated_at: r.updated_at,
+            homepage: r.homepage ?? snapshot.get(r.name)?.homepage ?? null,
           }))
           setRepos(mapped)
           setSource('live')
@@ -212,12 +214,8 @@ export function Github() {
             : visible.map((repo, i) => {
                 const updated = formatUpdated(repo.updated_at)
                 return (
-                  <motion.a
+                  <motion.div
                     key={repo.name}
-                    href={repo.html_url}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    aria-label={`Open ${repo.name} on GitHub`}
                     initial={reduced ? false : { opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
@@ -228,12 +226,33 @@ export function Github() {
                     style={hardShadow}
                     className="group flex min-h-[var(--space-12)] flex-col gap-[var(--space-2)] border-2 border-[#111] bg-[#fbf9f2] p-[var(--space-3)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f] sm:p-[var(--space-4)]"
                   >
-                    {/* 1. repo name + outbound cue */}
+                    {/* 1. repo name (GitHub) + optional live demo link */}
                     <div className="flex items-start gap-[var(--space-2)]">
                       <h3 className="min-w-0 break-words font-mono text-[12.5px] font-bold leading-snug text-[#111]">
-                        {repo.name}
+                        <a
+                          href={repo.html_url}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          aria-label={`Open ${repo.name} on GitHub`}
+                          className="underline decoration-transparent underline-offset-2 transition-colors hover:decoration-[#e2462f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f]"
+                        >
+                          {repo.name}
+                        </a>
                       </h3>
-                      <ArrowUpRightIcon className="ml-auto h-3.5 w-3.5 shrink-0 text-[#111]/50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      {repo.homepage &&
+                        repo.homepage.startsWith('https://') &&
+                        !/wikipedia\.org|github\.com\//.test(repo.homepage) && (
+                        <a
+                          href={repo.homepage}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          aria-label={`Open live demo for ${repo.name}`}
+                          className="ml-auto inline-flex min-h-7 shrink-0 items-center gap-1 border-2 border-[#111] bg-[#e2462f] px-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-[#111] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111]"
+                        >
+                          Live
+                          <ArrowUpRightIcon className="h-2.5 w-2.5" aria-hidden />
+                        </a>
+                      )}
                     </div>
 
                     {/* 2. short description */}
@@ -259,7 +278,7 @@ export function Github() {
                       </span>
                       {updated && <span className="ml-auto whitespace-nowrap">{updated}</span>}
                     </div>
-                  </motion.a>
+                  </motion.div>
                 )
               })}
         </AnimatePresence>
@@ -297,7 +316,7 @@ export function Github() {
           >
             {[
               '$ gh api user --jq .followers',
-              '  18',
+              '  21',
               '$ gh api user --jq .public_repos',
               `  ${repos.length}`,
             ].join('\n')}

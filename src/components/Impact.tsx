@@ -30,9 +30,9 @@ export function Impact() {
       detail: 'MY Bharat · national-level quiz',
     },
     {
-      value: '35',
+      value: '45',
       label: 'GitHub stars',
-      detail: 'Across 32 public repos',
+      detail: 'Across 36 public repos',
     },
   ]
 

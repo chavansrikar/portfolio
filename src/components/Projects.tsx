@@ -51,7 +51,7 @@ export function Projects() {
           Things I&apos;ve <span className="accent-underline">built and shipped</span>.
         </>
       }
-      description="Eleven builds, with the systems that taught me the most up front."
+      description="Seventeen builds, with the systems that taught me the most up front. Open any card for the problem, architecture and what I learned."
     >
       {/* Filters — equal-height chips that wrap on narrow screens. */}
       <Reveal>
@@ -390,6 +390,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           <Block label="The problem" body={project.problem} accent="text-[#111]" />
           <Block label="What I built" body={project.built} accent="text-[#111]" />
           <Block label="Why it matters" body={project.why} accent="text-[#111]" />
+          <Block label="What I learned" body={project.learned} accent="text-[#111]" />
 
           {project.caseStudy && (
             <div className="space-y-4 border-t-2 border-[#111] pt-5">
