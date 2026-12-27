@@ -169,7 +169,7 @@ export function Github() {
           <span
             role="status"
             style={hardShadow}
-            className={`inline-flex min-h-10 items-center gap-2 border-2 border-[#111] px-3 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111] ${
+            className={`inline-flex min-h-11 items-center gap-2 border-2 border-[#111] px-3 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111] ${
               source === 'live' ? 'bg-[#e2462f]' : 'bg-[#fbf9f2]'
             }`}
           >
@@ -234,7 +234,7 @@ export function Github() {
                           target="_blank"
                           rel="noreferrer noopener"
                           aria-label={`Open ${repo.name} on GitHub`}
-                          className="underline decoration-transparent underline-offset-2 transition-colors hover:decoration-[#e2462f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f]"
+                          className="inline-flex min-h-11 min-w-11 items-center underline decoration-transparent underline-offset-2 transition-colors hover:decoration-[#e2462f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f]"
                         >
                           {repo.name}
                         </a>
@@ -247,7 +247,7 @@ export function Github() {
                           target="_blank"
                           rel="noreferrer noopener"
                           aria-label={`Open live demo for ${repo.name}`}
-                          className="ml-auto inline-flex min-h-7 shrink-0 items-center gap-1 border-2 border-[#111] bg-[#e2462f] px-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-[#111] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111]"
+                          className="ml-auto inline-flex min-h-11 shrink-0 items-center gap-1 border-2 border-[#111] bg-[#e2462f] px-2 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-[#111] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111]"
                         >
                           Live
                           <ArrowUpRightIcon className="h-2.5 w-2.5" aria-hidden />

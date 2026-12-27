@@ -260,7 +260,7 @@ export function CommandPalette({ open, onOpen, onClose }: Props) {
   const duration = reduced ? 0 : 0.2
 
   const optionClass = (i: number) =>
-    `flex min-h-10 w-full items-center gap-2 rounded-md border-2 px-3 py-2 text-left font-display text-[14px] font-semibold normal-case tracking-normal transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f] ${
+    `flex min-h-11 w-full items-center gap-2 rounded-md border-2 px-3 py-2 text-left font-display text-[14px] font-semibold normal-case tracking-normal transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f] ${
       i === active
         ? 'border-[#111] bg-[#e2462f] text-[#111] shadow-[2px_2px_0_#111] hover:!border-[#111] hover:!bg-[#e2462f] hover:!shadow-[2px_2px_0_#111]'
         : 'border-transparent bg-transparent text-[#111] shadow-none hover:!border-[#111] hover:!bg-[#f1eee3] hover:!shadow-none'
@@ -310,7 +310,7 @@ export function CommandPalette({ open, onOpen, onClose }: Props) {
                 onKeyDown={onListKey}
                 aria-label="Search commands"
                 placeholder="Search sections, links and builds"
-                className="min-h-9 w-full !rounded-none !border-0 !bg-transparent !font-sans !text-[15px] !font-normal !text-[#111] !shadow-none !outline-none placeholder:text-[#888]"
+                className="min-h-11 w-full !rounded-none !border-0 !bg-transparent !font-sans !text-base !font-normal !text-[#111] !shadow-none !outline-none placeholder:text-[#888]"
                 autoComplete="off"
                 spellCheck={false}
               />
@@ -318,7 +318,7 @@ export function CommandPalette({ open, onOpen, onClose }: Props) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close command palette"
-                className="grid h-8 w-8 shrink-0 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111] transition-colors hover:bg-[#e2462f] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f]"
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-md border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111] transition-colors hover:bg-[#e2462f] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f]"
               >
                 <CloseIcon className="h-3.5 w-3.5" />
               </button>

@@ -65,7 +65,7 @@ export function Projects() {
                 setShowAll(false)
               }}
               aria-pressed={filter === f}
-              className="relative inline-flex min-h-10 shrink-0 items-center justify-center border-2 border-[#111] px-3 font-mono text-[9px] font-bold uppercase tracking-[0.08em] text-[#111] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f] sm:min-h-11 sm:px-4 sm:text-[10px] sm:tracking-[0.14em]"
+              className="relative inline-flex min-h-11 shrink-0 items-center justify-center border-2 border-[#111] px-3 font-mono text-[9px] font-bold uppercase tracking-[0.08em] text-[#111] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f] sm:px-4 sm:text-[10px] sm:tracking-[0.14em]"
             >
               {filter === f && (
                 <motion.span
@@ -223,7 +223,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
                 rel="noreferrer noopener"
                 onClick={(e) => e.stopPropagation()}
                 aria-label={`Open live demo of ${project.title}`}
-                className="grid h-10 w-10 place-items-center border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#e2462f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f]"
+                className="grid h-11 w-11 place-items-center border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#e2462f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f]"
               >
                 <ExternalLinkIcon className="h-3.5 w-3.5" />
               </a>
@@ -235,7 +235,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
                 rel="noreferrer noopener"
                 onClick={(e) => e.stopPropagation()}
                 aria-label={`Open GitHub repo for ${project.title}`}
-                className="grid h-10 w-10 place-items-center border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#e2462f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f]"
+                className="grid h-11 w-11 place-items-center border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#e2462f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f]"
               >
                 <GithubIcon className="h-3.5 w-3.5" />
               </a>
@@ -379,7 +379,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             type="button"
             onClick={close}
             aria-label="Close case study"
-            className="absolute right-3 top-3 grid h-10 w-10 place-items-center border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#e2462f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f] sm:right-5 sm:top-5 sm:h-11 sm:w-11"
+            className="absolute right-3 top-3 grid h-11 w-11 place-items-center border-2 border-[#111] bg-[#fbf9f2] text-[#111] shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#e2462f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f] sm:right-5 sm:top-5"
           >
             ✕
           </button>

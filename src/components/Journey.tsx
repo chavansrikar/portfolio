@@ -9,9 +9,10 @@ import { useMemo, useState } from 'react'
 import { motion, MotionConfig } from 'framer-motion'
 import { achievements, timeline } from '@/data/site'
 import type { TimelineEntry } from '@/data/site'
-import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
+import { useMediaQuery, usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 import { Section } from './ui/Section'
 import { Reveal } from './ui/Reveal'
+import { ShowMore } from './ui/ShowMore'
 import {
   ArrowUpRightIcon,
   AwardIcon,
@@ -32,6 +33,9 @@ const TYPE_META: Record<
 
 type Filter = 'all' | TimelineEntry['type']
 
+/** Phones start with a short list; the rest opens on demand. */
+const INITIAL_VISIBLE = 4
+
 const FILTERS: { value: Filter; label: string }[] = [
   { value: 'all', label: 'All' },
   { value: 'education', label: 'Education' },
@@ -42,9 +46,11 @@ const FILTERS: { value: Filter; label: string }[] = [
 
 export function Journey() {
   const reduced = usePrefersReducedMotion()
+  const isWide = useMediaQuery('(min-width: 1024px)')
   // Notes are visible on every viewport by default; the toggle hides them.
   const [hiddenNotes, setHiddenNotes] = useState<Record<number, boolean>>({})
   const [filter, setFilter] = useState<Filter>('all')
+  const [showAll, setShowAll] = useState(false)
 
   const shown = useMemo(
     () =>
@@ -53,6 +59,8 @@ export function Journey() {
         .filter(({ entry }) => filter === 'all' || entry.type === filter),
     [filter]
   )
+  const visible = isWide || showAll ? shown : shown.slice(0, INITIAL_VISIBLE)
+  const remaining = shown.length - visible.length
 
   return (
     <MotionConfig reducedMotion="user">
@@ -71,7 +79,7 @@ export function Journey() {
       >
         <Reveal>
           <div
-            className="mb-8 flex flex-wrap items-center gap-2"
+            className="mb-6 flex flex-wrap items-center gap-2 sm:mb-8"
             role="group"
             aria-label="Filter journey entries"
           >
@@ -79,9 +87,12 @@ export function Journey() {
               <button
                 key={f.value}
                 type="button"
-                onClick={() => setFilter(f.value)}
+                onClick={() => {
+                  setFilter(f.value)
+                  setShowAll(false)
+                }}
                 aria-pressed={filter === f.value}
-                className={`inline-flex min-h-10 shrink-0 items-center border-2 border-[#111] px-3 font-mono text-[9px] font-bold uppercase tracking-[0.08em] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f] sm:min-h-11 sm:px-4 sm:text-[10px] sm:tracking-[0.14em] ${
+                className={`inline-flex min-h-11 shrink-0 items-center border-2 border-[#111] px-3 font-mono text-[9px] font-bold uppercase tracking-[0.08em] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f] sm:px-4 sm:text-[10px] sm:tracking-[0.14em] ${
                   filter === f.value
                     ? 'bg-[#e2462f] text-[#111] shadow-[3px_3px_0_#111]'
                     : 'bg-[#fbf9f2] text-[#111] shadow-[3px_3px_0_#111] hover:bg-[#f1eee3]'
@@ -117,7 +128,7 @@ export function Journey() {
           />
 
           <div className="space-y-4">
-            {shown.map(({ entry, i }) => {
+            {visible.map(({ entry, i }) => {
               const meta = TYPE_META[entry.type]
               const Icon = meta.icon
               const notesOpen = !hiddenNotes[i]
@@ -208,7 +219,7 @@ export function Journey() {
                         onClick={() => setHiddenNotes((prev) => ({ ...prev, [i]: !prev[i] }))}
                         aria-expanded={notesOpen}
                         aria-controls={`journey-notes-${i}`}
-                        className="inline-flex min-h-10 items-center gap-1.5 border-2 border-[#111] bg-[#fbf9f2] px-2.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#111] shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#e2462f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f]"
+                        className="inline-flex min-h-11 items-center gap-1.5 border-2 border-[#111] bg-[#fbf9f2] px-2.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#111] shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#e2462f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f]"
                       >
                         <span aria-hidden className="ascii text-[10px] leading-none">
                           {notesOpen ? '−' : '+'}
@@ -225,9 +236,13 @@ export function Journey() {
           </div>
         </div>
 
+        {remaining > 0 && (
+          <ShowMore remaining={remaining} label="entries" onClick={() => setShowAll(true)} />
+        )}
+
         {/* Achievement badges */}
         <Reveal delay={0.1}>
-          <div className="mt-14">
+          <div className="mt-10 sm:mt-14">
             <div className="mb-5 flex items-center gap-3">
               <span className="h-2.5 w-2.5 shrink-0 border-2 border-[#111] bg-[#e2462f]" />
               <span className="font-mono text-[9px] font-bold uppercase tracking-[0.24em] text-[#111]">

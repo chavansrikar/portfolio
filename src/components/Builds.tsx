@@ -131,14 +131,14 @@ function BuildCard({ build }: { build: Build }) {
                 rel="noreferrer noopener"
                 aria-label={`Open live site for ${build.name}`}
                 data-cursor="OPEN"
-                className={`inline-flex min-h-9 shrink-0 items-center gap-1 px-2.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f] ${STATUS_STYLE[build.status]}`}
+                className={`inline-flex min-h-11 shrink-0 items-center gap-1 px-2.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f] ${STATUS_STYLE[build.status]}`}
               >
                 {build.status}
                 <ArrowUpRightIcon className="h-2.5 w-2.5" aria-hidden />
               </a>
             ) : (
               <span
-                className={`inline-flex min-h-8 shrink-0 items-center px-2.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] ${STATUS_STYLE[build.status]}`}
+                className={`inline-flex min-h-11 shrink-0 items-center px-2.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] ${STATUS_STYLE[build.status]}`}
               >
                 {build.status}
               </span>
@@ -199,7 +199,7 @@ function BuildCard({ build }: { build: Build }) {
               type="button"
               onClick={() => setNotesOpen((v) => !v)}
               aria-expanded={notesOpen}
-              className="inline-flex min-h-9 items-center gap-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f]"
+              className="inline-flex min-h-11 items-center gap-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f]"
             >
               <span aria-hidden className="ascii text-[10px] leading-none">
                 {notesOpen ? '−' : '+'}
@@ -233,7 +233,7 @@ function BuildCard({ build }: { build: Build }) {
               target="_blank"
               rel="noreferrer noopener"
               aria-label={`Open live site for ${build.name}`}
-              className="inline-flex min-h-10 min-w-10 items-center justify-center gap-2 border-2 border-[#111] bg-[#fbf9f2] px-3 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#111] shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#e2462f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f]"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 border-2 border-[#111] bg-[#fbf9f2] px-3 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#111] shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#e2462f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f]"
             >
               <ExternalLinkIcon className="h-3.5 w-3.5" />
               Live site
@@ -246,7 +246,7 @@ function BuildCard({ build }: { build: Build }) {
               target="_blank"
               rel="noreferrer noopener"
               aria-label={`Open source for ${build.name}`}
-              className="inline-flex min-h-10 min-w-10 items-center justify-center gap-2 border-2 border-[#111] bg-[#fbf9f2] px-3 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#111] shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#e2462f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f]"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 border-2 border-[#111] bg-[#fbf9f2] px-3 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#111] shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#e2462f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f]"
             >
               <GithubIcon className="h-3.5 w-3.5" />
               Source

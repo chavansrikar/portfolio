@@ -143,7 +143,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
         className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] items-start gap-x-3 px-4 sm:items-center sm:gap-x-6 sm:px-8 lg:grid-cols-[1.35fr_1fr] lg:gap-8"
       >
         {/* Left column — one 24px rhythm. */}
-        <div className="flex min-w-0 flex-col items-start gap-2.5 sm:gap-4 lg:gap-6">
+        <div className="flex min-w-0 flex-col items-start gap-2 sm:gap-4 lg:gap-6">
           <motion.h1
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
@@ -230,11 +230,11 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[8.5px] font-bold uppercase tracking-[0.1em] text-[#444] sm:gap-x-5 sm:gap-y-2 sm:text-[10px] sm:tracking-[0.16em]"
           >
             <a
-              href="#piano"
+              href="#nasa"
               className="inline-flex items-center gap-1.5 border-b-2 border-[#111] pb-0.5 text-[#111] transition-colors hover:text-[#942513] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e2462f]"
             >
-              <span aria-hidden className="ascii text-[#942513]">♫</span>
-              Featured → PianoLab
+              <span aria-hidden className="ascii text-[#942513]">★</span>
+              NASA 2026 · 1st place
             </a>
             <a
               href="#philosophy"
@@ -305,7 +305,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
               stagger={0.03}
               delay={0.04}
               play={ready}
-              className="ascii-orange"
+              className="ascii-orange min-h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f]"
             />
           </div>
         </motion.div>

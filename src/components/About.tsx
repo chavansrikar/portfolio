@@ -68,10 +68,10 @@ export function About() {
       }
       description="From AI-assisted experiments to deployed systems — with the fundamentals always in view."
     >
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
         {/* Bio, mission and focus areas */}
         <Reveal>
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6">
             <div className="space-y-4">
               <p className="text-base leading-relaxed text-[#222] sm:text-lg">
                 {profile.bio}
@@ -101,35 +101,6 @@ export function About() {
               </div>
             </div>
 
-            {/* Hardware — what sits beneath the model layer */}
-            <div className="border-2 border-[#111] bg-[#fbf9f2] p-4 shadow-[2px_2px_0_#111] sm:p-5">
-              <p className="inline-flex border-2 border-[#111] bg-[#fbf9f2] px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#111]">
-                Under the hood
-              </p>
-              <h3 className="mt-3 font-display text-base font-bold tracking-tight text-[#111]">
-                Hardware &amp; Systems
-              </h3>
-              <p className="mt-2 text-[13.5px] leading-relaxed text-[#222] sm:text-sm">
-                After living in the model layer, I wanted to understand the hardware
-                architecture and infrastructure underneath it — not just the code on
-                top. That curiosity took me through lateral entry into B.Tech Computer
-                Science &amp; Engineering at ACE Engineering College, with TG ECET rank
-                1965. Everything points at one goal: build things that hold up in the
-                real world and serve Bharat on the road to Viksit Bharat 2047.
-              </p>
-              <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111]">
-                <span className="border-2 border-[#111] bg-[#fbf9f2] px-1.5 py-0.5">
-                  B.TECH · CSE (LATERAL)
-                </span>
-                <span className="border-2 border-[#111] bg-[#fbf9f2] px-1.5 py-0.5">
-                  TG ECET · RANK 1965
-                </span>
-                <span className="border-2 border-[#111] bg-[#e2462f] px-1.5 py-0.5">
-                  HARDWARE · INFRASTRUCTURE
-                </span>
-              </div>
-            </div>
-
             <blockquote className="border-l-4 border-[#111] bg-[#fbf9f2] px-4 py-3.5 shadow-[2px_2px_0_#111]">
               <p className="font-display text-base font-medium leading-relaxed text-[#111] sm:text-lg">
                 “AI agents help me move faster from idea to working system. Knowing
@@ -138,15 +109,15 @@ export function About() {
             </blockquote>
 
             {/* Focus areas — marker + meta → title → description */}
-            <RevealGroup className="grid grid-cols-1 gap-3 min-[340px]:grid-cols-2">
+            <RevealGroup className="grid grid-cols-1 gap-2.5 min-[340px]:grid-cols-2 sm:gap-3">
               {focusAreas.map((area) => {
                 const Icon = ICONS[area.icon as keyof typeof ICONS]
                 return (
                   <RevealItem key={area.title}>
-                    <div className="h-full border-2 border-[#111] bg-[#fbf9f2] p-4 shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5">
-                      <div className="flex items-center gap-3">
-                        <span className="grid h-10 w-10 shrink-0 place-items-center border-2 border-[#111] bg-[#f1eee3]">
-                          <Icon className="h-4.5 w-4.5 text-[#111]" />
+                    <div className="h-full border-2 border-[#111] bg-[#fbf9f2] p-3.5 shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 sm:p-4">
+                      <div className="flex items-center gap-2.5 sm:gap-3">
+                        <span className="grid h-9 w-9 shrink-0 place-items-center border-2 border-[#111] bg-[#f1eee3] sm:h-10 sm:w-10">
+                          <Icon className="h-4 w-4 text-[#111] sm:h-4.5 sm:w-4.5" />
                         </span>
                         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111]">
                           <span className="border-2 border-[#111] bg-[#fbf9f2] px-1.5 py-0.5">
@@ -157,10 +128,10 @@ export function About() {
                           </span>
                         </div>
                       </div>
-                      <h3 className="mt-3 font-display text-sm font-semibold uppercase tracking-tight text-[#111]">
+                      <h3 className="mt-2.5 font-display text-[12.5px] font-semibold uppercase tracking-tight text-[#111] sm:text-sm">
                         {area.title}
                       </h3>
-                      <p className="mt-1 text-[13px] leading-relaxed text-[#222]">
+                      <p className="mt-1 text-[12.5px] leading-relaxed text-[#222] sm:text-[13px]">
                         {area.desc}
                       </p>
                     </div>
@@ -177,11 +148,11 @@ export function About() {
             <p className="inline-flex border-2 border-[#111] bg-[#fbf9f2] px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#111]">
               How I build
             </p>
-            <div className="space-y-3">
+            <div className="grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-2 sm:gap-3 lg:grid-cols-1">
               {BUILD_LOOP.map((step) => (
                 <div
                   key={step.n}
-                  className="flex items-start gap-4 border-2 border-[#111] bg-[#fbf9f2] p-4 shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5"
+                  className="flex items-start gap-3 border-2 border-[#111] bg-[#fbf9f2] p-3.5 shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 sm:gap-4 sm:p-4"
                 >
                   <div className="min-w-0 flex-1">
                     {/* 1. meta row → 2. title → 3. description */}
@@ -190,10 +161,10 @@ export function About() {
                         {step.n}
                       </span>
                     </div>
-                    <h3 className="mt-2 font-display text-[15px] font-semibold tracking-tight text-[#111]">
+                    <h3 className="mt-1.5 font-display text-[14px] font-semibold leading-snug tracking-tight text-[#111] sm:mt-2 sm:text-[15px]">
                       {step.title}
                     </h3>
-                    <p className="mt-1 text-[13px] leading-relaxed text-[#222]">
+                    <p className="mt-1 text-[12.5px] leading-relaxed text-[#222] sm:text-[13px]">
                       {step.desc}
                     </p>
                   </div>
@@ -238,33 +209,30 @@ export function About() {
         </RevealItem>
       </RevealGroup>
 
-      {/* Stats — marker + meta → title → tagline → metric */}
-      <RevealGroup className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      {/* Stats — compact count band: value beside label on phones, stacked from sm. */}
+      <RevealGroup className="mt-8 grid grid-cols-2 gap-2.5 sm:mt-10 sm:gap-4 lg:grid-cols-4">
         {[
           { v: 36, s: '', l: 'Public repos', sub: 'shipped & public' },
           { v: 45, s: '', l: 'GitHub stars', sub: 'earned on open source' },
           { v: 35, s: '+', l: 'Hackathon tools', sub: 'curated & shared' },
           { v: 1, s: 'st', l: 'NASA Space Apps', sub: 'Warangal · first place' },
-        ].map((stat, index) => (
+        ].map((stat) => (
           <RevealItem key={stat.l}>
-            <div className="h-full border-2 border-[#111] bg-[#fbf9f2] px-4 py-5 text-center shadow-[2px_2px_0_#111] sm:px-5 sm:py-6">
-              <div className="flex items-center justify-center gap-2 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#111]">
-                <span className="border-2 border-[#111] bg-[#fbf9f2] px-1.5 py-0.5">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-              </div>
-              <div className="mt-3 font-display text-sm font-semibold uppercase text-[#111]">
-                {stat.l}
-              </div>
-              <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#444]">
-                {stat.sub}
-              </div>
-              <div className="relative mt-4 inline-block font-display text-4xl font-black tracking-tight text-[#111] sm:text-5xl">
+            <div className="flex h-full items-center gap-2.5 border-2 border-[#111] bg-[#fbf9f2] p-3 shadow-[2px_2px_0_#111] sm:flex-col sm:justify-center sm:gap-0 sm:p-5 sm:text-center">
+              <div className="relative shrink-0 font-display text-[26px] font-black leading-none tracking-tight text-[#111] sm:text-4xl lg:text-5xl">
                 <Counter value={stat.v} suffix={stat.s} />
                 <span
                   aria-hidden
-                  className="absolute -bottom-1 left-1/2 h-1.5 w-8 -translate-x-1/2 border border-[#111] bg-[#e2462f]"
+                  className="absolute -bottom-1 left-1/2 hidden h-1.5 w-8 -translate-x-1/2 border border-[#111] bg-[#e2462f] sm:block"
                 />
+              </div>
+              <div className="min-w-0">
+                <div className="font-display text-[11px] font-bold uppercase leading-tight tracking-tight text-[#111] sm:mt-3 sm:text-sm sm:font-semibold">
+                  {stat.l}
+                </div>
+                <div className="mt-0.5 font-mono text-[8.5px] uppercase leading-snug tracking-[0.06em] text-[#444] sm:mt-1 sm:text-[10px] sm:tracking-[0.12em]">
+                  {stat.sub}
+                </div>
               </div>
             </div>
           </RevealItem>
@@ -331,7 +299,7 @@ function RecognitionCard() {
             type="button"
             onClick={() => setPinned((v) => !v)}
             aria-pressed={reveal}
-            className="inline-flex min-h-10 items-center gap-1.5 border-2 border-[#111] bg-[#fbf9f2] px-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#111] shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#e2462f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f]"
+            className="inline-flex min-h-11 items-center gap-1.5 border-2 border-[#111] bg-[#fbf9f2] px-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#111] shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#e2462f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f]"
           >
             <span aria-hidden className="ascii text-[10px] leading-none">
               {reveal ? '◀' : '→'}
@@ -343,7 +311,7 @@ function RecognitionCard() {
             target="_blank"
             rel="noreferrer noopener"
             data-cursor="OPEN"
-            className="inline-flex min-h-10 items-center gap-1.5 border-2 border-[#111] bg-[#f1eee3] px-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#111] shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#e2462f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f]"
+            className="inline-flex min-h-11 items-center gap-1.5 border-2 border-[#111] bg-[#f1eee3] px-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#111] shadow-[2px_2px_0_#111] transition-transform hover:-translate-y-0.5 hover:bg-[#e2462f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f]"
           >
             View certificate on LinkedIn
             <ArrowUpRightIcon className="h-3 w-3" aria-hidden />

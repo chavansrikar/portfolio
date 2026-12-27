@@ -66,7 +66,7 @@ const FOCUS =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f]'
 const ACCENT = 'underline decoration-[#e2462f] decoration-2 underline-offset-4'
 
-const FIELD = `${BOX} w-full px-4 py-3.5 font-mono text-base text-[#111] placeholder:text-[#555] focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-[#e2462f] sm:text-sm`
+const FIELD = `${BOX} w-full px-4 py-3.5 font-mono text-base text-[#111] placeholder:text-[#555] focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-[#e2462f] lg:text-sm`
 const ACTION = `${BOX} inline-flex min-h-11 items-center justify-center gap-2 px-4 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#111] transition-colors hover:bg-[#f1eee3] ${FOCUS} sm:text-xs`
 
 export function Contact() {

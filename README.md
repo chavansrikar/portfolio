@@ -2,7 +2,8 @@
 
 An animated, fully responsive portfolio for **Chavan Srikar — AI-Native Software
 Engineer**. Built from verified public GitHub and LinkedIn activity, with content
-centralised in `src/data/site.ts`. Sections cover the engineering philosophy and
+centralised in `src/data/site.ts`. A minimal four-cell Highlights ledger sits
+directly under the hero; below it, sections cover the engineering philosophy and
 AI-native workflow, NASA Space Apps work, a PianoLab case study, builds, toolkit,
 tiered technical interests, selected work, journey, writing, code and contact.
 
@@ -26,7 +27,9 @@ tiered technical interests, selected work, journey, writing, code and contact.
 | **Live GitHub feed** | The open-source section fetches the GitHub REST API at runtime and falls back to a bundled snapshot when offline. |
 | **Theme** | NASA-style cream grid paper (`#f6f3e7`), near-black ink (`#0b0b0b`) and hard-edged crab-shell red accents (`#e2462f`); deep crab (`#bf3620`) is reserved for the hero name and navbar logo. |
 | **Feature notes + edit mode** | Every component file opens with a note on what it conveys. Opening the site with `?edit` lets you click any feature to read its intent and edit its text inline; drafts stay in your browser and export as JSON. |
-| **Mobile-first** | Every hover effect also works on touch via tap. 44 px tap targets, 16 px inputs (no iOS zoom), safe-area insets, landscape handling, lighter canvases on phones. |
+| **Highlights ledger** | A four-cell ruled strip under the hero links the highest-impact proof — NASA Space Apps 1st place, VBYLD 2026 state selection, Budget Quest 83% and 45 GitHub stars — to its evidence. |
+| **Progressive disclosure** | On phones, Builds, Projects, GitHub repos and Journey start with a short list behind a 44 px Show more chip; Journey filters reset it. Exploration opens Implemented and discloses learning/next tiers on tap. Desktop keeps every entry open. |
+| **Mobile-first** | Every hover effect also works on touch via tap. 44 px tap targets, 16 px inputs up to desktop (no iOS zoom), safe-area insets, landscape handling, lighter canvases on phones and a 390×844 height budget guarded by tests. |
 | **Accessibility** | Semantic landmarks, focus-visible rings, `prefers-reduced-motion` support, ARIA labels and a keyboard-friendly mobile drawer. |
 
 ---
@@ -61,9 +64,13 @@ npm run test:all   # both suites
 ```
 
 The browser suite boots the dev server on port 4273 (configured in
-`playwright.config.ts`) and checks five widths (320 → 1440px), show-more
-lists, the ⌘K palette, journey filters, skill dialogs, deep-link copy buttons
-and the mobile drawer. Install Chromium once with
+`playwright.config.ts`). `tests/portfolio.spec.ts`, `tests/hover-lab.spec.ts`
+and `tests/motion-preview.spec.ts` check desktop and phone layouts, hover
+effects, the ⌘K palette, journey filters, skill dialogs, deep-link copy
+buttons and the mobile drawer. `tests/mobile.spec.ts` adds an 8-viewport
+phone/tablet/landscape matrix (320–844px), a 44 px touch-target audit with
+16 px inputs, progressive-disclosure taps, real touch flows and the 390×844
+page-height guard. Install Chromium once with
 `npx playwright install chromium` if it is not already cached.
 
 ---
@@ -78,7 +85,9 @@ and the mobile drawer. Install Chromium once with
 - **Skill tiles** — tap or click any tile for a short note on where that tool
   is used, plus a familiarity bar.
 - **Section `#` glyph** — copies a deep link to that section.
-- All new UI respects `prefers-reduced-motion` and keeps 40px+ touch targets.
+- All new UI respects `prefers-reduced-motion` and keeps 44 px touch targets
+  (only the four inline typographic hero links stay compact, per the WCAG
+  inline-link exception).
 
 The palette is NASA-style grid paper in crab colours: cream (`#f6f3e7`) with a
 subtle CSS repeating-line grid, near-black ink (`#0b0b0b`) for text, glyphs,
@@ -171,7 +180,8 @@ portfolio/
 │   ├── index.css           # cream grid-paper tokens + custom utilities
 │   ├── hooks/
 │   ├── components/
-│   │   ├── Hero / About / MissionLog / Builds / Skills / Projects / Journey / Posts / Github / Contact / Footer
+│   │   ├── Hero / Impact / About / Philosophy / Exploration / MissionLog / PianoFeature
+│   │   ├── Builds / Skills / Projects / Journey / Posts / Github / Contact / Footer
 │   │   ├── Navbar.tsx / CommandPalette.tsx / AsciiBoot.tsx
 │   │   ├── NovaPortrait.tsx    # photo → particle galaxy on hover
 │   │   ├── AnsiPhoto.tsx / AnsiNoise.tsx  # sampled photo in About
@@ -179,7 +189,10 @@ portfolio/
 │   │   ├── ProfileCard.tsx     # passport portrait card
 │   │   └── ui/                 # Button, Marquee, TiltCard, Counter, Section, …
 │   └── main.tsx
-├── tests/portfolio.spec.ts # Playwright end-to-end suite
+├── tests/
+│   ├── portfolio.spec.ts   # Playwright end-to-end suite
+│   ├── mobile.spec.ts      # phone matrix, 44px targets, touch flows, height budget
+│   └── hover-lab.spec.ts / motion-preview.spec.ts
 └── .github/workflows/deploy.yml
 ```
 

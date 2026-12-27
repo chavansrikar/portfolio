@@ -73,7 +73,7 @@ export function Skills() {
                   setShowAll(false)
                 }}
                 aria-pressed={cat === c}
-                className={`inline-flex min-h-10 shrink-0 items-center border-2 border-[#111] px-3 font-mono text-[9px] font-bold uppercase tracking-[0.08em] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f] sm:min-h-11 sm:px-4 sm:text-[10px] sm:tracking-[0.14em] ${
+                className={`inline-flex min-h-11 shrink-0 items-center border-2 border-[#111] px-3 font-mono text-[9px] font-bold uppercase tracking-[0.08em] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2462f] sm:px-4 sm:text-[10px] sm:tracking-[0.14em] ${
                   cat === c
                     ? 'bg-[#e2462f] text-[#111] shadow-[3px_3px_0_#111]'
                     : 'bg-[#fbf9f2] text-[#111] shadow-[3px_3px_0_#111] hover:bg-[#f1eee3]'

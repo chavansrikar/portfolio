@@ -520,7 +520,7 @@ export function Globe({ className = '' }: Props) {
           type="button"
           onClick={() => resetRef.current()}
           aria-label="Reset globe rotation"
-          className="absolute right-2.5 top-2.5 z-10 inline-flex min-h-10 min-w-10 items-center justify-center border border-white/20 bg-black/40 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.18em] text-white/60 backdrop-blur-sm transition-colors hover:border-[#e2462f]/60 hover:text-[#e2462f]"
+          className="absolute right-2.5 top-2.5 z-10 inline-flex min-h-11 min-w-11 items-center justify-center border border-white/20 bg-black/40 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.18em] text-white/60 backdrop-blur-sm transition-colors hover:border-[#e2462f]/60 hover:text-[#e2462f]"
         >
           Reset ↺
         </button>
