@@ -61,18 +61,15 @@ export const nasaAward = {
 } as const
 
 /**
- * Verified project wins — the proof line under the hero headline.
- * Every entry is grounded elsewhere on this page and kept to 18 characters
- * or fewer so it stays on one line at 320px.
+ * Static proof line under the hero headline.
+ * A single complete phrase — no typewriter, deleting or cursor — so it is
+ * always readable and left-aligned with the headline at 320px and up.
+ * Verified: pdflo's live site lists 72 free tools and its LICENSE is MIT.
  */
-export const projectWins = [
-  'NASA 1st place',
-  'RustRush 2.0',
-  'sheaf · 21 tools',
-  'PianoLab: 6 synths',
-  '35+ curated tools',
-  '8 live builds',
-] as const
+export const heroProof = {
+  text: 'pdflo 72 tools · MIT',
+  label: 'pdflo — 72 free PDF tools, open source under the MIT license.',
+} as const
 
 /** The principles that govern how I work — AI accelerates, judgment decides. */
 export const engineeringPhilosophy = [
@@ -273,10 +270,10 @@ export const skillDetails: Record<string, string> = {
   'ffmpeg / Video IO': 'Annotating gait videos and preparing clips for analysis.',
   JavaScript: 'Browser interactions and Node services — from the voice assistant to this portfolio.',
   Java: 'CSE coursework and the java-lab repository of programs and experiments.',
-  TypeScript: 'The default for new web work: sheaf, ShopLaunch, DocNudge and ATLAS Earth.',
+  TypeScript: 'The default for new web work: pdflo, ShopLaunch, DocNudge and ATLAS Earth.',
   SQL: 'Queries for SQLite and Postgres catalogues, orders and demo datasets.',
   'C / C++': 'Foundational systems programming from my B.Tech coursework.',
-  'React / Next.js': 'App Router powers the AIML Dashers studio, DocNudge, sheaf and ShopLaunch.',
+  'React / Next.js': 'App Router powers the AIML Dashers studio, DocNudge, pdflo and ShopLaunch.',
   'Tailwind CSS': 'Fast, consistent UI across every recent product and this portfolio.',
   Gradio: 'The interface layer for NGPME, Bharat Health Detective Care and several ML demos.',
   Streamlit: 'Lightweight dashboards for CV apps such as crowd-density prevention.',
@@ -291,7 +288,7 @@ export const skillDetails: Record<string, string> = {
   'Git / GitHub': 'Daily workflow; all source, this portfolio and my profile README live on GitHub.',
   Docker: 'Local Postgres and reproducible environments for platform work.',
   'Hugging Face Spaces': 'Hosted public demos, including the NGPME gait-analysis app.',
-  'Vercel / Render': 'Deployment for sheaf, DocNudge, ShopLaunch, the studio and the voice assistant.',
+  'Vercel / Render': 'Deployment for pdflo, DocNudge, ShopLaunch, the studio and the voice assistant.',
   'Linux / Bash': 'Local tooling, shell scripts and server setup.',
 }
 
@@ -908,24 +905,27 @@ export const recentBuilds: Build[] = [
     ],
   },
   {
-    slug: 'sheaf',
-    name: 'sheaf — PDF Nest',
+    slug: 'pdflo',
+    name: 'pdflo — PDFNest',
     kind: 'Product',
     status: 'Live',
     year: '2026',
-    tagline: '21 PDF tools. Zero uploads.',
+    tagline: '72 free PDF tools. Open source. Zero uploads.',
     description:
-      'A browser-only PDF, image and Word toolkit — merge, split, sign, convert, compress and reorganise documents. pdf-lib and pdf.js do the work inside the tab: no upload endpoint, no account, no watermarks, and every tool free forever.',
-    problem: 'Most online PDF tools upload private documents to a server just to merge or split them.',
-    learned: 'Running pdf-lib and pdf.js entirely inside the tab removes an upload endpoint, accounts and watermarks — and simplifies the whole architecture.',
-    stack: ['Next.js 16', 'React 19', 'pdf-lib', 'pdf.js', 'TypeScript', 'Vercel'],
+      'An open-source (MIT) browser-only PDF, image, Office and text toolkit with 72 free tools — merge, split, compress, convert, OCR, sign and edit. pdf-lib and pdf.js do the work inside the tab, so files never leave the device: no uploads, accounts, watermarks or paid tiers.',
+    problem:
+      'Most online PDF tools upload private documents to a remote server just to merge, convert or sign them — then gate basic edits behind accounts, limits or watermarks.',
+    learned:
+      'Doing all 72 tools entirely in the browser removes the upload endpoint, account system and server bill — and publishing the code under MIT lets anyone audit the privacy claim and extend the toolkit.',
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'pdf-lib', 'pdf.js', 'Tesseract.js'],
     live: 'https://sheaf.aimldashers.design/',
-    ascii: '▤',
-    accent: 'from-sky-500/25 to-teal-600/10',
+    repo: 'https://github.com/chavansrikar/pdflo',
+    ascii: '▧',
+    accent: 'from-sky-500/25 to-indigo-600/10',
     metrics: [
-      { label: 'Tools', value: '21' },
+      { label: 'Free tools', value: '72' },
       { label: 'Uploads', value: '0' },
-      { label: 'Cost', value: 'Free' },
+      { label: 'License', value: 'MIT' },
     ],
   },
   {
@@ -1078,30 +1078,6 @@ export const recentBuilds: Build[] = [
       { label: 'First track', value: 'NEET UG' },
       { label: 'Scoring', value: 'Server' },
       { label: 'DB', value: 'Postgres' },
-    ],
-  },
-  {
-    slug: 'pdflo',
-    name: 'pdflo',
-    kind: 'Product',
-    status: 'Live',
-    year: '2026',
-    tagline: 'Private, browser-based PDF toolkit',
-    description:
-      'A browser-only PDF toolkit where files never leave the device — a focused sibling to sheaf built around zero-upload document processing.',
-    problem:
-      'Web PDF utilities typically require uploading private documents to a remote server just to perform simple edits.',
-    learned:
-      'Doing the work entirely in the browser eliminates the upload endpoint, accounts and watermarks — and removes an entire class of privacy concerns.',
-    stack: ['TypeScript', 'pdf-lib', 'pdf.js', 'Vercel'],
-    live: 'https://sheaf-eight.vercel.app',
-    repo: 'https://github.com/chavansrikar/pdflo',
-    ascii: '▧',
-    accent: 'from-sky-500/25 to-indigo-600/10',
-    metrics: [
-      { label: 'Uploads', value: '0' },
-      { label: 'Privacy', value: 'Local' },
-      { label: 'Cost', value: 'Free' },
     ],
   },
   {

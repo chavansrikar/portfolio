@@ -44,7 +44,7 @@ export const groups: PreviewGroup[] = [
     label: 'B · Ambient',
     title: 'Always-on ambient loops',
     blurb:
-      'Cheap loops that keep the page feeling alive: typewriter, blinking cursors, scroll progress, clock and a few CSS pulses.',
+      'Cheap loops that keep the page feeling alive: blinking dots, scroll progress, clock and a few CSS pulses.',
   },
   {
     key: 'hover',
@@ -145,10 +145,11 @@ export const previewAnimations: PreviewAnimation[] = [
   {
     id: 8,
     group: 'ambient',
-    title: 'Hero proof typewriter + cursor blink',
-    where: 'Hero project-wins line',
-    trigger: 'Timed loop types / deletes the six verified project wins; cursor blinks on a CSS step',
-    cost: 'Low: one timeout at a time, no animation frame loop. Freezes to the first win on reduced motion.',
+    title: 'Hero proof line (static, no typewriter)',
+    where: 'Hero project-proof line',
+    trigger: 'None — complete phrase renders immediately; no typing, deleting or cursor',
+    cost:
+      'None: plain text with zero timers or animation frames, identical under reduced motion.',
     lag: 'low',
     verdict: 'Keep',
   },

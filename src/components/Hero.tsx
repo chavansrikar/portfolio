@@ -6,15 +6,15 @@
  * it personal; the pixel-perfect ASCII name beneath it makes it playful and
  * crafted.
  *
- * Contains the typewriter proof line of verified project wins, primary CTAs,
+ * Contains the static proof line of verified project work, primary CTAs,
  * passport profile card with the ASCII name under it, and the cursor-reactive
  * glyph field.
  */
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useRef, type CSSProperties } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
-import { profile, projectWins } from '@/data/site'
+import { heroProof, profile } from '@/data/site'
 import { AsciiName } from './ui/AsciiName'
 import { AsciiGridField } from './AsciiGridField'
 import { ProfileCard } from './ProfileCard'
@@ -27,46 +27,6 @@ import {
   LocationIcon,
   SparklesIcon,
 } from './ui/icons'
-
-function Typewriter({ words }: { words: readonly string[] }) {
-  const [index, setIndex] = useState(0)
-  const [text, setText] = useState('')
-  const [deleting, setDeleting] = useState(false)
-  const reduced = usePrefersReducedMotion()
-
-  useEffect(() => {
-    if (reduced) return
-    const word = words[index]
-    const full = word
-
-    if (!deleting && text === full) {
-      const t = setTimeout(() => setDeleting(true), 1600)
-      return () => clearTimeout(t)
-    }
-    if (deleting && text === '') {
-      setDeleting(false)
-      setIndex((i) => (i + 1) % words.length)
-      return
-    }
-
-    const speed = deleting ? 45 : 85
-    const t = setTimeout(() => {
-      setText((prev) =>
-        deleting ? full.slice(0, prev.length - 1) : full.slice(0, prev.length + 1)
-      )
-    }, speed)
-
-    return () => clearTimeout(t)
-  }, [text, deleting, index, words, reduced])
-
-  return (
-    <span className="text-[#111]" data-edit-skip>
-      <span aria-hidden className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[#e2462f] align-middle" />
-      {reduced ? words[0] : text}
-      <span className="ascii ml-0.5 inline-block animate-blink">▊</span>
-    </span>
-  )
-}
 
 export function Hero({ ready = true }: { ready?: boolean }) {
   const ref = useRef<HTMLElement>(null)
@@ -177,10 +137,23 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.62, duration: 0.8 }}
             data-hero-proof
-            className="flex items-center gap-1.5 whitespace-nowrap font-mono text-[10px] leading-snug sm:gap-2 sm:text-sm md:text-base"
+            className="flex max-w-full items-center gap-1 whitespace-nowrap font-mono text-[10px] leading-snug text-[#111] sm:gap-2 sm:text-sm md:text-base"
           >
-            <span className="font-bold text-[#942513]">&gt;</span>
-            <Typewriter words={projectWins} />
+            <span aria-hidden className="font-bold text-[#942513]">
+              &gt;
+            </span>
+            <span
+              data-hero-proof-text
+              aria-hidden
+              className="flex items-center gap-1 whitespace-nowrap sm:gap-2"
+            >
+              <span
+                aria-hidden
+                className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#e2462f]"
+              />
+              {heroProof.text}
+            </span>
+            <span className="sr-only">{heroProof.label}</span>
           </motion.div>
 
           <motion.div

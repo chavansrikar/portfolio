@@ -23,10 +23,10 @@ import {
   useTransform,
 } from 'framer-motion'
 import {
+  heroProof,
   postArt,
   posts,
   profile,
-  projectWins,
   stats,
 } from '@/data/site'
 import { asset } from '@/lib/assets'
@@ -255,54 +255,22 @@ function GlobeDemo() {
 }
 
 /* ---------------------------------------------------------------- 08 */
-function Typewriter() {
-  const [index, setIndex] = useState(0)
-  const [text, setText] = useState('')
-  const [deleting, setDeleting] = useState(false)
-  const reduced = usePrefersReducedMotion()
-
-  useEffect(() => {
-    if (reduced) return
-    const full = projectWins[index]
-
-    if (!deleting && text === full) {
-      const t = window.setTimeout(() => setDeleting(true), 1600)
-      return () => window.clearTimeout(t)
-    }
-    if (deleting && text === '') {
-      setDeleting(false)
-      setIndex((i) => (i + 1) % projectWins.length)
-      return
-    }
-
-    const speed = deleting ? 45 : 85
-    const t = window.setTimeout(() => {
-      setText((prev) =>
-        deleting ? full.slice(0, prev.length - 1) : full.slice(0, prev.length + 1)
-      )
-    }, speed)
-    return () => window.clearTimeout(t)
-  }, [text, deleting, index, reduced])
-
-  return (
-    <span className="font-mono text-[12px] text-[#111] sm:text-[14px]">
-      <span
-        aria-hidden
-        className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[#e2462f] align-middle"
-      />
-      {reduced ? projectWins[0] : text}
-      <span className="ascii ml-0.5 inline-block animate-blink">▊</span>
-    </span>
-  )
-}
-
-function TypewriterDemo() {
+function HeroProofDemo() {
   return (
     <div className="flex w-full flex-col items-center gap-2">
       <div className="w-full max-w-[360px] rounded-[4px] border-2 border-[#111] bg-[#fbf9f2] px-4 py-4 text-center">
-        <Typewriter />
+        <span className="whitespace-nowrap font-mono text-[12px] text-[#111] sm:text-[14px]">
+          <span aria-hidden className="mr-1.5 font-bold text-[#942513]">
+            &gt;
+          </span>
+          <span
+            aria-hidden
+            className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#e2462f] align-middle"
+          />
+          {heroProof.text}
+        </span>
       </div>
-      <Hint>Six verified project wins type and delete with one timeout at a time · cursor blinks on a CSS step</Hint>
+      <Hint>Static complete proof line — no typing, deleting or cursor; the same in every frame</Hint>
     </div>
   )
 }
@@ -1208,7 +1176,7 @@ export function MotionDemo({
     case 7:
       return <GlobeDemo />
     case 8:
-      return <TypewriterDemo />
+      return <HeroProofDemo />
     case 9:
       return <BlinkChipsDemo />
     case 10:

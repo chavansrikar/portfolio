@@ -186,7 +186,7 @@ test('mobile show-more controls reveal the full lists', async ({ page }) => {
   ).toHaveCount(6)
 
   for (const [label, selector, total] of [
-    [/show 7 builds/i, '#builds article', 11],
+    [/show 6 builds/i, '#builds article', 10],
     [/show 12 projects/i, '#work article', 18],
     [/show 6 repos/i, '#github a[href^="https://github.com/chavansrikar/"]', 12],
   ] as const) {
@@ -219,7 +219,7 @@ test('RustRush leads latest builds, is searchable and GitHub stats are current',
 }) => {
   await open(page, 1440)
   const builds = page.locator('#builds article')
-  await expect(builds).toHaveCount(11)
+  await expect(builds).toHaveCount(10)
   const first = builds.first()
   await expect(first).toContainText('RustRush 2.0')
   await expect(first).toContainText('Showcase')

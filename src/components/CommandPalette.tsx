@@ -87,7 +87,7 @@ export function CommandPalette({ open, onOpen, onClose }: Props) {
       { label: 'LinkedIn', url: profile.links.linkedin, keywords: 'linkedin network profile' },
       { label: 'Hugging Face', url: profile.links.huggingface, keywords: 'huggingface models spaces demos' },
       { label: 'ATLAS Earth — live app', url: nasaAward.live, keywords: 'nasa nasa earth globe award atlas' },
-      { label: 'sheaf — PDF Nest', url: 'https://sheaf.aimldashers.design/', keywords: 'pdf tools nest' },
+      { label: 'pdflo — PDFNest', url: 'https://sheaf.aimldashers.design/', keywords: 'pdflo pdf pdfnest sheaf pdf tools nest open source' },
       { label: 'ShopLaunch', url: 'https://shoplaunch-in.vercel.app', keywords: 'shop stores platform local business' },
       { label: 'DocNudge', url: 'https://docnudge-beta.vercel.app', keywords: 'saas documents bookkeepers reminders' },
       { label: 'AIML Dashers', url: 'https://aimldashers.design', keywords: 'studio community products' },

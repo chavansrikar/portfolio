@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { projectWins } from '../src/data/site'
+import { heroProof } from '../src/data/site'
 
 /**
  * Phone and touch-device guards.
@@ -239,32 +239,35 @@ test('phone, tablet and landscape viewports stay inside the screen with the hero
   }
 })
 
-test('motion-on hero proof line cycles verified project wins on one line without shifting the first screen', async ({
+test('motion-on hero proof line stays static, complete and aligned with the headline', async ({
   page,
 }) => {
-  test.setTimeout(240_000)
+  test.setTimeout(60_000)
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  const expected = [...projectWins]
-  expect(expected, 'six hero project wins').toHaveLength(6)
+  const expected = heroProof.text
+  expect(expected).toBe('pdflo 72 tools · MIT')
 
   for (const [width, height] of [
     [320, 568],
+    [360, 640],
+    [375, 667],
     [390, 844],
   ] as const) {
     await page.setViewportSize({ width, height })
     await page.goto('/')
     await expect(page.locator('#home [data-hero-proof]')).toBeVisible()
 
-    const cycle = await page.evaluate(
-      async ({ expected, timeoutMs }) => {
+    const probe = await page.evaluate(
+      async ({ timeoutMs }) => {
         const line = document.querySelector<HTMLElement>('#home [data-hero-proof]')
+        const textEl = document.querySelector<HTMLElement>('#home [data-hero-proof-text]')
         const home = document.querySelector<HTMLElement>('#home')
         const callout = document.querySelector<HTMLElement>(
           '#home [data-annotate="hero-rustrush"]'
         )
         const column = line?.parentElement
-        const typeSpan = line?.lastElementChild as HTMLElement | null
-        if (!line || !home || !callout || !column || !typeSpan) {
+        const heading = document.querySelector<HTMLElement>('#home h1')
+        if (!line || !textEl || !home || !callout || !column || !heading) {
           throw new Error('hero proof line or first-screen elements missing')
         }
 
@@ -272,83 +275,95 @@ test('motion-on hero proof line cycles verified project wins on one line without
         const metrics = {
           samples: 0,
           maxLineHeight: 0,
+          minLineHeight: Number.POSITIVE_INFINITY,
           maxLineRight: 0,
           columnRight: column.getBoundingClientRect().right,
           maxScrollWidth: 0,
           maxHeroHeight: 0,
-          minCalloutTop: Number.POSITIVE_INFINITY,
           minCalloutBottom: Number.POSITIVE_INFINITY,
           maxCalloutBottom: 0,
+          lineLeft: line.getBoundingClientRect().left,
+          headingLeft: heading.getBoundingClientRect().left,
         }
 
         const sample = () => {
-          const current = (typeSpan.textContent ?? '').replace(/▊/g, '').trim()
-          if (expected.includes(current)) seen.add(current)
+          const current = (textEl.textContent ?? '').trim()
+          seen.add(current)
           const lineRect = line.getBoundingClientRect()
           const homeRect = home.getBoundingClientRect()
           const calloutRect = callout.getBoundingClientRect()
           metrics.samples += 1
           metrics.maxLineHeight = Math.max(metrics.maxLineHeight, lineRect.height)
+          metrics.minLineHeight = Math.min(metrics.minLineHeight, lineRect.height)
           metrics.maxLineRight = Math.max(metrics.maxLineRight, lineRect.right)
           metrics.maxScrollWidth = Math.max(
             metrics.maxScrollWidth,
             document.documentElement.scrollWidth
           )
           metrics.maxHeroHeight = Math.max(metrics.maxHeroHeight, homeRect.height)
-          metrics.minCalloutTop = Math.min(metrics.minCalloutTop, calloutRect.top)
           metrics.minCalloutBottom = Math.min(metrics.minCalloutBottom, calloutRect.bottom)
           metrics.maxCalloutBottom = Math.max(metrics.maxCalloutBottom, calloutRect.bottom)
         }
 
-        await new Promise<void>((resolve, reject) => {
+        await new Promise<void>((resolve) => {
           const started = performance.now()
           const timer = window.setInterval(() => {
             sample()
-            if (expected.every((word) => seen.has(word))) {
+            if (performance.now() - started > timeoutMs) {
               window.clearInterval(timer)
               sample()
               resolve()
-            } else if (performance.now() - started > timeoutMs) {
-              window.clearInterval(timer)
-              reject(new Error(`proof line cycle incomplete; saw: ${[...seen].join(' | ')}`))
             }
-          }, 25)
+          }, 40)
         })
 
-        return { seen: [...seen], metrics }
+        return {
+          seen: [...seen],
+          metrics,
+          cursorGlyphs: /[▊▌|_]/.test(textEl.textContent ?? ''),
+        }
       },
-      { expected, timeoutMs: 100_000 }
+      { timeoutMs: 1200 }
     )
 
     const tag = `${width}x${height}`
-    expect(cycle.seen.sort(), `all verified project wins cycled at ${tag}`).toEqual(
-      [...expected].sort()
-    )
-    expect(cycle.metrics.samples, `proof line was sampled at ${tag}`).toBeGreaterThan(100)
-    expect(cycle.metrics.maxLineHeight, `proof line stays single-line at ${tag}`).toBeLessThan(20)
+    expect(probe.seen, `proof text never changes or types partially at ${tag}`).toEqual([
+      expected,
+    ])
+    expect(probe.cursorGlyphs, `no fake cursor in the proof line at ${tag}`).toBe(false)
+    expect(probe.metrics.samples, `proof line was sampled at ${tag}`).toBeGreaterThan(15)
+    expect(probe.metrics.maxLineHeight, `proof line stays single-line at ${tag}`).toBeLessThan(20)
     expect(
-      cycle.metrics.maxLineRight,
+      probe.metrics.maxLineHeight - probe.metrics.minLineHeight,
+      `proof line height never shifts at ${tag}`
+    ).toBeLessThanOrEqual(0.5)
+    expect(
+      probe.metrics.maxLineRight,
       `proof line stays inside its column at ${tag}`
-    ).toBeLessThanOrEqual(cycle.metrics.columnRight + 0.5)
+    ).toBeLessThanOrEqual(probe.metrics.columnRight + 0.5)
     expect(
-      cycle.metrics.maxScrollWidth,
-      `no horizontal overflow during the cycle at ${tag}`
+      probe.metrics.columnRight - probe.metrics.maxLineRight,
+      `proof line keeps breathing room at ${tag}`
+    ).toBeGreaterThanOrEqual(2)
+    expect(
+      Math.abs(probe.metrics.lineLeft - probe.metrics.headingLeft),
+      `proof line aligns with the headline at ${tag}`
+    ).toBeLessThanOrEqual(0.5)
+    expect(
+      probe.metrics.maxScrollWidth,
+      `no horizontal overflow while sampled at ${tag}`
     ).toBeLessThanOrEqual(width)
     expect(
-      cycle.metrics.maxHeroHeight,
+      probe.metrics.maxHeroHeight,
       `hero height stays at the viewport at ${tag}`
     ).toBeLessThanOrEqual(height + 1)
     expect(
-      cycle.metrics.minCalloutTop,
-      `RustRush callout stays on screen at ${tag}`
-    ).toBeGreaterThan(0)
-    expect(
-      cycle.metrics.maxCalloutBottom,
+      probe.metrics.maxCalloutBottom,
       `RustRush callout stays on the first screen at ${tag}`
     ).toBeLessThanOrEqual(height + 0.5)
     expect(
-      cycle.metrics.maxCalloutBottom - cycle.metrics.minCalloutBottom,
-      `RustRush callout never shifts during the cycle at ${tag}`
+      probe.metrics.maxCalloutBottom - probe.metrics.minCalloutBottom,
+      `RustRush callout never shifts at ${tag}`
     ).toBeLessThanOrEqual(1)
   }
 })
@@ -411,13 +426,13 @@ test('long mobile lists start short and expand on tap, with Journey filters and 
   await openAt(page, 390, 844)
   const cards = page.getByTestId('timeline-card')
 
-  // Builds: 4 → 11.
+  // Builds: 4 → 10.
   await page.locator('#builds').scrollIntoViewIfNeeded()
   await expect(page.locator('#builds article')).toHaveCount(4)
-  const buildsMore = page.getByRole('button', { name: /show 7 builds/i })
+  const buildsMore = page.getByRole('button', { name: /show 6 builds/i })
   await expect(buildsMore).toBeVisible()
   await buildsMore.tap()
-  await expect(page.locator('#builds article')).toHaveCount(11)
+  await expect(page.locator('#builds article')).toHaveCount(10)
   await expect(buildsMore).toHaveCount(0)
 
   // Projects: 6 → 18.
