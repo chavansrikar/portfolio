@@ -27,6 +27,7 @@ tiered technical interests, selected work, journey, writing, code and contact.
 | **Live GitHub feed** | The open-source section fetches the GitHub REST API at runtime and falls back to a bundled snapshot when offline. |
 | **Theme** | NASA-style cream grid paper (`#f6f3e7`), near-black ink (`#0b0b0b`) and hard-edged crab-shell red accents (`#e2462f`); deep crab (`#bf3620`) is reserved for the hero name and navbar logo. |
 | **Feature notes + edit mode** | Every component file opens with a note on what it conveys. Opening the site with `?edit` lets you click any feature to read its intent and edit its text inline; drafts stay in your browser and export as JSON. |
+| **Verified hero proof line** | The terminal line under the hero headline cycles six real project outcomes — NASA 1st place, RustRush 2.0, sheaf's 21 tools, PianoLab's six synths, the 35+ curated hackathon tools and 8 live builds — instead of generic role labels. It stays single-line at 320 px and freezes on the first win under reduced motion. |
 | **Highlights ledger** | A four-cell ruled strip under the hero links the highest-impact proof — NASA Space Apps 1st place, VBYLD 2026 state selection, Budget Quest 83% and 45 GitHub stars — to its evidence. |
 | **Progressive disclosure** | On phones, Builds, Projects, GitHub repos and Journey start with a short list behind a 44 px Show more chip; Journey filters reset it. Exploration opens Implemented and discloses learning/next tiers on tap. Desktop keeps every entry open. |
 | **Mobile-first** | Every hover effect also works on touch via tap. 44 px tap targets, 16 px inputs up to desktop (no iOS zoom), safe-area insets, landscape handling, lighter canvases on phones and a 390×844 height budget guarded by tests. |
@@ -69,8 +70,9 @@ and `tests/motion-preview.spec.ts` check desktop and phone layouts, hover
 effects, the ⌘K palette, journey filters, skill dialogs, deep-link copy
 buttons and the mobile drawer. `tests/mobile.spec.ts` adds an 8-viewport
 phone/tablet/landscape matrix (320–844px), a 44 px touch-target audit with
-16 px inputs, progressive-disclosure taps, real touch flows and the 390×844
-page-height guard. Install Chromium once with
+16 px inputs, progressive-disclosure taps, real touch flows, a motion-on cycle
+of the six verified hero project wins at 320/390px and the 390×844 page-height
+guard. Install Chromium once with
 `npx playwright install chromium` if it is not already cached.
 
 ---
@@ -200,7 +202,7 @@ portfolio/
 
 ## Updating the content
 
-Everything editable lives in **`src/data/site.ts`** — profile, roles, stats,
+Everything editable lives in **`src/data/site.ts`** — profile, project wins, stats,
 skills, projects, timeline, achievements and the GitHub fallback snapshot.
 No component edits are needed for routine updates.
 

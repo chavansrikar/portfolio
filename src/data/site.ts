@@ -60,13 +60,18 @@ export const nasaAward = {
   sources: ['NASA POWER', 'NASA GIBS', 'NASA EONET', 'USGS Water', 'ECCC GeoMet'],
 } as const
 
-export const roles = [
-  'AI-native engineer',
-  'Systems & full-stack builder',
-  'Agentic workflow explorer',
-  'Computer-vision practitioner',
-  'Hardware-curious CSE student',
-  'Open-source practitioner',
+/**
+ * Verified project wins — the proof line under the hero headline.
+ * Every entry is grounded elsewhere on this page and kept to 18 characters
+ * or fewer so it stays on one line at 320px.
+ */
+export const projectWins = [
+  'NASA 1st place',
+  'RustRush 2.0',
+  'sheaf · 21 tools',
+  'PianoLab: 6 synths',
+  '35+ curated tools',
+  '8 live builds',
 ] as const
 
 /** The principles that govern how I work — AI accelerates, judgment decides. */

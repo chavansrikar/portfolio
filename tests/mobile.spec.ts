@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
+import { projectWins } from '../src/data/site'
 
 /**
  * Phone and touch-device guards.
@@ -235,6 +236,120 @@ test('phone, tablet and landscape viewports stay inside the screen with the hero
       // From sm up the portrait sits beside the copy; the mobile bridge is hidden.
       await expect(page.locator('#home [data-annotate="hero-rustrush"]')).toBeHidden()
     }
+  }
+})
+
+test('motion-on hero proof line cycles verified project wins on one line without shifting the first screen', async ({
+  page,
+}) => {
+  test.setTimeout(240_000)
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  const expected = [...projectWins]
+  expect(expected, 'six hero project wins').toHaveLength(6)
+
+  for (const [width, height] of [
+    [320, 568],
+    [390, 844],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    await page.goto('/')
+    await expect(page.locator('#home [data-hero-proof]')).toBeVisible()
+
+    const cycle = await page.evaluate(
+      async ({ expected, timeoutMs }) => {
+        const line = document.querySelector<HTMLElement>('#home [data-hero-proof]')
+        const home = document.querySelector<HTMLElement>('#home')
+        const callout = document.querySelector<HTMLElement>(
+          '#home [data-annotate="hero-rustrush"]'
+        )
+        const column = line?.parentElement
+        const typeSpan = line?.lastElementChild as HTMLElement | null
+        if (!line || !home || !callout || !column || !typeSpan) {
+          throw new Error('hero proof line or first-screen elements missing')
+        }
+
+        const seen = new Set<string>()
+        const metrics = {
+          samples: 0,
+          maxLineHeight: 0,
+          maxLineRight: 0,
+          columnRight: column.getBoundingClientRect().right,
+          maxScrollWidth: 0,
+          maxHeroHeight: 0,
+          minCalloutTop: Number.POSITIVE_INFINITY,
+          minCalloutBottom: Number.POSITIVE_INFINITY,
+          maxCalloutBottom: 0,
+        }
+
+        const sample = () => {
+          const current = (typeSpan.textContent ?? '').replace(/▊/g, '').trim()
+          if (expected.includes(current)) seen.add(current)
+          const lineRect = line.getBoundingClientRect()
+          const homeRect = home.getBoundingClientRect()
+          const calloutRect = callout.getBoundingClientRect()
+          metrics.samples += 1
+          metrics.maxLineHeight = Math.max(metrics.maxLineHeight, lineRect.height)
+          metrics.maxLineRight = Math.max(metrics.maxLineRight, lineRect.right)
+          metrics.maxScrollWidth = Math.max(
+            metrics.maxScrollWidth,
+            document.documentElement.scrollWidth
+          )
+          metrics.maxHeroHeight = Math.max(metrics.maxHeroHeight, homeRect.height)
+          metrics.minCalloutTop = Math.min(metrics.minCalloutTop, calloutRect.top)
+          metrics.minCalloutBottom = Math.min(metrics.minCalloutBottom, calloutRect.bottom)
+          metrics.maxCalloutBottom = Math.max(metrics.maxCalloutBottom, calloutRect.bottom)
+        }
+
+        await new Promise<void>((resolve, reject) => {
+          const started = performance.now()
+          const timer = window.setInterval(() => {
+            sample()
+            if (expected.every((word) => seen.has(word))) {
+              window.clearInterval(timer)
+              sample()
+              resolve()
+            } else if (performance.now() - started > timeoutMs) {
+              window.clearInterval(timer)
+              reject(new Error(`proof line cycle incomplete; saw: ${[...seen].join(' | ')}`))
+            }
+          }, 25)
+        })
+
+        return { seen: [...seen], metrics }
+      },
+      { expected, timeoutMs: 100_000 }
+    )
+
+    const tag = `${width}x${height}`
+    expect(cycle.seen.sort(), `all verified project wins cycled at ${tag}`).toEqual(
+      [...expected].sort()
+    )
+    expect(cycle.metrics.samples, `proof line was sampled at ${tag}`).toBeGreaterThan(100)
+    expect(cycle.metrics.maxLineHeight, `proof line stays single-line at ${tag}`).toBeLessThan(20)
+    expect(
+      cycle.metrics.maxLineRight,
+      `proof line stays inside its column at ${tag}`
+    ).toBeLessThanOrEqual(cycle.metrics.columnRight + 0.5)
+    expect(
+      cycle.metrics.maxScrollWidth,
+      `no horizontal overflow during the cycle at ${tag}`
+    ).toBeLessThanOrEqual(width)
+    expect(
+      cycle.metrics.maxHeroHeight,
+      `hero height stays at the viewport at ${tag}`
+    ).toBeLessThanOrEqual(height + 1)
+    expect(
+      cycle.metrics.minCalloutTop,
+      `RustRush callout stays on screen at ${tag}`
+    ).toBeGreaterThan(0)
+    expect(
+      cycle.metrics.maxCalloutBottom,
+      `RustRush callout stays on the first screen at ${tag}`
+    ).toBeLessThanOrEqual(height + 0.5)
+    expect(
+      cycle.metrics.maxCalloutBottom - cycle.metrics.minCalloutBottom,
+      `RustRush callout never shifts during the cycle at ${tag}`
+    ).toBeLessThanOrEqual(1)
   }
 })
 

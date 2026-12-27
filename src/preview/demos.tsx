@@ -26,7 +26,7 @@ import {
   postArt,
   posts,
   profile,
-  roles,
+  projectWins,
   stats,
 } from '@/data/site'
 import { asset } from '@/lib/assets'
@@ -263,7 +263,7 @@ function Typewriter() {
 
   useEffect(() => {
     if (reduced) return
-    const full = roles[index]
+    const full = projectWins[index]
 
     if (!deleting && text === full) {
       const t = window.setTimeout(() => setDeleting(true), 1600)
@@ -271,7 +271,7 @@ function Typewriter() {
     }
     if (deleting && text === '') {
       setDeleting(false)
-      setIndex((i) => (i + 1) % roles.length)
+      setIndex((i) => (i + 1) % projectWins.length)
       return
     }
 
@@ -290,7 +290,7 @@ function Typewriter() {
         aria-hidden
         className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[#e2462f] align-middle"
       />
-      {reduced ? roles[0] : text}
+      {reduced ? projectWins[0] : text}
       <span className="ascii ml-0.5 inline-block animate-blink">▊</span>
     </span>
   )
@@ -302,7 +302,7 @@ function TypewriterDemo() {
       <div className="w-full max-w-[360px] rounded-[4px] border-2 border-[#111] bg-[#fbf9f2] px-4 py-4 text-center">
         <Typewriter />
       </div>
-      <Hint>Six roles type and delete with one timeout at a time · cursor blinks on a CSS step</Hint>
+      <Hint>Six verified project wins type and delete with one timeout at a time · cursor blinks on a CSS step</Hint>
     </div>
   )
 }

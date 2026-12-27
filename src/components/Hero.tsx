@@ -6,14 +6,15 @@
  * it personal; the pixel-perfect ASCII name beneath it makes it playful and
  * crafted.
  *
- * Contains the typewriter roles, primary CTAs, passport profile card with
- * the ASCII name under it, and the cursor-reactive glyph field.
+ * Contains the typewriter proof line of verified project wins, primary CTAs,
+ * passport profile card with the ASCII name under it, and the cursor-reactive
+ * glyph field.
  */
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
-import { profile, roles } from '@/data/site'
+import { profile, projectWins } from '@/data/site'
 import { AsciiName } from './ui/AsciiName'
 import { AsciiGridField } from './AsciiGridField'
 import { ProfileCard } from './ProfileCard'
@@ -175,10 +176,11 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.62, duration: 0.8 }}
-            className="flex items-center gap-1.5 font-mono text-[10px] leading-snug sm:gap-2 sm:text-sm md:text-base"
+            data-hero-proof
+            className="flex items-center gap-1.5 whitespace-nowrap font-mono text-[10px] leading-snug sm:gap-2 sm:text-sm md:text-base"
           >
             <span className="font-bold text-[#942513]">&gt;</span>
-            <Typewriter words={roles} />
+            <Typewriter words={projectWins} />
           </motion.div>
 
           <motion.div
